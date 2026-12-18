@@ -59,7 +59,7 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
 
@@ -76,21 +76,21 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
     }
     if (sharedPreferences.getInt("BranchId") != null) {
       branchId = sharedPreferences.getInt("BranchId")!;
-      print("branchId :: "+branchId.toString());
+      //print("branchId :: "+branchId.toString());
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorId = sharedPreferences.getInt("VendorId")!;
-      print("VendorId :: "+vendorId.toString());
+      //print("VendorId :: "+vendorId.toString());
 
     }*/
     if (token != "") {
-      print(token);
+      //print(token);
       getBranch();
       forcontainer = false;
       routeselect = "--select--";
       setState(() {});
     } else {
-      print("null");
+      //print("null");
     }
   }
 
@@ -124,12 +124,12 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
             listener: (context, state) {
               //! Route Detial by routename list------------
               if (state is GetRoutesDetailLoadingState) {
-                print(
-                    "Your route name enter in the circular progress indicator");
+                //print(
+               //     "Your route name enter in the circular progress indicator");
                 CircularProgressIndicator();
               } else if (state is GetRoutesDetailLoadedState) {
                 if (state.routenamelist != null) {
-                  print("Data is fetch by routes name");
+                  //print("Data is fetch by routes name");
                   setState(() {
                     routesnamedetaillist!.clear();
                     routefromaddress = "";
@@ -151,21 +151,21 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
                       setState(() {
                         coordinatesList.clear();
                       });
-                      print(routetoaddress.toString() + "route to addersss");
+                      //print(routetoaddress.toString() + "route to addersss");
                       _getRouteDetails(routefromaddress, routetoaddress);
 
-                      print("Bloc Listner route select-----------" +
-                          routefromaddress.toString());
+                      //print("Bloc Listner route select-----------" +
+                       //   routefromaddress.toString());
                     });
                   }
                 }
               } else if (state is GetRoutesDetailErrorState) {
-                print("Error is occured in the routelist");
+                //print("Error is occured in the routelist");
               }
               //! Route  list--------------------
               if (state is RouteNameListLoadingState) {
-                print(
-                    "Your route name enter in the circular progress indicator");
+                //print(
+                //    "Your route name enter in the circular progress indicator");
                 routename.clear();
                 CircularProgressIndicator();
                 setState(() {
@@ -180,10 +180,10 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
                 if (state.routenamelist != null) {
                 //  routename.clear();
                   routename;
-                  print(routename);
+                  //print(routename);
                 }
               } else if (state is RouteNameListErorrState) {
-                print("Error is occured in the routelist");
+                //print("Error is occured in the routelist");
                 setState(() {
                   _isloading = false;
 
@@ -274,7 +274,7 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
                               child: GestureDetector(
                                   onTap: () async {
                                     routeselect = article.toString();
-                                    print(routeselect);
+                                    //print(routeselect);
 
                                     forcontainer = false;
                                     setState(() {});
@@ -381,8 +381,8 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
     fromlatitude = location.latitude;
     fromlongitude = location.longitude;
     setState(() {});
-    print("Latitude: $fromlatitude, Longitude: $fromlongitude");
-    print("Route From Address----------------" + routefromaddress.toString());
+    //print("Latitude: $fromlatitude, Longitude: $fromlongitude");
+    //print("Route From Address----------------" + routefromaddress.toString());
 //!------------------------
     List<Location> tolocations = await locationFromAddress(routetoaddress
             .toString() ??
@@ -395,14 +395,14 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
     tolongitude = tolocation.longitude;
     setState(() {});
 
-    print("ToLatitude: $tolatitude, ToLongitude: $tolongitude");
+    //print("ToLatitude: $tolatitude, ToLongitude: $tolongitude");
     //!---------------------------
    /* Map<String, double> toCoordinates = {
       "latitude": tolatitude!,
       "longitude": tolongitude!
     };
     coordinatesList.add(toCoordinates);
-    print("Here is your coordinates list after adding toCoordinates" + coordinatesList.toString());
+    //print("Here is your coordinates list after adding toCoordinates" + coordinatesList.toString());
 */
     // Do something with the latitude and longitude values
   }
@@ -424,11 +424,11 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
         coordinatesList.add(coordinates);
         setState(() {});
 
-        print("Here is your coordinates list-----" + coordinatesList.toString());
+        //print("Here is your coordinates list-----" + coordinatesList.toString());
 
       }
     } catch (e) {
-      print("Data not found");
+      //print("Data not found");
     }
 
     // List<Location> midlocations = await locationFromAddress(midaddress
@@ -441,6 +441,6 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
     // midlat2 = midlocation.longitude;
     // setState(() {});
 
-    // print("MidLatitude: $midlat1, MidLongitude: $midlat2");
+    // //print("MidLatitude: $midlat1, MidLongitude: $midlat2");
   }
 }

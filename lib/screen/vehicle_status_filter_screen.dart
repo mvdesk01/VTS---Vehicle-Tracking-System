@@ -105,7 +105,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
   /*  sharedPreferences = await SharedPreferences.getInstance();
     if(sharedPreferences.getString("auth_token")!=null){
       token=sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print("token ${token}");
 
     }
     if(sharedPreferences.getInt("VendorId")!=null){
@@ -133,7 +133,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -169,10 +169,10 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
     String? superUserr = await storage.read(key: 'superUser');
     superUser=superUserr!;
 
-    print("superUser----"+superUser.toString());
-        print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print("superUser----"+superUser.toString());
+        //print("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    //print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
 
 
     if(token!="" || vendorid!=0 || branchid!=0 ||vendorName!="" || branchName!=""){
@@ -280,7 +280,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                 }
 
           /*      if (state is VehicleVSrNoLoadingState) {
-                  print("Over speed enter in the loading sate");
+                  //print("Over speed enter in the loading sate");
                   const Center(
                     child: CircularProgressIndicator(),
                   );
@@ -299,13 +299,13 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                     if(state.vehiclevsrnoresponse.succeeded ==true)
                     {
                       if (state.vehiclevsrnoresponse.data != null) {
-                        print("VehicleVSrNoLoadingState data is Loaded state");
+                        //print("VehicleVSrNoLoadingState data is Loaded state");
                         osvfdata!.clear();
                         osvfdata!.addAll(state.vehiclevsrnoresponse.data!);
                         osvfdata!.removeAt(0);
                         // overspeedfilter!.addAll(state.overspeedFilter.data!);
                         osvfdata!.forEach((element) {
-                          print("VehicleVSrNoLoadingState element is Printed");
+                          //print("VehicleVSrNoLoadingState element is Printed");
                         });
                       }
                     }
@@ -315,7 +315,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                   }
                 }
                 else if (state is VehicleVSrNoErorrState) {
-                  print("Something went Wrong  data VehicleVSrNoErorrState");
+                  //print("Something went Wrong  data VehicleVSrNoErorrState");
                   Fluttertoast.showToast(
                     msg: state.msg,
                     toastLength: Toast.LENGTH_SHORT,
@@ -335,13 +335,13 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                 }
                 else if (state is VehicleWiseTWiseDriverCodeLoadedState) {
                   if (state.dmfdriverCoderesponse.data != null) {
-                    print("overspeed vehicle filter data is Loaded state");
+                    //print("overspeed vehicle filter data is Loaded state");
                     setState(() {
                       _isLoading=false;
                       osvfdata!.clear();
                       osvfdata!.addAll(state.dmfdriverCoderesponse.data!);
                       osvfdata!.removeAt(0);
-                      print("vehicle list lenght"+osvfdata!.length.toString());
+                      //print("vehicle list lenght"+osvfdata!.length.toString());
                     });
 
                   }
@@ -355,8 +355,8 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                   }
                 }
                 else if (state is VehicleWiseTWiseDriverCodeErorrState) {
-                  print(
-                      "Something went Wrong  data VehicleWiseTWiseDriverCodeErorrState");
+                  //print(
+                  //    "Something went Wrong  data VehicleWiseTWiseDriverCodeErorrState");
                   Fluttertoast.showToast(
                     msg: state.msg,
                     toastLength: Toast.LENGTH_SHORT,
@@ -385,7 +385,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                   if (state.vehicleStatusResponse.data != null) {
                     data1!.addAll(state.vehicleStatusResponse.data!);
 
-                    print("here is your data class---------->" + data!.length.toString());
+                    //print("here is your data class---------->" + data!.length.toString());
                     setState(() {
                       _isLoading=false;
 
@@ -505,7 +505,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                                     child: const Text("Apply",
                                         style: TextStyle(color: Colors.white,fontSize: 18)),
                                     onPressed: () {
-                                      // print(selectedVehicleStatusList.length);
+                                      // //print(selectedVehicleStatusList.length);
                                       applyFilter();
 
                                     })),
@@ -623,7 +623,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                                     onChanged: (checkvalue) {
                                       setState(() {
                                         activeStatus = checkvalue!;
-                                        print(checkvalue);
+                                        //print(checkvalue);
                                       });
                                     }),
                                 Text(
@@ -780,8 +780,8 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                                                 .vendorName
                                                 .toString();
                                             setState(() {});
-                                            print("VendorName---"+VendorName.toString());
-                                            print("selectedVendorid---"+selectedVendorid.toString());
+                                            //print("VendorName---"+VendorName.toString());
+                                            //print("selectedVendorid---"+selectedVendorid.toString());
                                             branchList.clear();
                                             // vehicleSrNolist.clear();
                                             BranchName="--Select--";
@@ -835,7 +835,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
 
                             GestureDetector(
                               onTap: () {
-                                print("vendor Name---"+VendorName.toString());
+                                //print("vendor Name---"+VendorName.toString());
                                 if(VendorName==null)
                                 {
                                   Fluttertoast.showToast(
@@ -973,7 +973,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
 
                                               getVehicleList(selectedVendorid,selectedbranchid);
 
-                                            print("selectedbranchid---"+selectedbranchid.toString());
+                                            //print("selectedbranchid---"+selectedbranchid.toString());
                                             setState(() {});
                                             //    selectedvehicleSrNoDetailslist.clear();
 
@@ -1028,7 +1028,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
 
                             GestureDetector(
                               onTap: () {
-                                print("BranchName"+BranchName.toString());
+                                //print("BranchName"+BranchName.toString());
                                 if(BranchName==null || BranchName== "-Select--")
                                 {
                                   Fluttertoast.showToast(
@@ -1132,18 +1132,18 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                                               for(int i=1;i<osvfdata!.length;i++){
 
                                                // vvehicleid.add(vehicleid);
-                                           //     print("vehicleid length----------"+vvehicleid.length.toString());
+                                           //     //print("vehicleid length----------"+vvehicleid.length.toString());
 
                                                 //vehicleid.add("vehicleId",osvfdata!.elementAt(i).vsrNo);
                                               }
-                                              print("vehicleid length----------"+vehicleid.length.toString());
+                                              //print("vehicleid length----------"+vehicleid.length.toString());
                                             }else{
 
                                           //    selectedvehicleSrNolist.clear();
 
                                             //  vvehicleid.add(vehicleid);
 
-                                           //   print("vehicleid length----------"+vvehicleid.length.toString());
+                                           //   //print("vehicleid length----------"+vvehicleid.length.toString());
                                            //   selectedvehicleSrNolist.add(osvfdata![index].imeino!);
 
 
@@ -1152,7 +1152,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                                             selectedvehicleno =
                                                 osvfdata![index].vehicleRegNo!;
 
-                                            print("selectedvehicleno-------"+selectedvehicleno.toString());
+                                            //print("selectedvehicleno-------"+selectedvehicleno.toString());
 
                                             vehiclename = osvfdata![index]
                                                 .vehicleRegNo
@@ -1309,8 +1309,8 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                                       setState(() {
                                         _isLoading=true;
                                       });
-                                      print(branchList[index].branchId!);
-                                      print(selectedVendorid);
+                                      //print(branchList[index].branchId!);
+                                      //print(selectedVendorid);
                                       setState(() {
                                         vehicleSrNolist.clear();
                                         selectedvehicleSrNolist.clear();
@@ -1353,7 +1353,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
                                         setState(() {
                                           _isvehicleChecked[position]=val!;
                                           if(_isvehicleChecked[position]){
-                                            print(vehicleSrNolist[position].vsrNo!);
+                                            //print(vehicleSrNolist[position].vsrNo!);
                                             selectedvehicleSrNolist.add(vehicleSrNolist[position].vsrNo!);
                                           }else{
                                             selectedvehicleSrNolist.removeWhere((item) => item == vehicleSrNolist[position].vsrNo!);
@@ -1390,7 +1390,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
   }
 
   applyFilter(){
-    print("selectedvehicleno-------apply button--"+selectedvehicleno.toString());
+    //print("selectedvehicleno-------apply button--"+selectedvehicleno.toString());
     if(selectedVendorid==0){
       Fluttertoast.showToast(
         toastLength: Toast.LENGTH_SHORT,
@@ -1416,10 +1416,10 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
       //   msg: "success",
       // );
       if(isSearch){
-        print(" search");
+        //print(" search");
        // _mainBloc.add(VehicleHistorySearchFilterEvents(token:token,vendorId:selectedVendorid, branchId: selectedbranchid, araiNoarai: activeStatus ? 'arai' : "nonarai",fromDate:widget.fromdate,formTime:widget.fromTime,toDate:widget.todate,toTime:widget.toTime ,vehicleStatusList:selectedVehicleStatusList,vehicleList:selectedvehicleSrNolist,searchText:searchController.text,pageNumber:1 ,pageSize:10, ));
       }else{
-        print("not search");
+        //print("not search");
       //  _mainBloc.add(VehicleHistoryFilterEvents(token:token,vendorId:selectedVendorid, branchId: selectedbranchid, araiNoarai: activeStatus ? "arai" :'nonarai',fromDate:widget.fromdate,formTime:widget.fromTime,toDate:widget.todate,toTime:widget.toTime ,vehicleStatusList:selectedVehicleStatusList,vehicleList: selectedvehicleSrNolist,pageNumber:1 ,pageSize:10, ));
        // _mainBloc.add(VehicleHistoryFilterEvents(token:token,vendorId:selectedVendorid, branchId: selectedbranchid, araiNoarai: "arai" ,fromDate:widget.fromdate,
         // formTime:widget.fromTime,toDate:widget.todate,toTime:widget.toTime ,
@@ -1448,14 +1448,14 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
     });
     String url = Constant.getLiveTrackingCompanyUrl;
 
-    print(url);
+    //print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
         'Authorization': "Bearer ${token}",
       },
     );
-    print(response.body);
+    //print(response.body);
 
 
 
@@ -1465,16 +1465,16 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
       isInsideOneCompany=false;
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print("vendorList.vendorid ---"+vendorid.toString());
+      //print("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
       isInsideOneCompany=true;
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print("vendorList.length---"+vendorList.length.toString());
+      //print("vendorList.length---"+vendorList.first.vendorName.toString());
 
-      print("Else---");
+      //print("Else---");
     }
     setState(() {
       _isLoading = false;
@@ -1490,7 +1490,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
     String url =
         Constant.getLiveTrackingBranchUrl + "" + selectedvendoid.toString();
 
-    print(url);
+    //print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -1500,12 +1500,12 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
 
     var resBody = json.decode(response.body);
 
-    print(response.body);
+    //print(response.body);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}");
+      //print("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -1520,12 +1520,12 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
       branchList = branchResponseFromJson(response.body).data!;
       if(superUser=="Y")
       {
-        print("ifffff");
+        //print("ifffff");
         isBranchListOneItem=false;
 
       }
       else{
-        print("ELSE_______________");
+        //print("ELSE_______________");
 
         isBranchListOneItem=true;
 

@@ -102,7 +102,7 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
    /* sharedPreferences = await SharedPreferences.getInstance();
     if(sharedPreferences.getString("auth_token")!=null){
       token=sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      ////print((("token ${token}");
 
     }
     if(sharedPreferences.getInt("VendorId")!=null){
@@ -130,7 +130,7 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -159,15 +159,15 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
 
     String? superUserr = await storage.read(key: 'superUser');
     superUser=superUserr!;
-    print("superUser----"+superUser.toString());
-    print("userType----"+userType.toString());
+    //print(("superUser----"+superUser.toString());
+    //print(("userType----"+userType.toString());
     VendorName=vendorName;
     BranchName=branchName;
     selectedVendorid=vendorid;
     selectedbranchid=branchid;
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print(("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    //print((""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
 
 
     if(token!="" || vendorid!=0 || branchid!=0 ||vendorName!="" || branchName!=""){
@@ -180,8 +180,8 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
   }
 
   applyFilter(){
-    print("Length---"+selectedvehicleSrNolist.length.toString());
-    print("Length---"+selectedalerttypeList.length.toString());
+    //print(("Length---"+selectedvehicleSrNolist.length.toString());
+    //print(("Length---"+selectedalerttypeList.length.toString());
 
     if(selectedVendorid==0){
       Fluttertoast.showToast(
@@ -232,12 +232,12 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
       }
     }
 
-      print(selectedvehicleSrNolist[0]);
+      //print((selectedvehicleSrNolist[0]);
       if(isSearch){
-        print(" search");
+        //print((" search");
         _mainBloc.add(SearchFilteralertNotificationEvents(token:token,vendorId:selectedVendorid, branchId: selectedbranchid, araiNoarai: 'nonarai', username: userName,  displayStatus: activeStatus ? 'Y' :'N' ,vehiclesrNo: selectedvehicleSrNolist,alertCode: selectedalerttypeList, searchText: searchController.text,pageNumber:pageNumber ,pageSize:pagesize ));
       }else{
-        print("not search");
+        //print(("not search");
 
         if(selectedalerttypeList.contains(0))
           {
@@ -259,11 +259,11 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
             IconButton(
                 onPressed: () {
                   /*for(int i=0;i<selectedalerttypeList.length;i++){
-                  print(selectedalerttypeList[i].alertIndication);
+                  //print((selectedalerttypeList[i].alertIndication);
 
                 }
                 for(int i=0;i<selectedvehicleSrNolist.length;i++){
-                  print(selectedvehicleSrNolist[i].vehicleRegNo);
+                  //print((selectedvehicleSrNolist[i].vehicleRegNo);
 
                 }*/
                   Navigator.pop(context);
@@ -430,8 +430,8 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
                                     child: const Text("Apply",
                                         style: TextStyle(color: Colors.white)),
                                     onPressed: () {
-                                      // print(selectedalerttypeList.length);
-                                      // print(selectedvehicleSrNolist.length);
+                                      // //print((selectedalerttypeList.length);
+                                      // //print((selectedvehicleSrNolist.length);
                                       applyFilter();
 
                                     })
@@ -552,7 +552,7 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
                                         onChanged: (checkvalue) {
                                           setState(() {
                                             activeStatus = checkvalue!;
-                                            print(checkvalue);
+                                            //print((checkvalue);
                                           });
                                         }),
                                     Text(
@@ -632,8 +632,8 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
                               itemBuilder: (context,index){
                                 return GestureDetector(
                                   onTap: (){
-                                    print(branchList[index].branchId!);
-                                    print(selectedVendorid);
+                                    //print((branchList[index].branchId!);
+                                    //print((selectedVendorid);
                                     setState(() {
                                       vehicleSrNolist.clear();
                                       selectedbranchid=branchList[index].branchId!;
@@ -798,8 +798,8 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
                                               .vendorName
                                               .toString();
                                           setState(() {});
-                                          print("VendorName---"+VendorName.toString());
-                                          print("selectedVendorid---"+selectedVendorid.toString());
+                                          //print(("VendorName---"+VendorName.toString());
+                                          //print(("selectedVendorid---"+selectedVendorid.toString());
                                           branchList.clear();
                                           vehicleSrNolist.clear();
                                           BranchName="--Select--";
@@ -846,7 +846,7 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
                               )),
                          /* GestureDetector(
                             onTap: () {
-                              print("vendor Name---"+VendorName.toString());
+                              //print(("vendor Name---"+VendorName.toString());
                               if(VendorName==null || VendorName=="--Select--")
                               {
                                 Fluttertoast.showToast(
@@ -978,7 +978,7 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
                                               .toString();
 
 
-                                          print("selectedbranchid---"+selectedbranchid.toString());
+                                          //print(("selectedbranchid---"+selectedbranchid.toString());
                                           //  osvfdata!.clear();
                                           setState(() {});
 
@@ -1075,7 +1075,7 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
 
                                         /*    _isvehicleChecked[position]=val!;
                                         if(_isvehicleChecked[position]){
-                                          print(vehicleSrNolist[position].vsrNo!);
+                                          //print((vehicleSrNolist[position].vsrNo!);
 
                                           selectedvehicleSrNolist.add(vehicleSrNolist[position].vsrNo!);
                                           // selectedvehicleSrNolist.add(vehicleSrNolist[position]);
@@ -1260,14 +1260,14 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
     });
     String url=Constant.alertFilterCompanyUrl;
 
-    print(url);
+    //print((url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
         'Authorization': "Bearer ${token}",
       },
     );
-    print(response.body);
+    //print((response.body);
     // vendorList=vendorResponseFromJson(response.body);
     vendorList=vendorResponseFromJson(response.body).data!;
 
@@ -1283,33 +1283,33 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
     });
     String url = Constant.getLiveTrackingCompanyUrl;
 
-    print(url);
+    //print((url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
         'Authorization': "Bearer ${token}",
       },
     );
-    print(response.body);
+    //print((response.body);
 
 
 
     // vendorList=vendorResponseFromJson(response.body);
  /*   if(superUser=="Y") {
-      print("iffffffffffffffffffffff");
+      //print(("iffffffffffffffffffffff");
      vendorList = vendorResponseFromJson(response.body).data!;
       isInsideOneCompany=false;
     }
     else{*/
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print(("vendorList.vendorid ---"+vendorid.toString());
+      //print(("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print(("vendorList.length---"+vendorList.length.toString());
+      //print(("vendorList.length---"+vendorList.first.vendorName.toString());
 
-      print("Else---");
+      //print(("Else---");
       isInsideOneCompany=true;
 
    // }
@@ -1325,7 +1325,7 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
     });
     String url=Constant.alertFilterBranchUrl+""+selectedvendoid.toString();
 
-    print(url);
+    //print((url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -1335,12 +1335,12 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
 
     var resBody = json.decode(response.body);
 
-    print(response.body);
+    //print((response.body);
     if(response.statusCode==404){
       setState(() {
         _isLoading=false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}") ;
+      //print(("Succeed value : ${resBody["succeeded"].toString()}") ;
       if(resBody["succeeded"]==false){
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -1376,14 +1376,14 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
     });
     String url=Constant.alertFilterTypeUrl;
 
-    print(url);
+    //print((url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
         'Authorization': "Bearer ${token}",
       },
     );
-    print(response.body);
+    //print((response.body);
     setState(() {
       _isLoading=false;
       alerttypeList=filterNotificationAlertTypeResponseFromJson(response.body).data!;
@@ -1415,14 +1415,14 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
       });
       String url=Constant.alertFilterVehiclesrnoUrl+""+selectedVendorid.toString()+"/"+selectedbranchid.toString();
 
-      print(url);
+      //print((url);
       final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
           'Authorization': "Bearer ${token}",
         },
       );
-      print(response.body);
+      //print((response.body);
       var resBody = json.decode(response.body);
 
       if(response.statusCode==404){
@@ -1449,7 +1449,7 @@ class _FilterAlertNotificationScreenState extends State<FilterAlertNotificationS
         /* for(int i=0;i<resBody['data'].length;i++){
           vehicleSrNoslist.add(resBody['data']['vehicleRegNo']!);
         }
-        print(vehicleSrNoslist.length);*/
+        //print((vehicleSrNoslist.length);*/
 
         // vehicleSrNolist=vehicleFillSrNoResponseFromJson(response.body);
 

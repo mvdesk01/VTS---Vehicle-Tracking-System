@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_vts/bloc/main_bloc.dart';
@@ -22,6 +23,8 @@ import 'package:http/http.dart' as http;
 import '../../../model/subscription/subscription_master_response.dart';
 import 'package:snippet_coder_utils/FormHelper.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+import '../../HttpClientManager.dart';
 
 
 
@@ -162,9 +165,9 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
     _mainBloc = BlocProvider.of(context);
     getdata();
 
-    print(widget.datalist!.userName!);
-    print("VendorName----------"+VendorName.toString());
-    print("BranchName----------"+BranchName.toString());
+    //print((widget.datalist!.userName!);
+    //print(("VendorName----------"+VendorName.toString());
+    //print(("BranchName----------"+BranchName.toString());
 
      if(widget.flag==2){
        if(widget.searchText){
@@ -190,8 +193,8 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
            }
          });
        }else{
-         print("VendorName----------"+VendorName.toString());
-         print("BranchName----------"+BranchName.toString());
+         //print(("VendorName----------"+VendorName.toString());
+         //print(("BranchName----------"+BranchName.toString());
          _subscriptionsrnocontroller.text=widget.datalist!.srNo.toString();
          _fromdatecontroller.text=widget.datalist!.validFrom!.day.toString()+"/"+widget.datalist!.validFrom!.month.toString()+"/"+widget.datalist!.validFrom!.year.toString();
          _todatecontroller.text=widget.datalist!.validTill!.day.toString()+"/"+widget.datalist!.validTill!.month.toString()+"/"+widget.datalist!.validTill!.year.toString();
@@ -219,7 +222,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
 
     }else{
      /*  randomNumber = random.nextInt(100); // from 0 upto 99 included
-       print('Random number ${randomNumber}');
+       //print(('Random number ${randomNumber}');
        if(randomNumber!=0){
          _subscriptionsrnocontroller.text=randomNumber.toString();
        }*/
@@ -239,13 +242,13 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
     userType=sharedPreferences.getString("UserType")!;
     branchid=sharedPreferences.getInt("BranchId")!;
     superUser = sharedPreferences.getString("superUser")!;
-    print("superUser----"+superUser.toString());
+    //print(("superUser----"+superUser.toString());
    vendorid=sharedPreferences.getInt("VendorId")!;*/
 
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -362,14 +365,14 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
               ),
               GestureDetector(
                 onTap: () {
-                  // print(userid1);
+                  // //print((userid1);
 
                   _validation();
 
                   // DateTime now = new DateTime.now();
                   // String date1=now.year.toString()+"-"+now.month.toString()+"-"+now.day.toString();
-                  // print("from date $date , till date $tilldate  : date  $date1" );
-                  // print(userid.toString());
+                  // //print(("from date $date , till date $tilldate  : date  $date1" );
+                  // //print((userid.toString());
 
                 },
                 child: Container(
@@ -466,7 +469,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
           }else  if (state is SerialNumberLoadedState) {
             setState(() {
               _isLoading = false;
-              print(state.serialNumberResponse.value!);
+              //print((state.serialNumberResponse.value!);
               _subscriptionsrnocontroller.text=state.serialNumberResponse.value!;
               getCompanylist();
               getusers();
@@ -739,7 +742,6 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                       tileColor: MyColors.textFieldBackgroundColorCode,
                       leading: Text(VendorName ?? vendorName.toString()),
                       // enabled: false,
-
                     ),
                   )
                       :
@@ -790,7 +792,8 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                   ),
                 ),
                 isVendorcontainerselected
-                    ? Card(
+                    ?
+                Card(
                   elevation: 3.0,
                   child: Container(
                     height: 150.0,
@@ -811,8 +814,8 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                                     .vendorName
                                     .toString();
                                 setState(() {});
-                                print("VendorName---"+VendorName.toString());
-                                print("selectedVendorid---"+selectedVendorid.toString());
+                                //print(("VendorName---"+VendorName.toString());
+                                //print(("selectedVendorid---"+selectedVendorid.toString());
 
                                 branchList.clear();
                                // vehicleSrNolist.clear();
@@ -859,7 +862,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                     )),
                 GestureDetector(
                   onTap: () {
-                    print("vendor Name---"+VendorName.toString());
+                    //print(("vendor Name---"+VendorName.toString());
                     if(VendorName==null)
                     {
                       Fluttertoast.showToast(
@@ -988,7 +991,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                                 _mainBloc.add(AllBranchNamesEvents(token: token,vendorId:  selectedVendorid,branchId: selectedbranchid));
                               //  getvehiclelist();
 
-                                print("selectedbranchid---"+selectedbranchid.toString());
+                                //print(("selectedbranchid---"+selectedbranchid.toString());
                                 //  osvfdata!.clear();
                                 setState(() {});
 
@@ -1049,12 +1052,12 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                       setState(() {
                         this.usernamedropdown=onChangeVal;
                         userid1=int.parse(onChangeVal);
-                        print("Selected Product : $userid1");
+                        //print(("Selected Product : $userid1");
                       });
 
                     },
                         (onValidateval){
-                      print(data.length);
+                      //print((data.length);
                       if(onValidateval==null || data.length==0){
                         return "Please select Branch Name..!";
                       }
@@ -1097,16 +1100,16 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                     onChanged: (newVal) {
                       setState(() {
                         usernamedropdown = newVal.toString();
-                        print(newVal.toString());
+                        //print((newVal.toString());
                         for(int i=0;i<data.length;i++){
                           if(data[i]['userName']==newVal){
                             // userid=data[i]['userId'];
                             userid1=data[i]['userId'];
 
-                            print(data[i]['userId']);
+                            //print((data[i]['userId']);
                           }
                         }
-                        // print();
+                        // //print(();
                       });
                     },
                     value: usernamedropdown,
@@ -1176,7 +1179,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                           onChanged: (checkvalue) {
                             setState(() {
                               activeStatus = checkvalue!;
-                              print(checkvalue);
+                              //print((checkvalue);
                             });
                           }
                       ),
@@ -1354,12 +1357,12 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
         timeInSecForIosWeb: 1,
       );
     } else {
-      print("vendorid--"+vendorid.toString()+"selectedVendorid--"+selectedVendorid.toString());
-      print("branchid--"+branchid.toString()+"selectedbranchid--"+selectedbranchid.toString());
-     print("widget.flag----"+widget.flag.toString());
+      //print(("vendorid--"+vendorid.toString()+"selectedVendorid--"+selectedVendorid.toString());
+      //print(("branchid--"+branchid.toString()+"selectedbranchid--"+selectedbranchid.toString());
+     //print(("widget.flag----"+widget.flag.toString());
 
       if(widget.flag==1){
-        print("edit");
+        //print(("edit");
         _mainBloc.add(AddSubscriptionEvents(addSubscriptionRequest: AddSubscriptionRequest(
           vendorSrNo: vendorid!=selectedVendorid?selectedVendorid:vendorid,
           branchSrNo:  branchid!=selectedbranchid?selectedbranchid:branchid,
@@ -1398,24 +1401,36 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
     setState(() {
       _isLoading=true;
       //VendorrId=vendorid!=selectedVendorid?selectedVendorid:vendorid;
-     // BranchhId=branchid!=selectedbranchid?selectedbranchid:branchid;
+      // BranchhId=branchid!=selectedbranchid?selectedbranchid:branchid;
     });
-    print("VendorrId==="+selectedVendorid.toString()+"BranchhId--"+selectedbranchid.toString());
-    var response = await http.get(Uri.parse(Constant.userNameUrl+""+selectedVendorid.toString()+"/"+selectedbranchid.toString()),  headers: <String, String>{
-      'Authorization': "Bearer $token",
-    },);
 
-    print("response.statusCode==="+response.statusCode.toString());
+    final HttpClient customClient = HttpClientManager().client;
 
-    print("response body-----"+response.body.toString());
+    // Create a POST request
+    final request = await customClient.getUrl(Uri.parse(Constant.userNameUrl+""+selectedVendorid.toString()+"/"+selectedbranchid.toString()));
+
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
+    //print(("response.statusCode==="+response.statusCode.toString());
+
+    //print(("response body-----"+response.body.toString());
     if (response.statusCode == 200) {
-      var res = await http.get(
-        Uri.parse(Constant.userNameUrl+""+VendorrId.toString()+"/"+BranchhId.toString()),
-        headers: <String, String>{
-          'Authorization': "Bearer $token",
-        },
-      );
-      var resBody = json.decode(res.body);
+
+      final request = await customClient.getUrl(Uri.parse(Constant.userNameUrl+""+VendorrId.toString()+"/"+BranchhId.toString()));
+
+      // Set headers (optional)
+      request.headers.set('Content-Type', 'application/json');
+      request.headers.set('Authorization', 'Bearer $token');
+
+      final response = await request.close();
+      final responseBody = await response.transform(utf8.decoder).join();
+
+      var resBody = json.decode(responseBody);
 
       setState(() {
         _isLoading=false;
@@ -1430,14 +1445,14 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
         /*}else{
 
           for(int i=0;i<resBody.length;i++){
-            print("suces");
+            //print(("suces");
             if(resBody[i]['userId']==widget.datalist!.userId){
-              print("suce");
+              //print(("suce");
 
               usernamedropdown=resBody[i]["userName"];
               userid=resBody[i]['userId'];
             }else{
-              print("suce 1");
+              //print(("suce 1");
 
             }
           }
@@ -1445,7 +1460,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
 
       });
 
-      print(resBody);
+      //print((resBody);
 
       return "Success";
     }
@@ -1463,14 +1478,19 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
     });
     String url = Constant.getLiveTrackingCompanyUrl;
 
-    print(url);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: <String, String>{
-        'Authorization': "Bearer ${token}",
-      },
-    );
-    print(response.body);
+    final HttpClient customClient = HttpClientManager().client;
+
+    // Create a POST request
+    final request = await customClient.getUrl(Uri.parse(url));
+
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
+    //print((response.body);
 
 setState(() {
   branchList.clear();
@@ -1479,22 +1499,22 @@ setState(() {
 
     // vendorList=vendorResponseFromJson(response.body);
     if(superUser=="Y") {
-      vendorList = vendorResponseFromJson(response.body).data!;
-      print("vendorList.length======================="+vendorList.length.toString());
+      vendorList = vendorResponseFromJson(responseBody).data!;
+      //print(("vendorList.length======================="+vendorList.length.toString());
 
       isInsideOneCompany=false;
 
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print(("vendorList.vendorid ---"+vendorid.toString());
+      //print(("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print(("vendorList.length---"+vendorList.length.toString());
+      //print(("vendorList.length---"+vendorList.first.vendorName.toString());
 
-      print("Else---");
+      //print(("Else---");
       isInsideOneCompany=true;
 
     }
@@ -1511,22 +1531,26 @@ setState(() {
     String url =
         Constant.getLiveTrackingBranchUrl + "" + selectedvendoid.toString();
 
-    print(url);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: <String, String>{
-        'Authorization': "Bearer ${token}",
-      },
-    );
+    final HttpClient customClient = HttpClientManager().client;
 
-    var resBody = json.decode(response.body);
+    // Create a POST request
+    final request = await customClient.getUrl(Uri.parse(url));
 
-    print(response.body);
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
+    var resBody = json.decode(responseBody);
+
+    //print((response.body);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}");
+      //print(("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -1541,7 +1565,7 @@ setState(() {
         data.clear();
 
       });
-      branchList = branchResponseFromJson(response.body).data!;
+      branchList = branchResponseFromJson(responseBody).data!;
       if(superUser=="Y")
       {
         isBranchListOneItem=false;

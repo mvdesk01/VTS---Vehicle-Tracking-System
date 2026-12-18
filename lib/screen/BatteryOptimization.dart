@@ -5,12 +5,12 @@ class BatteryOptimization {
 
  /* static Future<bool> isBatteryOptimizationEnabled() async {
     try {
-      print("try..................: .");
+      //print("try..................: .");
 
       final bool isOptimized = await platform.invokeMethod('isBatteryOptimizationEnabled');
       return isOptimized;
     } on PlatformException catch (e) {
-      print("Failed to check battery optimization: '${e.message}'.");
+      //print("Failed to check battery optimization: '${e.message}'.");
       return false;
     }
   }
@@ -21,7 +21,7 @@ class BatteryOptimization {
       final bool isRestricted = await platform.invokeMethod('isBackgroundRestricted');
       return isRestricted;
     } on PlatformException catch (e) {
-      print("Failed to check background restriction: '${e.message}'.");
+      //print("Failed to check background restriction: '${e.message}'.");
       return false;
     }
   }

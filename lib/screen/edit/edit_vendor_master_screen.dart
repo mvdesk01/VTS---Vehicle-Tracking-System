@@ -134,7 +134,7 @@ class _EditVendorMasterScreenState extends State<EditVendorMasterScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+   // print("token--**********---- ${token}");
 
 
     String? userNamee = await storage.read(key: 'Username');
@@ -162,7 +162,7 @@ class _EditVendorMasterScreenState extends State<EditVendorMasterScreen> {
           vendorid: widget.srno ));
 
     }else{
-      print("Token null");
+     // print("Token null");
     }
   }
   
@@ -714,7 +714,7 @@ class _EditVendorMasterScreenState extends State<EditVendorMasterScreen> {
                           onChanged: (checkvalue){
                             setState(() {
                               activeStatus=checkvalue!;
-                              print(checkvalue);
+                           //   print(checkvalue);
                             });
                           }
                       ),

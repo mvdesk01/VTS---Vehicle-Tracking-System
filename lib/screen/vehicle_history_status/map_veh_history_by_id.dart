@@ -157,12 +157,12 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
       );
     });*/
     index=widget.index;
-    print("INdex---------------"+index);
-    print("fromdate"+widget.fromdate);
-    print("fromdate"+widget.selectedVehicle);
+    //print("INdex---------------"+index);
+    //print("fromdate"+widget.fromdate);
+    //print("fromdate"+widget.selectedVehicle);
 
     SelectedVehiclename=widget.selectedVehicle!;
-    print("SelectedVehiclename"+SelectedVehiclename);
+    //print("SelectedVehiclename"+SelectedVehiclename);
     _customInfoWindowController = CustomInfoWindowController();
     vehicleHistoryData!.clear();
     listLatLong.clear();
@@ -170,9 +170,9 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
     _mainBloc = BlocProvider.of(context);
     _marker.clear();
     // vehicleHistoryData!.add(widget.data!.first);
-    print("data----------->"+widget.data!.length.toString());
+    //print("data----------->"+widget.data!.length.toString());
 
-    print("vehicleHistoryData----------->"+vehicleHistoryData!.length.toString());
+    //print("vehicleHistoryData----------->"+vehicleHistoryData!.length.toString());
     fromLatLong=new LatLng(double.parse(widget.data!.first.latitude!),
         double.parse(widget.data!.first.longitude!));
     ToLatLong=new LatLng(double.parse(widget.data!.last.latitude!),
@@ -185,7 +185,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
     addr.then((value) {
       addressFromLatLong = value;
       setState(() {});
-      print("addressFromLatLong--------"+addressFromLatLong.toString());
+      //print("addressFromLatLong--------"+addressFromLatLong.toString());
 
     });*/
     addressFromLatLong=widget.data!.first.address!;
@@ -214,7 +214,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
     addr1.then((value) {
       addressToLatLong = value;
       setState(() {});
-      print("addressToLatLong--------"+addressToLatLong.toString());
+      //print("addressToLatLong--------"+addressToLatLong.toString());
 
     });*/
     int lengthoflist = widget.data!.length;
@@ -234,10 +234,10 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
     googleMapApiKey=userTypee!;
 
 
-    print("googleMapApiKey----"+googleMapApiKey.toString());
-    print("latLng list length--------"+listLatLong.length.toString());
+    //print("googleMapApiKey----"+googleMapApiKey.toString());
+    //print("latLng list length--------"+listLatLong.length.toString());
 
-    print("fromlatlong----------"+fromLatLong.latitude.toString());
+    //print("fromlatlong----------"+fromLatLong.latitude.toString());
     for(int i=0;i<widget.data!.length;i++)
     {
       LatLng latLng=new LatLng(double.parse(widget.data!.elementAt(i)!.latitude!),
@@ -254,11 +254,11 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
         };
         waypointlist.add(waypoint);
       });
-      print("latitude----"+widget.data!.elementAt(i)!.latitude.toString()+","+widget.data!.elementAt(i)!.longitude.toString());
-      // print("latitude----${i}"+widget.data!.elementAt(i)!.longitude.toString());
+      //print("latitude----"+widget.data!.elementAt(i)!.latitude.toString()+","+widget.data!.elementAt(i)!.longitude.toString());
+      // //print("latitude----${i}"+widget.data!.elementAt(i)!.longitude.toString());
     }
-    print("latLng list length--------"+listLatLong.length.toString());
-    print("polyLatLong list length--------"+polyLatLong.length.toString());
+    //print("latLng list length--------"+listLatLong.length.toString());
+    //print("polyLatLong list length--------"+polyLatLong.length.toString());
     startLat=new LatLng(listLatLong.first.latitude, listLatLong.first.longitude);
     stopLat=new LatLng(listLatLong.last.latitude, listLatLong.last.longitude);
 
@@ -345,14 +345,14 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
   }
   Future<String> getAddressFromLatLng(double latitude, double longitude) async {
     try {
-      print("getAddressFromLatLng called--------------------->");
+      //print("getAddressFromLatLng called--------------------->");
 
       List<Placemark> placemarks =
       await placemarkFromCoordinates(latitude, longitude);
       Placemark place = placemarks[0];
       //${place.street}"+"-"+"${place.name}"+","+
       var address = "${place.locality}"+","+"${place.subAdministrativeArea}"+","+"${place.administrativeArea}"+","+"${place.postalCode}"+","+"${place.country}";
-      print("Address--------------------->"+address);
+      //print("Address--------------------->"+address);
       setState(() {});
       return address;
       //"${place.name}${place.locality}${place.postalCode}${place.country}";
@@ -363,10 +363,10 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
   getLatLongforPolyline(double? fromlatitude, double? fromlongitude, double? tolatitude,
       double? tolongitude) async {
     List<LatLng> polylineCoordinates = [];
-    print("Here is your polylines lat and long------>" +
-        fromlatitude.toString() +
+    //print("Here is your polylines lat and long------>" +
+  /*      fromlatitude.toString() +
         "------->" +
-        tolatitude.toString());
+        tolatitude.toString());*/
 
     List<PolylineWayPoint> polylineWayPoints = waypointlist
         .map((point) => PolylineWayPoint(
@@ -385,15 +385,15 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
       //   listLatLong.add(currentLocation);
 
       result.points.forEach((PointLatLng point) {
-        //print("points--------->"+point.latitude.toString()+" , "+point.longitude.toString());
+        ////print("points--------->"+point.latitude.toString()+" , "+point.longitude.toString());
 
         polylineCoordinates.add(LatLng(point.latitude, point.longitude));
         setState(() {});
       });
     } else if (result.errorMessage != null) {
-      print("Error message: ${result.errorMessage}");
+      //print("Error message: ${result.errorMessage}");
     } else {
-      print("No route found");
+      //print("No route found");
     }
     startLat=new LatLng(polylineCoordinates.first.latitude, polylineCoordinates.first.longitude);
     stopLat=new LatLng(polylineCoordinates.last.latitude, polylineCoordinates.last.longitude);
@@ -521,11 +521,11 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
   getDirections(double? fromlatitude, double? fromlongitude, double? tolatitude,
       double? tolongitude) async {
     List<LatLng> polylineCoordinates = [];
-    print("Here is your polylines lat and long------>" +
-        fromlatitude.toString() +
+    //print("Here is your polylines lat and long------>" +
+      /*  fromlatitude.toString() +
         "------->" +
-        tolatitude.toString());
-    print("waypoint list length---"+waypointlist.length.toString());
+        tolatitude.toString());*/
+    //print("waypoint list length---"+waypointlist.length.toString());
     List<PolylineWayPoint> polylineWayPoints = waypointlist
         .map((point) => PolylineWayPoint(
         location: "${point['latitude']},${point['longitude']}"))
@@ -543,7 +543,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
       listLatLong.clear();
       result.points.forEach((PointLatLng point) {
         LatLng latLng=new LatLng(point.latitude, point.longitude);
-        print("points--------->"+point.latitude.toString()+" , "+point.longitude.toString());
+        //print("points--------->"+point.latitude.toString()+" , "+point.longitude.toString());
         setState(() {
           listLatLong.add(latLng);
         });
@@ -552,19 +552,19 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
         setState(() {});
       });
     } else if (result.errorMessage != null) {
-      print("Error message: ${result.errorMessage}");
+      //print("Error message: ${result.errorMessage}");
     } else {
-      print("No route found");
+      //print("No route found");
     }
     //polulineCoordinates is the List of longitute and latidtude.
     MoveMarkeralongWithPolyLine();
     //addPolyLine1(polylineCoordinates);
   }
   MoveMarkeralongWithPolyLine() {
-    print("MoveMarkeralongWithPolyLine called");
+    //print("MoveMarkeralongWithPolyLine called");
     setState(() async {
       //  listLatLong.add(targetLocation);
-      print("listLatLong length---------->" + listLatLong.length.toString());
+      //print("listLatLong length---------->" + listLatLong.length.toString());
       List<LatLng> polylineCoordinates = [];
 
       // Future.delayed(const Duration(seconds: 1)).then((value) async {
@@ -572,18 +572,18 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
         //Future.delayed(const Duration(seconds: 10)).then((value) {
         if (PauseClicked == true)
         {
-          print("Pause Clicked--i-------"+i.toString());
+          //print("Pause Clicked--i-------"+i.toString());
           setState(() {
             pauseNumber=i-1;
-            print("PauseNumber-----------"+pauseNumber.toString());
+            //print("PauseNumber-----------"+pauseNumber.toString());
           });
 
           break;
         }else
         {
-          print("latLongggggg  iii------------>" +
-              listLatLong[i].latitude.toString() + "," +
-              listLatLong[i].longitude.toString());
+          //print("latLongggggg  iii------------>" +
+            /*  listLatLong[i].latitude.toString() + "," +
+              listLatLong[i].longitude.toString());*/
           setState(() {
             livelat = listLatLong[i].latitude;
             livelong = listLatLong[i].longitude;
@@ -591,30 +591,30 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
 
           //  Future.delayed(const Duration(seconds: 10)).then((value) {
           for (int j = i + 1; j < listLatLong.length; j++) {
-            print("latLongggggg jjjj------------>" +
-                listLatLong[j].latitude.toString() + "," +
-                listLatLong[j].longitude.toString());
+            //print("latLongggggg jjjj------------>" +
+           /*     listLatLong[j].latitude.toString() + "," +
+                listLatLong[j].longitude.toString());*/
             setState(() {
               nextlivelat = listLatLong[j].latitude;
               nextlivelong = listLatLong[j].longitude;
 
 
             });
-            print("status---" + status.toString());
+            //print("status---" + status.toString());
             // Future.delayed(const Duration(seconds: 1)).then((value) {
             setState(() {
               status = true;
             });
-            print("status--->>>" + status.toString());
+            //print("status--->>>" + status.toString());
 
             double distance=calculateDistance(livelat!,livelong!,nextlivelat!,nextlivelong!);
-            print("DISTANCE IS HERE FOR ${i}  ---  "+distance.toString());
+            //print("DISTANCE IS HERE FOR ${i}  ---  "+distance.toString());
             if(PauseClicked==false)
             {
               if(dropdownvalue=="5X" && stopButtonClicked==false )
 
               {
-                print("IF BLOCK_______"+dropdownvalue.toString());
+                //print("IF BLOCK_______"+dropdownvalue.toString());
                 animateCar(
                     livelat!,
                     livelong!,
@@ -630,7 +630,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
               }
               else if(dropdownvalue=="4X" && stopButtonClicked==false){
 
-                print("Else IF  BLOCK_______"+dropdownvalue.toString());
+                //print("Else IF  BLOCK_______"+dropdownvalue.toString());
 
                 animateCar(
                     livelat!,
@@ -647,7 +647,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
               }
               else if(dropdownvalue=="3X" && stopButtonClicked==false){
 
-                print("Else IF  BLOCK_______"+dropdownvalue.toString());
+                //print("Else IF  BLOCK_______"+dropdownvalue.toString());
 
                 animateCar(
                     livelat!,
@@ -664,7 +664,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
               }
               else if(dropdownvalue=="2X" && stopButtonClicked==false){
 
-                print("Else IF  BLOCK_______"+dropdownvalue.toString());
+                //print("Else IF  BLOCK_______"+dropdownvalue.toString());
 
                 animateCar(
                     livelat!,
@@ -682,7 +682,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
               else if(dropdownvalue=="1X" && stopButtonClicked==false){
 
 
-                print("Else BLOCK_______" + dropdownvalue.toString());
+                //print("Else BLOCK_______" + dropdownvalue.toString());
                 animateCar(
                     livelat!,
                     livelong!,
@@ -696,12 +696,12 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                 await Future.delayed(const Duration(milliseconds: 8000));  //500
               }
               else{
-                print("Stop Clicked--------------");
+                //print("Stop Clicked--------------");
               }
             }
             else
             {
-              print("Pause Clicked-------------->>>"+i.toString());
+              //print("Pause Clicked-------------->>>"+i.toString());
               // break;
             }
 
@@ -729,11 +729,11 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
 
 
   PauseButtonMoveMarkeralongWithPolyLine(int pausenumber) {
-    print("MoveMarkeralongWithPolyLine called");
+    //print("MoveMarkeralongWithPolyLine called");
     setState(() async {
       //  listLatLong.add(targetLocation);
       PauseClicked=false;
-      print("listLatLong length---------->" + listLatLong.length.toString());
+      //print("listLatLong length---------->" + listLatLong.length.toString());
       List<LatLng> polylineCoordinates = [];
       // Future.delayed(const Duration(seconds: 1)).then((value) async {
 
@@ -742,9 +742,9 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
       for (int i =pausenumber ; i < listLatLong.length; i++) {
         //Future.delayed(const Duration(seconds: 10)).then((value) {
 
-        print(" Pause NO   latLongggggg  iii${i}------------>" +
-            listLatLong[i].latitude.toString() + "," +
-            listLatLong[i].longitude.toString());
+        //print(" Pause NO   latLongggggg  iii${i}------------>" +
+        /*    listLatLong[i].latitude.toString() + "," +
+            listLatLong[i].longitude.toString());*/
         setState(() {
           livelat = listLatLong[i].latitude;
           livelong = listLatLong[i].longitude;
@@ -755,36 +755,36 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
 
         if (PauseClicked == true)
         {
-          print("Pause Clicked--i-------"+i.toString());
+          //print("Pause Clicked--i-------"+i.toString());
           setState(() {
             pauseNumber=i-1;
-            print("PauseNumber-----------"+pauseNumber.toString());
+            //print("PauseNumber-----------"+pauseNumber.toString());
           });
           PauseClicked=false;
 
           break;
         }else {
           for (int j = i + 1; j < listLatLong.length; j++) {
-            print("latLongggggg jjjj ${j}------------>" +
-                listLatLong[j].latitude.toString() + "," +
-                listLatLong[j].longitude.toString());
+            //print("latLongggggg jjjj ${j}------------>" +
+              /*  listLatLong[j].latitude.toString() + "," +
+                listLatLong[j].longitude.toString());*/
             setState(() {
               nextlivelat = listLatLong[j].latitude;
               nextlivelong = listLatLong[j].longitude;
             });
-            print("status---" + status.toString());
+            //print("status---" + status.toString());
             // Future.delayed(const Duration(seconds: 1)).then((value) {
             setState(() {
               status = true;
             });
-            print("status--->>>" + status.toString());
+            //print("status--->>>" + status.toString());
 
             double distance = calculateDistance(
                 livelat!, livelong!, nextlivelat!, nextlivelong!);
-            print("DISTANCE IS HERE FOR ${i}  ---  " + distance.toString());
+            //print("DISTANCE IS HERE FOR ${i}  ---  " + distance.toString());
             if (PauseClicked == false) {
               if (dropdownvalue == "5X" && stopButtonClicked == false) {
-                print("IF BLOCK_______" + dropdownvalue.toString());
+                //print("IF BLOCK_______" + dropdownvalue.toString());
                 animateCar(
                     livelat!,
                     livelong!,
@@ -798,7 +798,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                 await Future.delayed(const Duration(milliseconds: 1500));
               }
               else if (dropdownvalue == "4X" && stopButtonClicked == false) {
-                print("Else IF  BLOCK_______" + dropdownvalue.toString());
+                //print("Else IF  BLOCK_______" + dropdownvalue.toString());
 
                 animateCar(
                     livelat!,
@@ -813,7 +813,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                 await Future.delayed(const Duration(milliseconds: 5000));
               }
               else if (dropdownvalue == "3X" && stopButtonClicked == false) {
-                print("Else IF  BLOCK_______" + dropdownvalue.toString());
+                //print("Else IF  BLOCK_______" + dropdownvalue.toString());
 
                 animateCar(
                     livelat!,
@@ -828,7 +828,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                 await Future.delayed(const Duration(milliseconds: 6000));
               }
               else if (dropdownvalue == "2X" && stopButtonClicked == false) {
-                print("Else IF  BLOCK_______" + dropdownvalue.toString());
+                //print("Else IF  BLOCK_______" + dropdownvalue.toString());
 
                 animateCar(
                     livelat!,
@@ -843,7 +843,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                 await Future.delayed(const Duration(milliseconds: 7000));
               }
               else if (dropdownvalue == "1X" && stopButtonClicked == false) {
-                print("Else BLOCK_______" + dropdownvalue.toString());
+                //print("Else BLOCK_______" + dropdownvalue.toString());
                 animateCar(
                     livelat!,
                     livelong!,
@@ -858,11 +858,11 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
               }
 
               else {
-                print("Stop Clicked--------------");
+                //print("Stop Clicked--------------");
               }
             }
             else {
-              print("Pause Clicked-------------->>>" + i.toString());
+              //print("Pause Clicked-------------->>>" + i.toString());
               // break;
             }
 
@@ -901,7 +901,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
             sin(dLon / 2) *
             sin(dLon / 2));
     double c = 2 * atan2(sqrt(a), sqrt(1 - a));
-    print("Here is your distance value---------->" + c.toString());
+    //print("Here is your distance value---------->" + c.toString());
     return earthRadius * c;
   }
 
@@ -1066,7 +1066,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
 
                             GestureDetector(
                               onTap: (){
-                                print("---------------");
+                                //print("---------------");
                                 //  stopButtonClicked=false;
                                 //PauseClicked=false
                                 startButtonClicked=true;
@@ -1078,13 +1078,13 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
 
                                 }
                                 else if(PauseClicked && startButtonClicked) {
-                                  print("PAusseCLickedddd----------");
+                                  //print("PAusseCLickedddd----------");
                                   PauseButtonMoveMarkeralongWithPolyLine(
                                       pauseNumber);
                                 }
                                 else if(stopButtonClicked && startButtonClicked)
                                 {
-                                  print("stopButtonClicked----------");
+                                  //print("stopButtonClicked----------");
                                   getDirections(double.parse(widget.data!.first.latitude!), double.parse(widget.data!.first.longitude!),
                                       double.parse(widget.data!.last.latitude!), double.parse(widget.data!.last.longitude!));
                                   stopButtonClicked=false;
@@ -1092,7 +1092,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                                 else{
                                   PauseButtonMoveMarkeralongWithPolyLine(
                                       pauseNumber);
-                                  print("Again start clicked------------------");
+                                  //print("Again start clicked------------------");
                                 }
                                 //    PauseClicked=false;
                                 CameraPosition(
@@ -1102,9 +1102,9 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                                   zoom: 15.0, //initial zoom level
                                 );
 
-                                print("stopButtonClicked---------------"+stopButtonClicked.toString());
-                                print("PauseClicked---------------"+PauseClicked.toString());
-                                //print("---------------");
+                                //print("stopButtonClicked---------------"+stopButtonClicked.toString());
+                                //print("PauseClicked---------------"+PauseClicked.toString());
+                                ////print("---------------");
 
 
 /*
@@ -1113,7 +1113,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                                     double.parse(widget.data!.last.latitude!), double.parse(widget.data!.last.longitude!));
 
 
-                                print("startButtonClicked false ----------");
+                                //print("startButtonClicked false ----------");
 
                               }
                               else{
@@ -1152,7 +1152,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
 
                             GestureDetector(
                               onTap: (){
-                                print("stop---------------");
+                                //print("stop---------------");
                                 PauseClicked=true;
                                 stopButtonClicked=false;
                                 startButtonClicked=false;
@@ -1183,7 +1183,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
 
                             GestureDetector(
                               onTap: (){
-                                print("stop---------------");
+                                //print("stop---------------");
                                 stopButtonClicked=true;
                                 PauseClicked=false;
                                 pauseNumber=0;
@@ -1214,7 +1214,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                             ),
                             /* GestureDetector(
                             onTap: (){
-                              print("---------------");
+                              //print("---------------");
                               CameraPosition(
                                 //innital position in map
                                 target:fromLatLong ,
@@ -1327,7 +1327,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                       children: [
                         /*  GestureDetector(
                       onTap: (){
-                        print("---------------");
+                        //print("---------------");
                         CameraPosition(
                           //innital position in map
                           target:fromLatLong ,
@@ -1480,7 +1480,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
             double lat = v * toLat + (1 - v) * fromLat;
             LatLng newPos = LatLng(lat, lng);
             completeLatLong.add(newPos);
-          //  print("newLatLong--------->"+newPos.toString());
+          //  //print("newLatLong--------->"+newPos.toString());
             if(PauseClicked==true){
 
             }else{
@@ -1573,7 +1573,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
 
               else
               {
-                print("Stop Clickeddd----------");
+                //print("Stop Clickeddd----------");
               }
             }
           }
@@ -1586,7 +1586,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
   }
 
   double getBearing(LatLng begin, LatLng end) {
-    print("bearing----");
+    //print("bearing----");
     double lat = (begin.latitude - end.latitude).abs();
     double lng = (begin.longitude - end.longitude).abs();
     status=true;

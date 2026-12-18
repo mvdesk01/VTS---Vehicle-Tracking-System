@@ -8,7 +8,7 @@ class TaskManager {
     _channel.setMethodCallHandler((MethodCall call) async {
       if (call.method == 'taskRemoved') {
         // Handle the app being removed from recent tasks
-        print('App was removed from recent tasks');
+        //print('App was removed from recent tasks');
       }
     });
   }

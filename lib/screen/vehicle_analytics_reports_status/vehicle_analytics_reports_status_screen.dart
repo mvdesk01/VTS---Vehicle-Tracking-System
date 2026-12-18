@@ -2,7 +2,7 @@
 
 import 'dart:convert';
 
-import 'package:flutter/material.dart' hide Key, SearchBar;
+import 'package:flutter/material.dart' hide Key;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_vts/bloc/main_bloc.dart';
 import 'package:flutter_vts/bloc/main_event.dart';
@@ -26,7 +26,7 @@ import 'package:flutter_vts/util/constant.dart';
 import 'package:flutter_vts/util/custom_app_bar.dart';
 import 'package:flutter_vts/util/custome_dialog.dart';
 import 'package:flutter_vts/util/menu_drawer.dart';
-// import 'package:flutter_vts/util/search_bar_field.dart';
+import 'package:flutter_vts/util/search_bar_field.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:file_picker/file_picker.dart';
@@ -91,7 +91,7 @@ class _VehicleAnalyticsReportsStatusScreenState extends State<VehicleAnalyticsRe
 
         }else{
           setState(() {
-            print("Scroll ${pageNumber}");
+            //print("Scroll ${pageNumber}");
             getanalyticreport();
           });
         }
@@ -113,7 +113,7 @@ class _VehicleAnalyticsReportsStatusScreenState extends State<VehicleAnalyticsRe
     sharedPreferences = await SharedPreferences.getInstance();
     if(sharedPreferences.getString("auth_token")!=null){
       token=sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print("token ${token}");
 
     }
     if(sharedPreferences.getInt("VendorId")!=null){
@@ -143,7 +143,7 @@ class _VehicleAnalyticsReportsStatusScreenState extends State<VehicleAnalyticsRe
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -428,10 +428,10 @@ class _VehicleAnalyticsReportsStatusScreenState extends State<VehicleAnalyticsRe
                         }
                       },
                     ),*/
-                    SearchBar(
-                        searchStrClass: searchClass,
-                        controller: searchController,
-                        onChanged: onSearchTextChanged),
+                    // SearchBar(
+                    //     searchStrClass: searchClass,
+                    //     controller: searchController,
+                    //     onChanged: onSearchTextChanged),
 
 
                     Padding(
@@ -445,7 +445,7 @@ class _VehicleAnalyticsReportsStatusScreenState extends State<VehicleAnalyticsRe
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: (){
-                              print("click");
+                              //print("click");
                               mainBloc.add(AnalyticsReportsDetailsEvents(token:token,vendorId: vendorid,branchId: branchid,openClick: /*"total"*/widget.analyticTiltle,araiNoarai: 'nonarai', username: userName,vehiclesrno:int.parse(data![index].vehicleSrNo!) ));
                             },
                             child: Card(
@@ -1679,7 +1679,7 @@ class _TravelDetailsScreenState extends State<TravelDetailsScreen> {
                         setState(() {
                           this.vehicletypedropdown=onChangeVal;
                           vehicleid=int.parse(onChangeVal);
-                          print("Selected Product : $onChangeVal");
+                          //print("Selected Product : $onChangeVal");
                         });
 
                       },

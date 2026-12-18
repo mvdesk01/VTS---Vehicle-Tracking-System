@@ -79,7 +79,7 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
       if (notificationController.position.maxScrollExtent ==
           notificationController.offset) {
         setState(() {
-          print("Scroll ${pagenumber}");
+          //print("Scroll ${pagenumber}");
           getallbranch();
           // isSelected ? getsearch() : null ;
         });
@@ -110,16 +110,16 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
     }*/
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("storagesummery token--**********---- ${token}");
+    //print("storagesummery token--**********---- ${token}");
 
 
 
     if (token != "" || vendorid != 0 || branchid != 0) {
-      print(token);
+      //print(token);
       getallbranch();
       setState(() {});
     } else {
-      print("null");
+      //print("null");
     }
   }
 
@@ -166,7 +166,7 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
             });
           } else if (state is TravelSummaryFilterLoadedState) {
             if (state.travelSummaryFilterResponse.datewise != null) {
-              print("Filter data is printed!!");
+              //print("Filter data is //printed!!");
               setState(() {
                 _isLoading = false;
                 // pagenumber++;
@@ -174,13 +174,13 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
                 filterdata!.addAll(state.travelSummaryFilterResponse.datewise!);
               });
             } else {
-              print("Something went worong in Filter data");
+              //print("Something went worong in Filter data");
               setState(() {
                 _isLoading = false;
               });
             }
           } else if (state is TravelSummaryFilterErrorState) {
-            print("Something went Wrong Filter data");
+            //print("Something went Wrong Filter data");
             setState(() {
               _isLoading = false;
             });
@@ -192,7 +192,7 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
             });
           } else if (state is TravelSummarySearchLoadedState) {
             if (state.travelSummaryResponse.datewise != null) {
-              print("Search data is printed!!");
+              //print("Search data is //printed!!");
               pagenumber++;
               setState(() {
                 _isLoading = false;
@@ -201,13 +201,13 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
               });
               searchdata!.addAll(state.travelSummaryResponse.datewise!);
             } else {
-              print("Something is going wrong in Search data");
+              //print("Something is going wrong in Search data");
               setState(() {
                 _isLoading = false;
               });
             }
           } else if (state is TravelSummaryErrorState) {
-            print("Something went Wrong search data");
+            //print("Something went Wrong search data");
             setState(() {
               _isLoading = false;
             });
@@ -220,7 +220,7 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
           } else if (state is TravelSummaryReportLoadedState) {
             // setState(() {
             if (state.TravelSummaryResponse.datewise != null) {
-              print("All travel Summary data is printed!!");
+              //print("All travel Summary data is //printed!!");
               pagenumber++;
               setState(() {
                 _isLoading = false;
@@ -230,7 +230,7 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
             }
             // });
           } else if (state is TravelSummaryErrorState) {
-            print("Something went Wrong");
+            //print("Something went Wrong");
             setState(() {
               _isLoading = false;
             });
@@ -1494,7 +1494,7 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
                                   lastDate: DateTime(2100));
 
                               if (pickedDate != null) {
-                                print(pickedDate);
+                                //print(pickedDate);
                                 String formattedDate =
                                     DateFormat('dd-MMM-yyyy', 'en_US')
                                         .format(pickedDate);
@@ -1504,8 +1504,8 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
                                     formattedDate
                                         .substring(3, 6)
                                         .toLowerCase());
-                                print("FormatDate is Set-----------");
-                                print(formattedDate);
+                                //print("FormatDate is Set-----------");
+                                //print(formattedDate);
                                 fromDateController = formattedDate;
                                 setState(() {
                                   fromdateInput.text = fromDateController;
@@ -1692,13 +1692,13 @@ class _StorageSummaryScreenState extends State<StorageSummaryScreen> {
                                   lastDate: DateTime(2100));
 
                               if (pickedDate != null) {
-                                print(pickedDate);
+                                //print(pickedDate);
                                 String toDate =
                                     DateFormat('dd-MMM-yyyy', 'en_US')
                                         .format(pickedDate);
                                 toDate = toDate.replaceRange(
                                     3, 6, toDate.substring(3, 6).toLowerCase());
-                                print("toDate is Set-----------");
+                                //print("toDate is Set-----------");
                                 toDateController = toDate;
                                 setState(() {
                                   todateInput.text = toDateController;

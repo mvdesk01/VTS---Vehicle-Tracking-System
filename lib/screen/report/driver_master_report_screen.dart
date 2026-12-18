@@ -222,10 +222,10 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
   getdataDM() async {
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
     if (token != "" || vendorid != 0 || branchid != 0) {
-      print(token);
+      //print(token);
       getallbranch();
       // getfilter();
       // getTravelSummaryFilter();
@@ -235,13 +235,13 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
 
       });
     } else {
-      print("null");
+      //print("null");
     }
   }
   getData() async {
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
     String? branchidd = await storage.read(key: 'BranchId');
@@ -261,7 +261,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
    /* sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -278,8 +278,8 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
     vendorName = sharedPreferences.getString("VendorName")!;
     branchnamee = sharedPreferences.getString("BranchName")!;
     superUser = sharedPreferences.getString("superUser")!;*/
-    print("superUser----"+superUser.toString());
-    print("vendore name.."+vendorname);
+    //print("superUser----"+superUser.toString());
+    //print("vendore name.."+vendorname);
     vendoritems.clear();
     vendoritems.add(vendorname);
     branchitems.clear();
@@ -289,7 +289,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
     dmdcvehno="ALL";
 
     // getallbranch();
-    print("vendoreitems"+vendoritems.length.toString());
+    //print("vendoreitems"+vendoritems.length.toString());
     getCompanylist();
 
     getBranchlist();
@@ -298,8 +298,8 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
   Future<String> getCompanylist() async {
 
     // String url = Constant.getLiveTrackingCompanyUrl;
-    String url1  ="https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseTravelHistoryReport/FillVendor";
-    print(url1);
+    String url1  ="https://vtsapitesting.m-techinnovations.com:444/api/VehicleWiseTravelHistoryReport/FillVendor";
+    //print(url1);
 
   /*  final response = await http.get(
       Uri.parse(url),
@@ -322,27 +322,27 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
 
 
 
-    print("--------------"+responseBody.toString());
+    //print("--------------"+responseBody.toString());
 
     // vendorList=vendorResponseFromJson(response.body);
     if(superUser=="Y") {
       vendorList = vendorResponseFromJson(responseBody).data!;
-      print("vendorelist"+vendorList.first.vendorName.toString());
+      //print("vendorelist"+vendorList.first.vendorName.toString());
       isInsideOneCompany=false;
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print("vendorList.vendorid ---"+vendorid.toString());
+      //print("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
       isInsideOneCompany=true;
       //vendorename.addAll(vendorList.first.vendorName as Iterable);
       //vendoreId.addAll(vendorList.first.vendorId);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print("vendorList.length---"+vendorList.length.toString());
+      //print("vendorList.length---"+vendorList.first.vendorName.toString());
 
-      print("Else---");
+      //print("Else---");
     }
 
     return "Success";
@@ -355,7 +355,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
     String url1 =
         Constant.getLiveTrackingBranchUrl + "" + vendoreSr.toString();
 
-    print(url1);
+    //print(url1);
    /* final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -380,12 +380,12 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
 
     var resBody = json.decode(responseBody);
 
-    print(responseBody);
+    //print(responseBody);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-     /* print("Succeed value : ${resBody["succeeded"].toString()}");
+     /* //print("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -398,15 +398,15 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
         _isLoading = false;
       });
       branchList = branchResponseFromJson(responseBody).data!;
-      print("branch list lenght"+branchList.length.toString());
+      //print("branch list lenght"+branchList.length.toString());
       if(superUser=="Y")
       {
-        print("ifffff");
+        //print("ifffff");
         isBranchListOneItem=false;
 
       }
       else{
-        print("ELSE_______________");
+        //print("ELSE_______________");
 
         isBranchListOneItem=true;
 
@@ -419,9 +419,9 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
       setState(() {
         //  _isLoading = true;
       });
-      String url1 = "https://vtsgpsapi.m-techinnovations.com/api/Branch?VendorId=${vendorid}&PageNumber=${pageNumber}&PageSize=${pagesize}";
+      String url1 = "https://vtsapitesting.m-techinnovations.com:444/api/Branch?VendorId=${vendorid}&PageNumber=${pageNumber}&PageSize=${pagesize}";
 
-      print(url1);
+      //print(url1);
       /*final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
@@ -444,7 +444,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
       final responseBody = await response.transform(utf8.decoder).join();
 
 
-      print(responseBody);
+      //print(responseBody);
       var resBody = json.decode(responseBody);
       if(response.statusCode==404){
         setState(() {
@@ -463,17 +463,17 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
           //  _isLoading = false;
         });
 
-        print("branchlist legth 1 ${branchlist.length}");
+        //print("branchlist legth 1 ${branchlist.length}");
 
         for (int i = 0; i <= branchlist.length; i++) {
-          print("branchlist legth ${resBody['data'][i]['branchName']}");
-          print("branchid legth ${resBody['data'][i]['srNo']}");
+          //print("branchlist legth ${resBody['data'][i]['branchName']}");
+          //print("branchid legth ${resBody['data'][i]['srNo']}");
           branchname.add(resBody['data'][i]['branchName']);
           branchId.add(resBody['data'][i]['srNo']);
-          print("branch list" + branchname.toString());
-          print("branch sr no*****"+branchId.toString());
+          //print("branch list" + branchname.toString());
+          //print("branch sr no*****"+branchId.toString());
         }
-        print("branch sr no----------"+branchId.length.toString());
+        //print("branch sr no----------"+branchId.length.toString());
 
 
       }
@@ -572,9 +572,9 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
               setState(() {
                 _isLoading=true;
               });
-              print("Entering in Driver Code FILTER loading state");
+              //print("Entering in Driver Code FILTER loading state");
             } else if (state is DriverMasterDriverCodeLoadedState) {
-              print("Driver master Driver Code FILTER data loaded");
+              //print("Driver master Driver Code FILTER data loaded");
 
               if(state.dmfdriverCoderesponse.data!=null){
                 setState(() {
@@ -594,24 +594,24 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                     timeInSecForIosWeb: 1);
               }
             } else if (state is DriverMasterDriverCodeErorrState) {
-              print("Driver master Driver Code Error");
+              //print("Driver master Driver Code Error");
               setState(() {
                 _isLoading=false;
               });
             }
             // Filter--------------
             if (state is DriverMasterFilterLoadingState) {
-              print("Entering in FILTER loading state");
+              //print("Entering in FILTER loading state");
               setState(() {
                 _isLoading = true;
               });
             } else if (state is DriverMasterFilterLoadedState) {
-              print("Driver master FILTER data loaded");
+              //print("Driver master FILTER data loaded");
               if (state.driverMasterFilter.data != null) {
                 if(applyclicked==true&&filterexport==true){
                   setState(() {
                     _isLoading = false;
-                    print("if........");
+                    //print("if........");
                     // filtersearchdata!.clear();
                     EfilterData!.clear();
                     EfilterData!.addAll(state.driverMasterFilter.data!);
@@ -652,7 +652,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
 
               }
               if(state.driverMasterFilter.message!=null ){
-                print("else if block..");
+                //print("else if block..");
                 Fluttertoast.showToast(
                   msg: state.driverMasterFilter.message.toString(),
                   toastLength: Toast.LENGTH_LONG,
@@ -677,14 +677,14 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
               setState(() {
                 _isLoading = true;
               });
-              print("Entering in loading state");
+              //print("Entering in loading state");
             } else if (state is DriverMasterLoadedState) {
-              print("Driver master data loaded");
+              //print("Driver master data loaded");
               if (state.drivermasterreportresponse.data != null) {
                 if(alldataexport==true){
                   setState(() {
                     _isLoading = false;
-                    print("if........");
+                    //print("if........");
                     // filtersearchdata!.clear();
                     Edata!.clear();
                     Edata!.addAll(state.drivermasterreportresponse.data!);
@@ -714,7 +714,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                     _isLoading = false;
                     value = state.drivermasterreportresponse.totalRecords!;
                     data!.addAll(state.drivermasterreportresponse.data!);
-                    print("else if serac block1..");
+                    //print("else if serac block1..");
                     foo=4;
                     getallpagenumber++;
                   });
@@ -725,14 +725,14 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
 
 
               if(state.drivermasterreportresponse.message!=null ){
-                print("else if serac block2..");
+                //print("else if serac block2..");
                 Fluttertoast.showToast(
                   msg: state.drivermasterreportresponse.message.toString(),
                   toastLength: Toast.LENGTH_SHORT,
                   timeInSecForIosWeb: 1,
 
                 );
-                print("filter search message"+state.drivermasterreportresponse.message.toString());
+                //print("filter search message"+state.drivermasterreportresponse.message.toString());
                 setState(() {
                   _isLoading = false;
 
@@ -748,17 +748,17 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
               });
             }
             if (state is SearchDriverMasterReportLoadingState) {
-              print("Entering in Search loading state");
+              //print("Entering in Search loading state");
               setState(() {
                 _isLoading = true;
               });
             } else if (state is SearchDriverMasterReportLoadedState) {
-              print("Entering in search Loaded state");
+              //print("Entering in search Loaded state");
               if (state.searchResponse.data != null ) {
                 if(isSearch==true&&searchexport==true){
                   setState(() {
                     _isLoading = false;
-                    print("if........");
+                    //print("if........");
                     // filtersearchdata!.clear();
                     EsearchData!.clear();
                     EsearchData!.addAll(state.searchResponse.data!);
@@ -801,7 +801,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                   _isLoading = false;
 
                 });
-                print("else if serac block2..");
+                //print("else if serac block2..");
                 Fluttertoast.showToast(
                   msg: state.searchResponse.message.toString(),
                   toastLength: Toast.LENGTH_SHORT,
@@ -811,24 +811,24 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
 
               }
             } else if (state is SearchDriverMasterReportErrorState) {
-              print("Entering in search error state");
+              //print("Entering in search error state");
               setState(() {
                 _isLoading = false;
               });
             }
             // filter search
             if (state is DriverMasterFilterSearchLoadingState) {
-              print("Entering in Search loading state");
+              //print("Entering in Search loading state");
               setState(() {
                 _isLoading = true;
               });
             } else if (state is DriverMasterFilterSearchLoadedState) {
-              print("Entering in search Loaded state");
+              //print("Entering in search Loaded state");
               if(state.searchResponse.data != null) {
                 if(applyclicked==true&&isSearch==true&&filtersearchexport==true){
                   setState(() {
                     _isLoading = false;
-                    print("if........");
+                    //print("if........");
                     // filtersearchdata!.clear();
                     EfilsearchData!.clear();
                     EfilsearchData!.addAll(state.searchResponse.data!);
@@ -866,14 +866,14 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
 
               }
               if(state.searchResponse.data == null ||state.searchResponse.data=="Records not found for given input..." ){
-                print("else if block2..");
+                //print("else if block2..");
                 Fluttertoast.showToast(
                   msg: state.searchResponse.message.toString(),
                   toastLength: Toast.LENGTH_SHORT,
                   timeInSecForIosWeb: 1,
                 );
                 // searchfildmpagenumber=1;
-                print("filtermsg.." + state.searchResponse.message.toString());
+                //print("filtermsg.." + state.searchResponse.message.toString());
                 setState(() {
                   _isLoading = false;
 
@@ -882,7 +882,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
             }
 
             else if (state is DriverMasterFilterSearchErrorState) {
-              print("Entering in search error state");
+              //print("Entering in search error state");
               setState(() {
                 _isLoading = false;
               });
@@ -1169,8 +1169,8 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                                               .vendorName
                                               .toString();
                                           setState(() {});
-                                          print("VendorName---"+vendorName.toString());
-                                          print("selectedVendorid---"+vendoreSr.toString());
+                                          //print("VendorName---"+vendorName.toString());
+                                          //print("selectedVendorid---"+vendoreSr.toString());
                                           branchList.clear();
                                           osvfbranchlist="-Select-";
                                           //  vwdvehiclenolisttiletext="-Select-";
@@ -1309,7 +1309,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                                 icon:
                                 Icon(Icons.keyboard_arrow_down),
                                 onPressed: () {
-                                  print("osvfvendorelist name"+osvfvendorelist);
+                                  //print("osvfvendorelist name"+osvfvendorelist);
                                   if(osvfvendorelist=="-Select-"){
                                     Fluttertoast.showToast(msg: "Please select Vendore name",
                                         toastLength: Toast.LENGTH_SHORT,
@@ -1355,7 +1355,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                                   icon:
                                   Icon(Icons.keyboard_arrow_down),
                                   onPressed: () {
-                                    print("osvfvendorelist name"+osvfvendorelist);
+                                    //print("osvfvendorelist name"+osvfvendorelist);
                                     if(osvfvendorelist=="-Select-"){
                                       Fluttertoast.showToast(msg: "Please select Vendore name",
                                           toastLength: Toast.LENGTH_SHORT,
@@ -1400,7 +1400,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                                           FontWeight.w400),
                                     ),
                                     onTap: () {
-                                      // print(article.vehicleRegNo);
+                                      // //print(article.vehicleRegNo);
 
                                       setState(() {
                                         isbranchsf = false;
@@ -1410,11 +1410,11 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                                         brancfSr=
                                             branchList[index].branchId;
                                         // brancfSr = branchId[index].toString();
-                                        print(" brancfSr "+brancfSr.toString());
-                                        print("branchosvfvehnolisttiletext"+osvfbranchlist);
+                                        //print(" brancfSr "+brancfSr.toString());
+                                        //print("branchosvfvehnolisttiletext"+osvfbranchlist);
                                         dmdcData!.clear();
-                                        print("vendoreSr"+vendoreSr.toString());
-                                        print("brancfSr"+brancfSr.toString());
+                                        //print("vendoreSr"+vendoreSr.toString());
+                                        //print("brancfSr"+brancfSr.toString());
                                         dmdcvehnolisttiletext="-select-";
                                         isfilter
                                             ? _mainBloc.add(DriverMasterDriverCodeEvent(
@@ -1538,15 +1538,15 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                                           FontWeight.w400),
                                     ),
                                     onTap: () {
-                                      print(article.driverCode);
+                                      //print(article.driverCode);
                                       setState(() {
                                         isdmdc = false;
                                         dmdcvehno = article
                                             .driverCode
                                             .toString();
-                                        print(
-                                            "This is vehicleregno - " +
-                                                dmdcvehno);
+                                        //print(
+                                            //"This is vehicleregno - " +
+                                           //     dmdcvehno);
                                         dmdcvehnolisttiletext =
                                             article.driverName
                                                 .toString();
@@ -1656,11 +1656,11 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                                     //     .map((file) => file.path)
                                     //     .cast<String>()
                                     //     .toList();
-                                    // print("File path------${files}");
+                                    // //print("File path------${files}");
                                     //    List<String>? files = [
                                     //   "/data/user/0/com.vts.gps/cache/file_picker/DTwisereport.pdf"
                                     // ];
-                                    // print("File path------${files}");
+                                    // //print("File path------${files}");
                                     /* shareDeviceData(
                                         data!,
                                         filterData!,
@@ -1734,9 +1734,9 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                               PdfApi.openFile(pdfFile);
                               // _downloadCsvFile(
                               //     pdfdatalist, "drivermasterdata.csv");
-                              // print("csv file downloaded");
+                              // //print("csv file downloaded");
                             } else {
-                              print("Request is not accepted");
+                              //print("Request is not accepted");
                               await Permission.storage.request();
                             }
                           },
@@ -3060,8 +3060,8 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
 
     if(applyclicked && isSearch){
       for (var fitem in filtersearchdata) {
-        // print("This is filter lenght");
-        //  print("Filter data" + filtersearchdata.toString());
+        // //print("This is filter lenght");
+        //  //print("Filter data" + filtersearchdata.toString());
         rows.add([
           fitem.srNo,
           fitem.driverCode,
@@ -3075,8 +3075,8 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
       // Add data rows
     if (applyclicked) {
       for (var fitem in filterdata) {
-        // print("This is filter lenght");
-        // print("Filter data" + filterdata.toString());
+        // //print("This is filter lenght");
+        // //print("Filter data" + filterdata.toString());
         rows.add([
           fitem.srNo,
           fitem.driverCode,
@@ -3088,8 +3088,8 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
       }
     } else if (isSearch) {
       for (var item in searchdata) {
-        // print("This is filter lenght");
-        print("Search data" + searchdata.toString());
+        // //print("This is filter lenght");
+        //print("Search data" + searchdata.toString());
         rows.add([
           item.srNo,
           item.driverCode,
@@ -3101,8 +3101,8 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
       }
     } else {
       for (var item in data) {
-        // print("This is filter lenght");
-        // print("Filter data" + filterdata.toString());
+        // //print("This is filter lenght");
+        // //print("Filter data" + filterdata.toString());
         rows.add([
           item.srNo,
           item.driverCode,
@@ -3132,12 +3132,8 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
   }
 
   void shareCsvFile(File csvFilterFile) {
-    SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(csvFilterFile.path)],
-        text: 'Sharing device data CSV file',
-      ),
-    );
+    Share.shareFiles([csvFilterFile.path],
+        text: 'Sharing device data CSV file');
   }
 
   void shareDeviceData(
@@ -3150,14 +3146,14 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
     String csvData =
     convertDataToCsv(data, filterdata, applyclicked, searchdata,filtersearchdata, issearch);
     File csvFile = await saveCsvFile(csvData, applyclicked, issearch);
-    print("This is csv Filter data " + csvData);
+    //print("This is csv Filter data " + csvData);
 
     shareCsvFile(csvFile);
   }
 
   onSearchTextChanged(String text) async {
     if (text.isEmpty ) {
-      print("if block----");
+      //print("if block----");
       setState(() {
         isSearch = false;
       });
@@ -3168,7 +3164,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
         searchData!.clear();
         searchdmrpagenumber=1;
         searchfildmpagenumber=1;
-        print("searchdata"+searchData!.length.toString());
+        //print("searchdata"+searchData!.length.toString());
         filsearchData!.clear();
         if (applyclicked == true && isSearch == true) {
           filtersearch == true;
@@ -3331,7 +3327,7 @@ class PdfInvoiceApi {
               itemBuilder: (pw.Context context, int index) {
                 var sr = index + 1;
                 // var article =  pdffilter[index];
-                print("This is applyclicked---" + isfilter.toString());
+                //print("This is applyclicked---" + isfilter.toString());
                 return pw.Table(
                     border:
                     pw.TableBorder.all(color: PdfColors.black, width: 0.8),

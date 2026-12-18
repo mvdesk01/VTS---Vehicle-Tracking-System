@@ -57,7 +57,7 @@ class _SettingScreenState extends State<SettingScreen> {
       setState(() {
         isLabel = sharedPreferences.getBool("DashBoard")!;
       });
-      print("Setting Screen dashboard-----------"+isLabel.toString());
+      //print("Setting Screen dashboard-----------"+isLabel.toString());
 
     }*/
     String? dashboardd = await storage.read(key: 'DashBoard');
@@ -71,7 +71,7 @@ class _SettingScreenState extends State<SettingScreen> {
         isLabel=false;
 
       }
-    print("Setting Screen dashboard-----------"+isLabel.toString());
+    //print("Setting Screen dashboard-----------"+isLabel.toString());
     String? liveTracking = await storage.read(key: 'LiveTracking');
 
     if(liveTracking=="true")
@@ -83,7 +83,7 @@ class _SettingScreenState extends State<SettingScreen> {
       isSwitched=false;
 
     }
-    print("Setting Screen LiveTracling-----------"+isSwitched.toString());
+    //print("Setting Screen LiveTracling-----------"+isSwitched.toString());
     String? vehicleStatus = await storage.read(key: 'VehicleStatus');
 
     if(vehicleStatus=="true")
@@ -95,21 +95,21 @@ class _SettingScreenState extends State<SettingScreen> {
       isvehicleswitche=false;
 
     }
-    print("Setting Screen vehicleStatus-----------"+isvehicleswitche.toString());
+    //print("Setting Screen vehicleStatus-----------"+isvehicleswitche.toString());
 
  /*   if (sharedPreferences.getBool("LiveTracking") != null) {
       setState(() {
         isSwitched = sharedPreferences.getBool("LiveTracking")!;
       });
 
-      print("Setting Screen LiveTracling-----------"+isSwitched.toString());
+      //print("Setting Screen LiveTracling-----------"+isSwitched.toString());
     }
 
     if (sharedPreferences.getBool("VehicleStatus") != null) {
       setState(() {
         isvehicleswitche = sharedPreferences.getBool("VehicleStatus")!;
       });
-      print("Setting Screen vehicleStatus-----------"+isvehicleswitche.toString());
+      //print("Setting Screen vehicleStatus-----------"+isvehicleswitche.toString());
 
     }*/
 
@@ -200,9 +200,9 @@ class _SettingScreenState extends State<SettingScreen> {
                                  /* sharedPreferences.setBool("DashBoard", isLabel);
                                   sharedPreferences.setBool("LiveTracking", isSwitched);
                                   sharedPreferences.setBool("VehicleStatus", isvehicleswitche);*/
-                                  print("DashBoard-------"+isLabel.toString());
-                                  print("LiveTracking-------"+isSwitched.toString());
-                                  print("vehiclestatus-------"+isvehicleswitche.toString());
+                                  //print("DashBoard-------"+isLabel.toString());
+                                  //print("LiveTracking-------"+isSwitched.toString());
+                                  //print("vehiclestatus-------"+isvehicleswitche.toString());
                                 },
                                 activeTrackColor: MyColors.skyblueColorCode,
                                 activeColor: MyColors.blueColorCode,
@@ -221,15 +221,15 @@ class _SettingScreenState extends State<SettingScreen> {
                                 onChanged: (value) async {
                                   setState(()  {
                                     isSwitched = value;
-                                    print(" Live Tracking"+isSwitched.toString());
+                                    //print(" Live Tracking"+isSwitched.toString());
                                     isLabel=false;
                                     isvehicleswitche=false;
                                  /*   sharedPreferences.setBool("DashBoard", isLabel);
                                     sharedPreferences.setBool("LiveTracking", isSwitched);
                                     sharedPreferences.setBool("VehicleStatus", isvehicleswitche);
-                                    print("DashBoard-------"+isLabel.toString());
-                                    print("LiveTracking-------"+isSwitched.toString());
-                                    print("vehiclestatus-------"+isvehicleswitche.toString());*/
+                                    //print("DashBoard-------"+isLabel.toString());
+                                    //print("LiveTracking-------"+isSwitched.toString());
+                                    //print("vehiclestatus-------"+isvehicleswitche.toString());*/
                                   });
 
                                   await storage.write(key: 'DashBoard', value:isLabel.toString());
@@ -239,9 +239,9 @@ class _SettingScreenState extends State<SettingScreen> {
                                   /* sharedPreferences.setBool("DashBoard", isLabel);
                                   sharedPreferences.setBool("LiveTracking", isSwitched);
                                   sharedPreferences.setBool("VehicleStatus", isvehicleswitche);*/
-                                  print("DashBoard-------"+isLabel.toString());
-                                  print("LiveTracking-------"+isSwitched.toString());
-                                  print("vehiclestatus-------"+isvehicleswitche.toString());
+                                  //print("DashBoard-------"+isLabel.toString());
+                                  //print("LiveTracking-------"+isSwitched.toString());
+                                  //print("vehiclestatus-------"+isvehicleswitche.toString());
 
                                 },
                                 activeTrackColor: MyColors.skyblueColorCode,
@@ -261,15 +261,15 @@ class _SettingScreenState extends State<SettingScreen> {
                                 onChanged: (value) async {
                                   setState(() {
                                     isvehicleswitche = value;
-                                    print(isvehicleswitche);
+                                    //print(isvehicleswitche);
                                     isLabel=false;
                                     isSwitched=false;
                                  /*   sharedPreferences.setBool("DashBoard", isLabel);
                                     sharedPreferences.setBool("LiveTracking", isSwitched);
                                     sharedPreferences.setBool("VehicleStatus", isvehicleswitche);
-                                    print("DashBoard-------"+isLabel.toString());
-                                    print("LiveTracking-------"+isSwitched.toString());
-                                    print("vehiclestatus-------"+isvehicleswitche.toString());*/
+                                    //print("DashBoard-------"+isLabel.toString());
+                                    //print("LiveTracking-------"+isSwitched.toString());
+                                    //print("vehiclestatus-------"+isvehicleswitche.toString());*/
                                   });
 
                                   await storage.write(key: 'DashBoard', value:isLabel.toString());
@@ -279,9 +279,9 @@ class _SettingScreenState extends State<SettingScreen> {
                                   /* sharedPreferences.setBool("DashBoard", isLabel);
                                   sharedPreferences.setBool("LiveTracking", isSwitched);
                                   sharedPreferences.setBool("VehicleStatus", isvehicleswitche);*/
-                                  print("DashBoard-------"+isLabel.toString());
-                                  print("LiveTracking-------"+isSwitched.toString());
-                                  print("vehiclestatus-------"+isvehicleswitche.toString());
+                                  //print("DashBoard-------"+isLabel.toString());
+                                  //print("LiveTracking-------"+isSwitched.toString());
+                                  //print("vehiclestatus-------"+isvehicleswitche.toString());
                                 },
                                 activeTrackColor: MyColors.skyblueColorCode,
                                 activeColor: MyColors.blueColorCode,
@@ -300,7 +300,7 @@ class _SettingScreenState extends State<SettingScreen> {
                               onChanged: (value) {
                                 setState(() {
                                   isSwitched = value;
-                                  print(isSwitched);
+                                  //print(isSwitched);
                                 });
 
 
@@ -324,7 +324,7 @@ class _SettingScreenState extends State<SettingScreen> {
                               onChanged: (value) {
                                 setState(() {
                                   isLiveSwitched = value;
-                                  print(isLiveSwitched);
+                                  //print(isLiveSwitched);
                                 });
                               },
                               activeTrackColor: Colors.lightGreenAccent,
@@ -346,7 +346,7 @@ class _SettingScreenState extends State<SettingScreen> {
                               onChanged: (value) {
                                 setState(() {
                                   isvehicleswitche = value;
-                                  print(isvehicleswitche);
+                                  //print(isvehicleswitche);
                                 });
                               },
                               activeTrackColor: Colors.lightGreenAccent,
@@ -378,7 +378,7 @@ class _SettingScreenState extends State<SettingScreen> {
         }
         else
         if(flag==4){
-          print("help tapped");
+          //print("help tapped");
 
          // Navigator.pop(context);
           Navigator.push(
@@ -500,7 +500,7 @@ class _SettingScreenState extends State<SettingScreen> {
                 TextButton(
                   onPressed: () async {
                     // Print or use the selected value
-                    print('Selected timeout: $selectedValue');
+                    //print('Selected timeout: $selectedValue');
 
                      // sharedPreferences.setInt("InactivityTimeOut", selectedValue*60);
 
@@ -516,7 +516,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   },
                   style: TextButton.styleFrom(
                     backgroundColor: Colors.blue,
-                    foregroundColor: Colors.white,
+                   // primary: Colors.white,
                     padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
@@ -538,7 +538,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   },
                   style: TextButton.styleFrom(
                     backgroundColor: Colors.blue,
-                    foregroundColor: Colors.white,
+                   // primary: Colors.white,
                     padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),

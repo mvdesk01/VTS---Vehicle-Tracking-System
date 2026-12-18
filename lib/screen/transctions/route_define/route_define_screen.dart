@@ -104,7 +104,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
       onseaerchtextn = true;
       setState(() {});
       final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
-      wp.List<Prediction> response =
+      wp.PlacesAutocompleteResponse response =
       await _placesApiClient.autocomplete(
         value,
         language: "en",
@@ -112,12 +112,12 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
         components: [wp.Component(wp.Component.country, "IND")],
       );
       setState(() {
-        print("response:"+response.status.toString());
+        //print("response:"+response.status.toString());
         _startingpredictions = response.predictions;
 
       });
     } else {
-      print("not able to get the response:");
+      //print("not able to get the response:");
 
       setState(() {
         _startingpredictions = [];
@@ -135,7 +135,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
       setState(() {});
       final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
 
-      wp.List<Prediction> response =
+      wp.PlacesAutocompleteResponse response =
       await _placesApiClient.autocomplete(
         value,
         language: "en",
@@ -158,7 +158,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
       setState(() {});
       final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
 
-      wp.List<Prediction> response =
+      wp.PlacesAutocompleteResponse response =
       await _placesApiClient.autocomplete(
         value,
         language: "en",
@@ -179,7 +179,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
       setState(() {});
       final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
 
-      wp.List<Prediction> response =
+      wp.PlacesAutocompleteResponse response =
       await _placesApiClient.autocomplete(
         value,
         language: "en",
@@ -211,18 +211,18 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     setState(() {
       _allText = _controllers.map((controller) => controller.text).join('\$');
     });
-    print("All Text------------"+_allText.toString());
+    //print("All Text------------"+_allText.toString());
   }
   void _deleteText(String a) {
-    print("a---------"+a.toString());
+    //print("a---------"+a.toString());
     /* String finalS=a;
     if(a.contains("\$"))
       {
-        print("contains \$");
+        //print("contains \$");
         setState(()
         {
           finalS = finalS.replaceAll('\$', '').trim();
-          print("_finalsssssss-----------"+finalS.toString());
+          //print("_finalsssssss-----------"+finalS.toString());
 
         });
 
@@ -230,10 +230,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     if(a=="")
       {setState(() {
         _deleteTextallText=_allText;
-        print("_allText All Text------------"+_allText.toString()+a.toString());
+        //print("_allText All Text------------"+_allText.toString()+a.toString());
 
-        print("_delete All Text------------"+_deleteTextallText.toString()+a.toString()
-        );
+        //print("_delete All Text------------"+_deleteTextallText.toString()+a.toString()
+      //  );
       });
       }
     else{
@@ -241,10 +241,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
         _deleteTextallText = _allText.replaceAll(a, '').trim();
         _allText = _allText.replaceAll(a, '').trim();
 
-        print("_allText All Text------------"+_allText.toString()+a.toString());
+        //print("_allText All Text------------"+_allText.toString()+a.toString());
 
-        print("_delete All Text------------"+_deleteTextallText.toString()+a.toString());
-        //print('Street name: $streetName');
+        //print("_delete All Text------------"+_deleteTextallText.toString()+a.toString());
+        ////print('Street name: $streetName');
       });
     }
 
@@ -254,7 +254,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
@@ -265,7 +265,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
     String? mapKey = await storage.read(key: 'GoogleMapApiKey');
     googleMapApiKey=mapKey!;
-    print("googleMapApiKey----"+googleMapApiKey.toString());
+    //print("googleMapApiKey----"+googleMapApiKey.toString());
 
    /* sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
@@ -280,13 +280,13 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     if (sharedPreferences.getString("GoogleMapApiKey") != null) {
       googleMapApiKey = sharedPreferences.getString("GoogleMapApiKey")!;
     }*/
-    print("googleMapApiKey----"+googleMapApiKey.toString());
+    //print("googleMapApiKey----"+googleMapApiKey.toString());
     if (token != "") {
-      print(token);
+      //print(token);
 
       setState(() {});
     } else {
-      print("null");
+      //print("null");
     }
   }
 
@@ -619,10 +619,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
                                   itemCount: _textFields.length,
                                   itemBuilder: (BuildContext context, int index) {
-                                    print("index---"+index.toString());
+                                    //print("index---"+index.toString());
                                     var personfield =
                                     _controllers[index].text.toString();
-                                    print("delete text-----"+personfield);
+                                    //print("delete text-----"+personfield);
                                     return
                                       Row(
                                         //crossAxisAlignment: CrossAxisAlignment,
@@ -637,14 +637,14 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                                           Expanded(
                                             child:  GestureDetector(
                                               onTap: (){
-                                                print("---------------"+index.toString());
+                                                //print("---------------"+index.toString());
 
                                                 //_controllers[index].dispose();
                                                 // _controllers[index].dispose() ;
                                                 //   _textFields[index].controller.dispose();
                                                 setState(() {
                                                   _textFields.removeAt(index);
-                                                  print("finallllll=========="+_controllers[index].text.toString());
+                                                  //print("finallllll=========="+_controllers[index].text.toString());
                                                   String  deletedField=_controllers[index].text.toString();//+"\$";
                                                   _deleteText(deletedField);
 
@@ -705,7 +705,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
                               /*      GestureDetector(
                   onTap: (){
-                    print("---------------");
+                    //print("---------------");
                     _controllers.clear();
 
                   },
@@ -735,7 +735,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                                 children: [
                                   GestureDetector(
                                     onTap: (){
-                                      print("---------------");
+                                      //print("---------------");
 
                                     },
 
@@ -936,13 +936,13 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                           //  _midaddress(_deleteTextallText.toString());
                             _midaddress();
 
-                            print("if======================");
+                            //print("if======================");
                           }
                           else{
                            //_midaddress(_deleteTextallText.toString());
                             _midaddress();
 
-                            print("else======================");
+                            //print("else======================");
 
                           }
                           setState(() {});
@@ -991,26 +991,26 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
 
 
-                        print("_textFields.length----------"+_textFields.length.toString());
+                        //print("_textFields.length----------"+_textFields.length.toString());
 
-                        print("_textFields.first.toString()-----"+_textFields.first.controller.text.toString());
+                        //print("_textFields.first.toString()-----"+_textFields.first.controller.text.toString());
                         coordinatesList!.clear();
                         /*   setState(() {
                           _updateAllText();
-                            print("_updateAllText called 1");
+                            //print("_updateAllText called 1");
                         });*/
 
                         if(_deleteTextallText==""){
                          // _midaddress(_deleteTextallText.toString());
                           _midaddress();
 
-                          print("if======================");
+                          //print("if======================");
                         }
                         else{
                         //  _midaddress(_deleteTextallText.toString());
                           _midaddress();
 
-                          print("else======================");
+                          //print("else======================");
 
                         }
                         //  _midaddress(_allText.toString());
@@ -1056,10 +1056,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               time = totalTimeInSeconds ~/ 60;
                               hour = time ~/ 60;
                               min = time % 60;
-                              print("------distance:---------->" +
+                              //print("------distance:---------->" +
                                   distance.toString()
                               );
-                              print("------Time:---------->" +
+                              //print("------Time:---------->" +
                                   hour.toString()+" : "+min.toString()+" : "+time.toString()
                               );
 
@@ -1132,7 +1132,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
                           //   midpointlist1.clear();
                           midpointlist1=coordinatesList!;
-                          print("midpointlist1 length#####"+midpointlist1.length.toString());
+                          //print("midpointlist1 length#####"+midpointlist1.length.toString());
                           Map<String, double> destationpointcoordinates = {
                             "latitude": tolatitude!,
                             "longitude": tolongitude!
@@ -1142,17 +1142,17 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
                           });
                           int aa=coordinatesList!.length;
-                          print("aa"+aa.toString());
+                          //print("aa"+aa.toString());
                           String Str="BCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
                           latlonglist!.clear();
                           for (int i = 0; i < coordinatesList!.length; i++) {
                             latlonglist!.add(LatLng(
                                 coordinatesList![i]["latitude"]!, coordinatesList![i]["longitude"]!));
 
-                            print("latlonglist length"+latlonglist!.length.toString());
+                            //print("latlonglist length"+latlonglist!.length.toString());
 
                             String firstChar=Str.characters.elementAt(i);
-                            print ("firstChar = "+firstChar);
+                            //print ("firstChar = "+firstChar);
 
                             int j = i + 1;
                             /* mapController?.animateCamera(CameraUpdate.newCameraPosition(
@@ -1177,7 +1177,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               );
                             });*/
                             if(firstChar=="B"){
-                              print("B------------------");
+                              //print("B------------------");
                               markers.add(Marker(
                                   markerId:
                                   MarkerId("${i}.toString()"),
@@ -1198,7 +1198,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               ));
                             }
                             else if(firstChar=="C"){
-                              print("c------------------");
+                              //print("c------------------");
 
                               markers.add(Marker(
                                   markerId:
@@ -1218,7 +1218,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               ));
                             }
                             else if(firstChar=="D"){
-                              print("D------------------");
+                              //print("D------------------");
 
                               markers.add(Marker(
                                   markerId:
@@ -1238,7 +1238,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               ));
                             }
                             else if(firstChar=="E"){
-                              print("E------------------");
+                              //print("E------------------");
 
                               markers.add(Marker(
                                   markerId:
@@ -1258,7 +1258,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               ));
                             }
                             else if(firstChar=="F"){
-                              print("F------------------");
+                              //print("F------------------");
 
                               markers.add(Marker(
                                   markerId:
@@ -1638,7 +1638,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               ));
                             }
                             else{
-                              print("Else part");
+                              //print("Else part");
 
                             }
 
@@ -1683,7 +1683,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                           //   coordinatesList!);
                           setState(() {});
 
-                          print("coordinatesList length"+coordinatesList!.length.toString());
+                          //print("coordinatesList length"+coordinatesList!.length.toString());
                           setState(() {
 
                           });
@@ -1709,10 +1709,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               polylineCoordinates.add(LatLng(point.latitude, point.longitude));
                             });
                           } else if (result.errorMessage != null) {
-                            print("Error message: ${result.errorMessage}");
+                            //print("Error message: ${result.errorMessage}");
                           } else {
-                            print(polylineWayPoints.toList().toString());
-                            print("No route found");
+                            //print(polylineWayPoints.toList().toString());
+                            //print("No route found");
                           }
                           //polulineCoordinates is the List of longitute and latidtude.
                           double totalDistance = 0;
@@ -1731,13 +1731,13 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                                 polylineCoordinates[i + 1].latitude,
                                 polylineCoordinates[i + 1].longitude);
                           }
-                          print(totalDistance);
+                          //print(totalDistance);
 
                           setState(() {
                             distance = totalDistance;
                             time = distance ~/ 80;
                           });
-                          print("Distance-------------------********"+distance.toString());
+                          //print("Distance-------------------********"+distance.toString());
                           addPolyLine(polylineCoordinates);
                           /*  getDirections();
 
@@ -1837,14 +1837,14 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
   }
   Future<String> getAddressFromLatLng(double latitude, double longitude) async {
     try {
-      print("getAddressFromLatLng called--------------------->");
+      //print("getAddressFromLatLng called--------------------->");
 
       List<Placemark> placemarks =
       await placemarkFromCoordinates(latitude, longitude);
       Placemark place = placemarks[0];
       //${place.street}"+"-"+"${place.name}"+","+
       var address = "${place.locality}"+","+"${place.subAdministrativeArea}"+","+"${place.administrativeArea}"+","+"${place.postalCode}"+","+"${place.country}";
-      print("Address--------------------->"+address);
+      //print("Address--------------------->"+address);
       setState(() {});
 
       return address;
@@ -1855,7 +1855,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
   }
   doCalculationForMarker(double fromlatitude, double fromlongitude,double tolatitude,double tolongitude,List<Map<String, double>> midpointlist)
   {
-    print("fromlatitude:-------------"+fromlatitude.toString() + fromlongitude.toString());
+    //print("fromlatitude:-------------"+fromlatitude.toString() + fromlongitude.toString());
     // LatLng midpoint = LatLng(midlatitude!, midlongitude!);
     midpointlist1 = midpointlist;
 
@@ -1864,7 +1864,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     LatLng startingpoint = LatLng(fromlatitude!, fromlongitude!);
     LatLng destationpoint = LatLng(tolatitude!, tolongitude!);
 
-    print("Here is your starting point" + startingpoint.toString());
+    //print("Here is your starting point" + startingpoint.toString());
     // midpointlist.forEach((element) {
     //   midlatitude = element['latitude'];
     //   midlongitude = element['longitude'];
@@ -1879,25 +1879,25 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
       return midpointlist.any((element) => element.values.contains(tolatitude)) &&  midpointlist.any((element) => element.values.contains(tolongitude));
     }
     bool a= doesItContainValue(tolatitude,tolongitude);
-    print("aa======================="+a.toString());
+    //print("aa======================="+a.toString());
 
     if(a==true)
     {
-      print("midpointlist contains destationpointcoordinates");
+      //print("midpointlist contains destationpointcoordinates");
     }
     else {
       midpointlist.add(destationpointcoordinates);
     }
-    print("midpointlist length :"+midpointlist.length.toString());
+    //print("midpointlist length :"+midpointlist.length.toString());
     //! Markers are addeddd----------------
     int aa=midpointlist.length;
-    print("aa"+aa.toString());
+    //print("aa"+aa.toString());
     String Str="BCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
     for (int i = 0; i < midpointlist.length; i++) {
 
       String firstChar=Str.characters.elementAt(i);
-      print ("firstChar = "+firstChar);
+      //print ("firstChar = "+firstChar);
 
       int j = i + 1;
       /*  mapController?.animateCamera(CameraUpdate.newCameraPosition(
@@ -1978,7 +1978,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
   //! GetDirection for Polyline---------------------
   getDirections() async {
-    print("getDirection called"+midpointlist1.length.toString());
+    //print("getDirection called"+midpointlist1.length.toString());
     List<LatLng> polylineCoordinates = [];
     List<PolylineWayPoint> polylineWayPoints = midpointlist1
         .map((point) => PolylineWayPoint(
@@ -1998,10 +1998,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
         polylineCoordinates.add(LatLng(point.latitude, point.longitude));
       });
     } else if (result.errorMessage != null) {
-      print("Error message: ${result.errorMessage}");
+      //print("Error message: ${result.errorMessage}");
     } else {
-      print(polylineWayPoints.toList().toString());
-      print("No route found");
+      //print(polylineWayPoints.toList().toString());
+      //print("No route found");
     }
     //polulineCoordinates is the List of longitute and latidtude.
     double totalDistance = 0;
@@ -2020,7 +2020,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
           polylineCoordinates[i + 1].latitude,
           polylineCoordinates[i + 1].longitude);
     }
-    print(totalDistance);
+    //print(totalDistance);
 
     setState(() {
       distance = totalDistance;
@@ -2054,7 +2054,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     try {
 
       startAddress=address;
-      print("start Address:"+address);
+      //print("start Address:"+address);
       List<Location> locations = await locationFromAddress(address.toString());
       // locations.clear();
       Location location = locations[0];
@@ -2063,10 +2063,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
       fromlatitude = location.latitude;
       fromlongitude = location.longitude;
       setState(() {});
-      print("Latitude: $fromlatitude, Longitude: $fromlongitude");
-      print("Route From Address----------------" + address.toString());
+      //print("Latitude: $fromlatitude, Longitude: $fromlongitude");
+      //print("Route From Address----------------" + address.toString());
     } catch (e) {
-      print(e);
+      //print(e);
     }
   }
 
@@ -2082,7 +2082,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     tolongitude = tolocation.longitude;
     setState(() {});
 
-    print("ToLatitude: $tolatitude, ToLongitude: $tolongitude");
+    //print("ToLatitude: $tolatitude, ToLongitude: $tolongitude");
   }
 
   //! Mid way point address------------>
@@ -2093,7 +2093,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     List<String> addressList=[];
      listOfAddress=[];
     try {
-      //print("midaddress"+midaddress);
+      ////print("midaddress"+midaddress);
 
       for(int i=0;i<_textFields.length;i++)
         {
@@ -2101,10 +2101,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
         }
       listOfAddress.addAll(addressList);
     //  List<String> addressList = midaddress.split('\$');
-      print("addressList-------------------"+addressList.length.toString());
-      print("listOfAddress-------------------"+listOfAddress.length.toString());
+      //print("addressList-------------------"+addressList.length.toString());
+      //print("listOfAddress-------------------"+listOfAddress.length.toString());
 
-      print("addressList------------"+addressList.toString());
+      //print("addressList------------"+addressList.toString());
       for (String address in addressList) {
         List<Location> locations = await locationFromAddress(address);
         Location location = locations.first;
@@ -2118,10 +2118,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
         coordinatesList!.add(coordinates);
         setState(() {});
 
-        print("Here is your coordinates list" + coordinatesList.toString());
+        //print("Here is your coordinates list" + coordinatesList.toString());
       }
     } catch (e) {
-      print("Data not found");
+      //print("Data not found");
     }
   }
 }

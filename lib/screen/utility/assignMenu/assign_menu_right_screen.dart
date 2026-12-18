@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -21,6 +22,7 @@ import 'package:snippet_coder_utils/FormHelper.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../../util/custome_dialog.dart';
+import '../../HttpClientManager.dart';
 
 class AssignMenuRightScreen extends StatefulWidget {
   // const AssignMenuRightScreen({Key? key}) : super(key: key);
@@ -110,7 +112,7 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -169,7 +171,7 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
                 timeInSecForIosWeb: 1,
                 msg: state.editDeviceResponse.message!,
               );*/
-              print("Assigned-----");
+              //print("Assigned-----");
               setState(() {
                 selecteduserList!.clear();
                 selectedmenuList!.clear();
@@ -348,7 +350,7 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
                       setState(() {
                         this.usernamedropdown=onChangeVal;
                         userid1=int.parse(onChangeVal);
-                        print("Selected Product : $userid1");
+                        //print("Selected Product : $userid1");
                       });
 
                     },
@@ -391,16 +393,16 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
                     onChanged: (newVal) {
                       setState(() {
                         usernamedropdown = newVal.toString();
-                        print(newVal.toString());
+                        //print(newVal.toString());
                         for(int i=0;i<data.length;i++){
                           if(data[i]['userName']==newVal){
                             // userid=data[i]['userId'];
                             userid=data[i]['userId'];
 
-                            print(data[i]['userId']);
+                            //print(data[i]['userId']);
                           }
                         }
-                        // print();
+                        // //print();
                       });
                     },
                     value: usernamedropdown,
@@ -654,7 +656,7 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
                             onTap:(){
                               // CustomDialog().popUp(context,"Link successfully sent on your register email.");
                               validation(1);
-                              print("click");
+                              //print("click");
                             },
                             child: Container(
                               alignment: Alignment.center,
@@ -715,8 +717,8 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
         msg: "Please select Menu to assign...!",
       );
     }else{
-      print(selectedUserNamelist.length.toString()+" : "+selectedAssignMenulist.length.toString());
-      print(selecteduserList!.length.toString()+" : "+selectedmenuList!.length.toString());
+      //print(selectedUserNamelist.length.toString()+" : "+selectedAssignMenulist.length.toString());
+      //print(selecteduserList!.length.toString()+" : "+selectedmenuList!.length.toString());
 
       if(flag==1){
         if(selecteduserList!.length<=6)
@@ -756,17 +758,18 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
 
   Future<String> getAssignMenuList() async {
     String url=Constant.assignMenuListUrl;
+    final HttpClient customClient = HttpClientManager().client;
 
-    print(url);
+    final request = await customClient.getUrl(Uri.parse(url));
 
-    final response = await http.get(
-      Uri.parse(url),
-      headers: <String, String>{
-        'Authorization': "Bearer ${token}",
-      },
-    );
-    print(response.body);
-    var resBody = json.decode(response.body);
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
+    var resBody = json.decode(responseBody);
     assignMenudata = resBody['data'];
     assignMenulist.add("ALL");
     for(int i=0;i<resBody['data'].length;i++){
@@ -776,10 +779,9 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
     }
     setState(() {
       dropdownValue=resBody['data'][0]['menuCaption'];
-      assignmenulist=assignMenuListResponseFromJson(response.body).data!;
+      assignmenulist=assignMenuListResponseFromJson(responseBody).data!;
 
     });
-
     return "Success";
   }
 
@@ -787,17 +789,28 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
     setState(() {
       _isLoading=true;
     });
-    var response = await http.get(Uri.parse(Constant.userNameUrl+""+vendorid.toString()+"/"+branchid.toString()),  headers: <String, String>{
-      'Authorization': "Bearer $token",
-    },);
+
+    final HttpClient customClient = HttpClientManager().client;
+
+    // Create a POST request
+    final request = await customClient.getUrl(Uri.parse(Constant.userNameUrl+""+vendorid.toString()+"/"+branchid.toString()));
+
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
     if (response.statusCode == 200) {
-      var res = await http.get(
-        Uri.parse(Constant.userNameUrl+""+vendorid.toString()+"/"+branchid.toString()),
-        headers: <String, String>{
-          'Authorization': "Bearer $token",
-        },
-      );
-      var resBody = json.decode(res.body);
+      final request = await customClient.getUrl(Uri.parse(Constant.userNameUrl+""+vendorid.toString()+"/"+branchid.toString()));
+      request.headers.set('Content-Type', 'application/json');
+      request.headers.set('Authorization', 'Bearer $token');
+
+      final response = await request.close();
+      final responseBody = await response.transform(utf8.decoder).join();
+
+      var resBody = json.decode(responseBody);
 
      // usernamelist.add("ALL");
       for(int i=0;i<resBody['data'].length;i++){
@@ -812,7 +825,7 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
           data = resBody['data'];
         }
       });
-      print(resBody);
+      //print(resBody);
       return "Success";
     }else{
       setState(() {
@@ -830,15 +843,15 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
       builder: (BuildContext context) {
 
         for(int i=0;i<selectedUserNamelist.length;i++){
-     //     print("selectedvehicleSrNoDetailslist---"+selectedUserNamelist.elementAt(i)..toString());
+     //     //print("selectedvehicleSrNoDetailslist---"+selectedUserNamelist.elementAt(i)..toString());
 
         }
-        print("selectedvehicleSrNoDetailslist length----"+selectedUserNamelist.length.toString());
-        print("list length----"+usernamelist.length.toString());
+        //print("selectedvehicleSrNoDetailslist length----"+selectedUserNamelist.length.toString());
+        //print("list length----"+usernamelist.length.toString());
 
      /*   selectedUserNamelist.length==usernamelist.length-1?
         selectedUserNamelist.add("ALL")
-            :print("Not ALL Option selected");*/
+            ://print("Not ALL Option selected");*/
         return MultiSelectUsernames(items: usernamelist ,selectedusernamelist: selectedUserNamelist);
       },
     );
@@ -851,17 +864,17 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
           for(int j=0;j<selectedUserNamelist.length;j++){
             if(data[i]['userName']==selectedUserNamelist[j]){
               selecteduserList!.add(UserList(userId:data[i]['userId']));
-              print(data[i]['userId']);
+              //print(data[i]['userId']);
             }
           }
         }
-        // print("Username list : ${userNameResult["SelectedUserNameItemsList"]}");
+        // //print("Username list : ${userNameResult["SelectedUserNameItemsList"]}");
       });
     }
     // if (userNameResult != null && userNameResult.containsKey('AlertTypeCodeList')) {
     //   setState(() {
     //     selectedalerttypelist=userNameResult["AlertTypeCodeList"];
-    //     print("Alert Type ${selectedalerttypelist[0].alertIndication}");
+    //     //print("Alert Type ${selectedalerttypelist[0].alertIndication}");
     //   });
     // }
 
@@ -893,26 +906,23 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
         for(int i=0;i<assignMenudata.length;i++){
           for(int j=0;j<selectedAssignMenulist.length;j++){
             if(assignMenudata[i]['menuCaption']==selectedAssignMenulist[j]){
-              print(assignMenudata[i]['menuId']);
+              //print(assignMenudata[i]['menuId']);
               selectedmenuList!.add(MenuList(menuId:assignMenudata[i]['menuId']));
             }
           }
         }
-        // print("Assign Menu list : ${assignMenuResult["SelectedAssignMenuItemsList"]}");
+        // //print("Assign Menu list : ${assignMenuResult["SelectedAssignMenuItemsList"]}");
       });
     }
     // if (userNameResult != null && userNameResult.containsKey('AlertTypeCodeList')) {
     //   setState(() {
     //     selectedalerttypelist=userNameResult["AlertTypeCodeList"];
-    //     print("Alert Type ${selectedalerttypelist[0].alertIndication}");
+    //     //print("Alert Type ${selectedalerttypelist[0].alertIndication}");
     //   });
     // }
 
   }
 }
-
-
-
 
 class MultiSelectUsernames extends StatefulWidget {
   List<String> items;
@@ -950,21 +960,21 @@ class _MultiSelectUsernamesState extends State<MultiSelectUsernames> {
     });
   }
   void _itemChangee(String itemValue, bool isSelected) {
-    print("Called-------"+isSelected.toString()+itemValue.toString());
+    //print("Called-------"+isSelected.toString()+itemValue.toString());
     setState(() {
       if (isSelected) {
 
         _selectedItems.add(itemValue);
 
-        print("_selectedItems"+_selectedItems.length.toString());
+        //print("_selectedItems"+_selectedItems.length.toString());
 
         for(int i=0;i<_selectedItems.length;i++)
         {
           String aa=_selectedItems.elementAt(i);
-          print("aa"+aa.toString());
+          //print("aa"+aa.toString());
           if(aa=="ALL")
           {
-            print("Contains");
+            //print("Contains");
             _selectedItems.remove("ALL");
 
 
@@ -974,15 +984,15 @@ class _MultiSelectUsernamesState extends State<MultiSelectUsernames> {
       } else {
         _selectedItems.remove(itemValue);
 
-        print("_selectedItems"+_selectedItems.length.toString());
+        //print("_selectedItems"+_selectedItems.length.toString());
 
         for(int i=0;i<_selectedItems.length;i++)
         {
           String aa=_selectedItems.elementAt(i);
-          print("aa"+aa.toString());
+          //print("aa"+aa.toString());
           if(aa=="ALL")
           {
-            print("Contains");
+            //print("Contains");
             _selectedItems.remove("ALL");
 
 
@@ -1000,10 +1010,10 @@ class _MultiSelectUsernamesState extends State<MultiSelectUsernames> {
   }
 
   void _submit() {
-    print(_selectedItems);
+    //print(_selectedItems);
 
     for (int i = 0; i < _selectedItems.length; i++) {
-      print("selected list : ${_selectedItems[i].toString()}");
+      //print("selected list : ${_selectedItems[i].toString()}");
       String vehicleRegNo=_selectedItems.elementAt(i).toString();
       if(vehicleRegNo=="ALL")
       {
@@ -1042,7 +1052,7 @@ class _MultiSelectUsernamesState extends State<MultiSelectUsernames> {
                     //.clear();
                     _selectedItems.clear();
 
-                    print("_selectedItems-----"+_selectedItems.toString());// IF checked 'ALL' selection all
+                    //print("_selectedItems-----"+_selectedItems.toString());// IF checked 'ALL' selection all
                     widget.items.forEach((item) {
                     //  _selectedItems.add(item.toString());
                       _itemChange(item.toString(), isChecked!);
@@ -1085,7 +1095,6 @@ class _MultiSelectUsernamesState extends State<MultiSelectUsernames> {
   }
 }
 
-
 class MultiSelectAssignMenu extends StatefulWidget {
   List<String> items;
   // List<VehicleList> vehicleList=[];
@@ -1126,21 +1135,21 @@ class _MultiSelectAssignMenuState extends State<MultiSelectAssignMenu> {
     });
   }
   void _itemChangee(String itemValue, bool isSelected) {
-    print("Called-------"+isSelected.toString()+itemValue.toString());
+    //print("Called-------"+isSelected.toString()+itemValue.toString());
     setState(() {
       if (isSelected) {
 
         _selectedItems.add(itemValue);
 
-        print("_selectedItems"+_selectedItems.length.toString());
+        //print("_selectedItems"+_selectedItems.length.toString());
 
         for(int i=0;i<_selectedItems.length;i++)
           {
             String aa=_selectedItems.elementAt(i);
-            print("aa"+aa.toString());
+            //print("aa"+aa.toString());
             if(aa=="ALL")
               {
-                print("Contains");
+                //print("Contains");
                 _selectedItems.remove("ALL");
 
 
@@ -1150,15 +1159,15 @@ class _MultiSelectAssignMenuState extends State<MultiSelectAssignMenu> {
       } else {
         _selectedItems.remove(itemValue);
 
-        print("_selectedItems"+_selectedItems.length.toString());
+        //print("_selectedItems"+_selectedItems.length.toString());
 
         for(int i=0;i<_selectedItems.length;i++)
         {
           String aa=_selectedItems.elementAt(i);
-          print("aa"+aa.toString());
+          //print("aa"+aa.toString());
           if(aa=="ALL")
           {
-            print("Contains");
+            //print("Contains");
             _selectedItems.remove("ALL");
 
 
@@ -1175,9 +1184,9 @@ class _MultiSelectAssignMenuState extends State<MultiSelectAssignMenu> {
   }
 
   void _submit() {
-    print(_selectedItems);
+    //print(_selectedItems);
     for (int i = 0; i < _selectedItems.length; i++) {
-      print("selected list : ${_selectedItems[i]}");
+      //print("selected list : ${_selectedItems[i]}");
       String no=_selectedItems.elementAt(i).toString();
       if(no=="ALL")
       {
@@ -1250,5 +1259,4 @@ class _MultiSelectAssignMenuState extends State<MultiSelectAssignMenu> {
     );
   }
 }
-
 

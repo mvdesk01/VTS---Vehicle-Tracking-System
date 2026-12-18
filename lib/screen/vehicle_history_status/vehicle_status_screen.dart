@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:ffi';
+import 'dart:io';
 //import 'dart:js_util';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -18,7 +19,6 @@ import 'package:flutter_vts/util/custom_app_bar.dart';
 import 'package:flutter_vts/util/menu_drawer.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:jiffy/jiffy.dart';
@@ -26,6 +26,7 @@ import 'package:snippet_coder_utils/FormHelper.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../HttpClientManager.dart';
 import '../live_tracking/live_tracking_detail_screen.dart';
 import 'map_veh_history_by_id.dart';
 import 'package:flutter/foundation.dart';
@@ -132,8 +133,8 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
     _mainBloc = BlocProvider.of(context);
 
     setState(() {
-      todate = DateFormat('d-MMMM-yyyy').format(DateTime.now());
-      date = DateFormat('d-MMMM-yyyy').format(DateTime.now());
+      todate = Jiffy(currentdate).format('d-MMMM-yyyy');
+      date = Jiffy(currentdate).format('d-MMMM-yyyy');
       fromTime ="0:1";
 
 
@@ -151,8 +152,8 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
 */
 
 
-      todate1 = DateFormat('d/M/yyyy').format(DateTime.now());
-      date1 = DateFormat('d/M/yyyy').format(DateTime.now());
+      todate1 = Jiffy(currentdate).format('d/M/yyyy');
+      date1 = Jiffy(currentdate).format('d/M/yyyy');
       fromTime1 =
       "0:1";
        /*   currentdate.hour.toString() +
@@ -173,14 +174,14 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
       if (controller.position.maxScrollExtent == controller.offset) {
         if (FilterPageNumber == 0) {
           setState(() {
-            print("Scroll ${pageNumber}");
+            //print("Scroll ${pageNumber}");
             pageNumber++;
             //getVehicleStatus();
             //getTotalVehicleHistoryRecords();
             getVehicleHistoryy();
           });
         } else {
-          print("filter scroll");
+          //print("filter scroll");
           getVehicleHistoryFilter();
         }
       }
@@ -245,7 +246,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
    /* sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -266,21 +267,15 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
       userType = sharedPreferences.getString("UserType")!;
     }*/
 
-
-
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
-
+    //print("token--**********---- ${token}");
 
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
 
-
     String? branchidd = await storage.read(key: 'BranchId');
     branchid=int.parse(branchidd!);
-
-
 
     String? userNamee = await storage.read(key: 'Username');
     userName=userNamee!;
@@ -296,9 +291,9 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
     String? userTypee = await storage.read(key: 'UserType');
     userType=userTypee!;
 
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    print("" +
+  /*  //print("" +
         vendorid.toString() +
         " " +
         branchid.toString() +
@@ -310,13 +305,13 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
         branchName +
         " " +
         userType);
-
+*/
     if (token != "" ||
         vendorid != 0 ||
         branchid != 0 ||
         vendorName != "" ||
         branchName != "") {
-      // print("")
+      // //print("")
       getvehiclelist();
 
     }
@@ -335,7 +330,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
         vehicleRegno: selectedvehicleno,
         pageNumber: pageNumber,
         pageSize: 50000));
-    print("totalVehicleHistoryRecords--->"+totalVehicleHistoryRecords.toString());
+    //print("totalVehicleHistoryRecords--->"+totalVehicleHistoryRecords.toString());
 
   }
 
@@ -352,7 +347,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
         vehicleRegno: selectedvehicleno,
         pageNumber: pageNumber,
         pageSize: 200));
-    print("totalVehicleHistoryRecords--->"+totalVehicleHistoryRecords.toString());
+    //print("totalVehicleHistoryRecords--->"+totalVehicleHistoryRecords.toString());
 
   }
   getVehicleHistoryy() {
@@ -368,7 +363,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
         vehicleRegno: selectedvehicleno,
         pageNumber: pageNumber,
         pageSize: 200));
-    print("totalVehicleHistoryRecords--->"+totalVehicleHistoryRecords.toString());
+    //print("totalVehicleHistoryRecords--->"+totalVehicleHistoryRecords.toString());
 
   }
   @override
@@ -539,7 +534,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
             if (state.vehicleStatusResponse.data != null) {
               data!.addAll(state.vehicleStatusResponse.data!);
 
-              print("here is your data class---------->" + data!.length.toString());
+              //print("here is your data class---------->" + data!.length.toString());
               setState(() {
                 _isLoading=false;
 
@@ -547,7 +542,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
 
               /*        if(data!.length==totalVehicleHistoryRecords)
               {
-                print("if BLock**************************");
+                //print("if BLock**************************");
                 setState(() {
                   dataAdded=true;
                   // dataAddedformap=true;
@@ -579,7 +574,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
               }
               else
               {
-                print("ELSE BLOCK***********");
+                //print("ELSE BLOCK***********");
 
               }*/
 
@@ -651,11 +646,11 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
             });
             if (state.vehicleStatusResponse.data != null) {
               data!.addAll(state.vehicleStatusResponse.data!);
-              print("here is your data class---------->" + data!.length.toString());
+              //print("here is your data class---------->" + data!.length.toString());
 
               if(data!.length==totalVehicleHistoryRecords)
               {
-                print("if BLock**************************");
+                //print("if BLock**************************");
                 setState(() {
                   //dataAdded=true;
                   dataAddedformap=true;
@@ -667,12 +662,12 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
               }
               else
               {
-                print("ELSE BLOCK***********");
+                //print("ELSE BLOCK***********");
 
               }
               if(dataAddedformap==true)
               {
-                print("selectedvehicleno----"+selectedvehicleno.toString());
+                //print("selectedvehicleno----"+selectedvehicleno.toString());
                 Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -698,7 +693,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
               }
               else
               {
-                print("####");
+                //print("####");
               }
 
             }
@@ -815,7 +810,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
             // if(totalVehicleHistoryRecords==totalVehicleHistoryRecords.)
             //
             // if(data!.length-1>vehicleHistoryPosition){
-            //   print("list loaded");
+            //   //print("list loaded");
             //   Navigator.push(
             //       context,
             //       MaterialPageRoute(
@@ -825,7 +820,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
             //               },
             //               child: VehicleStatusDetailsScreen(vehicleHistoryByIdDetailResponse:state.vehicleHistoryByIdDetailResponse,latitude: data![vehicleHistoryPosition+1].latitude!,longitude: data![vehicleHistoryPosition+1].longitude!,))));
             // }else{
-            //   print("list not loaded");
+            //   //print("list not loaded");
             //
             // }
           } else if (state is VehicleHistoryByIdDetailErrorState) {
@@ -857,7 +852,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
             if (state.vehicleStatusResponse.data != null) {
               vehiclehistoryfilterdata !.addAll(state.vehicleStatusResponse.data!);
               FilterPageNumber++;
-              print("here is your data class---------->" + data!.length.toString());
+              //print("here is your data class---------->" + data!.length.toString());
               setState(() {
                 _isLoading=false;
 
@@ -890,7 +885,8 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
             );
           }
         },
-        child: SingleChildScrollView(
+        child:
+        SingleChildScrollView(
           controller: controller,
           child: Column(
             children: [
@@ -1003,12 +999,12 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
                                         vehiclehistoryfilterdata!.clear();
 
                                         // vehicleid=int.parse(onChangeVal);
-                                        print(
-                                            "Selected Product : $onChangeVal");
+                                        //print(
+                                          //  "Selected Product : $onChangeVal");
                                         for (int i = 0; i < list.length; i++) {
                                           if (onChangeVal ==
                                               list[i]['vsrNo'].toString()) {
-                                            print(list[i]['vehicleRegNo']);
+                                            //print(list[i]['vehicleRegNo']);
                                             selectedvehicleno =
                                             list[i]['vehicleRegNo'];
                                             if (selectedvehicleno != "") {
@@ -1035,7 +1031,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
                                 ),
                                 GestureDetector(
                                     onTap: () {
-                                      print("click");
+                                      //print("click");
                                       setState(() {
                                         selectedVehicle = "";
                                         vehicledropdown = "";
@@ -1095,9 +1091,9 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
                                     });
 
                                     // if(selectedfromdate==selectedTodate){
-                                    //   print("same  ${selectedfromdate}  ${selectedTodate}");
+                                    //   //print("same  ${selectedfromdate}  ${selectedTodate}");
                                     // }else{
-                                    //   print("different   ${selectedfromdate}  ${selectedTodate}");
+                                    //   //print("different   ${selectedfromdate}  ${selectedTodate}");
                                     //
                                     // }
 
@@ -1778,7 +1774,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: () {
-                             // print(data![index].latitude!);
+                             // //print(data![index].latitude!);
 
                               setState(() {
                                 vehicleHistoryPosition = index;
@@ -1807,9 +1803,9 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
                                         )));
 
 
-                                //  print(
+                                //  //print(
                                 // //    "vehicleHistoryPosition----------------${data!.elementAt(index).la}");
-                                // print(vehicleHistoryPosition + 1);
+                                // //print(vehicleHistoryPosition + 1);
                                 /*   Navigator.push(
                                             context,
                                             MaterialPageRoute(
@@ -2753,7 +2749,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: () {
-                              print(data![index].latitude!);
+                              //print(data![index].latitude!);
 
                               setState(() {
                                 vehicleHistoryPosition = index;
@@ -2782,9 +2778,9 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
                                         )));
 
 
-                                //  print(
+                                //  //print(
                                 // //    "vehicleHistoryPosition----------------${data!.elementAt(index).la}");
-                                // print(vehicleHistoryPosition + 1);
+                                // //print(vehicleHistoryPosition + 1);
                                 /*   Navigator.push(
                                             context,
                                             MaterialPageRoute(
@@ -3255,11 +3251,15 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
                                                                       10)),
                                                             ),
                                                             child: Text(
-                                                              "Speed : ${data![index].speed!.substring(2,4)} - kph",
-                                                              style: TextStyle(
-                                                                  color: MyColors
-                                                                      .linearGradient2ColorCode),
+                                                              "Speed : ${int.tryParse(data![index].speed ?? "0")} - kph",
+                                                              style: TextStyle(color: MyColors.linearGradient2ColorCode),
                                                             ),
+                                                            // child: Text(
+                                                            //   "Speed : ${data![index].speed!.substring(2,4)} - kph",
+                                                            //   style: TextStyle(
+                                                            //       color: MyColors
+                                                            //           .linearGradient2ColorCode),
+                                                            // ),
                                                           ),
                                                         ),
                                                       ],
@@ -4128,7 +4128,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
         });
   }
   Future<void> getTotalVehicleHistoryRecords() async {
-    print("getTotalVehicleHistoryRecords called");
+    //print("getTotalVehicleHistoryRecords called");
     data!.clear();
     setState(() {
       _isLoading=true;
@@ -4149,20 +4149,20 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
         pageSize: 200));
     await Future.delayed(const Duration(seconds: 5));
 
-    print("totalVehicleHistoryRecords--->"+totalVehicleHistoryPages.toString());
+    //print("totalVehicleHistoryRecords--->"+totalVehicleHistoryPages.toString());
     int apiCallNo=totalVehicleHistoryPages;
-    print("API Call No-------"+apiCallNo.toString());
+    //print("API Call No-------"+apiCallNo.toString());
 
     if(totalVehicleHistoryPages>1){
-      print("grater than 1----------------------------");
+      //print("grater than 1----------------------------");
       for(int i=2;i<=apiCallNo;i++)
       {
         await Future.delayed(const Duration(seconds: 2));
 
-        print("API Calling-----"+i.toString());
+        //print("API Calling-----"+i.toString());
         //  getTotalVehicleHistoryRecords(i);
-        print("data length---------------"+data!.length.toString());
-        print("totalVehicleHistoryRecords---------------"+totalVehicleHistoryRecords.toString());
+        //print("data length---------------"+data!.length.toString());
+        //print("totalVehicleHistoryRecords---------------"+totalVehicleHistoryRecords.toString());
 
         getVehicleHistory(i);
 
@@ -4171,22 +4171,22 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
       if(data!.length==totalVehicleHistoryRecords){
         dataAdded=true;
         _isLoading=false;
-        print("if block----  dataAdded=true");
+        //print("if block----  dataAdded=true");
       }
       else
       {
-        print("else block----------");
+        //print("else block----------");
       }
     }
 
-    print("pageNumberforgetallData-------------"+pageNumberforgetallData.toString());
+    //print("pageNumberforgetallData-------------"+pageNumberforgetallData.toString());
 
 
 
   }
 
   Future<void> getVehicleHistoryRecordsformap() async {
-    print("getTotalVehicleHistoryRecords called");
+    //print("getTotalVehicleHistoryRecords called");
     data!.clear();
     setState(() {
       _isLoading=true;
@@ -4207,20 +4207,20 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
         pageSize: 50000));
     await Future.delayed(const Duration(seconds: 5));
 
-    print("totalVehicleHistoryRecords--->"+totalVehicleHistoryPages.toString());
+    //print("totalVehicleHistoryRecords--->"+totalVehicleHistoryPages.toString());
     int apiCallNo=totalVehicleHistoryPages;
-    print("API Call No-------"+apiCallNo.toString());
+    //print("API Call No-------"+apiCallNo.toString());
 
     if(totalVehicleHistoryPages>1){
-      print("grater than 1----------------------------");
+      //print("grater than 1----------------------------");
       for(int i=2;i<=apiCallNo;i++)
       {
         await Future.delayed(const Duration(seconds: 2));
 
-        print("API Calling-----"+i.toString());
+        //print("API Calling-----"+i.toString());
         //  getTotalVehicleHistoryRecords(i);
-        print("data length---------------"+data!.length.toString());
-        print("totalVehicleHistoryRecords---------------"+totalVehicleHistoryRecords.toString());
+        //print("data length---------------"+data!.length.toString());
+        //print("totalVehicleHistoryRecords---------------"+totalVehicleHistoryRecords.toString());
 
         getVehicleStatusforMap(i);
 
@@ -4229,25 +4229,25 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
       if(data!.length==totalVehicleHistoryRecords){
         // dataAddedformap=true;
         _isLoading=false;
-        print("if block----  dataAdded=true");
+        //print("if block----  dataAdded=true");
       }
       else
       {
-        print("else block----------");
+        //print("else block----------");
       }
     }
 
-    print("pageNumberforgetallData-------------"+pageNumberforgetallData.toString());
+    //print("pageNumberforgetallData-------------"+pageNumberforgetallData.toString());
 
 
 
   }
   navigateToMap()
   {
-    /* print("dataAdded-------"+dataAdded.toString());
+    /* //print("dataAdded-------"+dataAdded.toString());
     if(dataAdded==true)
     {
-      print("Data is added..........");
+      //print("Data is added..........");
 
       Navigator.push(
           context,
@@ -4272,47 +4272,130 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
               )));
     }
     else{*/
-    // print("Data is Not added..........");
+    // //print("Data is Not added..........");
     getVehicleHistoryRecordsformap();
     // }
 
   }
   Future<String> getvehiclelist() async {
+    if (!mounted) return "Failed";
+
     setState(() {
       _isLoading = true;
     });
-    String url = Constant.vehicleFillSrnoUrl +
-        "" +
-        vendorid.toString() +
-        "/" +
-        branchid.toString();
 
-    print(url);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: <String, String>{
-        // 'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': "Bearer ${token}",
-      },
-    );
-    print(response.body);
-    var resBody = json.decode(response.body);
-    // vehiclelist=vehicleFillSrNoResponseFromJson(response.body);
-    // vehicleSrNolist=vehicleFillSrNoResponseFromJson(response.body);
+    try {
+      final HttpClient customClient = HttpClientManager().client;
 
-    setState(() {
-      vehicledropdown = resBody['data'][0]['vehicleRegNo'];
-      list = resBody['data'];
-      _isLoading = false;
-    });
-    /* for(int i=0;i<vehicleSrNolist.length;i++){
-      list.add(vehicleSrNolist[i].vehicleRegNo!);
-    }*/
-    print("list legth 1 ${list.length}");
-    print("list legth ${resBody['data'][0]['vehicleRegNo']}");
+      final String url =
+          "${Constant.vehicleFillSrnoUrl}$vendorid/$branchid";
 
-    return "Success";
+      debugPrint("Vehicle List URL: $url");
+
+      final request = await customClient.getUrl(Uri.parse(url));
+
+      request.headers.set(
+        'Content-Type',
+        'application/json; charset=UTF-8',
+      );
+
+      request.headers.set(
+        'Authorization',
+        'Bearer $token',
+      );
+
+      final response = await request.close();
+
+      final responseBody =
+      await response.transform(utf8.decoder).join();
+
+      debugPrint("Vehicle List Status: ${response.statusCode}");
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> resBody =
+        jsonDecode(responseBody);
+
+        final List<dynamic> vehicleData =
+            resBody['data'] ?? [];
+
+        if (!mounted) return "Failed";
+
+        setState(() {
+          list = vehicleData;
+
+          if (vehicleData.isNotEmpty) {
+            vehicledropdown =
+                vehicleData[0]['vehicleRegNo'] ?? '';
+          }
+
+          _isLoading = false;
+        });
+
+        return "Success";
+      } else {
+        throw Exception(
+          "Vehicle API failed: ${response.statusCode}, $responseBody",
+        );
+      }
+    } catch (e, stackTrace) {
+      debugPrint("getvehiclelist Error: $e");
+      debugPrint("StackTrace: $stackTrace");
+
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+
+      return "Failed";
+    }
   }
+  // Future<String> getvehiclelist() async {
+  //   setState(() {
+  //     _isLoading = true;
+  //   });
+  //
+  //   try{
+  //     String url = Constant.vehicleFillSrnoUrl +
+  //         "" +
+  //         vendorid.toString() +
+  //         "/" +
+  //         branchid.toString();
+  //
+  //     //print(url);
+  //     final response = await http.get(
+  //       Uri.parse(url),
+  //       headers: <String, String>{
+  //         'Content-Type': 'application/json; charset=UTF-8',
+  //         'Authorization': "Bearer ${token}",
+  //       },
+  //     );
+  //     //print(response.body);
+  //     var resBody = json.decode(response.body);
+  //     // vehiclelist=vehicleFillSrNoResponseFromJson(response.body);
+  //     // vehicleSrNolist=vehicleFillSrNoResponseFromJson(response.body);
+  //
+  //     setState(() {
+  //       vehicledropdown = resBody['data'][0]['vehicleRegNo'];
+  //       list = resBody['data'];
+  //       _isLoading = false;
+  //     });
+  //     /* for(int i=0;i<vehicleSrNolist.length;i++){
+  //     list.add(vehicleSrNolist[i].vehicleRegNo!);
+  //   }*/
+  //     //print("list legth 1 ${list.length}");
+  //     //print("list legth ${resBody['data'][0]['vehicleRegNo']}");
+  //
+  //   } catch(e){
+  //     setState(() {
+  //       _isLoading = false;
+  //     });
+  //     print("getvehiclelist: "+e.toString());
+  //   }
+  //
+  //
+  //   return "Success";
+  // }
 
   _validation() {
     if (_fromdatecontroller.text.isEmpty) {
@@ -4365,7 +4448,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
     else if (selectedDate.day == selectedToDate.day && fromTime1 == toTime1) {
       Fluttertoast.showToast(
         msg:
-        "Please Select From & To Time! FromTi And ToTime Should Not Be Same...!",
+        "Please Select From & To Time! FromTime And ToTime Should Not Be Same...!",
         toastLength: Toast.LENGTH_SHORT,
         timeInSecForIosWeb: 1,
       );
@@ -4534,9 +4617,9 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
             "/" +
             selectedDate.year.toString();
         // date=selectedDate.year.toString()+"-"+selectedDate.month.toString()+"-"+selectedDate.day.toString();
-        date = DateFormat('d-MMMM-yyyy').format(DateTime.now());
+        date = Jiffy(selectedDate).format('d-MMMM-yyyy');
         date1=_fromdatecontroller.text;
-        print(date);
+        //print(date);
       });
     }
   }
@@ -4558,9 +4641,9 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
             "/" +
             selectedToDate.year.toString();
         // todate=selectedDate.year.toString()+"-"+selectedDate.month.toString()+"-"+selectedDate.day.toString();
-        todate = DateFormat('d-MMMM-yyyy').format(DateTime.now());
+        todate = Jiffy(selectedToDate).format('d-MMMM-yyyy');
         todate1= _todatecontroller.text;
-        print(todate);
+        //print(todate);
       });
     }
   }
@@ -4579,7 +4662,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
             selectedTime.hour.toString() + ":" + selectedTime.minute.toString();
         fromTime =
             selectedTime.hour.toString() + ":" + selectedTime.minute.toString();
-        print(selectedTime);
+        //print(selectedTime);
         fromTime1=_fromTimecontroller.text;
       });
     }
@@ -4598,7 +4681,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
         _toTimecontroller.text = selectedToTime.hour.toString() +
             ":" +
             selectedToTime.minute.toString();
-        print(selectedToTime);
+        //print(selectedToTime);
         toTime = selectedToTime.hour.toString() +
             ":" +
             selectedToTime.minute.toString();
@@ -4628,8 +4711,8 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
       setState(() {
         vehiclehistoryfilterdata =
         filterVehicleStatusResult["VehicleHistoryFilterList"];
-        print(
-            "Vehicle Status list : ${filterVehicleStatusResult["VehicleHistoryFilterList"]}");
+        //print(
+       //     "Vehicle Status list : ${filterVehicleStatusResult["VehicleHistoryFilterList"]}");
         if (vehiclehistoryfilterdata!.length != 0) {
           isFilterAlertSearch = true;
         } else {
@@ -4641,7 +4724,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
     if (filterVehicleStatusResult != null &&
         filterVehicleStatusResult.containsKey('FilterAlert')) {
       setState(() {
-        print(filterVehicleStatusResult["FilterAlert"]);
+        //print(filterVehicleStatusResult["FilterAlert"]);
         selectedvehicleStatuslist.clear();
         vehiclehistoryfilterdata!.clear();
         FilterPageNumber = 0;
@@ -4665,7 +4748,7 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
         FilterPageNumber = filterVehicleStatusResult["FilterPageNumber"];
       });
 
-      print("FilterPageNumber-------"+FilterPageNumber.toString());
+      //print("FilterPageNumber-------"+FilterPageNumber.toString());
     }
 
     if (filterVehicleStatusResult != null &&
@@ -4677,19 +4760,19 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
     if (filterVehicleStatusResult != null &&
         filterVehicleStatusResult.containsKey('SelectedVendorId')) {
       filterVendorid = filterVehicleStatusResult["SelectedVendorId"];
-      print("filterVendorid-----"+filterVendorid.toString());
+      //print("filterVendorid-----"+filterVendorid.toString());
     }
     if (filterVehicleStatusResult != null &&
         filterVehicleStatusResult.containsKey('SelectedBranchId')) {
       filterBranchid= filterVehicleStatusResult["SelectedBranchId"];
-      print("filterBranchid-----"+filterBranchid.toString());
+      //print("filterBranchid-----"+filterBranchid.toString());
 
     }
     if (filterVehicleStatusResult != null &&
         filterVehicleStatusResult.containsKey('SelectedVehicleList')) {
       filterSelectedVehicle =
       filterVehicleStatusResult["SelectedVehicleList"];
-      print("filterSelectedVehicle-----"+filterSelectedVehicle.toString());
+      //print("filterSelectedVehicle-----"+filterSelectedVehicle.toString());
 
 
     }
@@ -4733,8 +4816,8 @@ class _VehicleStatusScreenState extends State<VehicleStatusScreen> {
   }
 
   _validationfiltervehicle() async {
-    // print(date+"  "+todate);
-    // print(fromTime+"  "+toTime);
+    // //print(date+"  "+todate);
+    // //print(fromTime+"  "+toTime);
 
     /* if(date==''  && todate==''){
       Fluttertoast.showToast(

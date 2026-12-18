@@ -73,7 +73,7 @@ class _DeviceMasterScreenState extends State<DeviceMasterScreen> {
 
         }else{
           setState(() {
-            print("Scroll ${pageNumber}");
+            ////print((("Scroll ${pageNumber}");
             _getalldevice();
           });
         }
@@ -103,7 +103,7 @@ class _DeviceMasterScreenState extends State<DeviceMasterScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -120,10 +120,10 @@ class _DeviceMasterScreenState extends State<DeviceMasterScreen> {
 
 
     if(token!="" || branchid!=0 || vendorid!=0){
-      print("not null");
+      //print(("not null");
       _getalldevice();
     }else{
-      print("null");
+      //print(("null");
 
     }
   }
@@ -137,42 +137,42 @@ class _DeviceMasterScreenState extends State<DeviceMasterScreen> {
     Future<String> authToken = sessionManager.getUserToken();
     await authToken.then((data) {
       token=data.toString();
-      print("authToken " + data.toString());
+      //print(("authToken " + data.toString());
       if(token!=""){
         // _getalldevice();
       }
     },onError: (e) {
-      print(e);
+      //print((e);
     });
 
 
     Future<int> vendorId = sessionManager.getVendorId();
     await vendorId.then((data) {
       branchid=data.toString();
-      print("BranchId " + data.toString());
+      //print(("BranchId " + data.toString());
       if(branchid!=""){
         // _getalldevice();
       }
     },onError: (e) {
-      print(e);
+      //print((e);
     });
 
     Future<int> branchId = sessionManager.getBranchId();
     await branchId.then((data) {
       vendorid=data.toString();
-      print("VendorId " + data.toString());
+      //print(("VendorId " + data.toString());
       if(vendorid!=""){
         // _getalldevice();
       }
     },onError: (e) {
-      print(e);
+      //print((e);
     });
 
     if(token!="" || branchid!="" || vendorid!=""){
-      print("not null");
+      //print(("not null");
       _getalldevice();
     }else{
-      print("null");
+      //print(("null");
 
     }
   }*/
@@ -246,12 +246,12 @@ class _DeviceMasterScreenState extends State<DeviceMasterScreen> {
               totalDeviceRecords=state.allDeviceResponse.totalRecords!;
 
               pageNumber++;
-              print("size----"+state.allDeviceResponse.data!.length.toString());
+              //print(("size----"+state.allDeviceResponse.data!.length.toString());
               if(state.allDeviceResponse.data!=null){
                 data!.addAll(state.allDeviceResponse.data!);
               }
                             else{
-             print(")))))))");
+             //print((")))))))");
              Fluttertoast.showToast(
                toastLength: Toast.LENGTH_SHORT,
                timeInSecForIosWeb: 1,
@@ -260,7 +260,7 @@ class _DeviceMasterScreenState extends State<DeviceMasterScreen> {
               }
              if(state.allDeviceResponse.data!.length==0){
 
-               print("++++++++++++");
+               //print(("++++++++++++");
                Fluttertoast.showToast(
                  toastLength: Toast.LENGTH_SHORT,
                  timeInSecForIosWeb: 1,
@@ -313,9 +313,9 @@ class _DeviceMasterScreenState extends State<DeviceMasterScreen> {
             {
               setState(() {
                 _isLoading = false;
-                print("Delete position----------------------"+deleteposition.toString());
+                //print(("Delete position----------------------"+deleteposition.toString());
               });
-              print("Delete position----------------------"+deleteposition.toString());
+              //print(("Delete position----------------------"+deleteposition.toString());
               CustomDialog().popUp(context,
                   "Well done! Record Delete Successfully....!!");
                 if(searchData!.length !=0)
@@ -333,7 +333,7 @@ class _DeviceMasterScreenState extends State<DeviceMasterScreen> {
             }
             else
             {
-              print("NOT Succedded ----");
+              //print(("NOT Succedded ----");
             }
 
           }else if (state is DeleteDeviceErrorState) {

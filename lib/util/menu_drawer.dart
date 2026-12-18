@@ -5,7 +5,6 @@ import 'package:flutter_vts/bloc/main_bloc.dart';
 import 'package:flutter_vts/model/login/login_response.dart';
 import 'package:flutter_vts/screen/Settings%20screen/setting_screen.dart';
 import 'package:flutter_vts/screen/change_password/change_old_password.dart';
-import 'package:flutter_vts/screen/change_password/change_password_screen.dart';
 import 'package:flutter_vts/screen/distance_summary/distance_summary_screen.dart';
 import 'package:flutter_vts/screen/home/home_screen.dart';
 import 'package:flutter_vts/screen/live_tracking_screen.dart';
@@ -131,21 +130,18 @@ class _MenuDrawerState extends State<MenuDrawer> {
   final storage = FlutterSecureStorage();
 
   String superUser="";
+  Set<int> assignedMenuIds = {};
 
   @override
   Widget build(BuildContext context) {
-    print("build Called...");
-
+    //print("build Called...");
  //   getData();
-
     return getMenuDrawer(context);
-
-
-
   }
+
   @override
   void initState() {
-    print("initState Called...");
+    //print("initState Called...");
     super.initState();
   //  mainBloc = BlocProvider.of(context);
     getData();
@@ -164,7 +160,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
   getData() async {
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -185,6 +181,46 @@ class _MenuDrawerState extends State<MenuDrawer> {
     String? userIdd = await storage.read(key: 'UserID');
     userId=int.parse(userIdd!);
 
+    Set<int> menuIds = {};
+
+    if (superUser != "Y") {
+
+      final savedResponse = await storage.read(key: "MenuRights");
+
+      if (savedResponse != null && savedResponse.isNotEmpty) {
+        try {
+          final Map<String, dynamic> decodedResponse =
+          jsonDecode(savedResponse) as Map<String, dynamic>;
+
+          final data = decodedResponse['data'];
+
+          if (data is Map<String, dynamic>) {
+            final List<dynamic> menuList =
+                data['menuList'] as List<dynamic>? ?? [];
+
+            menuIds = menuList
+                .map((item) => int.tryParse(
+              item['menuId'].toString(),
+            ))
+                .whereType<int>()
+                .toSet();
+          }
+
+          debugPrint("Assigned Menu IDs: $menuIds");
+
+        } catch (e) {
+          debugPrint("Error reading saved menu rights: $e");
+        }
+      }
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      assignedMenuIds = menuIds;
+      userName1 = userName;
+    });
+
 
     String? dashboardd = await storage.read(key: 'DashBoard');
 
@@ -197,7 +233,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
       dashboard=false;
 
     }
-    print("menu drawer dashboard-----------"+dashboard.toString());
+    //print("menu drawer dashboard-----------"+dashboard.toString());
     String? liveTrackingg = await storage.read(key: 'LiveTracking');
 
     if(liveTrackingg=="true")
@@ -209,7 +245,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
       liveTracking=false;
 
     }
-    print("menu drawer LiveTracling-----------"+liveTracking.toString());
+    //print("menu drawer LiveTracling-----------"+liveTracking.toString());
     String? vehicleStatuss = await storage.read(key: 'VehicleStatus');
 
     if(vehicleStatuss=="true")
@@ -221,33 +257,33 @@ class _MenuDrawerState extends State<MenuDrawer> {
       vehicleStatus=false;
 
     }
-    print("menu drawer vehicleStatus-----------"+vehicleStatus.toString());
+    //print("menu drawer vehicleStatus-----------"+vehicleStatus.toString());
 
 /*    sharedPreferences = await SharedPreferences.getInstance() ;
 
     if(sharedPreferences.getString("Username")!=null){
       userName=sharedPreferences.getString("Username")!;
-      print("getdata Called...");
+      //print("getdata Called...");
 
-      print("getdata Called...userName"+userName);
+      //print("getdata Called...userName"+userName);
     }
     if(sharedPreferences.getString("superUser")!=null){
       superUser=sharedPreferences.getString("superUser")!;
-      print("getdata Called...");
+      //print("getdata Called...");
 
-      print("getdata Called...superUser"+superUser);
+      //print("getdata Called...superUser"+superUser);
     }
     if(sharedPreferences.getInt("UserID")!=null){
       userId=sharedPreferences.getInt("UserID")!;
 
-      print("getdata Called...userId"+userId.toString());
+      //print("getdata Called...userId"+userId.toString());
     }
 
     if (sharedPreferences.getBool("DashBoard") != null) {
       setState(() {
         dashboard = sharedPreferences.getBool("DashBoard")!;
       });
-      print("dashboard-----------"+dashboard.toString());
+      //print("dashboard-----------"+dashboard.toString());
 
     }
 
@@ -256,14 +292,14 @@ class _MenuDrawerState extends State<MenuDrawer> {
         liveTracking = sharedPreferences.getBool("LiveTracking")!;
       });
 
-      print("LiveTracling-----------"+liveTracking.toString());
+      //print("LiveTracling-----------"+liveTracking.toString());
     }
 
     if (sharedPreferences.getBool("VehicleStatus") != null) {
       setState(() {
         vehicleStatus = sharedPreferences.getBool("VehicleStatus")!;
       });
-      print("vehicleStatus-----------"+vehicleStatus.toString());
+      //print("vehicleStatus-----------"+vehicleStatus.toString());
 
     }*/
     setState(() {
@@ -316,47 +352,49 @@ class _MenuDrawerState extends State<MenuDrawer> {
     else
     {
       dashboardOn=true;
-      VendorMaster=true;
-      AlertMaster=true;
-      BranchMaster=true;
-      ChangePassword=true;
-      CommandMaster=true;
-      CreateUser=true;
-      DataPacketGridViewReport=true;
-      DateWiseTravelHistoryReport=true;
-      DateWiseTravelHistorySummary=true;
-      DeviceConfigurationMaster=true;
-      DeviceMasterReport=true;
-      DriverEntryMaster=true;
-      DriverReport=true;
-      DriverWiseVehicleAssign=true;
-      FramePacketGridViewReport=true;
-      FramePacketReport=true;
-      GeofenceCreate=true;
-      LoginAuditHistoryReport=true;
-      MailConfigurationSetting=true;
-      MenuRights=true;
-      OTACommandSetting=true;
-      PointofInterest=true;
-      PointofInterestCreate=true;
-      ResetPasswordCheck=true;
-      SubscriptionSetting=true;
-      TimeWiseDistanceTravelReport=true;
-      VehicleDistanceTravelReport=true;
-      VehicleEntryMaster=true;
-      VehicleExpiryReport=true;
-      VehicleReport=true;
-      VehicleStatusGroupByReport=true;
-      VehicleStatusReportCheck=true;
-      VehicleStatusSummaryReport=true;
-      VehicleTimeWiseDistanceTravelReport=true;
-      VehicleWiseOverSpeedReport=true;
-      VTSGetDirection=true;
-      VTSGetGeofencing=true;
-      VTSGetMultipalRoutes=true;
-      VTSHistory=true;
-      VTSLive=true;
-      VTSRouteDefine=true;
+      VendorMaster=hasMenuAccess(2);
+      AlertMaster=hasMenuAccess(10);
+      BranchMaster=hasMenuAccess(3);
+      ChangePassword=hasMenuAccess(25);
+      CommandMaster=hasMenuAccess(9);
+      CreateUser=hasMenuAccess(24);
+      DataPacketGridViewReport=hasMenuAccess(45);
+      DateWiseTravelHistoryReport=hasMenuAccess(35);
+      DateWiseTravelHistorySummary=hasMenuAccess(47);
+      DeviceConfigurationMaster=hasMenuAccess(4);
+      DeviceMasterReport=hasMenuAccess(30);
+      DriverEntryMaster=hasMenuAccess(5);
+      DriverReport=hasMenuAccess(31);
+      DriverWiseVehicleAssign=false;
+      FramePacketGridViewReport=hasMenuAccess(40);
+      FramePacketReport=hasMenuAccess(39);
+      GeofenceCreate=hasMenuAccess(21);
+      LoginAuditHistoryReport=hasMenuAccess(41);
+      MailConfigurationSetting=hasMenuAccess(28);
+      MenuRights=hasMenuAccess(27);
+      OTACommandSetting=false;
+      PointofInterest=hasMenuAccess(7);
+      PointofInterestCreate=hasMenuAccess(22);
+      ResetPasswordCheck=hasMenuAccess(26);
+      SubscriptionSetting=hasMenuAccess(8);
+      TimeWiseDistanceTravelReport=hasMenuAccess(36);
+      VehicleDistanceTravelReport=hasMenuAccess(37);
+      VehicleEntryMaster=hasMenuAccess(6);
+      VehicleExpiryReport=hasMenuAccess(48);
+      VehicleReport=hasMenuAccess(32);
+      VehicleStatusGroupByReport=hasMenuAccess(43);
+      VehicleStatusReportCheck=hasMenuAccess(42);
+      VehicleStatusSummaryReport=hasMenuAccess(44);
+      VehicleTimeWiseDistanceTravelReport=hasMenuAccess(38);
+      VehicleWiseOverSpeedReport=hasMenuAccess(34);
+      VTSGetDirection=hasMenuAccess(14);
+      VTSGetGeofencing=hasMenuAccess(17);
+      VTSGetMultipalRoutes=hasMenuAccess(15);
+      VTSHistory=hasMenuAccess(13);
+      VTSLive=hasMenuAccess(12);
+      VTSRouteDefine=hasMenuAccess(16 );
+      master=false;
+      transaction=false;
 
 
 ////////HERE IS PROBLEMMMMMMMMMMMMMMMMMM
@@ -364,7 +402,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
 
      // List<String>? menuList=sharedPreferences.getStringList("assignMenuList");
 
-     // print("menuList---------------------------"+menuList!.length.toString());
+     // //print("menuList---------------------------"+menuList!.length.toString());
 
 
 
@@ -535,6 +573,15 @@ class _MenuDrawerState extends State<MenuDrawer> {
   }
   }
 
+  bool hasMenuAccess(int menuId) {
+
+    if (superUser == "Y") {
+      return true;
+    }
+
+    return assignedMenuIds.contains(menuId);
+  }
+
   Future<List<String>?> readList() async {
     // Read JSON string from secure storage
     String? jsonString = await storage.read(key: 'assignmenuList');
@@ -554,7 +601,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
       int userId,
       String sessionId,
       String token) async {
-    print(Constant.updatelogoutUrl);
+    //print(Constant.updatelogoutUrl);
     final response = await http.post(
       Uri.parse(Constant.updatelogoutUrl),
       headers: <String, String>{
@@ -569,10 +616,10 @@ class _MenuDrawerState extends State<MenuDrawer> {
         'sessionId': sessionId.toString(),
       }),
     );
-    print(response.body);
+    //print(response.body);
 
     if (response.statusCode == 200) {
-      _removedata(context);
+      storage.deleteAll();
     } else {
       Fluttertoast.showToast(
         msg: "logout failed",
@@ -708,7 +755,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
               VTSLive?
               GestureDetector(
                 onTap: () {
-                  print("click");
+                  //print("click");
                   Navigator.of(context).pop();
                   Navigator.push(
                       context,
@@ -1006,7 +1053,8 @@ class _MenuDrawerState extends State<MenuDrawer> {
                   "Master",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.normal),
                 ),
-                children: <Widget>[
+                children: <Widget>
+                [
 
                   VendorMaster?
                   GestureDetector(
@@ -1619,7 +1667,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
 
               GestureDetector(
                 onTap: () {
-                  print("help tapped");
+                  //print("help tapped");
 
                   Navigator.pop(context);
                   Navigator.push(
@@ -1669,7 +1717,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
 
                  /* SharedPreferences sharedPreferences =
                       await SharedPreferences.getInstance();*/
-                  // print(sharedPreferences.getInt("UserID")!);
+                  // //print(sharedPreferences.getInt("UserID")!);
                   showDialog(
                       context: context,
                       builder: (BuildContext context) =>
@@ -1778,7 +1826,8 @@ class _MenuDrawerState extends State<MenuDrawer> {
     );
   }
 
-  _masterMenuText(String title, String icon) {
+  _masterMenuText(String title, String icon)
+  {
     return Padding(
       padding: const EdgeInsets.only(left: 35.0, bottom: 12),
       child: Row(
@@ -2045,7 +2094,7 @@ class MenuDrawer{
              ),
             */
 /* Container(
-               height: 2,
+                    height: 2,
                color: MyColors.driverColorCode,
              ),
              GestureDetector(

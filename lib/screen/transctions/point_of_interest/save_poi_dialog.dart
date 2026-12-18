@@ -33,7 +33,7 @@ class SavepoiDialog{
                     ),
                     MaterialButton(
                       onPressed: () {
-                        print("exist");
+                        //print("exist");
                      //   Navigator.of(context).pop();
                         Navigator.of(context).pop(PointOfInterestScreen());
 

@@ -91,9 +91,9 @@ class _VehicleStatusDetailsScreenState
     // TODO: implement initState
     super.initState();
     _mainBloc = BlocProvider.of(context);
-    print("-------------------${widget.vehicleHistoryByIdDetailResponse[0].lat}  , ${widget.vehicleHistoryByIdDetailResponse[0].lng}");
+    //print("-------------------${widget.vehicleHistoryByIdDetailResponse[0].lat}  , ${widget.vehicleHistoryByIdDetailResponse[0].lng}");
 
-    print("-------------------${widget.latitude}  , ${widget.longitude}");
+    //print("-------------------${widget.latitude}  , ${widget.longitude}");
     getdata();
     setState(() {
       showLocation=LatLng(double.parse(widget.vehicleHistoryByIdDetailResponse[0].lat!),double.parse(widget.vehicleHistoryByIdDetailResponse[0].lng!)/*27.7089427, 85.3086209*/);
@@ -108,7 +108,7 @@ class _VehicleStatusDetailsScreenState
 
   @override
   void dispose() {
-    print("cancel");
+    //print("cancel");
     if(isPlayClick){
       timer?.cancel();
     }
@@ -119,7 +119,7 @@ class _VehicleStatusDetailsScreenState
    /* sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -143,7 +143,7 @@ class _VehicleStatusDetailsScreenState
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -174,7 +174,7 @@ class _VehicleStatusDetailsScreenState
 
 
 
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print("branchid ${branchid}   Vendor id   ${vendorid}");
 
    
 
@@ -341,7 +341,7 @@ class _VehicleStatusDetailsScreenState
                     underline: SizedBox(),
                     icon: const Icon(Icons.keyboard_arrow_down),
                     items: speedList.map((String items) {
-                      // print("------selected item ${items}");
+                      // //print("------selected item ${items}");
                       // setState(() {
                       //   selectedSpeedPosition=items;
                       // });
@@ -366,7 +366,7 @@ class _VehicleStatusDetailsScreenState
                         for(int i=0;i<speedList.length;i++){
                           if(speedList[i]==newValue){
                             speeddropdownvalue=speedMakerList[i];
-                            print("------Selected item ${speeddropdownvalue}");
+                            //print("------Selected item ${speeddropdownvalue}");
 
 
                           }
@@ -1045,7 +1045,7 @@ class _VehicleStatusDetailsScreenState
       onWillPop: () async {
         setState(() {
           if(isPlayClick){
-            print("Timer cancel");
+            //print("Timer cancel");
             timer?.cancel();
           }
         });
@@ -1188,7 +1188,7 @@ class _VehicleStatusDetailsScreenState
 
     // _marker.removeWhere((element) => element.markerId==MarkerId(LatLng(polylineCoordinates[0].latitude, polylineCoordinates[0].longitude).toString()));
 
-    print("Selected Speed ----------${speeddropdownvalue}");
+    //print("Selected Speed ----------${speeddropdownvalue}");
     timer = Timer.periodic(Duration(seconds: int.parse(speeddropdownvalue)), (Timer t) {
       if(makerMovePosition==0){
         _marker.add(Marker( //add second marker
@@ -1213,13 +1213,13 @@ class _VehicleStatusDetailsScreenState
             makerMovePosition++;
           });
 
-          print("DAMINI 1--------------------");
+          //print("DAMINI 1--------------------");
 
         }else{
           setState(() {
             makerMovePosition=0;
           });
-          print("DAMINI 2--------------------");
+          //print("DAMINI 2--------------------");
 
         }
       }
@@ -1317,11 +1317,11 @@ class _VehicleStatusDetailsScreenState
         // timer = Timer.periodic(Duration(seconds: 1), (Timer t) {
         // });
 
-        print("Polyline route ------------------------"+point.latitude.toString()+" ,"+point.longitude.toString());
+        //print("Polyline route ------------------------"+point.latitude.toString()+" ,"+point.longitude.toString());
         polylineCoordinates.add(LatLng(point.latitude, point.longitude));
       });
     } else {
-      print(result.errorMessage);
+      //print(result.errorMessage);
     }
     _addPolyLine(polylineCoordinates);
   }

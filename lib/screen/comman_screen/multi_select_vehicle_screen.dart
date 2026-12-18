@@ -53,7 +53,7 @@ class _MultiSelectState extends State<MultiSelect> {
     }
 
     for(int i=0;i<vehiclelist.length;i++){
-      print("Selected vehicle list :${vehiclelist[i].vehicleselected}");
+     // print("Selected vehicle list :${vehiclelist[i].vehicleselected}");
 
     }
 
@@ -102,14 +102,14 @@ class _MultiSelectState extends State<MultiSelect> {
   }
 
   void _submit() {
-    print(_selectedItems);
+   // print(_selectedItems);
     _selectedItems.contains("ALL")?_selectedItems.remove("ALL"):print("Not contains ALL");
     _selectedItemslist.contains("ALL")?_selectedItemslist.remove("ALL"):print("Not contains ALL");
 
 
 
     for (int i = 0; i < _selectedItemslist.length; i++) {
-      print("selected list : ${_selectedItemslist[i].vehicleRegNo}");
+    //  print("selected list : ${_selectedItemslist[i].vehicleRegNo}");
       String vehicleRegNo=_selectedItemslist.elementAt(i).vehicleRegNo.toString();
       if(vehicleRegNo=="ALL")
       {
@@ -143,8 +143,8 @@ class _MultiSelectState extends State<MultiSelect> {
                     _selectedItemslist.clear();
                     _selectedItems.clear();
 
-                    print("_selectedItemslist-----"+_selectedItemslist.toString());
-                    print("_selectedItems-----"+_selectedItems.toString());// IF checked 'ALL' selection all
+                //    print("_selectedItemslist-----"+_selectedItemslist.toString());
+                 //   print("_selectedItems-----"+_selectedItems.toString());// IF checked 'ALL' selection all
                     vehiclelist.forEach((item) {
                       _selectedItems.add(item.vehicleno);
                       _itemChange(item.vehicleno, isChecked!);
@@ -154,8 +154,8 @@ class _MultiSelectState extends State<MultiSelect> {
                     _selectedItemslist.clear();
                     _selectedItems.clear();
 
-                    print("_selectedItemslist-----"+_selectedItemslist.toString());
-                    print("_selectedItems-----"+_selectedItems.toString());
+                  //  print("_selectedItemslist-----"+_selectedItemslist.toString());
+                  //  print("_selectedItems-----"+_selectedItems.toString());
                     vehiclelist.forEach((item) {
                       _selectedItems.clear();
                       _selectedItems.contains(item.vehicleno);

@@ -101,7 +101,7 @@ class _JsonSpinnerState extends State<JsonSpinner> {
         }
       });
 
-      print('Loaded Successfully');
+      //print('Loaded Successfully');
 
       return "Loaded Successfully";
     } else {
@@ -131,7 +131,7 @@ class _JsonSpinnerState extends State<JsonSpinner> {
         }
       });
 
-      print(resBody);
+      //print(resBody);
 
       return "Sucess";
     }else{

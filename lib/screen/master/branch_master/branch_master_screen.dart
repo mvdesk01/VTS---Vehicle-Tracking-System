@@ -65,7 +65,7 @@ class _BranchMasterScreenState extends State<BranchMasterScreen> {
         if (isSearch) {
         } else {
           setState(() {
-            print("Scroll ${pageNumber}");
+            ////print((("Scroll ${pageNumber}");
             getallbranch();
           });
         }
@@ -87,7 +87,7 @@ class _BranchMasterScreenState extends State<BranchMasterScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    ////print((("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -99,10 +99,10 @@ class _BranchMasterScreenState extends State<BranchMasterScreen> {
 
 
     if (token != "" || vendorid != 0) {
-      print("not null");
+      ////print((("not null");
       getallbranch();
     } else {
-      print("null");
+      ////print((("null");
     }
   }
 
@@ -187,7 +187,7 @@ class _BranchMasterScreenState extends State<BranchMasterScreen> {
 
               if(state.allBranchMasterResponse.data!.length==0){
 
-                print("++++++++++++");
+                ////print((("++++++++++++");
                 Fluttertoast.showToast(
                   toastLength: Toast.LENGTH_SHORT,
                   timeInSecForIosWeb: 1,
@@ -210,7 +210,7 @@ class _BranchMasterScreenState extends State<BranchMasterScreen> {
             });
           } else if (state is SearchBranchLoadedState) {
 
-            print("SearchBranchLoadedState  Loaded State");
+            ////print((("SearchBranchLoadedState  Loaded State");
             setState(() {
               _isLoading = false;
               searchData!.clear();
@@ -222,7 +222,7 @@ class _BranchMasterScreenState extends State<BranchMasterScreen> {
             else
               {
 
-             //   print("Else---"+state.searchBranchResponse.message.toString());
+             //   ////print((("Else---"+state.searchBranchResponse.message.toString());
                 Fluttertoast.showToast(
                     toastLength: Toast.LENGTH_SHORT,
                     timeInSecForIosWeb: 1,
@@ -251,9 +251,9 @@ class _BranchMasterScreenState extends State<BranchMasterScreen> {
           {
           setState(() {
           _isLoading = false;
-          print("Delete position----------------------"+deleteposition.toString());
+          ////print((("Delete position----------------------"+deleteposition.toString());
           });
-          print("Delete position----------------------"+deleteposition.toString());
+          ////print((("Delete position----------------------"+deleteposition.toString());
 
           if(searchData!.length !=0)
             {
@@ -271,7 +271,7 @@ class _BranchMasterScreenState extends State<BranchMasterScreen> {
           }
           else
           {
-          print("NOT Succedded ----");
+          ////print((("NOT Succedded ----");
           }
 
           }else if (state is DeleteBranchErrorState) {

@@ -91,7 +91,7 @@ class _LiveMapSettingScreenState extends State<LiveMapSettingScreen> {
                     onChanged: (checkvalue) {
                       setState(() {
                         all = checkvalue!;
-                        print(checkvalue);
+                        ////print(((checkvalue);
                       });
                     }),
                 Expanded(child: Text("All")),
@@ -104,7 +104,7 @@ class _LiveMapSettingScreenState extends State<LiveMapSettingScreen> {
                     onChanged: (checkvalue) {
                       setState(() {
                         all = checkvalue!;
-                        print(checkvalue);
+                        ////print(((checkvalue);
                       });
                     }),
                 Expanded(child: Text("Dummy")),
@@ -126,7 +126,7 @@ class _LiveMapSettingScreenState extends State<LiveMapSettingScreen> {
                   onChanged: (value) {
                     setState(() {
                       isCluster = value;
-                      print("isCluster------"+isCluster.toString());
+                      ////print((("isCluster------"+isCluster.toString());
                     });
                   },
                   activeTrackColor: MyColors.skyblueColorCode,
@@ -150,8 +150,8 @@ class _LiveMapSettingScreenState extends State<LiveMapSettingScreen> {
                   onChanged: (value) {
                     setState(() {
                       isLabel = value;
-                     // print(isLabel);
-                      print("isLabel------"+isLabel.toString());
+                     // //print((isLabel);
+                      //print(("isLabel------"+isLabel.toString());
 
                     });
                   },
@@ -176,7 +176,7 @@ class _LiveMapSettingScreenState extends State<LiveMapSettingScreen> {
                   onChanged: (value) {
                     setState(() {
                       isTrafficLayer = value;
-                      print("isTrafficLayer------"+isTrafficLayer.toString());
+                      //print(("isTrafficLayer------"+isTrafficLayer.toString());
                     });
                   },
                   activeTrackColor: MyColors.skyblueColorCode,

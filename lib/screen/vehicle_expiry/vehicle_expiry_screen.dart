@@ -109,12 +109,21 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
   final storage = FlutterSecureStorage();
 
 
-
   @override
   void initState() {
     super.initState();
-    getData();
-    getdata();
+    _mainBloc = BlocProvider.of(context);
+    loadInitialData();
+  }
+
+  Future<void> loadInitialData() async {
+    await getData();
+    await getdata();
+    await loadInitialApi();
+  }
+
+  Future<void> loadInitialApi()async {
+
     setState(() {
       isvalue = false;
     });
@@ -159,11 +168,10 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
               pagenumber:filtersearchpagenumber));
         }else
         {
-          print("..");
+          //print("..");
         }
       }
     });
-    _mainBloc = BlocProvider.of(context);
   }
 
   getdata() async {
@@ -173,23 +181,23 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
     }*/
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
 
     if (token != "" || vendorid != 0 || branchid != 0) {
-      print(token);
+      //print(token);
       getallbranch();
       setState(() {});
     } else {
-      print("null");
+      //print("null");
     }
   }
   getData() async {
     /*sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -205,7 +213,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -234,7 +242,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
     // getvehiclelist();
     getCompanylist();
 
-    print("...."+vendorid.toString());
+    //print("...."+vendorid.toString());
   }
   getallbranch() {
     _mainBloc.add(VehicleExpiryEvent(
@@ -244,7 +252,6 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
         pagesize: 200,
         vendorid: vendorid));
   }
-
   getsearch() {
     _mainBloc.add(TravelSummarySearchEvent(
         token: token,
@@ -317,15 +324,15 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
     );
   }
   getvehiclelist(){
-    print ("getvehiclelixt");
+    //print ("getvehiclelixt");
     _mainBloc.add(DriverWiseDriverCodeEvent(
         token: token, vendorId: vendorid, branchId: branchid));
   }
   Future<String> getCompanylist() async {
 
     // String url = Constant.getLiveTrackingCompanyUrl;
-    String url  ="https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseTravelHistoryReport/FillVendor";
-    print(url);
+    String url  ="https://vtsapitesting.m-techinnovations.com:444/api/VehicleWiseTravelHistoryReport/FillVendor";
+    //print(url);
 
     final response = await http.get(
       Uri.parse(url),
@@ -333,27 +340,27 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
         'Authorization': "Bearer ${token}",
       },
     );
-    print("--------------"+response.body.length.toString());
+    //print("--------------"+response.body.length.toString());
 
     // vendorList=vendorResponseFromJson(response.body);
     if(vendorid==1) {
       vendorList = vendorResponseFromJson(response.body).data!;
-      print("vendorelist"+vendorList.first.vendorName.toString());
+      //print("vendorelist"+vendorList.first.vendorName.toString());
       isInsideOneCompany=false;
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print("vendorList.vendorid ---"+vendorid.toString());
+      //print("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
       isInsideOneCompany=true;
       //vendorename.addAll(vendorList.first.vendorName as Iterable);
       //vendoreId.addAll(vendorList.first.vendorId);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print("vendorList.length---"+vendorList.length.toString());
+      //print("vendorList.length---"+vendorList.first.vendorName.toString());
 
-      print("Else---");
+      //print("Else---");
     }
 
     return "Success";
@@ -366,7 +373,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
     String url =
         Constant.getLiveTrackingBranchUrl + "" + vendoreSr.toString();
 
-    print(url);
+    //print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -376,12 +383,12 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
 
     var resBody = json.decode(response.body);
 
-    print(response.body);
+    //print(response.body);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}");
+      //print("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -394,15 +401,15 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
         _isLoading = false;
       });
       branchList = branchResponseFromJson(response.body).data!;
-      print("branch list lenght"+branchList.length.toString());
+      //print("branch list lenght"+branchList.length.toString());
       if(userType1=="1")
       {
-        print("ifffff");
+        //print("ifffff");
         isBranchListOneItem=false;
 
       }
       else{
-        print("ELSE_______________");
+        //print("ELSE_______________");
 
         isBranchListOneItem=true;
 
@@ -428,7 +435,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
           }
           else if (state is DriverWiseDriverCodeLoadedState) {
             if (state.dmfdriverCoderesponse.data != null) {
-              print("Driver wise vehicle driver code data loaded");
+              //print("Driver wise vehicle driver code data loaded");
               setState(() {
                 _isLoading=false;
                 driverwisedrivercode!.clear();
@@ -446,7 +453,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
             }
           }
           else if (state is DriverWiseDriverCodeErorrState) {
-            print("Driver wise vehicle assign driver code went wrong");
+            //print("Driver wise vehicle assign driver code went wrong");
           }
           else
           if (state is filterVehicleExpiryLoadingState) {
@@ -456,13 +463,13 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
           }
           else if (state is filterVehicleExpiryLoadedState) {
             if (state.filtervehicleexpiryResponse.data != null) {
-              print("Filter data is printed!!");
+              //print("Filter data is //printed!!");
               setState(() {
                 _isLoading=false;
                 // pagenumber++;
 
                 filterdata!.addAll(state.filtervehicleexpiryResponse.data!);
-                print("filterdata"+filterdata!.length.toString());
+                //print("filterdata"+filterdata!.length.toString());
                 foo=3;
                 filterpagenumber++;
               });
@@ -480,7 +487,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
             setState(() {
               _isLoading = false;
             });
-            print("Something went Wrong Filter data");
+            //print("Something went Wrong Filter data");
           }
 
           // vehicle filter search expiry
@@ -492,7 +499,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
           }
           else if (state is filtersearchVehicleExpiryLoadedState) {
             if (state.filtersearchvehicleexpiryResponse.data != null) {
-              print("Filter data is printed!!");
+              //print("Filter data is //printed!!");
               setState(() {
                 _isLoading=false;
                 // pagenumber++;
@@ -515,7 +522,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
             setState(() {
               _isLoading = false;
             });
-            print("Something went Wrong Filter data");
+            //print("Something went Wrong Filter data");
           }
           //! SearchEvent TravelSummarydata fetching Start from here----------------
           if (state is searchVehicleExpiryLoadingState) {
@@ -524,7 +531,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
             });
           } else if (state is searchVehicleExpiryLoadedState) {
             if (state.searchvehicleexpiryResponse.data != null) {
-              print("Search data is printed!!");
+              //print("Search data is //printed!!");
               setState(() {
                 _isLoading = false;
                 searchvalue = state.searchvehicleexpiryResponse.totalRecords!;
@@ -543,7 +550,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
             }
 
           } else if (state is searchVehicleExpiryErrorState) {
-            print("Something went Wrong search data");
+            //print("Something went Wrong search data");
             setState(() {
               _isLoading = false;
             });
@@ -566,7 +573,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
 
               else
               if (state.getvehicleexpiryResponse.data!= null) {
-                print("All travel Summary data is printed!!");
+                //print("All travel Summary data is //printed!!");
                 setState(() {
                   _isLoading = false;
                   value = state.getvehicleexpiryResponse.totalRecords!;
@@ -578,7 +585,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
               }
             });
           } else if (state is VehicleExpiryErrorState) {
-            print("Something went Wrong");
+            //print("Something went Wrong");
             setState(() {
               _isLoading = false;
             });
@@ -802,8 +809,8 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                                             .vendorName
                                             .toString();
                                         setState(() {});
-                                        print("VendorName---"+vendorName.toString());
-                                        print("selectedVendorid---"+vendoreSr.toString());
+                                        //print("VendorName---"+vendorName.toString());
+                                        //print("selectedVendorid---"+vendoreSr.toString());
                                         branchList.clear();
                                         osvfbranchlist="-Select-";
                                         dwdcvsrnolisttiletext="-Select-";
@@ -942,7 +949,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                                 icon:
                                 Icon(Icons.keyboard_arrow_down),
                                 onPressed: () {
-                                  print("osvfvendorelist name"+osvfvendorelist);
+                                  //print("osvfvendorelist name"+osvfvendorelist);
                                   if(osvfvendorelist=="-Select-"){
                                     Fluttertoast.showToast(msg: "Please select Vendore name",
                                         toastLength: Toast.LENGTH_SHORT,
@@ -989,7 +996,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                                 icon:
                                 Icon(Icons.keyboard_arrow_down),
                                 onPressed: () {
-                                  print("osvfvendorelist name"+osvfvendorelist);
+                                  //print("osvfvendorelist name"+osvfvendorelist);
                                   if(osvfvendorelist=="-Select-"){
                                     Fluttertoast.showToast(msg: "Please select Vendore name",
                                         toastLength: Toast.LENGTH_SHORT,
@@ -1034,7 +1041,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                                         FontWeight.w400),
                                   ),
                                   onTap: () {
-                                    // print(article.vehicleRegNo);
+                                    // //print(article.vehicleRegNo);
 
                                     setState(() {
                                       isbranchsf = false;
@@ -1044,11 +1051,11 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                                       brancfSr=
                                           branchList[index].branchId;
                                       // brancfSr = branchId[index].toString();
-                                      print(" brancfSr "+brancfSr.toString());
-                                      print("branchosvfvehnolisttiletext"+osvfbranchlist);
+                                      //print(" brancfSr "+brancfSr.toString());
+                                      //print("branchosvfvehnolisttiletext"+osvfbranchlist);
                                       driverwisedrivercode!.clear();
-                                      print("vendoreSr"+vendoreSr.toString());
-                                      print("brancfSr"+brancfSr.toString());
+                                      //print("vendoreSr"+vendoreSr.toString());
+                                      //print("brancfSr"+brancfSr.toString());
                                       dwdcvsrnolisttiletext="-Select-";
                                       isfilter
                                           ? _mainBloc.add(DriverWiseDriverCodeEvent(
@@ -1175,7 +1182,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                                         FontWeight.w400),
                                   ),
                                   onTap: () {
-                                    print(article.vehicleRegNo);
+                                    //print(article.vehicleRegNo);
                                     isdwdc = false;
                                     setState(() {
                                       dwdcvehicleno = article.vsrNo;
@@ -1292,7 +1299,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                                         FontWeight.w400),
                                   ),
                                   onTap: () {
-                                    print(article.vehicleRegNo);
+                                    //print(article.vehicleRegNo);
                                     isdwdc = false;
                                     setState(() {
                                       dwdcvehicleno = article.vsrNo;
@@ -1392,7 +1399,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                               FontWeight.w400),
                         ),
                         onTap: () {
-                          print(article.vehicleRegNo);
+                          //print(article.vehicleRegNo);
                           isdwdc = false;
                           setState(() {
                             dwdcvehicleno = article.vsrNo;
@@ -1959,7 +1966,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                           shrinkWrap: true,
                           itemCount:  filterdata!.length,
                           itemBuilder: (context, index) {
-                            print("filterdata list virew"+filterdata!.length.toString());
+                            //print("filterdata list virew"+filterdata!.length.toString());
                             return Card(
                               shape: RoundedRectangleBorder(
                                 side: const BorderSide(
@@ -3290,7 +3297,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
             pagenumber:1));
       }else
       {
-        print("...");
+        //print("...");
       }
 
     }
@@ -3341,7 +3348,7 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                                   lastDate: DateTime(2100));
 
                               if (pickedDate != null) {
-                                print(pickedDate);
+                                //print(pickedDate);
                                 String formattedDate =
                                 DateFormat('dd-MMM-yyyy', 'en_US')
                                     .format(pickedDate);
@@ -3351,8 +3358,8 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                                     formattedDate
                                         .substring(3, 6)
                                         .toLowerCase());
-                                print("FormatDate is Set-----------");
-                                print(formattedDate);
+                                //print("FormatDate is Set-----------");
+                                //print(formattedDate);
                                 fromDateController = formattedDate;
                                 setState(() {
                                   fromdateInput.text = fromDateController;
@@ -3539,13 +3546,13 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                                   lastDate: DateTime(2100));
 
                               if (pickedDate != null) {
-                                print(pickedDate);
+                                //print(pickedDate);
                                 String toDate =
                                 DateFormat('dd-MMM-yyyy', 'en_US')
                                     .format(pickedDate);
                                 toDate = toDate.replaceRange(
                                     3, 6, toDate.substring(3, 6).toLowerCase());
-                                print("toDate is Set-----------");
+                                //print("toDate is Set-----------");
                                 toDateController = toDate;
                                 setState(() {
                                   todateInput.text = toDateController;
@@ -3762,9 +3769,9 @@ class _VehicleExpiryScreen2State extends State<VehicleExpiryScreen2> {
                           child: MaterialButton(
                             onPressed: () {
                               filterdata!.clear();
-                              print(
-                                  "Here is your fromdatecontroller-------------" +
-                                      fromDateController);
+                              //print(
+                               //   "Here is your fromdatecontroller-------------" +
+                                  //    fromDateController);
                               _mainBloc.add(filterVehicleExpiryEvent(
                                   token: token,
                                   vendorid: vendorid,

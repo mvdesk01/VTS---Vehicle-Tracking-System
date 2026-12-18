@@ -130,14 +130,14 @@ class _CreatePointOfInterestScreenState
   getdata() async {
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
     String? branchidd = await storage.read(key: 'BranchId');
     branchid=int.parse(branchidd!);
     String? mapKey = await storage.read(key: 'GoogleMapApiKey');
     googleMapApiKey=mapKey!;
-    print("googleMapApiKey----"+googleMapApiKey.toString());
+    //print("googleMapApiKey----"+googleMapApiKey.toString());
     String? vendorNamee = await storage.read(key: 'VendorName');
     vendorName=vendorNamee!;
     String? branchNamee = await storage.read(key: 'BranchName');
@@ -159,20 +159,20 @@ class _CreatePointOfInterestScreenState
     if (sharedPreferences.getString("GoogleMapApiKey") != null) {
       googleMapApiKey = sharedPreferences.getString("GoogleMapApiKey")!;
     }
-    print("googleMapApiKey----"+googleMapApiKey.toString());
+    //print("googleMapApiKey----"+googleMapApiKey.toString());
 
     branchName = sharedPreferences.getString("BranchName")!;
     userType = sharedPreferences.getString("UserType")!;
 
     vendorName = sharedPreferences.getString("VendorName")!;
     superUser = sharedPreferences.getString("superUser")!;*/
-    print("superUser----"+superUser.toString());
+    //print("superUser----"+superUser.toString());
     VendorName=vendorName;
     BranchName=branchName;
     selectedVendorid=vendorid;
     selectedbranchid=branchid;
     if (token != "") {
-      print(token);
+      //print(token);
     getallbranch();
       setState(() {});
       //getvehiclelist();
@@ -180,7 +180,7 @@ class _CreatePointOfInterestScreenState
       getBranchList(vendorid);
       getVehicleList(vendorid, branchid);
     } else {
-      print("null");
+      //print("null");
     }
   }
 
@@ -235,7 +235,7 @@ class _CreatePointOfInterestScreenState
       setState(() {});
       final _placesApiClient =
       GoogleMapsPlaces(apiKey: googleMapApiKey);
-      List<Prediction> response = await _placesApiClient.autocomplete(
+      PlacesAutocompleteResponse response = await _placesApiClient.autocomplete(
         value,
         language: "en",
         types: [],
@@ -295,7 +295,7 @@ class _CreatePointOfInterestScreenState
     });
  _setCircle(latLng);
    setState(() {
-      print("-circles called..");
+      //print("-circles called..");
       _circles.add(Circle(
           circleId: CircleId('poi'),
           center: latLng,
@@ -312,7 +312,7 @@ class _CreatePointOfInterestScreenState
 
   //
   void _setCircle(LatLng point) async {
-    print("_setCircle${point} called..");
+    //print("_setCircle${point} called..");
     final GoogleMapController controller = await _controller.future;
 
    controller.animateCamera(CameraUpdate.newCameraPosition(
@@ -420,8 +420,8 @@ class _CreatePointOfInterestScreenState
                       _descriptioncontroller.text.isNotEmpty &&
                       _tolerancecontroller.text.isNotEmpty &&
                       _selectcontroller.text.isNotEmpty) {
-                      print("show poi status---"+status.toString());
-                      print("numinded---"+numinded.toString());
+                      //print("show poi status---"+status.toString());
+                      //print("numinded---"+numinded.toString());
 
                       if(status==null)
                           {
@@ -528,7 +528,7 @@ class _CreatePointOfInterestScreenState
       listener: (context, state) {
         //! POI Post data to serever------------
         if (state is POIPostLoadingState) {
-          print("poi enter in the loading state");
+          //print("poi enter in the loading state");
         } else if (state is POIPostLoadedState) {
           if(state.poipost.succeeded==true)
           {
@@ -551,12 +551,12 @@ class _CreatePointOfInterestScreenState
 
 
         } else if (state is POIPostErrorState) {
-          print(state.msg.toString());
-          print("Enter in the error state");
+          //print(state.msg.toString());
+          //print("Enter in the error state");
         }
         //! VechileId and vechile number in flutter---------------------
         if (state is VehicleVSrNoLoadingState) {
-          print("Over speed enter in the loading sate");
+          //print("Over speed enter in the loading sate");
           const Center(
             child: CircularProgressIndicator(),
           );
@@ -568,12 +568,12 @@ class _CreatePointOfInterestScreenState
             if(state.vehiclevsrnoresponse.succeeded ==true)
             {
               if (state.vehiclevsrnoresponse.data != null) {
-                print("VehicleVSrNoLoadingState data is Loaded state");
+                //print("VehicleVSrNoLoadingState data is Loaded state");
                 osvfdata!.clear();
                 osvfdata!.addAll(state.vehiclevsrnoresponse.data!);
                 // overspeedfilter!.addAll(state.overspeedFilter.data!);
                 osvfdata!.forEach((element) {
-                  print("VehicleVSrNoLoadingState element is Printed");
+                  //print("VehicleVSrNoLoadingState element is Printed");
                 });
               }
             }
@@ -583,7 +583,7 @@ class _CreatePointOfInterestScreenState
           }
         }
         else if (state is VehicleVSrNoErorrState) {
-          print("Something went Wrong  data VehicleVSrNoErorrState");
+          //print("Something went Wrong  data VehicleVSrNoErorrState");
           Fluttertoast.showToast(
             msg: state.msg,
             toastLength: Toast.LENGTH_SHORT,
@@ -593,8 +593,8 @@ class _CreatePointOfInterestScreenState
 //! poitypelist------------------------------------
         if (state is POITypeLoadingState) {
         } else if (state is POITypeLoadedState) {
-          print(
-              "POIType list enter in the loaded state------------------------");
+          //print(
+          //    "POIType list enter in the loaded state------------------------");
 
           poitypelist;
         } else if (state is POITypeErrorState) {}
@@ -604,12 +604,12 @@ class _CreatePointOfInterestScreenState
           );
         } else if (state is PointofInterestDropdownLoadedState) {
           if (state.dropdownPointOfInterest != null) {
-            print("Filter data is printed!!");
+            //print("Filter data is //printed!!");
           } else {
-            print("Something went worong in Filter data");
+            //print("Something went worong in Filter data");
           }
         } else if (state is TravelSummaryFilterErrorState) {
-          print("Something went Wrong Filter data");
+          //print("Something went Wrong Filter data");
         }
       },
       child: SingleChildScrollView(
@@ -802,8 +802,8 @@ class _CreatePointOfInterestScreenState
                                   .vendorName
                                   .toString();
                               setState(() {});
-                              print("VendorName---"+VendorName.toString());
-                              print("selectedVendorid---"+selectedVendorid.toString());
+                              //print("VendorName---"+VendorName.toString());
+                              //print("selectedVendorid---"+selectedVendorid.toString());
                               branchList.clear();
                               vehicleSrNolist.clear();
                               BranchName="--Select--";
@@ -871,7 +871,7 @@ class _CreatePointOfInterestScreenState
               ),*/
              /* GestureDetector(
                 onTap: () {
-                  print("vendor Name---"+VendorName.toString());
+                  //print("vendor Name---"+VendorName.toString());
                   if(VendorName==null)
                   {
                     Fluttertoast.showToast(
@@ -912,7 +912,7 @@ class _CreatePointOfInterestScreenState
 
               GestureDetector(
                 onTap: () {
-                  print("vendor Name---"+VendorName.toString());
+                  //print("vendor Name---"+VendorName.toString());
                   if(VendorName==null)
                   {
                     Fluttertoast.showToast(
@@ -1045,7 +1045,7 @@ class _CreatePointOfInterestScreenState
                                   .toString();
 
 
-                              print("selectedbranchid---"+selectedbranchid.toString());
+                              //print("selectedbranchid---"+selectedbranchid.toString());
                               osvfdata!.clear();
                               setState(() {});
                               getVehicleList(
@@ -1240,7 +1240,7 @@ class _CreatePointOfInterestScreenState
 
                                     poitypeselected = false;
                                     numinded = index + 1;
-                                    print("numinded---"+numinded.toString());
+                                    //print("numinded---"+numinded.toString());
                                     setState(() {});
                                   },
                                   child: Text(
@@ -1459,7 +1459,7 @@ class _CreatePointOfInterestScreenState
                               vehiclelisttext = vehicleSrNolist![index].vehicleRegNo;
                               vehicleselectbyid =
                                   vehicleSrNolist![index].vsrNo.toString();
-                              print(vehicleselectbyid);
+                              //print(vehicleselectbyid);
 
                               containerselected = false;
                               setState(() {});
@@ -1479,7 +1479,7 @@ class _CreatePointOfInterestScreenState
                   : SizedBox(),*/
               GestureDetector(
                 onTap: () {
-                  print("BranchName"+BranchName.toString());
+                  //print("BranchName"+BranchName.toString());
                   if(BranchName==null || BranchName== "--Select--")
                   {
                     Fluttertoast.showToast(
@@ -1584,18 +1584,18 @@ class _CreatePointOfInterestScreenState
                                     "vehicleId":osvfdata!.elementAt(i).vsrNo
                                   };
                                   vvehicleid.add(vehicleid);
-                                  print("vehicleid length----------"+vvehicleid.length.toString());
+                                  //print("vehicleid length----------"+vvehicleid.length.toString());
 
                                   //vehicleid.add("vehicleId",osvfdata!.elementAt(i).vsrNo);
                                 }
-                                print("vehicleid length----------"+vehicleid.length.toString());
+                                //print("vehicleid length----------"+vehicleid.length.toString());
                                 }else{
                                 vehicleid ={
                                   "vehicleId":osvfdata![index].vsrNo
                                 };
                                 vvehicleid.add(vehicleid);
 
-                                print("vehicleid length----------"+vvehicleid.length.toString());
+                                //print("vehicleid length----------"+vvehicleid.length.toString());
 
                               }
 
@@ -1838,7 +1838,7 @@ class _CreatePointOfInterestScreenState
                       //     //from google_api_headers package
                       //   );
                       //   final response = plist.autocomplete(value);
-                      //   print(response.);
+                      //   //print(response.);
                       // },
                       // onTap: () async {
                       // var place = await PlacesAutocomplete.show(
@@ -1850,8 +1850,8 @@ class _CreatePointOfInterestScreenState
                       //     components: [Component(Component.country, 'ind')],
                       //     //google_map_webservice package
                       //     onError: (err) {
-                      //       print("this is error=----------");
-                      //       print(err.errorMessage);
+                      //       //print("this is error=----------");
+                      //       //print(err.errorMessage);
                       //     });
 
                       // if (place != null) {
@@ -1860,7 +1860,7 @@ class _CreatePointOfInterestScreenState
                       //     addresslocation = location
                       //         .replaceAll(",", "")
                       //         .replaceAll(" ", "");
-                      //     print("Location of the map------------" +
+                      //     //print("Location of the map------------" +
                       //         addresslocation.toString());
                       //   });
 
@@ -1889,7 +1889,7 @@ class _CreatePointOfInterestScreenState
                       //       CameraUpdate.newCameraPosition(CameraPosition(
                       //           target: newlatlang, zoom: 17)));
                       // } else {
-                      //   print("Something went wrong on the textfield");
+                      //   //print("Something went wrong on the textfield");
                       // }
                       // },
                       controller: _selectcontroller,
@@ -1961,7 +1961,7 @@ class _CreatePointOfInterestScreenState
                                       .description
                                       .toString();
                                   onseaerchtextn = false;
-                                  print("tolarance:----------------"+tolerance.toString());
+                                  //print("tolarance:----------------"+tolerance.toString());
 
                                   if(tolerance==null || tolerance.toString().isEmpty ||tolerance.toString()==" ")
                                   {
@@ -2015,14 +2015,14 @@ class _CreatePointOfInterestScreenState
       });
       String url=Constant.alertFilterVehiclesrnoUrl+""+vendorid.toString()+"/"+branchid.toString();
 
-      print(url);
+      //print(url);
       final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
           'Authorization': "Bearer ${token}",
         },
       );
-      print(response.body);
+      //print(response.body);
       var resBody = json.decode(response.body);
       if(response.statusCode==404){
         setState(() {
@@ -2038,7 +2038,7 @@ class _CreatePointOfInterestScreenState
           _isLoading=false;
           vehicleSrNolist=fillAlertNotificationVehicleResponseFromJson(response.body).data!;
           _isvehicleChecked = List<bool>.filled(vehicleSrNolist.length, false);
-          print("vehicleSrNolist"+vehicleSrNolist.toString());
+          //print("vehicleSrNolist"+vehicleSrNolist.toString());
 
         });
       }
@@ -2060,14 +2060,14 @@ class _CreatePointOfInterestScreenState
     });
    // String url = Constant.getLiveTrackingCompanyUrl;
 
-   /* print(url);
+   /* //print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
         'Authorization': "Bearer ${token}",
       },
     );
-    print(response.body);*/
+    //print(response.body);*/
 
     final url = Uri.parse(Constant.getLiveTrackingCompanyUrl);
 
@@ -2089,16 +2089,16 @@ class _CreatePointOfInterestScreenState
 
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print("vendorList.vendorid ---"+vendorid.toString());
+      //print("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print("vendorList.length---"+vendorList.length.toString());
+      //print("vendorList.length---"+vendorList.first.vendorName.toString());
       isInsideOneCompany=true;
 
-      print("Else---");
+      //print("Else---");
     }
     setState(() {
       _isLoading = false;
@@ -2113,7 +2113,7 @@ class _CreatePointOfInterestScreenState
    /* String url =
         Constant.getLiveTrackingBranchUrl + "" + selectedvendoid.toString();*/
 
-  /*  print(url);
+  /*  //print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -2138,12 +2138,12 @@ class _CreatePointOfInterestScreenState
     final responseBody = await response.transform(utf8.decoder).join();
 
 
-    print(responseBody);
+    //print(responseBody);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-    /*  print("Succeed value : ${resBody["succeeded"].toString()}");
+    /*  //print("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {*/
      /*   Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,

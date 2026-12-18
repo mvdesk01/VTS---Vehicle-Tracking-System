@@ -41,7 +41,7 @@ class DialogForUpdate{
                     ),
                     MaterialButton(
                       onPressed: () {
-                        print("exist");
+                        //print(("exist");
                         if(id=="3"){
                           Navigator.of(context).pop();
                           Navigator.pop(context, true);
@@ -57,7 +57,7 @@ class DialogForUpdate{
                                       child: DeviceMasterScreen())));
                         }
                         else if(id=="1"){
-                          print("id==1");
+                          //print(("id==1");
                           Navigator.of(context).pop();
                           Navigator.pop(context, true);
                           int count = 2;
@@ -75,7 +75,7 @@ class DialogForUpdate{
 
                         }
                         else if(id=="2"){
-                          print("id==2");
+                          //print(("id==2");
                           Navigator.of(context).pop();
                           Navigator.pop(context, true);
                           int count = 1;
@@ -92,7 +92,7 @@ class DialogForUpdate{
                                       child: BranchMasterScreen())));
                         }
                         else if(id=="4"){
-                          print("id==4");
+                          //print(("id==4");
                           Navigator.of(context).pop();
                           Navigator.pop(context, true);
                           int count = 1;
@@ -110,7 +110,7 @@ class DialogForUpdate{
                         }
 
                         else if(id=="5"){
-                          print("id==5");
+                          //print(("id==5");
                           Navigator.of(context).pop();
                           Navigator.pop(context, true);
                           int count = 1;
@@ -127,7 +127,7 @@ class DialogForUpdate{
                                       child: VehicleMasterScreen())));
                         }
                         else if(id=="6"){
-                          print("id==6");
+                          //print(("id==6");
                           Navigator.of(context).pop();
                           Navigator.pop(context, true);
                           int count = 1;
@@ -144,7 +144,7 @@ class DialogForUpdate{
                                       child: SubscriptionMasterScreen())));
                         }
                         else if(id=="7"){
-                          print("id==7");
+                          //print(("id==7");
                           Navigator.of(context).pop();
                           Navigator.pop(context, true);
                           int count = 1;

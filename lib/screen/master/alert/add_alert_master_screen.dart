@@ -148,8 +148,8 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
 
       }
 
-      print(selectedvehicleSrNoDetailslist.length);
-      print(selectedalerttypelist.length);
+      //print((selectedvehicleSrNoDetailslist.length);
+      //print((selectedalerttypelist.length);
 
     }
   }
@@ -158,7 +158,7 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
    /* sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print(("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -182,7 +182,7 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
 */
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -215,10 +215,10 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
 
 
 
-    print("superUser----"+superUser.toString());
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print(("superUser----"+superUser.toString());
+    //print(("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    print("" +
+/*    //print((("" +
         vendorid.toString() +
         " " +
         branchid.toString() +
@@ -229,7 +229,7 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
         " " +
         branchName +
         " " +
-        userType);
+        userType);*/
 
     if (token != "" ||
         vendorid != 0 ||
@@ -260,7 +260,7 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
 
   void _showMultiSelect() async {
     if(vehicleSrNoDetailslist.length==0){
-      print("IFFFFFFFFFFFF______________");
+      //print(("IFFFFFFFFFFFF______________");
       Fluttertoast.showToast(
         msg: "Please Select Branch Name...!",
         toastLength: Toast.LENGTH_SHORT,
@@ -268,7 +268,7 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
       );
     }
     if( BranchName=="--Select--"){
-      print("IFFFFFFFFFFFF______________");
+      //print(("IFFFFFFFFFFFF______________");
       Fluttertoast.showToast(
         msg: "Please Select Branch Name...!",
         toastLength: Toast.LENGTH_SHORT,
@@ -276,16 +276,16 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
       );
     }
     else{
-print("ELSE______________");
+//print(("ELSE______________");
       vehicleresult = await showDialog(
         context: context,
         builder: (BuildContext context) {
           for(int i=0;i<selectedvehicleSrNoDetailslist.length;i++){
-            print("selectedvehicleSrNoDetailslist---"+selectedvehicleSrNoDetailslist.elementAt(i).vehicleRegNo.toString());
+            //print(("selectedvehicleSrNoDetailslist---"+selectedvehicleSrNoDetailslist.elementAt(i).vehicleRegNo.toString());
 
           }
-          print("selectedvehicleSrNoDetailslist length----"+selectedvehicleSrNoDetailslist.length.toString());
-          print("list length----"+list.length.toString());
+          //print(("selectedvehicleSrNoDetailslist length----"+selectedvehicleSrNoDetailslist.length.toString());
+          //print(("list length----"+list.length.toString());
 
           selectedvehicleSrNoDetailslist.length==list.length-1?
           selectedvehicleSrNoDetailslist.add( VehiclesDetail(vsrNo:1,vehicleRegNo:
@@ -300,16 +300,16 @@ print("ELSE______________");
 
       if (vehicleresult != null && vehicleresult.containsKey('VehicleList')) {
         setState(() {
-          print("vehicle list : ${vehicleresult["VehicleList"]}");
+          //print(("vehicle list : ${vehicleresult["VehicleList"]}");
         });
       }
       if (vehicleresult != null && vehicleresult.containsKey('VehicleListDemo')) {
         setState(() {
 
           selectedvehicleSrNoDetailslist=vehicleresult["VehicleListDemo"];
-          print("Name ${selectedvehicleSrNoDetailslist[0].vehicleRegNo}");
+          //print(("Name ${selectedvehicleSrNoDetailslist[0].vehicleRegNo}");
           // selectedvehiclelist=vehicleresult["VehicleListDemo"];
-          // print("Name ${selectedvehiclelist[1].vehicleRegNo}");
+          // //print(("Name ${selectedvehiclelist[1].vehicleRegNo}");
         });
       }
     }
@@ -322,9 +322,9 @@ print("ELSE______________");
   void _showMultiAlertTypeSelect() async {
 
 
-    print("alertDetailslist length-------"+alertDetailslist.length.toString());
+    //print(("alertDetailslist length-------"+alertDetailslist.length.toString());
     if(alertDetailslist.length==0){
-      print("IFFFFFFFFFFFF______________");
+      //print(("IFFFFFFFFFFFF______________");
       Fluttertoast.showToast(
         msg: "Please Select Branch Name...!",
         toastLength: Toast.LENGTH_SHORT,
@@ -337,7 +337,7 @@ print("ELSE______________");
           selectedalerttypelist.length==alertlist.length-1?
           selectedalerttypelist.add( AlertsDetail(alertCode:"1",
               alertIndication: "ALL"))
-              :print("Not ALL Option selected");
+              :print(("Not ALL Option selected"));
           return MultiSelectAlertType(items: alertlist,
             alerttypelist: alertDetailslist,
             selectedalerttypelist: selectedalerttypelist,);
@@ -345,14 +345,14 @@ print("ELSE______________");
       );
       if (alertresult != null && alertresult.containsKey('AlertTypeList')) {
         setState(() {
-          print("Alert Type list : ${alertresult["AlertTypeList"]}");
+          //print(("Alert Type list : ${alertresult["AlertTypeList"]}");
         });
       }
       if (alertresult != null && alertresult.containsKey('AlertTypeCodeList')) {
         setState(()
         {
           selectedalerttypelist = alertresult["AlertTypeCodeList"];
-          print("Alert Type ${selectedalerttypelist[0].alertIndication}");
+          //print(("Alert Type ${selectedalerttypelist[0].alertIndication}");
         });
       }
     }
@@ -543,10 +543,10 @@ print("ELSE______________");
               _isLoading = false;
             });
 
-            print("AllBranchNamesLoadedState loaded state---");
+            //print(("AllBranchNamesLoadedState loaded state---");
             if(state.branchnameresponse.succeeded!=null){
               if(state.branchnameresponse.succeeded!){
-                print("AllBranchNamesLoadedState loaded state---");
+                //print(("AllBranchNamesLoadedState loaded state---");
 
                 acUsername=state.branchnameresponse.data.first.acUser.toString();
 
@@ -751,8 +751,8 @@ print("ELSE______________");
                                     .vendorName
                                     .toString();
                                 setState(() {});
-                                print("VendorName---"+VendorName.toString());
-                                print("selectedVendorid---"+selectedVendorid.toString());
+                                //print(("VendorName---"+VendorName.toString());
+                                //print(("selectedVendorid---"+selectedVendorid.toString());
                                         BranchName="--Select--";
                                *//* branchList.clear();
                                 vehicleSrNolist.clear();
@@ -833,12 +833,6 @@ print("ELSE______________");
                       border: Border.all(width: 1.0, color: Colors.grey),
 
                     ),
-                    /* height: 40.0,
-                  width: double.infinity,
-                  margin: EdgeInsets.only(left: 20.0, right: 20.0),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10.0),
-                      border: Border.all(color: Colors.grey)),*/
                     child: ListTile(
                       tileColor: MyColors.textFieldBackgroundColorCode,
                       leading: Text(VendorName ?? vendorName.toString()),
@@ -920,8 +914,8 @@ print("ELSE______________");
                                     .vendorName
                                     .toString();
                                 setState(() {});
-                                print("VendorName---"+VendorName.toString());
-                                print("selectedVendorid---"+selectedVendorid.toString());
+                                //print(("VendorName---"+VendorName.toString());
+                                //print(("selectedVendorid---"+selectedVendorid.toString());
                                 branchList.clear();
                                 // vehicleSrNolist.clear();
                                 BranchName="--Select--";
@@ -970,7 +964,7 @@ print("ELSE______________");
                     )),
                /* GestureDetector(
                   onTap: () {
-                    print("vendor Name---"+VendorName.toString());
+                    //print(("vendor Name---"+VendorName.toString());
                  *//*   if(VendorName==null)
                     {
                       Fluttertoast.showToast(
@@ -1038,7 +1032,7 @@ print("ELSE______________");
                                 vehiclename="--Select--";
                                 getvehiclelist();
 
-                                print("selectedbranchid---"+selectedbranchid.toString());
+                                //print(("selectedbranchid---"+selectedbranchid.toString());
                                 //  osvfdata!.clear();
                                 setState(() {});
 
@@ -1069,7 +1063,7 @@ print("ELSE______________");
 
                 GestureDetector(
                   onTap: () {
-                    print("vendor Name---"+VendorName.toString());
+                    //print(("vendor Name---"+VendorName.toString());
                     if(VendorName==null)
                     {
                       Fluttertoast.showToast(
@@ -1203,7 +1197,7 @@ print("ELSE______________");
                                 _mainBloc.add(AllBranchNamesEvents(token: token,vendorId:  selectedVendorid,branchId: selectedbranchid));
                                 //  getvehiclelist();
 
-                                print("selectedbranchid---"+selectedbranchid.toString());
+                                //print(("selectedbranchid---"+selectedbranchid.toString());
                                 //  osvfdata!.clear();
                                 setState(() {});
                             //    selectedvehicleSrNoDetailslist.clear();
@@ -1602,7 +1596,7 @@ print("ELSE______________");
 //                     onChanged: (newVal) {
 //                       setState(() {
 //                         usernamedropdown = newVal.toString();
-//                         print(newVal.toString());
+//                         //print((newVal.toString());
 //                         for(int i=0;i<data.length;i++){
 //                           if(data[i]['userName']==newVal){
 //                             // userid=data[i]['userId'];
@@ -1732,22 +1726,22 @@ print("ELSE______________");
     // vendorList=vendorResponseFromJson(response.body);
     if(superUser=="Y") {
       vendorList = vendorResponseFromJson(responseBody).data!;
-      print("vendorList.length======================="+vendorList.length.toString());
+      //print(("vendorList.length======================="+vendorList.length.toString());
 
       isInsideOneCompany=false;
 
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print(("vendorList.vendorid ---"+vendorid.toString());
+      //print(("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print(("vendorList.length---"+vendorList.length.toString());
+      //print(("vendorList.length---"+vendorList.first.vendorName.toString());
       isInsideOneCompany=true;
 
-      print("Else---");
+      //print(("Else---");
     }
     setState(() {
       _isLoading = false;
@@ -1763,7 +1757,7 @@ print("ELSE______________");
         Constant.getLiveTrackingBranchUrl + "" + selectedvendoid.toString();
 /*
 
-    print(url);
+    //print((url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -1788,12 +1782,12 @@ print("ELSE______________");
     final responseBody = await response.transform(utf8.decoder).join();
 
 
-    print(responseBody);
+    //print((responseBody);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      /*print("Succeed value : ${resBody["succeeded"].toString()}");
+      /*//print(("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -1831,7 +1825,7 @@ print("ELSE______________");
     });
     String url1=Constant.vehicleFillSrnoUrl+""+selectedVendorid.toString()+"/"+selectedbranchid.toString();
 
-    print(url1);
+    //print((url1);
     /*final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -1839,7 +1833,6 @@ print("ELSE______________");
         'Authorization': "Bearer ${token}",
       },
     );*/
-
 
     final url = Uri.parse(url1);
 
@@ -1857,12 +1850,12 @@ print("ELSE______________");
 
 
 
-    print(responseBody);
-list.clear();
-  //  vehicleSrNolist.clear();
-   // vehicleSrNoDetailslist.clear();
-   // selectedvehicleSrNoDetailslist.clear();
-    print("Response status----"+response.statusCode.toString());
+    //print((responseBody);
+    list.clear();
+    //  vehicleSrNolist.clear();
+    // vehicleSrNoDetailslist.clear();
+    // selectedvehicleSrNoDetailslist.clear();
+    //print(("Response status----"+response.statusCode.toString());
 
     if(response.statusCode==200){
       var resBody = json.decode(responseBody);
@@ -1889,15 +1882,15 @@ list.clear();
         list.add(vehicleSrNolist[i].vehicleRegNo!);
         vehicleSrNoDetailslist.add(VehiclesDetail(vsrNo: vehicleSrNolist[i].vsrNo,vehicleRegNo: vehicleSrNolist[i].vehicleRegNo!));
       }
-      print("list legth ${resBody['data'][0]['vehicleRegNo']}");
-      print("list legth 1 ${list.length}");
+      //print(("list legth ${resBody['data'][0]['vehicleRegNo']}");
+      //print(("list legth 1 ${list.length}");
       return "Success";
 
     }
     else{
       Errors e=   Errors.fromJson(jsonDecode(responseBody));
-      print("Message---"+ e.message.toString());
-      print("Message---"+ e.succeeded.toString());
+      //print(("Message---"+ e.message.toString());
+      //print(("Message---"+ e.succeeded.toString());
 
 
       Fluttertoast.showToast(
@@ -1906,10 +1899,7 @@ list.clear();
         msg: e.message.toString(),);
     }
 
-
     return "Success";
-
-
   }
 
 
@@ -1918,7 +1908,7 @@ list.clear();
     setState(() {
       _isLoading=true;
     });
-    print(url);
+    //print((url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -1927,7 +1917,7 @@ list.clear();
       },
     );
     alertlist.clear();
-    print(response.body);
+    //print((response.body);
     var resBody = json.decode(response.body);
     alerttypelist.clear();
     alerttypelist=fillAlertResponseFromJson(response.body).data!;
@@ -1939,8 +1929,8 @@ list.clear();
       alertlist.add(alerttypelist[i].alertIndication!);
       alertDetailslist.add(AlertsDetail(alertCode: alerttypelist[i].alertCode,alertIndication: alerttypelist[i].alertIndication!));
     }
-    print("list legth ${resBody['data'][0]['alertIndication']}");
-    print("list legth 1 ${alertlist.length}");
+    //print(("list legth ${resBody['data'][0]['alertIndication']}");
+    //print(("list legth 1 ${alertlist.length}");
     // alertCode
     return "Success";
   }

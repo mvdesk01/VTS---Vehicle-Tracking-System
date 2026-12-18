@@ -65,7 +65,7 @@ class _MultiSelectAlertTypeState extends State<MultiSelectAlertType> {
       } else {
         _selectedItems.remove(itemValue);
         _selectedItemslist.removeWhere((item) => item.alertIndication == itemValue);
-        print(_selectedItemslist.length);
+        //print((_selectedItemslist.length);
       }
     });
   }
@@ -91,8 +91,8 @@ class _MultiSelectAlertTypeState extends State<MultiSelectAlertType> {
                       _selectedItems.clear();
 
                       _selectedItems.contains(item.alertType);
-                     print("_selectedItemslist-----"+_selectedItemslist.toString());
-                      print("_selectedItems-----"+_selectedItems.toString());
+                     //print(("_selectedItemslist-----"+_selectedItemslist.toString());
+                      //print(("_selectedItems-----"+_selectedItems.toString());
 
                       alertTypelist.forEach((item) {
                         _selectedItems.add(item.alertType);
@@ -103,8 +103,8 @@ class _MultiSelectAlertTypeState extends State<MultiSelectAlertType> {
                       _selectedItemslist.clear();
                       _selectedItems.clear();
 
-                      print("_selectedItemslist-----"+_selectedItemslist.toString());
-                      print("_selectedItems-----"+_selectedItems.toString());
+                      //print(("_selectedItemslist-----"+_selectedItemslist.toString());
+                      //print(("_selectedItems-----"+_selectedItems.toString());
                       alertTypelist.forEach((item) {
                         _selectedItems.clear();
                         _selectedItems.contains(item.alertType);
@@ -140,13 +140,13 @@ class _MultiSelectAlertTypeState extends State<MultiSelectAlertType> {
 
 // this function is called when the Submit button is tapped
   void _submit() {
-    print(_selectedItems);
+    //print((_selectedItems);
     _selectedItems.contains("ALL")?_selectedItems.remove("ALL"):print("Not contains ALL");
     _selectedItemslist.contains("ALL")?_selectedItemslist.remove("ALL"):print("Not contains ALL");
 
 
     for (int i = 0; i < _selectedItemslist.length; i++) {
-      print("selected list : ${_selectedItemslist[i].alertIndication}");
+      //print(("selected list : ${_selectedItemslist[i].alertIndication}");
       String vehicleRegNo = _selectedItemslist
           .elementAt(i)
           .alertIndication
@@ -170,6 +170,9 @@ class AlertTypeList{
 
   AlertTypeList({required this.alertType,required this.alertTypeSelected});
 }
+
+
+
 
 /*import 'package:flutter/material.dart';
 import 'package:flutter_vts/model/alert/add_alert_master_requesy.dart';
@@ -208,7 +211,7 @@ class _MultiSelectAlertTypeState extends State<MultiSelectAlertType> {
       } else {
         _selectedItems.remove(itemValue);
         _selectedItemslist.removeWhere((item) => item.alertIndication == itemValue);
-        print(_selectedItemslist.length);
+        //print((_selectedItemslist.length);
       }
     });
   }
@@ -249,9 +252,9 @@ class _MultiSelectAlertTypeState extends State<MultiSelectAlertType> {
   }
 
   void _submit() {
-    print(_selectedItems);
+    //print((_selectedItems);
     for(int i=0;i<_selectedItemslist.length;i++){
-      print("selected list : ${_selectedItemslist[i].alertIndication}");
+      //print(("selected list : ${_selectedItemslist[i].alertIndication}");
     }
 
     Navigator.pop(context, {

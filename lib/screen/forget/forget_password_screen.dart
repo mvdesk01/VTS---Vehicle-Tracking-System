@@ -9,7 +9,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter_vts/service/web_service.dart';
-import '../change_password/change_password_screen.dart';
 import 'UpdatePassword_Screen.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -85,7 +84,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+   // print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -184,7 +183,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
               _isLoading = false;
             });
             otpp=state.forgotpassResponse.value!;
-            print("otp received"+otpp.toString());
+          //  print("otp received"+otpp.toString());
           }
           else
           if(state is ForgotpasswordErrorState){
@@ -208,26 +207,6 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   toastLength: Toast.LENGTH_SHORT,
                   timeInSecForIosWeb: 1,
                 );
-
-              /*  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => BlocProvider(
-                            create: (context) {
-                              return MainBloc(webService: WebService());
-                            },
-                            child: UpdatePasswordScreen()
-                        )));
-*/
-                /* Navigator.push(context,
-                    MaterialPageRoute(builder: (_) => BlocProvider(
-                        create: (context) {
-                          return MainBloc(webService: WebService());
-                        },
-                        child: ChangePasswordScreen(userid: state.checkForgetPasswordUserResponse.value!,)
-                    )));*/
-                // CustomDialog()
-                //     .popUp(context, state.checkForgetPasswordUserResponse.message!);
               } else {
                 Fluttertoast.showToast(
                   msg: "This Email-ID does not exist,please try another one.",
@@ -252,7 +231,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
             setState(() {
               _isLoading = false;
             });
-            print("OtpVerificationLoadedState"+state.otpVerificationResponse.toString());
+          //  print("OtpVerificationLoadedState"+state.otpVerificationResponse.toString());
 
             if(state.otpVerificationResponse.toString()!="") {
 
@@ -408,7 +387,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                         }
 
                         else{
-                          print("success");
+                        //  print("success");
                           _mainBloc.add(Forgotpasswords(token: token, email: emailidcontroller.text));
 
                         }
@@ -626,7 +605,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                         onTap:(){
 
                           String otp=otpwordcontroller.text.toString();
-                          print("OTP---"+otp);
+                        //  print("OTP---"+otp);
                           if(otp == ""){
                             Fluttertoast.showToast(
                               msg: "Please Enter OTP",

@@ -4,7 +4,6 @@ import 'package:flutter_vts/service/web_service.dart';
 import 'package:flutter_vts/util/MyColor.dart';
 import 'package:flutter_vts/util/custom_app_bar.dart';
 import 'package:flutter_vts/util/menu_drawer.dart';
-import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -85,8 +84,8 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
       isvalue = false;
     });
     setState(() {
-      todate = DateFormat('d-MMMM-yyyy').format(DateTime.now());
-      date = DateFormat('d-MMMM-yyyy').format(DateTime.now());
+      todate = Jiffy(currentdate).format('d-MMMM-yyyy');
+      date = Jiffy(currentdate).format('d-MMMM-yyyy');
       /*fromTime = currentdate.hour.toString() +
           ":" +
           currentdate.minute.toString() +
@@ -104,7 +103,7 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
 
 
           if(foo==1){
-            print("Scroll ${pagenumber}");
+           // print("Scroll ${pagenumber}");
 
             _mainBloc.add(DistanceSummaryEvent(
                 token: token,
@@ -120,7 +119,7 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
                 IMEINO: IMEINO));
           }
           else if(foo==2){
-            print("Scroll ${pagenumberforFilter}");
+          //  print("Scroll ${pagenumberforFilter}");
 
             _mainBloc.add(DistanceSummaryFilterEvent(
                 token: token,
@@ -173,7 +172,7 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+   // print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -187,11 +186,11 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
 
 
     if (token != "" || vendorid != 0 || branchid != 0) {
-      print(token);
+    //  print(token);
       getallbranch();
       setState(() {});
     } else {
-      print("null");
+    //  print("null");
     }
   }
   getallbranch() {
@@ -274,7 +273,7 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
             setState(() {
               if (state.DistanceSummaryFilterResponse.dist != null && state.DistanceSummaryFilterResponse.succeeded==true)
               {
-                print("Distance Summary filter data is printed!!");
+               // print("Distance Summary filter data is printed!!");
                 distancefilter!.addAll(state.DistanceSummaryFilterResponse.dist!);
                 setState(() {
                   _isLoading = false;
@@ -283,7 +282,7 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
                 pagenumberforFilter++;
                 foo=2;
               } else {
-                print("Something is going wrong in Distance Filter");
+             //   print("Something is going wrong in Distance Filter");
                 Fluttertoast.showToast(
                   toastLength: Toast.LENGTH_SHORT,
                   timeInSecForIosWeb: 1,
@@ -292,7 +291,7 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
               }
             });
           } else if (state is DistanceSummaryErrorState) {
-            print("Something went Wrong in Distance Filter");
+          //  print("Something went Wrong in Distance Filter");
           }
           //! Distance summary All data is Fetching-------------------
           if (state is DistanceSummaryLoadingState) {
@@ -304,9 +303,9 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
           } else if (state is DistanceSummaryLoadedState) {
             setState(() {
               if (state.DistanceSummaryResponse.dist != null && state.DistanceSummaryResponse.succeeded==true) {
-                print("loaded");
+             //   print("loaded");
                 dist!.addAll(state.DistanceSummaryResponse.dist!);
-                print("loaded"+dist!.length.toString());
+             //   print("loaded"+dist!.length.toString());
                 setState(() {
                   _isLoading = false;
                   pagenumber++;
@@ -319,11 +318,11 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
                   timeInSecForIosWeb: 1,
                   msg:state.DistanceSummaryResponse.message.toString(),
                 );
-                print("Something is going wrong");
+              //  print("Something is going wrong");
               }
             });
           } else if (state is DistanceSummaryErrorState) {
-            print("Something went Wrong");
+           // print("Something went Wrong");
           }
            if (state is DistanceSummaryFilterSearchLoadingState) {
              setState(() {
@@ -402,7 +401,7 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
                             setState(() {
                               dropdownValue = newValue!;
                               isvalue = true;
-                              print("dropdownValue"+dropdownValue);
+                          //    print("dropdownValue"+dropdownValue);
                               searchClass.searchStr="";
                               searchController.text="";
                             });
@@ -1528,7 +1527,7 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
         isSearch = true;
         searchClass.searchStr = text;
       });
-      print("ISValue-----------"+isvalue.toString());
+     // print("ISValue-----------"+isvalue.toString());
       isvalue?
       _mainBloc.add(DistanceSummaryFilterSearchEvent(
         token: token,

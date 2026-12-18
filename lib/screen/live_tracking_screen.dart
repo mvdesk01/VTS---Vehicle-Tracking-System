@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
 import 'dart:ui' as ui;
 import 'package:geocoding_platform_interface/src/models/placemark.dart';
 import 'package:flutter/foundation.dart';
@@ -20,7 +22,7 @@ import 'package:location/location.dart' as loc;
 import 'package:geolocator/geolocator.dart';
 import 'package:flutter_vts/bloc/main_bloc.dart';
 import 'package:geolocator_platform_interface/src/enums/location_accuracy.dart'
-    as lc;
+as lc;
 import 'package:flutter_vts/bloc/main_event.dart';
 import 'package:flutter_vts/bloc/main_state.dart';
 import 'package:flutter_vts/model/live/live_tracking_filter_response.dart';
@@ -28,7 +30,6 @@ import 'package:flutter_vts/model/live/live_tracking_response.dart';
 import 'package:flutter_vts/model/live/start_location_response.dart';
 import 'package:flutter_vts/model/live/vehicle_status_with_count_response.dart';
 import 'package:flutter_vts/model/pin_pull_info.dart';
-import 'package:flutter_vts/screen/change_password/change_password_screen.dart';
 import 'package:flutter_vts/screen/live_tracking/live_tracking_detail_screen.dart';
 import 'package:flutter_vts/screen/live_tracking/live_tracking_filter_screen.dart';
 import 'package:flutter_vts/screen/live_tracking/live_tracking_map_setting_screen.dart';
@@ -42,6 +43,9 @@ import 'package:flutter_vts/util/menu_drawer.dart';
 import '../model/live/nextlocation_imei.dart';
 import '../model/live/startlocation_imei.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:intl/intl.dart';
+
+import 'HttpClientManager.dart';
 
 class NumberList {
   String number;
@@ -71,7 +75,7 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
   GoogleMapController? mapController;
   final Completer<GoogleMapController> _controller = Completer();
   var maptype = MapType.normal;
-   bool trafficlayer=false;
+  bool trafficlayer=false;
   final Set<Marker> _markers = <Marker>{};
   final List<Marker> _markerlist = [];
   final Set<Marker> _searchmarkerlist = {};
@@ -134,9 +138,9 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
   late int id1 = -1;
 
   LatLng showLocation =
-      const LatLng(18.59671088, 73.7104284573); //location to show in map
+  const LatLng(18.59671088, 73.7104284573); //location to show in map
   LatLng searchLiveTrackingLocation =
-      const LatLng(27.7089427, 85.3086209); //location to show in map
+  const LatLng(27.7089427, 85.3086209); //location to show in map
 
   int radioidValue = 1;
   late var filterLiveTrackingresult;
@@ -152,17 +156,27 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
   bool maptypeStatus=false;
   final storage = FlutterSecureStorage();
 
+  Timer? _liveTrackingTimer; // global timer for continuous updates
+  Timer? _liveUpdateTimer;
+
+  // For animate marker method
+  LatLng _lastPosition = const LatLng(0, 0);
+  Marker? _vehicleMarker;
+  Timer? _markerAnimationTimer;
+  List<LatLng> _routePoints = []; // for polyline path
+  String vehicleStatusCount = "";
+  int count = 0;
   @override
   void initState() {
     super.initState();
     _mainBloc = BlocProvider.of(context);
 
-    setState(() {
-      getmarkers(0);
-    });
+    // setState(() {
+    //   getmarkers(0);
+    // });
     getdata();
     _getCurrentPosition();
-    setState(() {});
+    // setState(() {});
     googlemapImage();
     location = Location();
     polylinePoints = PolylinePoints();
@@ -173,71 +187,12 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
     // set custom marker pins
     setSourceAndDestinationIcons();
     // set the initial location
-    setInitialLocation();
-    timer = Timer.periodic(Duration(seconds: 120), (Timer t) => _getVehicleStatusWithCount());
+    // setInitialLocation();
+    /*timer = Timer.periodic(Duration(seconds: 10), (Timer t) => )*/
+    _getVehicleStatusWithCount();
 
     // getstartlocation("865006049169296");
   }
-  //! Current location--------------------
-  Future<void> _getCurrentPosition() async {
-    final hasPermission = await _handleLocationPermission();
-    if (!hasPermission) return;
-    await Geolocator.getCurrentPosition(
-            desiredAccuracy: lc.LocationAccuracy.high)
-        .then((Position position) {
-      setState(() => _currentPosition = position);
-      print("Current location----------->" +
-          _currentPosition!.latitude.toString());
-      _markerlist.clear();
-      setState(() {});
-      _markerlist.add(Marker(
-          position:
-              LatLng(_currentPosition!.latitude, _currentPosition!.longitude),
-          markerId: MarkerId(
-              LatLng(_currentPosition!.latitude, _currentPosition!.longitude)
-                  .toString())));
-      mapController?.animateCamera(CameraUpdate.newCameraPosition(
-          CameraPosition(
-              target: LatLng(
-                  _currentPosition!.latitude, _currentPosition!.longitude),
-              zoom: 17)));
-    }).catchError((e) {
-      debugPrint(e);
-    });
-  }
-  //! handle the google permission----------------
-  Future<bool> _handleLocationPermission() async {
-    bool serviceEnabled;
-    LocationPermission permission;
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      gps.requestService();
-      setState(() {});
-      openAppSettings();
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text(
-              'Location services are disabled. Please enable the services')));
-      return false;
-    }
-    permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Location permissions are denied')));
-        return false;
-      }
-    }
-    if (permission == LocationPermission.deniedForever) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text(
-              'Location permissions are permanently denied, we cannot request permissions.')));
-      return false;
-    }
-
-    return true;
-  }
-  //! GetAddressfromLarling-------------------------------------------------
 
   //! GetBytes from Assets--------------------------->
   static Future<Uint8List> _getBytesFromAsset(String path, int width) async {
@@ -250,577 +205,376 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
         .asUint8List();
   }
 
-  Set<Marker> getmarkers(int flag) {
-    print("here is your flag value" + flag.toString());
+  Future<Set<Marker>> getmarkers(int flag) async {
+    Set<Marker> markers = {};
+
+    // CASE 0: Default marker
     if (flag == 0) {
-      _markerlist.add(Marker(
-        //add second marker
-        markerId: MarkerId(showLocation.toString()),
-        position: LatLng(18.6298, 73.7997), //position of marker
-        infoWindow: InfoWindow(
-            //popup info
-            title: "",
-            snippet: "",
-            onTap: () {}),
-        icon: BitmapDescriptor.defaultMarker, //Icon for Marker
-      ));
-      //! FLAG = 1 is for get response data------------------ This all flag are give at bloc listner.
-      //! From that part only it was decided----------------------
+      markers.add(
+        const Marker(
+          markerId: MarkerId("default_marker"),
+          position: LatLng(18.6298, 73.7997),
+          icon: BitmapDescriptor.defaultMarker,
+        ),
+      );
     }
+
+    // CASE 1: Live Tracking response (all vehicles)
     else if (flag == 1) {
       searchVehicle = false;
 
-      setState(() async {
-        for (LiveTrackingDetail location in liveTrackingDetails!) {
-          print(location.driverName);
-          double lat = double.parse(location.latitude!);
-          double lng = double.parse(location.longitude!);
-          print(location.vehicleRegNo!.length.toString() +
-              "<-------lat+long------------->" +
-              LatLng(lat, lng).toString());
-          if (radioItemHolder1 == "TOTAL") {
-            for (int i = 0; i < location.vehicleRegNo!.length; i++) {
-              _markerlist.add(
-                Marker(
-                  icon: await BitmapDescriptor.fromAssetImage(
-                      const ImageConfiguration(
-                          devicePixelRatio: 1.0, size: Size(10, 10)),
-                      location.vehicleStatus == 'Stop'
-                          ? 'assets/stop_car.png'
-                          : location.vehicleStatus == 'Running'
-                              ? 'assets/running_car.png'
-                              : location.vehicleStatus == 'Idle'
-                                  ? 'assets/idle_car.png'
-                                  : location.vehicleStatus == 'Overspeed'
-                                      ? 'assets/overspeed_truck.png'
-                                      : 'assets/inactive_car.png'),
-                  markerId: MarkerId(LatLng(lat, lng).toString()),
-                  position: LatLng(lat, lng),
-                  infoWindow: InfoWindow(
-                    title: location.vehicleRegNo,
-                  ),
-                  //   infoWindow: InfoWindow(
-                  //       //popup info
-                ),
-              );
-            }
-            //! Get data Stop icon------------------
-          } else if (radioItemHolder1 == "STOP") {
-            print("location.vehicleType+++++++++++++++++++++++"+location.vehicleType.toString());
-            Uint8List markerIcon;
+      for (LiveTrackingDetail location in liveTrackingDetails ?? []) {
+        final lat = double.tryParse(location.latitude ?? "0") ?? 0;
+        final lng = double.tryParse(location.longitude ?? "0") ?? 0;
+        if (lat == 0 && lng == 0) continue;
 
-          if(location.vehicleType.toString()=="4"){
-            markerIcon =
-            await _getBytesFromAsset("assets/stopped_truck.png", 85);
-          }
-          else if(location.vehicleType.toString()=="3"){
-             markerIcon =
-            await _getBytesFromAsset("assets/stop_car.png", 85);
+        final markerId = MarkerId(LatLng(lat, lng).toString());
+        final markerIcon = await _getMarkerIconForStatus(
+          radioItemHolder1 ?? "",
+          location.vehicleStatus ?? "",
+          location.vehicleType ?? "",
+        );
 
-          }
-          else if(location.vehicleType.toString()=="2"){
-            markerIcon =
-            await _getBytesFromAsset("assets/stop_car.png", 85);
+        final newPos = LatLng(lat, lng);
 
-          }
-          else{
-            markerIcon =
-            await _getBytesFromAsset("assets/stop_car.png", 85);
+        markers.add(
+          Marker(
+            markerId: markerId,
+            position: newPos,
+            icon: markerIcon,
+            infoWindow: InfoWindow(
+              title: location.vehicleRegNo ?? "",
+              snippet: location.driverName ?? "",
+              onTap: () => _openVehicleDetails(location.transactionId),
+            ),
+          ),
+        );
+
+        // Focus camera on last vehicle
+        mapController?.animateCamera(
+          CameraUpdate.newCameraPosition(
+            CameraPosition(target: newPos, zoom: 17),
+          ),
+        );
+
+        // If running → animate continuously
+    /*    if (location.vehicleStatus == "Running") {
+          // _startLiveUpdate(data.transactionId, pos, markerId);
+          _startLiveUpdate(
+            imei: location.imei!,
+            transactionId: location.transactionId,
+            prevTime: location.previousTime!,
+            prevDate: DateFormat("yyyy-MM-dd").format(location.date! as DateTime),
+            prevImei: location.imei!,
+          );
+        }*/
+        if (location.vehicleStatus == "Running") {
+          // Convert prevDate (dd/MM/yyyy) → yyyy-MM-dd
+          String formattedDate = "";
+          try {
+            final parsedDate = DateFormat("dd/MM/yyyy").parse(location.date!);
+            formattedDate = DateFormat("yyyy-MM-dd").format(parsedDate);
+          } catch (e) {
+            formattedDate = location.date!; // fallback if parse fails
           }
 
+          _startLiveUpdate(
+            imei: location.imei!,
+            transactionId: location.transactionId,
+            prevTime: location.previousTime!,
+            prevDate: formattedDate,
+            prevImei: location.imei!,
+          );
+        } /*else if(location.vehicleStatus != "Running"){
+          stopLiveUpdate();
+        }*/
 
-
-
-            _markerlist.add(
-              Marker(
-                icon:
-
-                BitmapDescriptor.fromBytes(markerIcon),
-                markerId: MarkerId(LatLng(lat, lng).toString()),
-                position: LatLng(lat, lng),
-                infoWindow: InfoWindow(
-                    title: location.vehicleRegNo,
-                    snippet: location.driverName,
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => BlocProvider(
-                                  create: (context) {
-                                    return MainBloc(webService: WebService());
-                                  },
-                                  child: LiveTrackingDetailsScreen(
-                                    transactionId: location.transactionId,
-                                    araiNonarai:
-                                        'arai' /*liveTrackingDetails![i].transactionId*/,
-                                  ))));
-                    }),
-                //   infoWindow: InfoWindow(
-                //       //popup info
-              ),
-            );
-            mapController?.animateCamera(CameraUpdate.newCameraPosition(
-                CameraPosition(target: LatLng(lat, lng), zoom: 17)));
-            setState(() {});
-            //! Get data Inactive icon-----------------------
-          } else if (radioItemHolder1 == "INACTIVE") {
-
-            Uint8List markerIcon;
-
-            if(location.vehicleType.toString()=="4"){
-              markerIcon =
-              await _getBytesFromAsset("assets/inactive_truck.png", 85);
-            }
-            else if(location.vehicleType.toString()=="3"){
-              markerIcon =
-              await _getBytesFromAsset("assets/inactive_car.png", 85);
-
-            }
-            else if(location.vehicleType.toString()=="2"){
-              markerIcon =
-              await _getBytesFromAsset("assets/inactive_car.png", 85);
-
-            }
-            else{
-              markerIcon =
-              await _getBytesFromAsset("assets/inactive_car.png", 85);
-            }
-
-
-            _markerlist.add(
-              Marker(
-                icon: BitmapDescriptor.fromBytes(markerIcon),
-                markerId: MarkerId(LatLng(lat, lng).toString()),
-                position: LatLng(lat, lng),
-                infoWindow: InfoWindow(
-                    title: location.vehicleRegNo,
-                    snippet: location.driverName,
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => BlocProvider(
-                                  create: (context) {
-                                    return MainBloc(webService: WebService());
-                                  },
-                                  child: LiveTrackingDetailsScreen(
-                                    transactionId: location.transactionId,
-                                    araiNonarai:
-                                        'arai' /*liveTrackingDetails![i].transactionId*/,
-                                  ))));
-                    }),
-                //   infoWindow: InfoWindow(
-                //       //popup info
-              ),
-            );
-
-            setState(() {});
-            mapController?.animateCamera(CameraUpdate.newCameraPosition(
-                CameraPosition(target: LatLng(lat, lng), zoom: 17)));
-            //! Get data idle icon---------------------
-          } else if (radioItemHolder1 == "IDLE") {
-            Uint8List markerIcon;
-
-            if(location.vehicleType.toString()=="4"){
-              markerIcon =
-              await _getBytesFromAsset("assets/idle_truck.png", 85);
-            }
-            else if(location.vehicleType.toString()=="3"){
-              markerIcon =
-              await _getBytesFromAsset("assets/idle_car.png", 85);
-
-            }
-            else if(location.vehicleType.toString()=="2"){
-              markerIcon =
-              await _getBytesFromAsset("assets/idle_car.png", 85);
-
-            }
-            else{
-              markerIcon =
-              await _getBytesFromAsset("assets/idle_car.png", 85);
-            }
-
-            _markerlist.add(
-              Marker(
-                icon: BitmapDescriptor.fromBytes(markerIcon),
-                markerId: MarkerId(LatLng(lat, lng).toString()),
-                position: LatLng(lat, lng),
-                infoWindow: InfoWindow(
-                    title: location.vehicleRegNo,
-                    snippet: location.driverName,
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => BlocProvider(
-                                  create: (context) {
-                                    return MainBloc(webService: WebService());
-                                  },
-                                  child: LiveTrackingDetailsScreen(
-                                    transactionId: location.transactionId,
-                                    araiNonarai:
-                                        'arai' /*liveTrackingDetails![i].transactionId*/,
-                                  ))));
-                    }),
-                //   infoWindow: InfoWindow(
-                //       //popup info
-              ),
-            );
-
-            setState(() {});
-            mapController?.animateCamera(CameraUpdate.newCameraPosition(
-                CameraPosition(target: LatLng(lat, lng), zoom: 17)));
-            //! Get data Running icon-----------------
-          } else if (radioItemHolder1 == "RUNNING") {
-
-            Uint8List markerIcon;
-
-            if(location.vehicleType.toString()=="4"){
-              markerIcon =
-              await _getBytesFromAsset("assets/running_truck.png", 85);
-            }
-            else if(location.vehicleType.toString()=="3"){
-              markerIcon =
-              await _getBytesFromAsset("assets/running_car.png", 85);
-
-            }
-            else if(location.vehicleType.toString()=="2"){
-              markerIcon =
-              await _getBytesFromAsset("assets/running_car.png", 85);
-
-            }
-            else{
-              markerIcon =
-              await _getBytesFromAsset("assets/running_car.png", 85);
-            }
-
-            _markerlist.add(
-              Marker(
-                icon: BitmapDescriptor.fromBytes(markerIcon),
-                markerId: MarkerId(LatLng(lat, lng).toString()),
-                position: LatLng(lat, lng),
-                infoWindow: InfoWindow(
-                    title: location.vehicleRegNo,
-                    snippet: location.driverName,
-                    onTap: () {
-                      print("click");
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => BlocProvider(
-                                  create: (context) {
-                                    return MainBloc(webService: WebService());
-                                  },
-                                  child: LiveTrackingDetailsScreen(
-                                    transactionId: location.transactionId,
-                                    araiNonarai:
-                                        'arai' /*liveTrackingDetails![i].transactionId*/,
-                                  ))));
-                    }),
-                //   infoWindow: InfoWindow(
-                //       //popup info
-              ),
-            );
-
-            setState(() {});
-            mapController?.animateCamera(CameraUpdate.newCameraPosition(
-                CameraPosition(target: LatLng(lat, lng), zoom: 17)));
-          }
-          //! Over speed radibutton-------------------->
-          else if (radioItemHolder1 == "OVERSPEED") {
-
-
-            Uint8List markerIcon;
-
-            if(location.vehicleType.toString()=="4"){
-              markerIcon =
-              await _getBytesFromAsset("assets/stopped_truck.png", 85);
-            }
-            else if(location.vehicleType.toString()=="3"){
-              markerIcon =
-              await _getBytesFromAsset("assets/stop_car.png", 85);
-
-            }
-            else if(location.vehicleType.toString()=="2"){
-              markerIcon =
-              await _getBytesFromAsset("assets/stop_car.png", 85);
-
-            }
-            else{
-              markerIcon =
-              await _getBytesFromAsset("assets/stop_car.png", 85);
-            }
-
-
-            _markerlist.add(
-              Marker(
-                icon: BitmapDescriptor.fromBytes(markerIcon),
-                markerId: MarkerId(LatLng(lat, lng).toString()),
-                position: LatLng(lat, lng),
-                infoWindow: InfoWindow(
-                    title: location.vehicleRegNo,
-                    snippet: location.driverName,
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => BlocProvider(
-                                  create: (context) {
-                                    return MainBloc(webService: WebService());
-                                  },
-                                  child: LiveTrackingDetailsScreen(
-                                    transactionId: location.transactionId,
-                                    araiNonarai:
-                                        'arai' /*liveTrackingDetails![i].transactionId*/,
-                                  ))));
-                    }),
-                //   infoWindow: InfoWindow(
-                //       //popup info
-              ),
-            );
-            setState(() {});
-            mapController?.animateCamera(CameraUpdate.newCameraPosition(
-                CameraPosition(target: LatLng(lat, lng), zoom: 17)));
-          }
-        }
-      });
-      //! FLAG = 2 is for filter response--------------------
+      }
     }
+
+    // CASE 2: Filtered vehicles
     else if (flag == 2) {
-      _markerlist.clear();
-      setState(() async {
-        for (int i = 0; i < liveTrackingFilterResponse.data!.length; i++) {
-          _markerlist.add(Marker(
-            //add second marker
-            markerId: MarkerId(showLocation.toString()),
-            position: LatLng(
-                double.parse(liveTrackingFilterResponse.data![i].latitude!),
-                double.parse(liveTrackingFilterResponse
-                    .data![i].longitude!)), //position of marker
-            infoWindow: InfoWindow(
-                //popup info
-                title: liveTrackingFilterResponse.data![i].driverName,
-                snippet: liveTrackingFilterResponse.data![i].vehicleRegNo,
-                onTap: () {
-                  print("marker click");
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (_) => BlocProvider(
-                              create: (context) {
-                                return MainBloc(webService: WebService());
-                              },
-                              child: LiveTrackingDetailsScreen(
-                                  transactionId: liveTrackingFilterResponse
-                                      .data![i].transactionId,
-                                  araiNonarai: 'arai'))));
-                }),
-            icon: await BitmapDescriptor.fromAssetImage(
-                const ImageConfiguration(
-                    devicePixelRatio: 1.0, size: Size(10, 10)),
-                liveTrackingFilterResponse.data![i].vehicleStatus == 'Stop'
-                    ? 'assets/stop_car.png'
-                    : liveTrackingFilterResponse.data![i].vehicleStatus ==
-                            'Running'
-                        ? 'assets/running_car.png'
-                        : liveTrackingFilterResponse.data![i].vehicleStatus ==
-                                'Idle'
-                            ? 'assets/idle_car.png'
-                            : 'assets/inactive_car.png'), //Icon for Marker
-          ));
-          setState(() {});
-          mapController?.animateCamera(CameraUpdate.newCameraPosition(
-              CameraPosition(
-                  target: LatLng(
-                      double.parse(
-                          liveTrackingFilterResponse.data![i].latitude!),
-                      double.parse(
-                          liveTrackingFilterResponse.data![i].longitude!)),
-                  zoom: 17)));
-        }
-      });
-      //! Flag == 3 is for search response------------------
-    } else if (flag == 3) {
-      _markerlist.clear();
+      for (var data in liveTrackingFilterResponse.data ?? []) {
+        final lat = double.parse(data.latitude ?? "0");
+        final lng = double.parse(data.longitude ?? "0");
+        final markerIcon = await _getStatusIcon(data.vehicleStatus ?? "");
+        final pos = LatLng(lat, lng);
 
-      setState(() async {
-        for (int i = 0; i < searchliveTrackingResponse.length; i++) {
-          // Uint8List markerIconrunning =
-          //       await _getBytesFromAsset("assets/running_car.png", 85);
-          //        Uint8List markerIconstop =
-          //       await _getBytesFromAsset("assets/stop_car.png", 85);
-          //       Uint8List markerIconincative =
-          //       await _getBytesFromAsset("assets/inactive_car.png", 85);
-          _markerlist.add(Marker(
-            //add second marker
-            markerId: MarkerId(showLocation.toString()),
-            position: LatLng(
-                double.parse(searchliveTrackingResponse[i].latitude!),
-                double.parse(searchliveTrackingResponse[i]
-                    .longitude!)), //position of marker
+        markers.add(
+          Marker(
+            markerId: MarkerId(data.transactionId ?? "${lat}_${lng}"),
+            position: pos,
+            icon: markerIcon,
             infoWindow: InfoWindow(
-                //popup info
-                title: searchliveTrackingResponse[i].driverName,
-                snippet: searchliveTrackingResponse[i].vehicleRegNo,
-                onTap: () {
-                  print("marker click");
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (_) => BlocProvider(
-                              create: (context) {
-                                return MainBloc(webService: WebService());
-                              },
-                              child: LiveTrackingDetailsScreen(
-                                transactionId:
-                                    searchliveTrackingResponse[i].transactionId,
-                                araiNonarai: "arai",
-                              ))));
-                }),
-            icon: await BitmapDescriptor.fromAssetImage(
-                const ImageConfiguration(
-                    devicePixelRatio: 1.0, size: Size(10, 10)),
-                searchliveTrackingResponse[i].vehicleStatus == 'Stop'
-                    ? 'assets/stop_car.png'
-                    : searchliveTrackingResponse[i].vehicleStatus == 'Running'
-                        ? 'assets/running_car.png'
-                        : searchliveTrackingResponse[i].vehicleStatus == 'Idle'
-                            ? 'assets/idle_car.png'
-                            : searchliveTrackingResponse[i].vehicleStatus ==
-                                    'Overspeed'
-                                ? 'assets/overspeed_truck.png'
-                                : 'assets/inactive_car.png'), //Icon for Marker
-          ));
-          mapController?.animateCamera(CameraUpdate.newCameraPosition(
-              CameraPosition(
-                  target: LatLng(
-                      double.parse(searchliveTrackingResponse[i].latitude!),
-                      double.parse(searchliveTrackingResponse[i].longitude!)),
-                  zoom: 17)));
-        }
-      });
-    } else {
-      setState(() async {
-        for (int i = 0; i < startLocationResponse.length; i++) {
-          _searchmarkerlist.add(Marker(
-            //add second marker
-            markerId: MarkerId(showLocation.toString()),
-            position: LatLng(
-                double.parse(startLocationResponse[i].latitude!),
-                double.parse(
-                    startLocationResponse[i].longitude!)), //position of marker
-            infoWindow: InfoWindow(
-                //popup info
-                title: startLocationResponse[i].driverName,
-                snippet: startLocationResponse[i].vehicleRegNo,
-                onTap: () {
-                  print("marker click");
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (_) => BlocProvider(
-                              create: (context) {
-                                return MainBloc(webService: WebService());
-                              },
-                              child: LiveTrackingDetailsScreen(
-                                  transactionId:
-                                      startLocationResponse[i].transactionId!,
-                                  araiNonarai: "arai"))));
-                }),
-            icon: await BitmapDescriptor.fromAssetImage(
-                const ImageConfiguration(
-                    devicePixelRatio: 2.0, size: Size(20, 20)),
-                startLocationResponse[i].vehicleStatus == 'Stop'
-                    ? 'assets/stop_car.png'
-                    : startLocationResponse[i].vehicleStatus == 'Running'
-                        ? 'assets/running_car.png'
-                        : startLocationResponse[i].vehicleStatus == 'Idle'
-                            ? 'assets/idle_car.png'
-                            : 'assets/inactive_car.png') /*BitmapDescriptor.defaultMarker*/ /*BitmapDescriptor.defaultMarkerWithHue(90)*/ /*LiveLocationStatusIcon==null ? BitmapDescriptor.defaultMarker : LiveLocationStatusIcon!*/, //Icon for Marker
-          ));
-        }
-      });
+              title: data.driverName ?? "",
+              snippet: data.vehicleRegNo ?? "",
+              onTap: () => _openVehicleDetails(data.transactionId),
+            ),
+          ),
+        );
+
+        mapController?.animateCamera(
+          CameraUpdate.newCameraPosition(CameraPosition(target: pos, zoom: 17)),
+        );
+
+        // if (data.vehicleStatus == "Running") {
+        //   _startLiveUpdate(data.transactionId, pos, MarkerId(data.transactionId ?? ""));
+        // }
+      }
     }
 
-    return searchVehicle ? _searchmarkerlist : Set<Marker>.of(_markerlist);
+    // CASE 3: Search result → single vehicle
+    else if (flag == 3) {
+      for (var data in searchliveTrackingResponse) {
+        final lat = double.parse(data.latitude ?? "0");
+        final lng = double.parse(data.longitude ?? "0");
+        final pos = LatLng(lat, lng);
+
+        final markerIcon = await _getStatusIcon(data.vehicleStatus ?? "");
+
+        final markerId = MarkerId(data.transactionId.toString() ?? "${lat}_${lng}");
+
+        markers.add(
+          Marker(
+            markerId: markerId,
+            position: pos,
+            icon: markerIcon,
+            infoWindow: InfoWindow(
+              title: data.driverName ?? "",
+              snippet: data.vehicleRegNo ?? "",
+              onTap: () => _openVehicleDetails(data.transactionId),
+            ),
+          ),
+        );
+
+        // Auto zoom into searched vehicle
+        mapController?.animateCamera(
+          CameraUpdate.newCameraPosition(CameraPosition(target: pos, zoom: 17)),
+        );
+
+        // If running → enable continuous tracking
+    /*    if (data.vehicleStatus == "Running") {
+          // _startLiveUpdate(data.transactionId, pos, markerId);
+          _startLiveUpdate(
+            imei: data.imei!,
+            transactionId: data.transactionId,
+            prevTime: data.previousTime!,
+            prevDate: DateFormat("yyyy-MM-dd").format(data.date! as DateTime),
+            prevImei: data.imei!,
+          );
+        }*/
+        if (data.vehicleStatus == "Running") {
+          // Convert prevDate (dd/MM/yyyy) → yyyy-MM-dd
+          String formattedDate = "";
+          try {
+            final parsedDate = DateFormat("dd/MM/yyyy").parse(data.date!);
+            formattedDate = DateFormat("yyyy-MM-dd").format(parsedDate);
+          } catch (e) {
+            formattedDate = data.date!; // fallback if parse fails
+          }
+
+          _startLiveUpdate(
+            imei: data.imei!,
+            transactionId: data.transactionId,
+            prevTime: data.previousTime!,
+            prevDate: formattedDate,
+            prevImei: data.imei!,
+          );
+        }
+
+      }
+    }
+
+    // CASE 4: Start Location Response
+    else {
+      for (var data in startLocationResponse) {
+        final lat = double.parse(data.latitude ?? "0");
+        final lng = double.parse(data.longitude ?? "0");
+        final pos = LatLng(lat, lng);
+
+        final markerIcon = await _getStatusIcon(data.vehicleStatus ?? "");
+
+        _searchmarkerlist.add(
+          Marker(
+            markerId: MarkerId("${lat}_${lng}"),
+            position: pos,
+            icon: markerIcon,
+            infoWindow: InfoWindow(
+              title: data.driverName ?? "",
+              snippet: data.vehicleRegNo ?? "",
+              onTap: () => _openVehicleDetails(data.transactionId),
+            ),
+          ),
+        );
+      }
+      return _searchmarkerlist;
+    }
+
+    // Update state
+    setState(() {
+      _markerlist
+        ..clear()
+        ..addAll(markers);
+    });
+
+    return markers;
   }
 
-  Future<BitmapDescriptor> _locationIcon() async {
-    return await BitmapDescriptor.fromAssetImage(
-        const ImageConfiguration(devicePixelRatio: 2.0, size: Size(20, 20)),
-        startLocationResponse[0].vehicleStatus == 'Stop'
-            ? 'assets/stopped_truck.png'
-            : 'assets/idle_truck.png');
+
+  Future<BitmapDescriptor> _getMarkerIconForStatus(
+      String filter,
+      String vehicleStatus,
+      String vehicleType,
+      ) async
+  {
+    String assetPath;
+
+    switch (filter) {
+      case "STOP":
+        assetPath = (vehicleType == "4")
+            ? "assets/stopped_truck.png"
+            : "assets/stop_car.png";
+        break;
+      case "IDLE":
+        assetPath = (vehicleType == "4")
+            ? "assets/idle_truck.png"
+            : "assets/idle_car.png";
+        break;
+      case "RUNNING":
+        assetPath = (vehicleType == "4")
+            ? "assets/running_truck.png"
+            : "assets/running_car.png";
+        break;
+      case "INACTIVE":
+        assetPath = (vehicleType == "4")
+            ? "assets/inactive_truck.png"
+            : "assets/inactive_car.png";
+        break;
+      case "OVERSPEED":
+        assetPath = "assets/overspeed_truck.png";
+        break;
+      default: // TOTAL or fallback
+        assetPath = (vehicleStatus == "Stop")
+            ? "assets/stop_car.png"
+            : (vehicleStatus == "Running")
+            ? "assets/running_car.png"
+            : (vehicleStatus == "Idle")
+            ? "assets/idle_car.png"
+            : (vehicleStatus == "Overspeed")
+            ? "assets/overspeed_truck.png"
+            : "assets/inactive_car.png";
+    }
+
+    Uint8List markerIcon = await _getBytesFromAsset(assetPath, 85);
+    return BitmapDescriptor.fromBytes(markerIcon);
+  }
+
+  Future<BitmapDescriptor> _getStatusIcon(String vehicleStatus) async {
+    String assetPath;
+    switch (vehicleStatus) {
+      case "Stop":
+        assetPath = "assets/stop_car.png";
+        break;
+      case "Running":
+        assetPath = "assets/running_car.png";
+        break;
+      case "Idle":
+        assetPath = "assets/idle_car.png";
+        break;
+      case "Overspeed":
+        assetPath = "assets/overspeed_truck.png";
+        break;
+      default:
+        assetPath = "assets/inactive_car.png";
+    }
+    Uint8List markerIcon = await _getBytesFromAsset(assetPath, 85);
+    return BitmapDescriptor.fromBytes(markerIcon);
+  }
+
+  void _openVehicleDetails(int? transactionId) {
+    if (transactionId == null) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => BlocProvider(
+          create: (_) => MainBloc(webService: WebService()),
+          child: LiveTrackingDetailsScreen(
+            transactionId: transactionId,
+            araiNonarai: "arai",
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _startLiveUpdate({
+    required String imei,
+    required int transactionId,
+    required String prevTime,
+    required String prevDate,
+    required String prevImei,
+  })
+  {
+    stopLiveUpdate();
+
+    _liveUpdateTimer = Timer.periodic(const Duration(seconds: 3), (Timer t) {
+      _mainBloc.add(
+        NextLocationIMEIEvents(
+          vendorId: vendorid,
+          branchId: branchid,
+          token: token,
+          araiNonarai: 'arai',
+          currentimeiNUmber: imei,
+          prevTransactionId: transactionId,
+          prevDate: prevDate,
+          prevTime: prevTime,
+          prevIMEINo: prevImei,
+        ),
+      );
+    });
+  }
+
+  void stopLiveUpdate() {
+    if (_liveUpdateTimer != null) {
+      _liveUpdateTimer!.cancel();
+      _liveUpdateTimer = null;
+    }
   }
 
   _getVehicleStatusWithCount() {
-    // timer = Timer.periodic(Duration(seconds: 10), (Timer t) {
-    print("_getVehicleStatusWithCount  Called---");
     _mainBloc.add(VehicleStatusWithCountEvents(
         token: token,
         vendorId: vendorid,
         branchId: branchid,
         araiNonarai: "arai"));
-   //  });
+    timer = Timer.periodic(Duration(seconds: 13), (Timer t) {
+    //print("_getVehicleStatusWithCount  Called---");
+    _mainBloc.add(VehicleStatusWithCountEvents(
+        token: token,
+        vendorId: vendorid,
+        branchId: branchid,
+        araiNonarai: "arai"));
+     });
   }
 
   getdata() async {
-
-
-
-  /*  sharedPreferences = await SharedPreferences.getInstance();
-    if (sharedPreferences.getString("auth_token") != null) {
-      token = sharedPreferences.getString("auth_token")!;
-    }
-    if (sharedPreferences.getString("Username") != null) {
-      userName = sharedPreferences.getString("Username")!;
-    }
-    vendorName = sharedPreferences.getString("VendorName")!;
-    branchName = sharedPreferences.getString("BranchName")!;
-    userType = sharedPreferences.getString("UserType")!;
-    vendorid = sharedPreferences.getInt("VendorId")!;
-    branchid = sharedPreferences.getInt("BranchId")!;*/
-
-
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
-
-
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
-
-
     String? branchidd = await storage.read(key: 'BranchId');
     branchid=int.parse(branchidd!);
-
-
     String? userNamee = await storage.read(key: 'Username');
     userName=userNamee!;
-
     String? vendorNamee = await storage.read(key: 'VendorName');
     vendorName=vendorNamee!;
-
-
     String? branchNamee = await storage.read(key: 'BranchName');
     branchName=branchNamee!;
-
-
     String? userTypee = await storage.read(key: 'UserType');
     userType=userTypee!;
 
-
-
-
-
-
     if (token != "") {
-      print("Token : ${token}");
-
-
       _getVehicleStatusWithCount();
-
-      // getlivetrackingdetail("stop");
     }
   }
 //! LIve Tracking data is here--------------------------->
@@ -832,30 +586,19 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
         TrackingStatus: status ?? "TOTAL",
         araiNonarai: "arai"));
   }
+
   void setSourceAndDestinationIcons() async {
     BitmapDescriptor.fromAssetImage(
-            const ImageConfiguration(devicePixelRatio: 2.0),
-            'assets/driving_pin.png')
+        const ImageConfiguration(devicePixelRatio: 2.0),
+        'assets/driving_pin.png')
         .then((onValue) {
       sourceIcon = onValue;
     });
     BitmapDescriptor.fromAssetImage(
-            const ImageConfiguration(devicePixelRatio: 2.0),
-            'assets/destination_map_marker.png')
+        const ImageConfiguration(devicePixelRatio: 2.0),
+        'assets/destination_map_marker.png')
         .then((onValue) {
       destinationIcon = onValue;
-    });
-  }
-
-  void setInitialLocation() async {
-    // set the initial location by pulling the user's
-    // current location from the location's getLocation()
-    currentLocation = await location!.getLocation();
-
-    // hard-coded destination for this example
-    destinationLocation = LocationData.fromMap({
-      "latitude": destLocation.latitude,
-      "longitude": destLocation.longitude
     });
   }
 
@@ -869,7 +612,7 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
     if (currentLocation != null) {
       initialCameraPosition = CameraPosition(
           target:
-              LatLng(currentLocation!.latitude!, currentLocation!.longitude!),
+          LatLng(currentLocation!.latitude!, currentLocation!.longitude!),
           zoom: cameraZoom,
           tilt: cameraTilt,
           bearing: cameraBearing);
@@ -879,112 +622,87 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
         appBar: AppBar(
           title: searchVehicle
               ? Container(
-                  width: double.infinity,
-                  height: 40,
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(5)),
-                  child: Center(
-                    child: FormHelper.dropDownWidget(
-                      context,
-                      // "Select product",
-                      selectedVehicle == '' ? "Select" : selectedVehicle,
-                      this.vehicledropdown,
-                      this.list,
-                      (onChangeVal) {
-                        setState(() {
-                          this.vehicledropdown = onChangeVal;
-                          // vehicleid=int.parse(onChangeVal);
-                          print("Selected Product : $onChangeVal");
-                          for (int i = 0; i < list.length; i++) {
-                            if (onChangeVal == list[i]['vsrNo'].toString()) {
-                              print(
-                                  "Vehicle list was printed here-------------->" +
-                                      list[i]['vehicleRegNo']);
-                              selectedvehicleno = list[i]['vehicleRegNo'];
-                              _mainBloc.add(SearchLiveTrackingEvents(
-                                  token: token,
-                                  vendorId: vendorid,
-                                  branchId: branchid,
-                                  araiNonarai: "arai",
-                                  trackingStatus: "TOTAL" /*radioItemHolder1*/,
-                                  searchText: list[i]['vehicleRegNo']));
+            width: double.infinity,
+            height: 40,
+            decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(5)),
+            child: Center(
+              child: FormHelper.dropDownWidget(
+                context,
+                // "Select product",
+                selectedVehicle == '' ? "Select" : selectedVehicle,
+                this.vehicledropdown,
+                this.list,
+                    (onChangeVal) {
+                  setState(() {
+                    this.vehicledropdown = onChangeVal;
+                    // vehicleid=int.parse(onChangeVal);
+                    //print("Selected Product : $onChangeVal");
+                    for (int i = 0; i < list.length; i++) {
+                      if (onChangeVal == list[i]['vsrNo'].toString()) {
+                        //print(
+                        // "Vehicle list was //printed here-------------->" +
+                        //  list[i]['vehicleRegNo']);
+                        selectedvehicleno = list[i]['vehicleRegNo'];
+                        _mainBloc.add(SearchLiveTrackingEvents(
+                            token: token,
+                            vendorId: vendorid,
+                            branchId: branchid,
+                            araiNonarai: "arai",
+                            trackingStatus: "TOTAL" /*radioItemHolder1*/,
+                            searchText: list[i]['vehicleRegNo']));
 
-                              if (selectedvehicleno != "") {
-                                // getVehicleStatus();
-                              }
-                            }
-                          }
-                        });
-                      },
-                      (onValidateval) {
-                        if (onValidateval == null) {
-                          return "Please select country";
+                        if (selectedvehicleno != "") {
+                          // getVehicleStatus();
                         }
-                        return null;
-                      },
-                      borderColor: MyColors.whiteColorCode,
-                      borderFocusColor: MyColors.whiteColorCode,
-                      borderRadius: 10,
-                      optionValue: "vsrNo",
-                      optionLabel: "vehicleRegNo",
-                      // paddingLeft:20
-                    ),
-                    /*TextField(
-              controller: searchController,
-              decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  suffixIcon: IconButton(
-                    icon: const Icon(Icons.clear),
-                    onPressed: () {
-                      setState(() {
-                        searchController.clear();
-                      });
-                       // Clear the search field
-                    },
-                  ),
-                  hintText: 'Search...',
-                  border: InputBorder.none),
-              onChanged: (value){
-                if(searchController.text.isEmpty){
-                  setState(() {
-                    _searchmarkerlist.clear();
-                    searchVehicle=false;
-                  });
-                }else{
-                  setState(() {
-                    _searchmarkerlist.clear();
-                    searchVehicle=true;
-                  });
+                        // ✅ stop live update if running
+                        stopLiveUpdate();
 
-                  print(searchController.text);
-                  print(value);
-
-                  _mainBloc.add(SearchLiveTrackingEvents(token: token,vendorId: vendorid,branchId :branchid,araiNonarai: "nonarai",trackingStatus : radioItemHolder1,searchText: searchController.text));
-                }
-              },
-            ),*/
-                  ),
-                )
+                        // ✅ clear radio status + marker list
+                        radioItemHolder1 = "";
+                        id1 = -1;
+                        _markerlist.clear();
+                        _vehicleMarker = null;
+                        _routePoints.clear();
+                      }
+                    }
+                  });
+                },
+                    (onValidateval) {
+                  if (onValidateval == null) {
+                    return "Please select country";
+                  }
+                  return null;
+                },
+                borderColor: MyColors.whiteColorCode,
+                borderFocusColor: MyColors.whiteColorCode,
+                borderRadius: 10,
+                optionValue: "vsrNo",
+                optionLabel: "vehicleRegNo",
+                // paddingLeft:20
+              ),
+            ),
+          )
               : Text("LIVE TRACKING"),
           actions: [
             searchVehicle
                 ? Container()
                 : GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        searchVehicle = true;
-                      });
-                    },
-                    child: Container(
-                      margin: EdgeInsets.only(right: 10),
-                      child: Image.asset(
-                        "assets/search.png",
-                        height: 40,
-                        width: 40,
-                      ),
-                    ),
-                  ),
+              onTap: () {
+                setState(() {
+                  searchVehicle = true;
+                });
+              },
+              child: Container(
+                margin: EdgeInsets.only(right: 10),
+                child: Image.asset(
+                  "assets/search.png",
+                  height: 40,
+                  width: 40,
+                ),
+              ),
+            ),
             GestureDetector(
               onTap: () {
                 _filterResult();
@@ -999,101 +717,72 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
                 ),
               ),
             ),
-           /* GestureDetector(
-              onTap: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => BlocProvider(
-                            create: (context) {
-                              return MainBloc(webService: WebService());
-                            },
-                            child: LiveMapSettingScreen())));
-              },
-              child: Container(
-                margin: EdgeInsets.only(right: 10),
-                child: Image.asset(
-                  "assets/setting.png",
-                  height: 40,
-                  width: 40,
-                ),
-              ),
-            ),*/
           ],
         ),
-        body: _livevehicletracking(
-            initialCameraPosition) /*_livetracking(initialCameraPosition)*/
-        );
-  }
+        /*body: _livevehicletracking(
+            initialCameraPosition)*/
+      body: Stack(
+        children: [
+          // your existing tracking widget
+          _livevehicletracking(initialCameraPosition),
 
-  _filterResult() async {
-    filterLiveTrackingresult = await Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (_) => BlocProvider(
-                create: (context) {
-                  return MainBloc(webService: WebService());
-                },
-                child: LiveTrackingFilterScreen())));
+          // Loading vehicle data progress bar
+          if (_isLoading)
+            Container(
+              color: Colors.black.withOpacity(0.3),
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    CircularProgressIndicator(
+                      strokeWidth: 4,
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.red),
+                    ),
+                    SizedBox(height: 12),
+                    Text(
+                      "Fetching vehicle data...",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
 
-    if (filterLiveTrackingresult != null &&
-        filterLiveTrackingresult.containsKey('SearchFilter')) {
-      searchFilter = filterLiveTrackingresult["SearchFilter"];
-    }
+        ],
+      ),
 
-    if (filterLiveTrackingresult != null &&
-        filterLiveTrackingresult.containsKey('SelectedVehicleList')) {
-      selectedvehicleSrNolist = filterLiveTrackingresult["SelectedVehicleList"];
-    }
-
-    if (filterLiveTrackingresult != null &&
-        filterLiveTrackingresult.containsKey('LiveTrackingData')) {
-      liveTrackingFilterResponse = filterLiveTrackingresult["LiveTrackingData"];
-      setState(() {
-        if (liveTrackingFilterResponse.data![0].latitude == "000000000" &&
-            liveTrackingFilterResponse.data![0].longitude == "000000000") {
-          getmarkers(0);
-          Fluttertoast.showToast(
-            toastLength: Toast.LENGTH_SHORT,
-            timeInSecForIosWeb: 1,
-            msg: " Data Not Found....!",
-          );
-        } else {
-          _markerlist.clear();
-          getmarkers(2);
-        }
-      });
-    }
-
-    if (filterLiveTrackingresult != null &&
-        filterLiveTrackingresult.containsKey('araiNonarai')) {
-      araiNonarai = filterLiveTrackingresult["araiNonarai"];
-    }
+    );
   }
 
   Future<String> getvehiclelist() async {
-    setState(() {
-      _isLoading = true;
-    });
-    String url = Constant.vehicleFillSrnoUrl +
-        "" +
-        vendorid.toString() +
-        "/" +
-        branchid.toString();
+    // setState(() {
+    //   _isLoading = true;
+    // });
+    String url = Constant.vehicleFillSrnoUrl + "" + vendorid.toString() + "/" + branchid.toString();
+    final HttpClient customClient = HttpClientManager().client;
 
-    print(url);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: <String, String>{
-        // 'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': "Bearer ${token}",
-      },
-    );
-    print(response.body);
-    var resBody = json.decode(response.body);
-    // vehiclelist=vehicleFillSrNoResponseFromJson(response.body);
-    // vehicleSrNolist=vehicleFillSrNoResponseFromJson(response.body);
+    final request = await customClient.getUrl(Uri.parse(url));
+    request.headers.set('Application-Content','application/json');
+    request.headers.set('Authorization', "Bearer ${token}");
 
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
+    // final response = await http.get(
+    //   Uri.parse(url),
+    //   headers: <String, String>{
+    //     // 'Content-Type': 'application/json; charset=UTF-8',
+    //     'Authorization': "Bearer ${token}",
+    //   },
+    // );
+    //print(response.body);
+    //  var resBody = json.decode(response.body);
+    // Convert JSON String into Dart Map
+    final resBody = jsonDecode(responseBody);
     setState(() {
       vehicledropdown = resBody['data'][0]['vehicleRegNo'];
       list = resBody['data'];
@@ -1102,49 +791,37 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
     /* for(int i=0;i<vehicleSrNolist.length;i++){
       list.add(vehicleSrNolist[i].vehicleRegNo!);
     }*/
-    print("list legth 1 ${list.length}");
-    print("list legth ${resBody['data'][0]['vehicleRegNo']}");
+    //print("list legth 1 ${list.length}");
+    //print("list legth ${resBody['data'][0]['vehicleRegNo']}");
 
     return "Success";
   }
 
-  // _livetracking(CameraPosition initialCameraPosition) {
-  //   return Stack(
-  //     children: <Widget>[
-  //       GoogleMap(
-  //         // myLocationEnabled: true,
-  //         compassEnabled: true,
-  //         // tiltGesturesEnabled: false,
+  String handleVehicleStatusCount(int i){
+    String displayCount = "";
 
-  //         markers: _markers,
-  //         polylines: _polylines,
-  //         mapType: MapType.hybrid,
-  //         initialCameraPosition: initialCameraPosition,
-  //         onTap: (LatLng loc) {
-  //           pinPillPosition = -100;
-  //         },
-  //         onMapCreated: (GoogleMapController controller) {
-  //           controller.setMapStyle(Utils.mapStyles);
-  //           _controller.complete(controller);
-  //           // my map has completed being created;
-  //           // i'm ready to show the pins on the map
-  //           showPinsOnMap();
-  //         },
-  //       ),
-  //       MapPinPillComponent(
-  //           pinPillPosition: pinPillPosition,
-  //           currentlySelectedPin: currentlySelectedPin)
-  //     ],
-  //   );
-  // }
+    if (vehicleStatusWithCountResponse[i].statusId.toString() == "4" && vehicleStatusWithCountResponse[i].count != 0) {
 
-  //! Bloc Listner Start from hereeee---------------------
+      count++;
+      if (count == 4) {
+        displayCount = vehicleStatusWithCountResponse[i].count.toString();
+        count = 0;
+      }
+    } else {
+      displayCount = vehicleStatusWithCountResponse[i].count.toString();
+    }
+    return displayCount;
+  }
+
   _livevehicletracking(CameraPosition initialCameraPosition) {
     return BlocListener<MainBloc, MainState>(
-      listener: (context, state) {
+      listener: (context, state) async {
         if (state is LiveTrackingLoadingState) {
-          print(
-              "Map is Enter in the loading state-----------------------------------2");
+          setState(() {
+            _isLoading = true;   // ✅ show loader
+          });
+          //print(
+          //   "Map is Enter in the loading state-----------------------------------2");
         } else if (state is LiveTrackingLoadedState) {
           setState(() {
             _isLoading = false;
@@ -1155,16 +832,14 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
             // setState(() {
             //   // _markerlist.clear();
             // });
-            print("VTSProject live data is ------------------------------");
+            //print("VTSProject live data is ------------------------------");
 
-            liveTrackingDetails!
-                .addAll(state.liveTrackingResponse.liveTrackingDetails!);
-            print("liveTrackingDetails length----------"+liveTrackingDetails!.length.toString());
+            liveTrackingDetails!.addAll(state.liveTrackingResponse.liveTrackingDetails!);
+            //print("liveTrackingDetails length----------"+liveTrackingDetails!.length.toString());
 
-                for(int i=0;i<liveTrackingDetails!.length;i++)
-                  {
-                    print("${i}----"+"lat"+liveTrackingDetails!.elementAt(i).latitude.toString()+"   Long  "+liveTrackingDetails!.elementAt(i).longitude.toString());
-                  }
+            // for (int i = 0; i < liveTrackingDetails!.length; i++) {
+            //   //print("${i}----"+"lat"+liveTrackingDetails!.elementAt(i).latitude.toString()+"   Long  "+liveTrackingDetails!.elementAt(i).longitude.toString());
+            // }
             setState(() {});
             getmarkers(1);
           } else {
@@ -1174,8 +849,8 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
               });
               getmarkers(0);
 
-              print(
-                  "VTSProject  1------------${state.liveTrackingResponse.message!}------------------");
+              //print(
+              //    "VTSProject  1------------${state.liveTrackingResponse.message!}------------------");
 
               Fluttertoast.showToast(
                 toastLength: Toast.LENGTH_SHORT,
@@ -1190,7 +865,7 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
                 timeInSecForIosWeb: 1,
                 msg: "Record not found for given input ...!",
               );
-              print("VTSProject 2-----------------------------");
+              //print("VTSProject 2-----------------------------");
             }
           }
         } else if (state is LiveTrackingErrorState) {
@@ -1199,9 +874,9 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
           });
           //! Vehicle status count loading state------(idle,stop,.....)
         } else if (state is VehicleStatusWithCountLoadingState) {
-          print("V is enter------------");
+          //print("V is enter------------");
           setState(() {
-            _isLoading = true;
+            _isLoading = false;
           });
         } else if (state is VehicleStatusWithCountLoadedState) {
           setState(() {
@@ -1209,15 +884,13 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
           });
           if (state.vehicleStatusWithCountResponse.length != 0) {
             setState(() {
-              id1 =
-                  int.parse(state.vehicleStatusWithCountResponse[0].statusId!);
-              radioItemHolder1 =
-                  state.vehicleStatusWithCountResponse[0].status!;
+              id1 = int.parse(state.vehicleStatusWithCountResponse[0].statusId!);
+              radioItemHolder1 = state.vehicleStatusWithCountResponse[0].status!;
             });
-            print("RadioItemholder--------------------->" +
-                radioItemHolder1.toString() +
-                "------------>id1" +
-                id1.toString());
+            //print("RadioItemholder--------------------->" +
+            //       radioItemHolder1.toString() +
+            //     "------------>id1" +
+            //    id1.toString());
           }
           vehicleStatusWithCountResponse = state.vehicleStatusWithCountResponse;
           getvehiclelist();
@@ -1231,7 +904,7 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
             _isLoading = true;
           });
         } else if (state is SearchLiveTrackingLoadedState) {
-          print("Enter in the search loaded state--------->");
+          //print("Enter in the search loaded state--------->");
 
           setState(() {
             _isLoading = false;
@@ -1243,7 +916,7 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
           });
 
           getmarkers(3);
-          // print("Your Start location is there---------->" +
+          // //print("Your Start location is there---------->" +
           //     state.searchliveTrackingResponse[0].latitude.toString());
         } else if (state is SearchLiveTrackingErrorState) {
           setState(() {
@@ -1304,50 +977,197 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
           });
           //! Start locatiom IMEI Number loaded state--------------------------------->
         } else if (state is StartLocationIMEILoadedState) {
-          print("Your Start location is there---------->");
+          // //print("Your Start location is there---------->");
+          // setState(() {
+          //   _isLoading = false;
+          //   _searchmarkerlist.clear();
+          //   startLocationResponseime = state.startLocationResponse;
+          //   // showStartLocation=LatLng(double.parse(state.startLocationResponse[0].latitude!),double.parse(state.startLocationResponse[0].longitude!)/*27.7089427, 85.3086209*/);
+          // });
+          // // BitmapDescriptor.fromAssetImage(
+          // //     const ImageConfiguration(devicePixelRatio: 2.0,size: Size(20,20)),
+          // //     'assets/stopped_truck.png')
+          // //     .then((onValue) {
+          // //       setState(() {
+          // //         LiveLocationStatusIcon = onValue;
+          // //       });
+          // // });
+          // getmarkers(4);
+          //
+          // // getStartLocationMakers(state.startLocationResponse[0].latitude!,state.startLocationResponse[0].longitude!);
+          //
+          // if (state.startLocationResponse[0].vehicleStatus == "Running") {
+          //   getNextlocation(
+          //       state.startLocationResponse[0].imei,
+          //       state.startLocationResponse[0].transactionId,
+          //       state.startLocationResponse[0].date,
+          //       state.startLocationResponse[0].previousTime,
+          //       state.startLocationResponse[0].imei);
+          // }
+
           setState(() {
             _isLoading = false;
-            _searchmarkerlist.clear();
-            startLocationResponseime = state.startLocationResponse;
-            // showStartLocation=LatLng(double.parse(state.startLocationResponse[0].latitude!),double.parse(state.startLocationResponse[0].longitude!)/*27.7089427, 85.3086209*/);
+            _markerlist.clear();
           });
-          // BitmapDescriptor.fromAssetImage(
-          //     const ImageConfiguration(devicePixelRatio: 2.0,size: Size(20,20)),
-          //     'assets/stopped_truck.png')
-          //     .then((onValue) {
-          //       setState(() {
-          //         LiveLocationStatusIcon = onValue;
-          //       });
-          // });
-          getmarkers(4);
 
-          // getStartLocationMakers(state.startLocationResponse[0].latitude!,state.startLocationResponse[0].longitude!);
+          if (state.startLocationResponse.isNotEmpty) {
+            final loc = state.startLocationResponse.first;
+            final lat = double.tryParse(loc.latitude ?? "0") ?? 0.0;
+            final lng = double.tryParse(loc.longitude ?? "0") ?? 0.0;
 
-          if (state.startLocationResponse[0].vehicleStatus == "Running") {
-            getNextlocation(
-                state.startLocationResponse[0].imei,
-                state.startLocationResponse[0].transactionId,
-                state.startLocationResponse[0].date,
-                state.startLocationResponse[0].previousTime,
-                state.startLocationResponse[0].imei);
+            if (lat != 0.0 && lng != 0.0) {
+              final updatedMarker = Marker(
+                markerId: MarkerId(loc.imei ?? "live"),
+                position: LatLng(lat, lng),
+                icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor
+                    .hueGreen),
+                infoWindow: InfoWindow(
+                  title: loc.vehicleRegNo ?? "Running Vehicle",
+                  snippet: loc.driverName ?? "",
+                ),
+              );
+
+              setState(() {
+                _markerlist
+                  ..clear()
+                  ..add(updatedMarker);
+              });
+
+              // animate camera smoothly to new point
+              mapController?.animateCamera(
+                CameraUpdate.newLatLng(LatLng(lat, lng)),
+              );
+            }
           }
-        } else if (state is StartLocationIMEIErrorState) {
+
+
+          /*    if (state.startLocationResponse[0].vehicleStatus == "Running") {
+                final v = state.startLocationResponse[0];
+                _startLiveUpdate(
+                  imei: v.imei,
+                  transactionId: v.transactionId,
+                  prevTime: v.previousTime,
+                  prevDate: DateFormat("yyyy-MM-dd").format(v.date as DateTime),
+                  prevImei: v.imei,
+                );
+              }*/
+          if (state.startLocationResponse[0].vehicleStatus == "Running") {
+            // Convert prevDate (dd/MM/yyyy) → yyyy-MM-dd
+            String formattedDate = "";
+            try {
+              final parsedDate = DateFormat("dd/MM/yyyy").parse(
+                  state.startLocationResponse[0].date!);
+              formattedDate = DateFormat("yyyy-MM-dd").format(parsedDate);
+            } catch (e) {
+              formattedDate =
+              state.startLocationResponse[0].date!; // fallback if parse fails
+            }
+
+            _startLiveUpdate(
+              imei: state.startLocationResponse[0].imei!,
+              transactionId: state.startLocationResponse[0].transactionId,
+              prevTime: state.startLocationResponse[0].previousTime!,
+              prevDate: formattedDate,
+              prevImei: state.startLocationResponse[0].imei!,
+            );
+          }
+
+      } else if (state is StartLocationIMEIErrorState) {
           setState(() {
             _isLoading = false;
           });
           //! NextLocation IMEI Loading state---------------------->
         } else if (state is NextLocationIMEILoadingState) {
-          setState(() {
-            _isLoading = true;
-          });
+          // setState(() {
+          //   _isLoading = true;
+          // });
         } else if (state is NextLocationIMEILoadedState) {
           setState(() {
-            startLocationResponse.clear();
             _isLoading = false;
-            _searchmarkerlist.clear();
+            // don’t clear _markerlist here → animation will update marker instead
           });
-          getmarkers(4);
-        } else if (state is NextLocationIMEIErrorState) {
+
+          if (state.startLocationResponse.isNotEmpty) {
+            final loc = state.startLocationResponse.first;
+            final lat = double.tryParse(loc.latitude ?? "0") ?? 0.0;
+            final lng = double.tryParse(loc.longitude ?? "0") ?? 0.0;
+
+            if (lat != 0.0 && lng != 0.0) {
+              final newPos = LatLng(lat, lng);
+
+              // ✅ choose proper icon
+              final markerIcon = await _getMarkerIconForStatus(
+                radioItemHolder1 ?? "",
+                loc.vehicleStatus ?? "",
+                loc.vehicleType ?? "",
+              );
+
+              // if first time → create marker
+              if (_vehicleMarker == null) {
+                /// old working marker code
+                // final marker = Marker(
+                //   markerId: MarkerId(loc.imei ?? "live"),
+                //   position: newPos,
+                //   icon: markerIcon,
+                //   infoWindow: InfoWindow(
+                //     title: loc.vehicleRegNo ?? "Running Vehicle",
+                //     snippet: loc.driverName ?? "",
+                //     onTap: () => _openVehicleDetails(loc.transactionId),
+                //   ),
+                // );
+
+                final marker = Marker(
+                  markerId: MarkerId(loc.imei ?? "live"),
+                  position: newPos,
+                  icon: markerIcon,
+                  rotation: 0, // ✅ initial rotation
+                  anchor: const Offset(0.5, 0.5), // center pivot so it rotates naturally
+                  infoWindow: InfoWindow(
+                    title: loc.vehicleRegNo ?? "Running Vehicle",
+                    snippet: loc.driverName ?? "",
+                    onTap: () => _openVehicleDetails(loc.transactionId),
+                  ),
+                );
+
+                setState(() {
+                  _markerlist
+                    ..clear()
+                    ..add(marker);
+                  _vehicleMarker = marker;
+                  _lastPosition = newPos;
+                  _routePoints = [newPos]; // start route
+                });
+
+                // move camera to first position
+                mapController?.animateCamera(CameraUpdate.newLatLngZoom(newPos, 17),);
+              } else {
+                // subsequent updates → smooth animate marker
+                _animateMarker(loc.imei ?? "live", newPos);
+              }
+            }
+          }
+
+          // continue live update logic (date formatting)
+          if (state.startLocationResponse[0].vehicleStatus == "Running" /*&& radioItemHolder1 == "RUNNING"*/) {
+            String formattedDate = "";
+            try {
+              final parsedDate = DateFormat("dd/MM/yyyy")
+                  .parse(state.startLocationResponse[0].date!);
+              formattedDate = DateFormat("yyyy-MM-dd").format(parsedDate);
+            } catch (e) {
+              formattedDate = state.startLocationResponse[0].date!; // fallback
+            }
+
+            _startLiveUpdate(
+              imei: state.startLocationResponse[0].imei!,
+              transactionId: state.startLocationResponse[0].transactionId,
+              prevTime: state.startLocationResponse[0].previousTime!,
+              prevDate: formattedDate,
+              prevImei: state.startLocationResponse[0].imei!,
+            );
+          }
+        }
+        else if (state is NextLocationIMEIErrorState) {
           setState(() {
             _isLoading = false;
           });
@@ -1359,151 +1179,102 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
           vehicleStatusWithCountResponse.length == 0
               ? Container()
               : Expanded(
-                  flex: 2,
-                  child: ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: vehicleStatusWithCountResponse.length,
-                      scrollDirection: Axis.horizontal,
-                      physics: ClampingScrollPhysics(),
-                      itemBuilder: (context, i) {
-                        // return Center(child: VideoCard());
+            flex: 2,
+            child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: vehicleStatusWithCountResponse.length,
+                scrollDirection: Axis.horizontal,
+                physics: ClampingScrollPhysics(),
+                itemBuilder: (context, i) {
+                  // return Center(child: VideoCard());
 
-                        return Padding(
-                          padding: const EdgeInsets.only(left: 10.0),
-                          child: Column(
-                            children: [
-                              SizedBox(
-                                height: 35,
-                                child: Radio(
-                                  // activeColor: Colors.green,
-                                  value: id1,
-                                  groupValue: int.parse(
-                                      vehicleStatusWithCountResponse[i]
-                                          .statusId!),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      radioItemHolder1 =
-                                          vehicleStatusWithCountResponse[i]
-                                              .status!;
-                                      id1 = int.parse(
-                                          vehicleStatusWithCountResponse[i]
-                                              .statusId!);
-                                      print(radioItemHolder1);
-                                      _searchmarkerlist.clear();
+                  return Padding(
+                    padding: const EdgeInsets.only(left: 10.0),
+                    child: Column(
+                      children: [
+                        SizedBox(
+                          height: 35,
+                          child: Radio(
+                            // activeColor: Colors.green,
+                            value: id1,
+                            groupValue: int.parse(vehicleStatusWithCountResponse[i].statusId!),
+                            onChanged: (value) {
+                              setState(() {
+                                radioItemHolder1 = vehicleStatusWithCountResponse[i].status!;
+                                id1 = int.parse(vehicleStatusWithCountResponse[i].statusId!);
+                                if (radioItemHolder1 != "RUNNING"){
+                                  print("radioItemHolder1 status is not running call stopLiveUpdate ");
+                                  stopLiveUpdate();
+                                }
+                                //print(radioItemHolder1);
+                                _searchmarkerlist.clear();
+                                // ✅ clear radio status + marker list
+                                radioItemHolder1 = "";
+                                id1 = -1;
+                                _markerlist.clear();
+                                _vehicleMarker = null;
+                                _routePoints.clear();
 
-                                      getlivetrackingdetail(
-                                          radioItemHolder1.toString());
-                                    });
-                                  },
-                                ),
-                              ),
-                              Expanded(
-                                  child: Text(
-                                      "(${vehicleStatusWithCountResponse[i].count.toString()})",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold))),
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(top: 4.0),
-                                  child: Text(
-                                      vehicleStatusWithCountResponse[i].status!,
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          color: vehicleStatusWithCountResponse[i]
-                                                      .status ==
-                                                  "RUNNING"
-                                              ? ui.Color.fromARGB(
-                                                  255, 74, 172, 79)
-                                              : vehicleStatusWithCountResponse[i]
-                                                          .status ==
-                                                      "IDLE"
-                                                  ? ui.Color.fromARGB(
-                                                      255, 233, 215, 60)
-                                                  : vehicleStatusWithCountResponse[i]
-                                                              .status ==
-                                                          "INACTIVE"
-                                                      ? Colors.blue
-                                                      : vehicleStatusWithCountResponse[i]
-                                                                  .status ==
-                                                              "STOP"
-                                                          ? Colors.red
-                                                          : vehicleStatusWithCountResponse[
-                                                                          i]
-                                                                      .status ==
-                                                                  "OVERSPEED"
-                                                              ? Colors.orange
-                                                              : Colors.grey)),
-                                ),
-                              ),
-                            ],
+                                getlivetrackingdetail(radioItemHolder1.toString());
+                              });
+                            },
                           ),
-                        );
-                      }),
-                ),
+                        ),
+                        Expanded(
+                            child: Text( handleVehicleStatusCount(i),
+                                style: const TextStyle(fontWeight: FontWeight.bold))),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 4.0),
+                            child: Text(
+                                vehicleStatusWithCountResponse[i].status!,
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: vehicleStatusWithCountResponse[i]
+                                        .status ==
+                                        "RUNNING"
+                                        ? const ui.Color.fromARGB(
+                                        255, 74, 172, 79)
+                                        : vehicleStatusWithCountResponse[i]
+                                        .status ==
+                                        "IDLE"
+                                        ? const ui.Color.fromARGB(
+                                        255, 233, 215, 60)
+                                        : vehicleStatusWithCountResponse[i]
+                                        .status ==
+                                        "INACTIVE"
+                                        ? Colors.blue
+                                        : vehicleStatusWithCountResponse[i]
+                                        .status ==
+                                        "STOP"
+                                        ? Colors.red
+                                        : vehicleStatusWithCountResponse[i]
+                                        .status ==
+                                        "OVERSPEED"
+                                        ? Colors.orange
+                                        : Colors.grey)),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
+          ),
 
-          // Expanded(
-          //   flex: 2,
-          //   child: ListView.builder(
-          //       shrinkWrap: true,
-          //       itemCount:nList.length,
-          //       scrollDirection: Axis.horizontal,
-          //       physics: ClampingScrollPhysics(),
-          //       itemBuilder: (context,i){
-          //         // return Center(child: VideoCard());
-          //         return Padding(
-          //           padding: const EdgeInsets.only(left: 10.0),
-          //           child: Column(
-          //             children: [
-          //               SizedBox(
-          //                 height:35,
-          //                 child: Radio(
-          //                     value:id,
-          //                     groupValue: nList[i].index,
-          //                     onChanged: (value) {
-          //                       setState(() {
-          //                         radioItemHolder = nList[i].number;
-          //                         id = nList[i].index;
-          //                         print(radioItemHolder);
-          //                         print("------------${value}-----------------");
-          //                         print("------------${id}-----------------");
-          //                         print("------------${radioItemHolder}-----------------");
-          //
-          //                       });
-          //                     },
-          //                 ),
-          //               ),
-          //               Text("(${nList[i].index.toString()})",style: TextStyle(fontWeight: FontWeight.bold)),
-          //               Padding(
-          //                 padding: const EdgeInsets.only(top:4.0),
-          //                 child: Text(nList[i].number,style: TextStyle(fontWeight: FontWeight.bold),),
-          //               ),
-          //             ],
-          //           ),
-          //         );
-          //       }
-          //   ),
-          // ),
+
           Expanded(
               flex: 11,
               child: Container(
-                // color: Colors.blue,
-                child: /*GoogleMap( //Map widget from google_maps_flutter package
-                zoomGesturesEnabled: true, //enable Zoom in, out on map
-                initialCameraPosition: CameraPosition( //innital position in map
-                  target: showLocation, //initial position
-                  zoom: 8.0, //initial zoom level
-                ),
-                markers:*/ /* getmarkers()_markers*/ /*searchVehicle ? _searchmarkerlist :_markerlist, //markers to show on map
-                mapType: MapType.normal, //map type
-                onMapCreated: (controller) { //method called when map is created
-                  setState(() {
-                    mapController = controller;
-                  });
-                },
-              ),*/
-                    //! Google Map------------------------------------------------------
-                    GoogleMap(
+                child: GoogleMap(
                   markers: Set<Marker>.of(_markerlist),
+                  polylines: {
+                    Polyline(
+                      polylineId: PolylineId("route"),
+                      color: Colors.blue,
+                      width: 4,
+                      points: _routePoints,
+                    ),
+                  },
                   onMapCreated: (controller) async {
                     setState(() {
                       mapController = controller;
@@ -1514,160 +1285,235 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
                   myLocationEnabled: true,
                   mapType:maptypeStatus?MapType.satellite:MapType.normal ,
                   //maptype,
-               //   MapType.normal,
+                  //   MapType.normal,
 
                   initialCameraPosition: CameraPosition(
                     //innital position in map
                     target: showLocation, //initial position
                     zoom: 8.0, //initial zoom level
                   ),
-                    trafficEnabled: activeStatus?true:false,
+                  trafficEnabled: activeStatus?true:false,
                 ),
               )
           ),
-         /* floatingActionButton: FloatingActionButton(
-            backgroundColor: Colors.white,
-            foregroundColor: Colors.black,
-            child: const Icon(Icons.my_location),
-            onPressed: () {
-              setState(() {
-                this.maptype=MapType.hybrid;
-              });
-            },
-          ),*/
-          Row(
-
-            children: [
-            /*  ElevatedButton(
-                  onPressed:(){
-                    setState(() {
-                      this.maptype=MapType.normal;
-                    });
-                  },
-                  child:Text(' Normal Map'),
-                  style:  ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),),
-
-                  )),
-              ElevatedButton(
-                  onPressed:(){
-                    setState(() {
-                      this.maptype=MapType.satellite;
-                    });
-                  },
-                  child:Text('Satellite Map'),
-                  style:  ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),),
-
-                  )),
-              ElevatedButton(
-                  onPressed:(){
-                    setState(() {
-                      trafficlayer=true;
-                    });
-                  },
-                  child:Text('Traffic layer ON '),
-                  style:  ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),),
-
-                  )),
-              ElevatedButton(
-                  onPressed:(){
-                    setState(() {
-                      trafficlayer=false;
-                    });
-                  },
-                  child:Text('Traffic layer OFF'),
-                  style:  ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),),
-
-                  )),*/
-
-
-
-             /* Expanded(
+          Row(children: [
+              Text("Traffic Layer",
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,color: Colors.black87),
+                  textAlign:TextAlign.start
+              ),
+              //),),
+              Padding(
+                padding: const EdgeInsets.only(top: 5.0,right: 15),
                 child:
-                Padding(
-                  padding: const EdgeInsets.only(top: 4.0),*/
-    //const EdgeInsets.only(left:8,bottom: 5.0,top: 12.0,right: 1),
-                  //child:
-            Text("Traffic Layer",
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,color: Colors.black87),
-                      textAlign:TextAlign.start
-                  ),
+                Checkbox(
+                    value: activeStatus,
+                    activeColor: Colors.red,
+                    checkColor: Colors.white,
+                    onChanged: (checkvalue)  {
+                      setState(()  {
+                        activeStatus = checkvalue!;
+                        //print("checkvalue---" +activeStatus.toString());
 
+                      });
+                    }),
+              ),
 
-                //),),
-    Padding(
-    padding: const EdgeInsets.only(top: 5.0,right: 15),
-             child:
-             Checkbox(
-                  value: activeStatus,
-                  activeColor: Colors.red,
-                  checkColor: Colors.white,
-                  onChanged: (checkvalue)  {
-                    setState(()  {
-                      activeStatus = checkvalue!;
-                      print("checkvalue---" +activeStatus.toString());
-
-                    });
-                  }),
-   ),
-
-             /* Expanded(
+              /* Expanded(
                 child:*/
-                Padding(
-                  padding: const EdgeInsets.only(top: 4.0,),
-                  //const EdgeInsets.only(left:10,bottom: 5.0,top: 12.0),
+              Padding(
+                padding: const EdgeInsets.only(top: 4.0,),
+                //const EdgeInsets.only(left:10,bottom: 5.0,top: 12.0),
 
-                  child:
-                  Text("Map Type",
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,color: Colors.black87),
+                child:
+                Text("Map Type",
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,color: Colors.black87),
                     textAlign:TextAlign.start
-                  ),
-
-
                 ),
-            //  ),
-    Padding(
-    padding: const EdgeInsets.only(top: 5.0),
-    child:Checkbox(
-                  value: maptypeStatus,
-                  activeColor: Colors.red,
-                  checkColor: Colors.white,
-                  onChanged: (checkvalue)  {
-                    setState(()  {
-                      maptypeStatus = checkvalue!;
-                      print("checkvalue---" +maptypeStatus.toString());
-
-                    });
-                  }),
-    ),
+              ),
+              //  ),
+              Padding(
+                padding: const EdgeInsets.only(top: 5.0),
+                child:Checkbox(
+                    value: maptypeStatus,
+                    activeColor: Colors.red,
+                    checkColor: Colors.white,
+                    onChanged: (checkvalue)  {
+                      setState(()  {
+                        maptypeStatus = checkvalue!;
+                        //print("checkvalue---" +maptypeStatus.toString());
+                      });
+                    }),
+              ),
             ],
           )
-
-
-
         ],
       ),
-
     );
+  }
 
+  void _animateMarker(String markerId, LatLng newPos) async {
+    if (_lastPosition == null) {
+      _lastPosition = newPos;
+      return;
+    }
 
+    final oldPos = _lastPosition!;
+    final steps = 60; // more steps = smoother & slower
+    final stepLat = (newPos.latitude - oldPos.latitude) / steps;
+    final stepLng = (newPos.longitude - oldPos.longitude) / steps;
+
+    for (int i = 1; i <= steps; i++) {
+      final lat = oldPos.latitude + stepLat * i;
+      final lng = oldPos.longitude + stepLng * i;
+      final intermediate = LatLng(lat, lng);
+
+      setState(() {
+        _vehicleMarker = _vehicleMarker?.copyWith(
+          positionParam: intermediate,
+        );
+        _markerlist
+          ..clear()
+          ..add(_vehicleMarker!);
+
+        // keep path polyline smooth
+        _routePoints.add(intermediate);
+      });
+
+      // ✅ slower movement → feels like following road
+      await Future.delayed(const Duration(milliseconds: 50));
+    }
+
+    _lastPosition = newPos;
+
+    // keep camera following vehicle smoothly
+    mapController?.animateCamera(
+      CameraUpdate.newLatLng(newPos),
+    );
+  }
+
+  googlemapImage() async {
+    markerbitmap = await BitmapDescriptor.fromAssetImage(
+      ImageConfiguration(),
+      "assets/driving_pin.png",
+    );
+  }
+
+  getstartlocation(String imei) {
+    // timer = Timer.periodic(Duration(seconds: 1), (Timer t) {
+    // _mainBloc.add(StartLocationEvents(vendorId: vendorid,branchId: branchid,token: token, araiNonarai: 'nonarai'));
+    _mainBloc.add(StartLocationIMEIEvents(
+        vendorId: vendorid,
+        branchId: branchid,
+        token: token,
+        araiNonarai: 'arai',
+        imeiNUmber: imei));
+  }
+
+  getNextlocation(String imei, int transcationID, String prevTime,
+      String prevDate, String prevImei)
+  {
+    timer = Timer.periodic(Duration(seconds: 1), (Timer t) {
+      // _mainBloc.add(NextLocationEvents(vendorId: vendorid,branchId: branchid,token: token, araiNonarai: 'nonarai'));
+      _mainBloc.add(NextLocationIMEIEvents(
+          vendorId: vendorid,
+          branchId: branchid,
+          token: token,
+          araiNonarai: 'arai',
+          currentimeiNUmber: imei,
+          prevTransactionId: transcationID,
+          prevDate: prevDate,
+          prevTime: prevTime,
+          prevIMEINo: prevImei));
+    });
+  }
+
+  Future<BitmapDescriptor> _locationIcon() async {
+    return await BitmapDescriptor.fromAssetImage(
+        const ImageConfiguration(devicePixelRatio: 2.0, size: Size(20, 20)),
+        startLocationResponse[0].vehicleStatus == 'Stop'
+            ? 'assets/stopped_truck.png'
+            : 'assets/idle_truck.png');
+  }
+
+  Future<void> _getCurrentPosition() async {
+    final hasPermission = await _handleLocationPermission();
+    if (!hasPermission) return;
+    // await Geolocator.getCurrentPosition(
+    //     desiredAccuracy: lc.LocationAccuracy.high)
+    //     .then((Position position) {
+    //   setState(() => _currentPosition = position);
+    //   //print("Current location----------->" +
+    //   // _currentPosition!.latitude.toString());
+    //   _markerlist.clear();
+    //   setState(() {});
+    //   _markerlist.add(Marker(
+    //       position:
+    //       LatLng(_currentPosition!.latitude, _currentPosition!.longitude),
+    //       markerId: MarkerId(
+    //           LatLng(_currentPosition!.latitude, _currentPosition!.longitude)
+    //               .toString())));
+    //   mapController?.animateCamera(CameraUpdate.newCameraPosition(
+    //       CameraPosition(
+    //           target: LatLng(
+    //               _currentPosition!.latitude, _currentPosition!.longitude),
+    //           zoom: 17)));
+    // }).catchError((e) {
+    //   debugPrint(e);
+    // });
+  }
+  //! handle the google permission----------------
+  Future<bool> _handleLocationPermission() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      gps.requestService();
+      setState(() {});
+      openAppSettings();
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text(
+              'Location services are disabled. Please enable the services')));
+      return false;
+    }
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Location permissions are denied')));
+        return false;
+      }
+    }
+    if (permission == LocationPermission.deniedForever) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text(
+              'Location permissions are permanently denied, we cannot request permissions.')));
+      return false;
+    }
+
+    return true;
+  }
+
+  void setInitialLocation() async {
+    // set the initial location by pulling the user's
+    // current location from the location's getLocation()
+    currentLocation = await location!.getLocation();
+
+    // hard-coded destination for this example
+    destinationLocation = LocationData.fromMap({
+      "latitude": destLocation.latitude,
+      "longitude": destLocation.longitude
+    });
   }
 
   void showPinsOnMap() {
     // get a LatLng for the source location
     // from the LocationData currentLocation object
     var pinPosition =
-        LatLng(currentLocation!.latitude!, currentLocation!.longitude!);
+    LatLng(currentLocation!.latitude!, currentLocation!.longitude!);
     // get a LatLng out of the LocationData object
     var destPosition =
-        LatLng(destinationLocation!.latitude!, destinationLocation!.longitude!);
+    LatLng(destinationLocation!.latitude!, destinationLocation!.longitude!);
 
     sourcePinInfo = PinInformation(
         locationName: "Start Location",
@@ -1716,39 +1562,49 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
     setPolylines();
   }
 
-  googlemapImage() async {
-    markerbitmap = await BitmapDescriptor.fromAssetImage(
-      ImageConfiguration(),
-      "assets/driving_pin.png",
-    );
-  }
+  _filterResult() async {
+    filterLiveTrackingresult = await Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (_) => BlocProvider(
+                create: (context) {
+                  return MainBloc(webService: WebService());
+                },
+                child: LiveTrackingFilterScreen())));
 
-  getstartlocation(String imei) {
-    // timer = Timer.periodic(Duration(seconds: 1), (Timer t) {
-    // _mainBloc.add(StartLocationEvents(vendorId: vendorid,branchId: branchid,token: token, araiNonarai: 'nonarai'));
-    _mainBloc.add(StartLocationIMEIEvents(
-        vendorId: vendorid,
-        branchId: branchid,
-        token: token,
-        araiNonarai: 'arai',
-        imeiNUmber: imei));
-  }
+    if (filterLiveTrackingresult != null &&
+        filterLiveTrackingresult.containsKey('SearchFilter')) {
+      searchFilter = filterLiveTrackingresult["SearchFilter"];
+    }
 
-  getNextlocation(String imei, int transcationID, String prevTime,
-      String prevDate, String prevImei) {
-    timer = Timer.periodic(Duration(seconds: 1), (Timer t) {
-      // _mainBloc.add(NextLocationEvents(vendorId: vendorid,branchId: branchid,token: token, araiNonarai: 'nonarai'));
-      _mainBloc.add(NextLocationIMEIEvents(
-          vendorId: vendorid,
-          branchId: branchid,
-          token: token,
-          araiNonarai: 'arai',
-          currentimeiNUmber: imei,
-          prevTransactionId: transcationID,
-          prevDate: prevDate,
-          prevTime: prevTime,
-          prevIMEINo: prevImei));
-    });
+    if (filterLiveTrackingresult != null &&
+        filterLiveTrackingresult.containsKey('SelectedVehicleList')) {
+      selectedvehicleSrNolist = filterLiveTrackingresult["SelectedVehicleList"];
+    }
+
+    if (filterLiveTrackingresult != null &&
+        filterLiveTrackingresult.containsKey('LiveTrackingData')) {
+      liveTrackingFilterResponse = filterLiveTrackingresult["LiveTrackingData"];
+      setState(() {
+        if (liveTrackingFilterResponse.data![0].latitude == "000000000" &&
+            liveTrackingFilterResponse.data![0].longitude == "000000000") {
+          getmarkers(0);
+          Fluttertoast.showToast(
+            toastLength: Toast.LENGTH_SHORT,
+            timeInSecForIosWeb: 1,
+            msg: " Data Not Found....!",
+          );
+        } else {
+          _markerlist.clear();
+          getmarkers(2);
+        }
+      });
+    }
+
+    if (filterLiveTrackingresult != null &&
+        filterLiveTrackingresult.containsKey('araiNonarai')) {
+      araiNonarai = filterLiveTrackingresult["araiNonarai"];
+    }
   }
 
   void setPolylines() async {
@@ -1794,20 +1650,20 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
       var pinPosition = LatLng(
           currentLocation!.latitude ?? 0, currentLocation!.longitude ?? 0);
 
-      print("PinPOS: " +
-          pinPosition.latitude.toString() +
-          pinPosition.longitude.toString());
+      //print("PinPOS: " +
+      //    pinPosition.latitude.toString() +
+      // pinPosition.longitude.toString());
 
-      print("AvatarPath: ${sourcePinInfo!.avatarPath}");
-      print("LableColor: ${sourcePinInfo!.labelColor}");
-      // print(sourcePinInfo!.location!.latitude);
-      // print(sourcePinInfo!.location!.longitude);
-      // print(sourcePinInfo!.locationName);
-      // print(sourcePinInfo!.pinPath);
+      //print("AvatarPath: ${sourcePinInfo!.avatarPath}");
+      //print("LableColor: ${sourcePinInfo!.labelColor}");
+      // //print(sourcePinInfo!.location!.latitude);
+      // //print(sourcePinInfo!.location!.longitude);
+      // //print(sourcePinInfo!.locationName);
+      // //print(sourcePinInfo!.pinPath);
 
       //sourcePinInfo!.location = pinPosition;
 
-      // print(
+      // //print(
       //     "PINCODe: ${sourcePinInfo!.location!.latitude.toString()} ${sourcePinInfo!.location!.longitude.toString()}");
 
       // the trick is to remove the marker (by id)
@@ -1829,7 +1685,7 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
   void deactivate() {
     // TODO: implement deactivate
     super.deactivate();
-    // print("cancel");
+    // //print("cancel");
     timer.cancel();
   }
   @override
@@ -1839,4 +1695,3 @@ class LiveTrackingScreenState extends State<LiveTrackingScreen> {
     super.dispose();
   }
 }
-

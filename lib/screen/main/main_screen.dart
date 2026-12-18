@@ -56,9 +56,9 @@ class _MainScreenState extends State<MainScreen> {
    // checkRootedDeviceOrNot();
 
    setdata();
-    print("dashboard-----------"+dashboard.toString());
-    print("LiveTracling-----------"+liveTracking.toString());
-    print("vehicleStatus-----------"+vehicleStatus.toString());
+    //print(("dashboard-----------"+dashboard.toString());
+    //print(("LiveTracling-----------"+liveTracking.toString());
+    //print(("vehicleStatus-----------"+vehicleStatus.toString());
     // TODO: implement initState
     super.initState();
     listScreens = [
@@ -136,7 +136,7 @@ class _MainScreenState extends State<MainScreen> {
             labelColor: MyColors.appDefaultColorCode,
             unselectedLabelColor: Colors.grey,
             onTap: (value) {
-              print("Selected Value---->>>>>>>"+value.toString());
+              //print(("Selected Value---->>>>>>>"+value.toString());
               setState(() {
                 selectedTap=value;
               });

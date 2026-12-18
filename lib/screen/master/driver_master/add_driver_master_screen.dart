@@ -1,6 +1,7 @@
 
 
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
@@ -26,6 +27,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../../model/driver/all_driver_master_response.dart';
 import 'package:flutter_vts/model/driver/search_driver_master_response.dart';
+
+import '../../HttpClientManager.dart';
 
 class AddDriverMasterScreen extends StatefulWidget {
   int flag;
@@ -185,7 +188,7 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
       }
     }else{
      /* randomNumber = random.nextInt(100); // from 0 upto 99 included
-      print('Random number ${randomNumber}');
+      //print(('Random number ${randomNumber}');
       if(randomNumber!=0){
         _driversrnocontroller.text=randomNumber.toString();
       }*/
@@ -201,18 +204,18 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
       userName=sharedPreferences.getString("Username")!;
     }
     vendorName=sharedPreferences.getString("VendorName")!;
-    print("----->>>>>>>>"+vendorName);
+    //print(("----->>>>>>>>"+vendorName);
     branchName=sharedPreferences.getString("BranchName")!;
     userType=sharedPreferences.getString("UserType")!;
     vendorid=sharedPreferences.getInt("VendorId")!;
     superUser = sharedPreferences.getString("superUser")!;
-    print("superUser----"+superUser.toString());
+    //print(("superUser----"+superUser.toString());
     branchid=sharedPreferences.getInt("BranchId")!;
 */
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -442,7 +445,7 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
            }else  if (state is SerialNumberLoadedState) {
              setState(() {
                _isLoading = false;
-               print(state.serialNumberResponse.value!);
+               //print((state.serialNumberResponse.value!);
                _driversrnocontroller.text=state.serialNumberResponse.value!;
 
              });
@@ -682,8 +685,8 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
                                     .vendorName
                                     .toString();
                                 setState(() {});
-                                print("VendorName---"+VendorName.toString());
-                                print("selectedVendorid---"+selectedVendorid.toString());
+                                //print(("VendorName---"+VendorName.toString());
+                                //print(("selectedVendorid---"+selectedVendorid.toString());
                                 branchList.clear();
                                 vehicleSrNolist.clear();
                                BranchName="--Select--";
@@ -727,7 +730,7 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
                     )),
                 /*GestureDetector(
                   onTap: () {
-                    print("vendor Name---"+VendorName.toString());
+                    //print(("vendor Name---"+VendorName.toString());
                     if(VendorName==null)
                     {
                       Fluttertoast.showToast(
@@ -766,7 +769,7 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
                 ),*/
                 GestureDetector(
                   onTap: () {
-                    print("vendor Name---"+VendorName.toString());
+                    //print(("vendor Name---"+VendorName.toString());
                     if(VendorName==null)
                     {
                       Fluttertoast.showToast(
@@ -896,7 +899,7 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
                                     .toString();
 
 
-                                print("selectedbranchid---"+selectedbranchid.toString());
+                                //print(("selectedbranchid---"+selectedbranchid.toString());
                                 //  osvfdata!.clear();
                                 setState(() {});
 
@@ -1309,7 +1312,7 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
                     FocusScope.of(context).requestFocus(new FocusNode());
                     _selectDate(context);
                   },// to trigger disabledBorder
-                  decoration: InputDecoration(
+                  decoration: const InputDecoration(
                     filled: true,
                     fillColor: MyColors.whiteColorCode,
                     focusedBorder: OutlineInputBorder(
@@ -1369,16 +1372,15 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
                           onChanged: (checkvalue) {
                             setState(() {
                               activeStatus = checkvalue!;
-                              print(checkvalue);
+                              //print((checkvalue);
                             });
                           }
                       ),
-                      Text("Active", style: TextStyle(
+                      const Text("Active", style: TextStyle(
                           fontSize: 18, color: MyColors.blackColorCode),)
                     ],
                   ),
                 ),
-
 
               ],
             ),
@@ -1389,8 +1391,8 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
   }
 
   _validation() {
-    print("Vendor Name------->>>>>>>>>>>>"+VendorName.toString());
-    print("Branch Name------->>>>>>>>>>>>>>>"+BranchName.toString());
+    //print(("Vendor Name------->>>>>>>>>>>>"+VendorName.toString());
+    //print(("Branch Name------->>>>>>>>>>>>>>>"+BranchName.toString());
     if (VendorName==null) {
       Fluttertoast.showToast(
         msg: "Please Select Vendor From List...!",
@@ -1503,8 +1505,8 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
   }
 
   _driverMaster(){
-    print("vendorid--"+vendorid.toString()+"selectedVendorid--"+selectedVendorid.toString());
-    print("branchid--"+branchid.toString()+"selectedbranchid--"+selectedbranchid.toString());
+    //print(("vendorid--"+vendorid.toString()+"selectedVendorid--"+selectedVendorid.toString());
+    //print(("branchid--"+branchid.toString()+"selectedbranchid--"+selectedbranchid.toString());
     if(widget.flag==1){
       _mainBloc.add(AddDriverEvents(addDriverRequest: AddDriverRequest(
         srNo:int.parse(_driversrnocontroller.text),
@@ -1522,7 +1524,7 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
       ),
           token: token));
     }else{
-      print("edit");
+      //print(("edit");
       _mainBloc.add(EditDriverEvents(addDriverRequest: AddDriverRequest(
         srNo:widget.searchText ? widget.searchData.srNo! : widget.alldriverDetaildatalist!.srNo!,
         vendorSrNo:vendorid!=selectedVendorid?selectedVendorid:vendorid,
@@ -1550,29 +1552,34 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
     });
     String url = Constant.getLiveTrackingCompanyUrl;
 
-    print(url);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: <String, String>{
-        'Authorization': "Bearer ${token}",
-      },
-    );
-    print(response.body);
+    final HttpClient customClient = HttpClientManager().client;
+
+    // Create a POST request
+    final request = await customClient.getUrl(Uri.parse(url));
+
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
+    //print((response.body);
     // vendorList=vendorResponseFromJson(response.body);
     if(superUser=="Y") {
-      vendorList = vendorResponseFromJson(response.body).data!;
-      print("vendorList.length======================="+vendorList.length.toString());
+      vendorList = vendorResponseFromJson(responseBody).data!;
+      //print(("vendorList.length======================="+vendorList.length.toString());
       isInsideOneCompany=false;
 
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print(("vendorList.vendorid ---"+vendorid.toString());
+      //print(("vendorList.vendorName ---"+vendorName.toString());
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
-      print("Else---");
+      //print(("vendorList.length---"+vendorList.length.toString());
+      //print(("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print(("Else---");
       isInsideOneCompany=true;
 
     }
@@ -1586,25 +1593,28 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
     setState(() {
       _isLoading = true;
     });
-    String url =
-        Constant.getLiveTrackingBranchUrl + "" + selectedvendoid.toString();
+    final url = Constant.getLiveTrackingBranchUrl + "" + selectedvendoid.toString();
 
-    print(url);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: <String, String>{
-        'Authorization': "Bearer ${token}",
-      },
-    );
+    final HttpClient customClient = HttpClientManager().client;
 
-    var resBody = json.decode(response.body);
+    // Create a POST request
+    final request = await customClient.getUrl(Uri.parse(url));
 
-    print(response.body);
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
+    var resBody = json.decode(responseBody);
+
+    //print((response.body);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}");
+      //print(("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -1616,7 +1626,7 @@ class _AddDriverMasterScreenState extends State<AddDriverMasterScreen> {
       setState(() {
         _isLoading = false;
       });
-      branchList = branchResponseFromJson(response.body).data!;
+      branchList = branchResponseFromJson(responseBody).data!;
       if(superUser=="Y")
       {
         isBranchListOneItem=false;

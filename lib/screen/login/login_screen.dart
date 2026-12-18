@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:bcrypt/bcrypt.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:flutter/material.dart' hide Key;
@@ -77,13 +78,21 @@ class _LoginScreenState extends State<LoginScreen> {
 
   String? _deviceId = "";
   final SecureStorageService _secureStorageService = SecureStorageService();
-  final storage = FlutterSecureStorage();
+  final storage = const FlutterSecureStorage();
   bool _isSignatureValid = false;
+
+  final List<String> dataOptions = [
+    '2G',
+    '4G',
+    'TEST',
+  ];
+
+  String? selectedDataTag = '2G';
 
   @override
 void initState()  {
 
-    _checkSignature();
+    // _checkSignature();   // NEED UNCOMMENT
 
     //sessionManager.init();
   //  webService.getClient();
@@ -94,26 +103,32 @@ void initState()  {
     _mainBloc = BlocProvider.of(context);
     // getConnectivity();
 
-    subscription = Connectivity().onConnectivityChanged.listen(
-          (List<ConnectivityResult> results) async {
-        if (results.contains(ConnectivityResult.mobile) ||
-            results.contains(ConnectivityResult.wifi)) {
-          // Internet available
-        } else {
-          Fluttertoast.showToast(
-            msg: "No Internet Connection",
+    subscription = Connectivity().onConnectivityChanged.listen((
+        ConnectivityResult result) async {
+      // Got a new connectivity status!
+      final connectivityResult = await (Connectivity().checkConnectivity());
+      if (connectivityResult != ConnectivityResult.mobile &&
+          connectivityResult != ConnectivityResult.wifi) {
+        // I am not connected to a mobile network.
+        Fluttertoast.showToast(msg: "No Internet Connection",
             toastLength: Toast.LENGTH_SHORT,
-            timeInSecForIosWeb: 3,
-          );
-        }
-      },
-    );
+            timeInSecForIosWeb: 3);
+      }
+/*           else if (connectivityResult == ConnectivityResult.mobile && connectivityResult == ConnectivityResult.wifi)  {
+        // I am connected to a mobile network.
+        Fluttertoast.showToast(msg: "Internate Connected",
+            toastLength: Toast.LENGTH_SHORT,
+            timeInSecForIosWeb: 3);
+      }*/
+
+
+    });
   }
 
   Future<void> _checkSignature() async {
     bool isValid = await SignatureVerifier.verifySignature();
     String Sign = await SignatureVerifier.AddSignature();
-    print("Signature: "+ Sign);
+    ////print"Signature: "+ Sign);
     setState(() {
       _isSignatureValid = isValid;
     });
@@ -124,7 +139,7 @@ void initState()  {
       Fluttertoast.showToast(msg: "App's signature is not valid",
           toastLength: Toast.LENGTH_SHORT,
           timeInSecForIosWeb: 3);
-      print("Signature is invalid. The app may be tampered with.");
+      ////print"Signature is invalid. The app may be tampered with.");
     }
     /*   else{
       Fluttertoast.showToast(msg: "App's signature is valid",
@@ -144,197 +159,40 @@ void initState()  {
             // Prevent the dialog from being dismissed by the system back button
             return false;
           },
-          child: const AlertDialog(
+          child:  AlertDialog(
             title: Text("Invalid Signature"),
             content: Text(
                 "The app signature is invalid. The application may not be secure."),
-            // actions: <Widget>[
-            //   TextButton(
-            //     child: Text("OK"),
-            //     onPressed: () {
-            //       Navigator.of(context).pop();
-            //       // Optionally, you can close the app or take other actions here
-            //     },
-            //   ),
-            // ],
+            actions: <Widget>[
+              TextButton(
+                child: Text("OK"),
+                onPressed: () {
+                    exit(0);
+                  // Optionally, you can close the app or take other actions here
+                },
+              ),
+            ],
           ),
         );
       },
     );
   }
 
-  void _makeSecureRequest() async {
-    try {
-
-      print("_makeSecureRequest Called..............");
-
-      await SslPinningPlugin.check(
-        serverURL: 'https://vtsgpsapi.m-techinnovations.com',
-        headerHttp: {},
-        allowedSHAFingerprints: [
-        'B2:0C:F2:29:98:0D:63:24:23:01:68:BA:16:0B:BF:79:92:36:B0:F0:A4:BD:14:C6:51:85:A6:27:0C:8F:BB:A5'
-        ],
-        timeout: 100,
-        sha: SHA.SHA256,
-      );
-      print("_makeSecureRequest Called22222222..............");
-
-
-      final uri = Uri.https(
-        'vtsgpsapi.m-techinnovations.com',
-        '/api/ApiKey/GetApi', // Replace with the actual endpoint you want to access
-
-      );
-
-    // Open the request with the custom HttpClient
-    final request = await http.get(uri);
-
-    // Set the authorization header with the token
-    final String token = 'eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJWVFNTRVJWSUNFQUNDRVNTVE9LRU4iLCJqdGkiOiJjZjNiNTM5MC1kNTk2LTRkMWUtYjg3MC1mOWY0Zjc1MDYyYTYiLCJpYXQiOiIxOS8wOC8yMDI0IDEwOjQ5OjA1IEFNIiwibmFtZSI6ImFkbWluIiwibmFtZWlkIjoiMSIsIlVzZXJJZCI6IjEiLCJVc2VyTmFtZSI6ImFkbWluIiwiRmlyc3ROYW1lIjoiYWRtaW4iLCJMYXN0TmFtZSI6Ikc5RXQ3ak5aZ0tlVHA0SkM4TVBOTFE9PSIsIlN1cGVyVXNlciI6IlkiLCJFbWFpbCI6ImppdGVuZHJhLnRyaXBhdGhpQG0tdGVjaGluZGlhLmNvbSIsImV4cCI6MTcyNDE1MDk0NSwiaXNzIjoiTVRFQ0hJTk5PVkFUSU9OTFREIiwiYXVkIjoiQU5ZQ0xJRU5UIn0.v9mK6kJogVAqkNxX_im4V1mTVuAVu6YrhS5J0fwNCyM'; // Replace with your actual token
-
-
-      final response = await http.get(
-        Uri.parse(Constant.getGoogleMapApiKey),
-        headers: <String, String>{
-          'Content-Type': 'application/json; charset=UTF-8',
-          'Authorization': 'Bearer $token',
-        },
-
-      );
-      print("_makeSecureRequest response.............."+response.body.toString());
-      print("_makeSecureRequest response.............."+response.statusCode.toString());
-
-   // var response = await http.get(Uri.parse('https://yourserver.com/endpoint'));
-      if (response.statusCode == 200) {
-        print('_makeSecureRequest Response: ${response.body}');
-      } else {
-        print('_makeSecureRequest Failed to load data');
-      }
-    } catch (e) {
-      print('_makeSecureRequest SSL Pinning failed: $e');
-    }
-  }
-
-  Future<void> fetchData() async {
-    try {
-      // Load the pinned certificate from assets
-      final pinnedCertificateData = await rootBundle.load('assets/m-techinnovations-com.pem');
-      final pinnedCertificate = pinnedCertificateData.buffer.asUint8List();
-   //   pinnedCertificateHash--b3e06c85d25e6385b65d111d05e0256febb8b77124886b3a7f8c48f60b2c33f6--google
-      // Compute the SHA-256 hash of the pinned certificate
-      final pinnedCertificateHash = sha256.convert(pinnedCertificate).toString();
-      print("pinnedCertificateHash--"+pinnedCertificateHash.toString());
-
-      // Create a custom HttpClient with certificate pinning
-
-      final client = HttpClient()
-        ..badCertificateCallback = (X509Certificate cert, String host, int port) {
-          // Compute the SHA-256 hash of the server's certificate
-
-          print("Callback called with host: $host, port: $port");
-          final serverCertificateHash = sha256.convert(cert.der).toString();
-          // Compare the hash of the server's certificate with the pinned certificate hash
-
-          print("serverCertificateHash--"+serverCertificateHash.toString());
-          print("pinnedCertificateHash--"+pinnedCertificateHash.toString());
-
-
-          if(serverCertificateHash == pinnedCertificateHash)
-          {
-            print("true....");
-          }else{
-            print("false....");
-
-          }
-          return serverCertificateHash == pinnedCertificateHash;
-        };
-      final securityContext = SecurityContext.defaultContext;
-      try {
-        final certificate =await rootBundle.load('assets/m-techinnovations-com.pem');
-        securityContext.setTrustedCertificatesBytes(certificate.buffer.asUint8List());
-
-
-      } catch (e) {
-        print('Error loading certificate: $e');
-      }
-      final customClient = HttpClient(context: securityContext);
-      // Create a custom HttpClient
-
-      // Use the custom HttpClient in the `http` package
-      //final clientt = http.Client(customClient);
-
-
-
-      // Define the complete URL with endpoint and query parameters
-      final uri = Uri.https(
-        'vtsgpsapi.m-techinnovations.com',
-        '/api/ApiKey/GetApi', // Replace with the actual endpoint you want to access
-
-      );
-
-      // Open the request with the custom HttpClient
-      final request = await client.getUrl(uri);
-
-      // Set the authorization header with the token
-      final String token = 'eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJWVFNTRVJWSUNFQUNDRVNTVE9LRU4iLCJqdGkiOiJjZjNiNTM5MC1kNTk2LTRkMWUtYjg3MC1mOWY0Zjc1MDYyYTYiLCJpYXQiOiIxOS8wOC8yMDI0IDEwOjQ5OjA1IEFNIiwibmFtZSI6ImFkbWluIiwibmFtZWlkIjoiMSIsIlVzZXJJZCI6IjEiLCJVc2VyTmFtZSI6ImFkbWluIiwiRmlyc3ROYW1lIjoiYWRtaW4iLCJMYXN0TmFtZSI6Ikc5RXQ3ak5aZ0tlVHA0SkM4TVBOTFE9PSIsIlN1cGVyVXNlciI6IlkiLCJFbWFpbCI6ImppdGVuZHJhLnRyaXBhdGhpQG0tdGVjaGluZGlhLmNvbSIsImV4cCI6MTcyNDE1MDk0NSwiaXNzIjoiTVRFQ0hJTk5PVkFUSU9OTFREIiwiYXVkIjoiQU5ZQ0xJRU5UIn0.v9mK6kJogVAqkNxX_im4V1mTVuAVu6YrhS5J0fwNCyM'; // Replace with your actual token
-      request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
-
-      // Send the request and get the response
-      final response = await request.close();
-      final responseBody = await response.transform(utf8.decoder).join();
-
-
-
-      print("responseBody here-------------"+responseBody +"response"+response.statusCode.toString());
-
-
-
-
-      // Define the complete URL with endpoint and query parameters
-      final uri1 = Uri.https(
-        'vtsgpsapi.m-techinnovations.com',
-        '/api/ApiKey/GetApi', // Replace with the actual endpoint you want to access
-
-      );
-
-      // Open the request with the custom HttpClient
-      final request1 = await customClient.getUrl(uri1);
-
-      // Set the authorization header with the token
-      final String token1 = 'eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJWVFNTRVJWSUNFQUNDRVNTVE9LRU4iLCJqdGkiOiJjZjNiNTM5MC1kNTk2LTRkMWUtYjg3MC1mOWY0Zjc1MDYyYTYiLCJpYXQiOiIxOS8wOC8yMDI0IDEwOjQ5OjA1IEFNIiwibmFtZSI6ImFkbWluIiwibmFtZWlkIjoiMSIsIlVzZXJJZCI6IjEiLCJVc2VyTmFtZSI6ImFkbWluIiwiRmlyc3ROYW1lIjoiYWRtaW4iLCJMYXN0TmFtZSI6Ikc5RXQ3ak5aZ0tlVHA0SkM4TVBOTFE9PSIsIlN1cGVyVXNlciI6IlkiLCJFbWFpbCI6ImppdGVuZHJhLnRyaXBhdGhpQG0tdGVjaGluZGlhLmNvbSIsImV4cCI6MTcyNDE1MDk0NSwiaXNzIjoiTVRFQ0hJTk5PVkFUSU9OTFREIiwiYXVkIjoiQU5ZQ0xJRU5UIn0.v9mK6kJogVAqkNxX_im4V1mTVuAVu6YrhS5J0fwNCyM'; // Replace with your actual token
-      request1.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token1');
-
-      // Send the request and get the response
-      final response1 = await request1.close();
-      final responseBody1 = await response1.transform(utf8.decoder).join();
-
-
-
-      print("responseBody111111 here-------------"+responseBody1 +"response"+response1.statusCode.toString());
-
-    } catch (e) {
-      print('Error: $e');
-    }
-  }
-  @override
   dispose() {
     subscription.cancel();
     super.dispose();
   }
 
   getConnectivity() {
-    print("getconnectivitycalled");
+    ////print"getconnectivitycalled");
     subscription = Connectivity().onConnectivityChanged.listen(
-          (List<ConnectivityResult> results) async {
-        if (results.contains(ConnectivityResult.mobile) ||
-            results.contains(ConnectivityResult.wifi)) {
-          // Internet available
-        } else {
-          Fluttertoast.showToast(
-            msg: "No Internet Connection",
-            toastLength: Toast.LENGTH_SHORT,
-            timeInSecForIosWeb: 3,
-          );
+          (ConnectivityResult result) async {
+        ////print"subscription");
+        final connectivityResult = await (Connectivity().checkConnectivity());
+        ////print"isDeviceConnected" + isDeviceConnected.toString());
+        if (!isDeviceConnected && isAlertSet == false) {
+          // showDialogBox();
+          setState(() => isAlertSet = true);
         }
       },
     );
@@ -348,24 +206,43 @@ void initState()  {
     final encrypter = encrypt.Encrypter(
         encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
     final encrypted = encrypter.encrypt(passwordController.text, iv: iv);
-    print(
+    ////print
         "here is your ecrypyted data---------->" + encrypted.base64.toString());*/
+
 
     final input = passwordController.text;
     final bytes = utf8.encode(input); // Convert string to bytes
 
     final digest = sha256.convert(bytes); // Perform SHA-256 hashing
-    print('SHA-256 Hash: ${digest.toString()}');
+    ////print'SHA-256 Hash: ${digest.toString()}');
 
     //utf8.decodeStream(byteStream)
-    
-    _mainBloc.add(LoginEvents(
-        username: usernameController.text, password: digest.toString()));
+    final String passwordHashed = BCrypt.hashpw(
+      input,
+      BCrypt.gensalt(),
+    );
+    ////print'passwordHashed: $passwordHashed');
+     //passwordHashed: $2a$10$1vN6WBDM19yFgac86MFyce8Q48NerVyzjhzspw6f44VSMJlXaqY3G
+    //$2a$10$6wTsJN8LtREeNsuOhjxR1emznDYXNrHMS9bxW5Mj2yDjw9rylNgeq
+
+  /*  String s='\$2a\$10\$6wTsJN8LtREeNsuOhjxR1emznDYXNrHMS9bx W5Mj2yDjw9rylNgeq';
+    String s1='\$2a\$10\$9PqkfV/syVPcl3i9R8P1B.ZB2sr6IaAPfeNxwRFRI566oH9hGyuFS';
+    final bool checkPassword = BCrypt.checkpw(input, s1,);
+    ////print'passwordHashed checkpw: $checkPassword');*/
+    // _mainBloc.add(LoginEvents(
+    //     username: usernameController.text, password: input));
+    _mainBloc.add(
+      LoginEvents(
+        username: usernameController.text,
+        password: input,
+        dataTag: selectedDataTag!,
+      ),
+    );
   }
   Future<void> saveList(List<String> list) async {
     // Convert list to JSON string
     String jsonString = jsonEncode(list);
-    // Save JSON string to secure storage
+    // Save JSON string to secure storag1
     await storage.write(key: 'assignmenuList', value: jsonString);
   }
 
@@ -380,6 +257,7 @@ void initState()  {
     }
     return null;
   }
+
   Future<LoginResponse> updateLogout(
       String menuCaption,
       int vendorSrNo,
@@ -387,7 +265,7 @@ void initState()  {
       int userId,
       String sessionId,
       String token) async {
-    print(Constant.updatelogoutUrl);
+    ////printConstant.updatelogoutUrl);
     final response = await http.post(
       Uri.parse(Constant.updatelogoutUrl),
       headers: <String, String>{
@@ -402,8 +280,8 @@ void initState()  {
         'sessionId': sessionId.toString(),
       }),
     );
-    print("updateLogout------->"+response.body );
-    print("updateLogout statusCode ------->"+response.statusCode.toString() );
+    ////print"updateLogout------->"+response.body );
+    ////print"updateLogout statusCode ------->"+response.statusCode.toString() );
 
     if (response.statusCode == 200) {
 
@@ -429,7 +307,7 @@ void initState()  {
       setState(() {
         dashboard = sharedPreferences.getBool("DashBoard")!;
       });
-      print("dashboard-----------"+dashboard.toString());
+      ////print"dashboard-----------"+dashboard.toString());
 
     }
 
@@ -438,14 +316,14 @@ void initState()  {
         liveTracking = sharedPreferences.getBool("LiveTracking")!;
       });
 
-      print("LiveTracling-----------"+liveTracking.toString());
+      ////print"LiveTracling-----------"+liveTracking.toString());
     }
 
     if (sharedPreferences.getBool("VehicleStatus") != null) {
       setState(() {
         vehicleStatus = sharedPreferences.getBool("VehicleStatus")!;
       });
-      print("vehicleStatus-----------"+vehicleStatus.toString());
+      ////print"vehicleStatus-----------"+vehicleStatus.toString());
 
     }
     if (sharedPreferences.getBool("RememberMe") != null) {
@@ -483,7 +361,7 @@ void initState()  {
       });
 
 
-      print("dashboard-----------" + dashboard.toString());
+      ////print"dashboard-----------" + dashboard.toString());
     }
 
     if (sharedPreferences.getBool("LiveTracking") != null) {
@@ -491,14 +369,14 @@ void initState()  {
         liveTracking = sharedPreferences.getBool("LiveTracking")!;
       });
 
-      print("LiveTracling-----------" + liveTracking.toString());
+      ////print"LiveTracling-----------" + liveTracking.toString());
     }
 
     if (sharedPreferences.getBool("VehicleStatus") != null) {
       setState(() {
         vehicleStatus = sharedPreferences.getBool("VehicleStatus")!;
       });
-      print("vehicleStatus-----------" + vehicleStatus.toString());
+      ////print"vehicleStatus-----------" + vehicleStatus.toString());
     }
 */
 
@@ -513,7 +391,7 @@ void initState()  {
       dashboard=false;
 
     }
-    print("login Screen dashboard-----------"+dashboard.toString());
+    ////print"login Screen dashboard-----------"+dashboard.toString());
     String? liveTrackingg = await storage.read(key: 'LiveTracking');
 
     if(liveTrackingg=="true")
@@ -525,7 +403,7 @@ void initState()  {
       liveTracking=false;
 
     }
-    print("login Screen LiveTracling-----------"+liveTracking.toString());
+    ////print"login Screen LiveTracling-----------"+liveTracking.toString());
     String? vehicleStatuss = await storage.read(key: 'VehicleStatus');
 
     if(vehicleStatuss=="true")
@@ -537,7 +415,7 @@ void initState()  {
       vehicleStatus=false;
 
     }
-    print("login Screen vehicleStatus-----------"+vehicleStatus.toString());
+    ////print"login Screen vehicleStatus-----------"+vehicleStatus.toString());
 
 
     String? remvalue = await storage.read(key: 'RememberMe');
@@ -601,21 +479,21 @@ void initState()  {
         setState(() {
           _deviceId = androidInfo.androidId; // Android ID
 
-          print('_deviceId: android $_deviceId');
+          ////print'_deviceId: android $_deviceId');
 
         });
-        print('_deviceId: android $_deviceId');
+        ////print'_deviceId: android $_deviceId');
 
       } else if (Theme.of(context).platform == TargetPlatform.iOS) {
         final IosDeviceInfo iosInfo = await deviceInfoPlugin.iosInfo;
         setState(() {
           _deviceId = iosInfo.identifierForVendor; // iOS ID
         });
-        print('_deviceId: ios $_deviceId');
+        ////print'_deviceId: ios $_deviceId');
 
       }
     } catch (e) {
-      print('Error getting device ID: $e');
+      ////print'Error getting device ID: $e');
     }
   }*/
 
@@ -638,86 +516,13 @@ void initState()  {
         toastLength: Toast.LENGTH_SHORT,
         timeInSecForIosWeb: 1,
       );
-    } else {
-
-     /* if (passwordController.text != string) {
-        Fluttertoast.showToast(
-          msg: "Please Enter Valid Password",
-          toastLength: Toast.LENGTH_SHORT,
-          timeInSecForIosWeb: 1,
-        );
-      } else {*/
-        // Encrypted encrypted =
-        //     encryptWithAES(passwordController.text, usernameController.text);
-        print("success");
+    }  else if (selectedDataTag == null) {
+      Fluttertoast.showToast(msg: "Please Select Data");
+    }else {
         firstdata();
-
-      /*  _mainBloc.add(LoginEvents(
-            username: usernameController.text,
-            password: passwordController.text));*/ //passwordController.text));
-      //}
     }
   }
 
-  //
-
-/*  _des() async{
-    const string = "Techno@8521\$"; // base64
-    const key = "r0b1nr0y"; // base64
-    const iv = "xxx="*/ /*{ 0x12, 0x34, 0x56, 0x78, 0x90, 0xab, 0xcd, 0xef }*/ /*;
-
-
-    var decrypted = await HlDes.desDecrypt(data: string, iv: iv, key: key);
-    print("decrypted = $decrypted");
-
-    final encrypted = await HlDes.desEncrypt(data: decrypted, iv: iv, key: key);
-    print("encrypted = $encrypted");
-  }*/
-
-  _encrypt1() async {
-    /* const key = "r0b1nr0y";
-    final iv = "123456788";*/
-    const string =
-        "Java, android, ios, get the same result by DES encryption and decryption.";
-    const key = "u1BvOHzUOcklgNpn1MaWvdn9DT4LyzSX";
-    const iv = "12345678";
-
-    var encrypt = await FlutterDes.encrypt(string, key, iv: iv);
-    print(encrypt);
-    if (encrypt != null) {
-      var decrypt = await FlutterDes.decrypt(encrypt, key, iv: iv);
-      var encryptHex = await FlutterDes.encryptToHex(string, key, iv: iv);
-      var decryptHex = await FlutterDes.decryptFromHex(encryptHex, key, iv: iv);
-      var encryptBase64 = await FlutterDes.encryptToBase64(string, key, iv: iv);
-      var decryptBase64 = await FlutterDes.decryptFromBase64(
-          encryptBase64.toString(), key,
-          iv: iv);
-    }
-  }
-
-  _encrypt() {
-    final plainText = /*'admin123'*/ /*'Techno@123'*/ passwordController.text;
-
-    final key = Key.fromLength(16);
-    final iv = IV.fromLength(8);
-    final encrypter = Encrypter(AES(key));
-
-    final encrypted = encrypter.encrypt(plainText, iv: iv);
-    print(encrypted.base64);
-
-    final decrypted = encrypter.decrypt(encrypted, iv: iv);
-    print(decrypted);
-
-    if (encrypted != null) {
-      _mainBloc.add(LoginEvents(
-          username: usernameController.text, password: encrypted.base64));
-    }
-
-    /*final encrypted1 = encrypter.encrypt("KJO4M39YLFf7WFiGo2z8cA==", iv: iv);
-
-    final decrypted1 = encrypter.decrypt(encrypted1, iv: iv);
-    print(decrypted1);*/
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -743,7 +548,7 @@ void initState()  {
       isLoading: _isLoading,
       opacity: 0.5,
       color: Colors.white,
-      progressIndicator: CircularProgressIndicator(
+      progressIndicator: const CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
         valueColor: AlwaysStoppedAnimation<Color>(Colors.grey),
       ),
@@ -754,111 +559,46 @@ void initState()  {
                 _isLoading = true;
               });
             }
-            else if (state is LoginLoadedState) {
+            else if (state is LoginLoadedState)
+            {
               setState(() {
                 _isLoading = false;
               });
-            /*  if (state.loginResponse.message != null) {
-                 Fluttertoast.showToast(
-                  msg:  state.loginResponse.message == ""
-                      ? "Login successful"
-                      : "Please Enter Valid Username and Password" ,
-                  toastLength: Toast.LENGTH_SHORT,
-                  timeInSecForIosWeb: 1,
-                );
-              }*/
               if (value) {
-              /*  sharedPreferences.setString(
-                    "Password", passwordController.text);
-                sharedPreferences.setString(
-                    "UsernameSave", usernameController.text);*/
-
-
                 await storage.write(key: 'Password', value:passwordController.text);
                 await storage.write(key: 'UsernameSave', value: usernameController.text);
-
               } else {
                 await storage.write(key: 'Password', value:"");
-
                 await storage.write(key: 'UsernameSave', value:"");
-
-                //sharedPreferences.setString("Password", "");
-              //  sharedPreferences.setString("UsernameSave", "");
               }
 
-              //here
-
-
               if (state.loginResponse.data != null) {
-
-
                 if (state.loginResponse.data!.token != null) {
-                 /* sharedPreferences.setString(
-                      "auth_token", state.loginResponse.data!.token!);*/
-
                   await storage.write(key: 'auth_token', value:state.loginResponse.data!.token!);
-
                   token=state.loginResponse.data!.token!;
-                  // _updateLogin(state.loginResponse.data!.token!);
                 }
                 if (state.loginResponse.data!.userName != null) {
-                 /* sharedPreferences.setString(
-                      "Username", state.loginResponse.data!.userName!);*/
-
                   await storage.write(key: 'Username', value:state.loginResponse.data!.userName!);
-
-
                 }
                 if (state.loginResponse.data!.vendorSrNo != null) {
-                  /*sharedPreferences.setInt(
-                      "VendorId", state.loginResponse.data!.vendorSrNo!);*/
-
-
                   await storage.write(key: 'VendorId', value:state.loginResponse.data!.vendorSrNo!.toString());
-
                   vendorId=state.loginResponse.data!.vendorSrNo!;
                 }
-                /*sharedPreferences.setInt(
-                    "BranchId", state.loginResponse.data!.branchSrNo!);*/
-
                 await storage.write(key: 'BranchId', value:state.loginResponse.data!.branchSrNo!.toString());
-
-
                 branchId=state.loginResponse.data!.branchSrNo!;
-               /* sharedPreferences.setInt(
-                    "UserID", state.loginResponse.data!.userId!);*/
-
                 await storage.write(key: 'UserID', value:state.loginResponse.data!.userId!.toString());
 
-
-
                 userId= state.loginResponse.data!.userId!;
-               /* sharedPreferences.setString(
-                    "VendorName", state.loginResponse.data!.vendorName!);*/
 
                 await storage.write(key: 'VendorName', value:state.loginResponse.data!.vendorName!);
 
-               /* sharedPreferences.setString(
-                    "BranchName", state.loginResponse.data!.branchName!);*/
-
                 await storage.write(key: 'BranchName', value:state.loginResponse.data!.branchName!);
-
-               /* sharedPreferences.setString(
-                    "UserType", state.loginResponse.data!.userType!);*/
 
                 await storage.write(key: 'UserType', value:state.loginResponse.data!.userType!);
 
-                /*sharedPreferences.setString("LastLoginDateTime",
-                    state.loginResponse.data!.lastLoginTime!);*/
-
                 await storage.write(key: 'LastLoginDateTime', value:state.loginResponse.data!.lastLoginTime!);
 
-
-            /*    sharedPreferences.setString("superUser",
-                    state.loginResponse.data!.superUser!);
-*/
                 await storage.write(key: 'superUser', value:state.loginResponse.data!.superUser!);
-
 
                 superUser=state.loginResponse.data!.superUser!;
 
@@ -866,58 +606,52 @@ void initState()  {
                     state.loginResponse.data!.vendorSrNo != null &&
                     state.loginResponse.data!.branchSrNo != null &&
                     state.loginResponse.data!.userId != null) {
-               /*   sharedPreferences.setString(
-                      "auth_token", state.loginResponse.data!.token!);*/
-
                   await storage.write(key: 'auth_token', value:state.loginResponse.data!.token!);
-
-                 /* sharedPreferences.setInt(
-                      "branchSrNo", state.loginResponse.data!.branchSrNo!);*/
                   await storage.write(key: 'branchSrNo', value:state.loginResponse.data!.branchSrNo!.toString());
 
                   getGoogleMapApiKey();
             //      await storage.write(key: 'isActivityPaused', value:passwordController.text);
                 String? isActivityPausedValue = await storage.read(key: 'isActivityPaused');
-                 // print('isActivityPaused...'+isActivityPausedValue!);
+                 // ////print'isActivityPaused...'+isActivityPausedValue!);
 
                 if(isActivityPausedValue==null)
                   {
-                    print('isActivityPaused...is nnull');
+                    ////print'isActivityPaused...is nnull');
 
                     isActivityPaused=false;
 
                   }
                 else if(isActivityPausedValue=="true")
                   {
-                    print('isActivityPaused...is true');
+                    ////print'isActivityPaused...is true');
 
                     isActivityPaused=true;
                   }
                 else{
-                  print('isActivityPaused...is else part');
+                  ////print'isActivityPaused...is else part');
 
                 }
 
 
 
-            print('isActivityPaused...'+isActivityPaused.toString());
+            ////print'isActivityPaused...'+isActivityPaused.toString());
 
                   if(isActivityPaused==false)
                     {
-                      print('isActivityPaused...IFFFFFF');
+                      ////print'isActivityPaused...IFFFFFF');
 
-                     /* updateLogout(
+                      updateLogout(
                           "application",
                           state.loginResponse.data!.vendorSrNo!,
                           state.loginResponse.data!.branchSrNo!,
                           userId,
                           "123456789123456",
                           token) .then((value) =>
-                          print("LOgin Page--------------HERE---------------${value.message}--------------"));
-                */      // Implement your logout logic here
+                         print("LOgin Page--------------HERE---------------${value.message}--------------"));
+                      // Implement your logout logic here
                       // Example:
                       // Navigator.of(Navigator.of(context).context).pushReplacementNamed('/login');
-                      print('Login Page _logoutUser called...');
+                      ////print'Login Page _logoutUser called...');
 
 
                       _updateLogin(
@@ -929,26 +663,16 @@ void initState()  {
 
                     }
                   else{
-                    print('isActivityPaused...ELSEEEE');
+                    ////print'isActivityPaused...ELSEEEE');
 
                     _updateLogin(
                         state.loginResponse.data!.token!,
                         state.loginResponse.data!.vendorSrNo!,
                         state.loginResponse.data!.branchSrNo!,
                         state.loginResponse.data!.userId!);
-
-
                   }
 
-
-
-
-
-
-
-
                 }
-
 
                 // Navigator.pushReplacement(
                 //     context, MaterialPageRoute(builder: (_) => MainScreen()));
@@ -977,7 +701,9 @@ void initState()  {
                 timeInSecForIosWeb: 1,
               );
             }*/
-            } else if (state is LoginErrorState) {
+            }
+            else if (state is LoginErrorState)
+            {
               setState(() {
                 _isLoading = false;
               });
@@ -986,7 +712,9 @@ void initState()  {
                 toastLength: Toast.LENGTH_SHORT,
                 timeInSecForIosWeb: 1,
               );*/
-            } else if (state is UpdateLoginLoadingState) {
+            }
+
+            else if (state is UpdateLoginLoadingState) {
               setState(() {
                 _isLoading = true;
               });
@@ -994,29 +722,38 @@ void initState()  {
               setState(() {
                 _isLoading = false;
               });
-              print("UpdateLoginLoadedState-------------->"+state.loginResponse.message.toString());
+              ////print"UpdateLoginLoadedState-------------->"+state.loginResponse.message.toString());
            //============================================================
               //Your account is currently logged in on another device. Please log out from that device.
              /* Navigator.pushReplacement(
                   context, MaterialPageRoute(builder: (_) => MainScreen()));*/
                     String message=state.loginResponse.message.toString();
-              if(message=="Please Logout another device.")
-                {
-                  Fluttertoast.showToast(
-                    msg: " Your account is currently logged in on another device. Please log out from that device...! ",
-                    toastLength: Toast.LENGTH_LONG,
-                    gravity: ToastGravity.CENTER,
-                    backgroundColor: Colors.red,
-                    textColor: Colors.white,
-                    fontSize: 16.0,
-                  );
+              if(message=="Please Logout another device.") {
+                  // Fluttertoast.showToast(
+                  //   msg: " Your account is currently logged in on another device. Please log out from that device...! ",
+                  //   toastLength: Toast.LENGTH_LONG,
+                  //   gravity: ToastGravity.CENTER,
+                  //   backgroundColor: Colors.red,
+                  //   textColor: Colors.white,
+                  //   fontSize: 16.0,
+                  // );
               //    UpdateLoginLoadedState-------------->Login Audit record saved successfully.
-                }else {
-                if (superUser == "Y") {
 
-                  /* print("dashboard-----------"+dashboard.toString());
-                        print("LiveTracling-----------"+liveTracking.toString());
-                        print("vehicleStatus-----------"+vehicleStatus.toString());*/
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (_) =>
+                    MainScreen(dashBoard: dashboard,
+                      liveTracking: liveTracking,
+                      vehicleStatus: vehicleStatus,
+                    )));
+
+                await storage.write(key: 'IsLoginScreenPaused', value: "false");
+
+                }
+              else {
+                if (superUser == "Y") {
+                  /* ////print"dashboard-----------"+dashboard.toString());
+                        ////print"LiveTracling-----------"+liveTracking.toString());
+                        ////print"vehicleStatus-----------"+vehicleStatus.toString());*/
                   Navigator.pushReplacement(
                       context, MaterialPageRoute(builder: (_) =>
                       MainScreen(dashBoard: dashboard,
@@ -1035,15 +772,12 @@ void initState()  {
                       token: token
 
                   ));
-                  print(
-                      "***************CheckMenuRightsEvents Called**********");
+                  ////print"***************CheckMenuRightsEvents Called**********");
 
                   await storage.write(key: 'IsLoginScreenPaused', value: "false");
 
                 }
               }
-
-
             } else if (state is UpdateLoginErrorState) {
               setState(() {
                 _isLoading = false;
@@ -1065,15 +799,15 @@ void initState()  {
                     {
                       assignmenuList.add(menuList[i].menuCaption.toString());
                     }
-                 print("assignmenuList"+assignmenuList.first.toString());
-                print("assignmenuList"+assignmenuList.length.toString());
+                 ////print"assignmenuList"+assignmenuList.first.toString());
+                ////print"assignmenuList"+assignmenuList.length.toString());
 
              //   sharedPreferences.setStringList("assignMenuList", assignmenuList);
                 await saveList(assignmenuList);
-                print("menuList length----"+menuList.length.toString());
+                ////print"menuList length----"+menuList.length.toString());
                 // Read the list
                 List<String>? list = await readList();
-                print("menuList length..................>>>> "+list!.length.toString());
+                ////print"menuList length..................>>>> "+list!.length.toString());
               }
               else
               {
@@ -1084,9 +818,9 @@ void initState()  {
                 );
               }
 
-            /*  print("dashboard-----------"+dashboard.toString());
-              print("LiveTracling-----------"+liveTracking.toString());
-              print("vehicleStatus-----------"+vehicleStatus.toString());*/
+            /*  ////print"dashboard-----------"+dashboard.toString());
+              ////print"LiveTracling-----------"+liveTracking.toString());
+              ////print"vehicleStatus-----------"+vehicleStatus.toString());*/
               Navigator.pushReplacement(
                   context, MaterialPageRoute(builder: (_) => MainScreen(dashBoard: dashboard,
                 liveTracking: liveTracking,
@@ -1104,18 +838,14 @@ void initState()  {
               setState(() {
                 _isLoading = true;
               });
-              print("GoogleMapKeyLoadingState............................");
+              ////print"GoogleMapKeyLoadingState............................");
 
             } else if (state is GoogleMapKeyLoadedState) {
               setState(()  {
                 _isLoading = false;
-                print("GoogleMapKeyLoadedState......................................"+state.keyResponse.value!.toString());
+                ////print"GoogleMapKeyLoadedState......................................"+state.keyResponse.value!.toString());
                 /*sharedPreferences.setString(
                     "GoogleMapApiKey", state.keyResponse.value!.toString());*/
-
-
-
-
               });
               await storage.write(key: 'GoogleMapApiKey', value: state.keyResponse.value!.toString());
 
@@ -1132,7 +862,7 @@ void initState()  {
               Container(
                   height: MediaQuery.of(context).size.height,
                   width: double.infinity,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                       image: DecorationImage(
                           image: AssetImage("assets/login.png"),
                           fit: BoxFit.cover
@@ -1321,6 +1051,64 @@ void initState()  {
                     obscureText: isVisiblePassword ? false : true,
                   ),
                 ),
+
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 8.0),
+                    child: Text(
+                      "Select Data",
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: MyColors.blackColorCode,
+                      ),
+                    ),
+                  ),
+                ),
+
+                SizedBox(
+                  height: 65,
+                  child: DropdownButtonFormField<String>(
+                    value: selectedDataTag,
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: const Color(0xFFF2F2F2),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(4),
+                        borderSide: BorderSide(
+                          width: 1,
+                          color: MyColors.textBoxBorderColorCode,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(4),
+                        borderSide: BorderSide(
+                          width: 1,
+                          color: MyColors.buttonColorCode,
+                        ),
+                      ),
+                    ),
+                    hint: const Text("Select Data"),
+                    items: dataOptions.map((String item) {
+                      return DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(item),
+                      );
+                    }).toList(),
+                    onChanged: (String? newValue) {
+                      setState(() {
+                        selectedDataTag = newValue;
+                      });
+                    },
+                  ),
+                ),
+
+
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4.0),
                   child: Row(
@@ -1331,7 +1119,7 @@ void initState()  {
                             setState(()  {
 
                               value = checkvalue!;
-                              print("Check Box Selection Value---->"+value.toString());
+                              ////print"Check Box Selection Value---->"+value.toString());
 
                           //    sharedPreferences.setBool("RememberMe", value);
 
@@ -1354,17 +1142,11 @@ void initState()  {
                     // ignore: deprecated_member_use
                     child: MaterialButton(
                         onPressed: () async {
-                          print(string);
                           setdata();
-
                         //  firstdata();
-
-
-                        ///here.................
-
                           loginbloc();
                           // _encrypt();
-                          print("pressed1");
+                          ////print"pressed1");
                           // _encrypt1();
 
 
@@ -1390,10 +1172,10 @@ void initState()  {
                   onTap: () async {
                     /* Future<String> lan=SessionManager.getLanguageCode();
                     await lan.then((value) {
-                      print(value);
+                      ////printvalue);
 
                     },onError: (e) {
-                      print(e);
+                      ////printe);
                     });*/
                      Navigator.push(
                         context,
@@ -1576,7 +1358,7 @@ void initState()  {
                 onPressed: () {
                  loginbloc();
 
-                  print("pressed2");
+                  ////print"pressed2");
                  // firstdata();
                 },
                 color: MyColors.buttonColorCode,
@@ -1603,7 +1385,7 @@ void initState()  {
       final bool result = await platform.invokeMethod('isIgnoringBatteryOptimizations');
       return result;
     } on PlatformException catch (e) {
-      print("Failed to check battery optimizations: '${e.message}'.");
+      ////print"Failed to check battery optimizations: '${e.message}'.");
       return false;
     }
   }
@@ -1626,9 +1408,9 @@ void initState()  {
       setState(() {
         //  _isLoading = true;
       });
-      String url = "https://vtsgpsapi.m-techinnovations.com/api/ApiKey/GetApi";
+      String url = "https://vtsapitesting.m-techinnovations.com:444/api/ApiKey/GetApi";
 
-      print("getGoogleMapApiKey... " + url);
+      ////print"getGoogleMapApiKey... " + url);
       final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
@@ -1636,7 +1418,7 @@ void initState()  {
           'Authorization': "Bearer ${token}",
         },
       );
-      print("vendore list response body"+response.body.toString());
+      ////print"vendore list response body"+response.body.toString());
       var resBody = json.decode(response.body);
 
 
@@ -1644,21 +1426,20 @@ void initState()  {
        String  apiKey = resBody['value'];
         //vendorelist = resBody['data'];
         //  _isLoading = false;
-        print("apiKey--${apiKey}");
+        ////print"apiKey--${apiKey}");
       });
 
 
 
    *//*   for (int i = 0; i <= vendorelist.length; i++) {
-        print("vendorelist legth ${resBody['data'][i]['vendorName']}");
-        print("vendoreid legth ${resBody['data'][i]['vendorId']}");
+        ////print"vendorelist legth ${resBody['data'][i]['vendorName']}");
+        ////print"vendoreid legth ${resBody['data'][i]['vendorId']}");
         vendorename.add(resBody['data'][i]['vendorName']);
         vendoreId.add(resBody['data'][i]['vendorId']);
-        print("vendorename list" + vendorename.toString());
-        print("vendore sr no*****"+vendoreId.toString());
+        ////print"vendorename list" + vendorename.toString());
+        ////print"vendore sr no*****"+vendoreId.toString());
       }
-      print("vendoreId sr no----------"+vendoreId.length.toString());*//*
-
+      ////print"vendoreId sr no----------"+vendoreId.length.toString());*//*
 
 
     }catch(error){

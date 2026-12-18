@@ -84,7 +84,7 @@ class _TravelDetailsScreenState extends State<TravelDetailsScreen> {
                         setState(() {
                           this.vehicletypedropdown=onChangeVal;
                           vehicleid=int.parse(onChangeVal);
-                          print("Selected Product : $onChangeVal");
+                          //print("Selected Product : $onChangeVal");
                         });
 
                       },

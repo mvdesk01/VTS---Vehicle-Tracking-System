@@ -65,7 +65,7 @@ class _PointOfInterestScreenState extends State<PointOfInterestScreen> {
 
       if (controller.position.maxScrollExtent == controller.offset) {
         if(isSelected==true){
-          print("Scroll ${searchPagenumber}");
+          //print("Scroll ${searchPagenumber}");
          /* _mainBloc.add(SearchPointOfInterestEvent(
             token: token,
             vendorid: vendorid,
@@ -75,7 +75,7 @@ class _PointOfInterestScreenState extends State<PointOfInterestScreen> {
 
         }else{
           setState(() {
-            print("Scroll ${pagenumber}");
+            //print("Scroll ${pagenumber}");
             getdata();
           });
         }
@@ -138,7 +138,7 @@ class _PointOfInterestScreenState extends State<PointOfInterestScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
@@ -152,7 +152,7 @@ class _PointOfInterestScreenState extends State<PointOfInterestScreen> {
  /*   sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -207,19 +207,19 @@ class _PointOfInterestScreenState extends State<PointOfInterestScreen> {
               }
               //! Handling search text of point of interest
               if (state is SearchPointOfInterestLoadingState) {
-                print("Enter in search loading======>");
+                //print("Enter in search loading======>");
                 setState(() {
                   _isLoading = true;
                 });
               } else if (state is SearchPointOfInterestLoadedState) {
-                print("Search loaded block");
+                //print("Search loaded block");
                 setState(() {
                   searchdata!.clear();
                   _isLoading = false;
                   searchPagenumber++;
                 });
                 if (state.searchPointOfInterest.data != null) {
-                  print("Lenght of list is---${searchdata!.length}");
+                  //print("Lenght of list is---${searchdata!.length}");
                   searchdata!.addAll(state.searchPointOfInterest.data!);
                 }
               } else if (state is SearchPointOfInterestErrorState) {
@@ -243,12 +243,12 @@ class _PointOfInterestScreenState extends State<PointOfInterestScreen> {
 
                     if(searchdata!.length !=0)
                       {
-                        print("Delete position----------------------"+deleteposition.toString());
+                        //print("Delete position----------------------"+deleteposition.toString());
 
                         searchdata!.removeAt(deleteposition);
                       }
                     else{
-                      print("Delete position----------------------"+deleteposition.toString());
+                      //print("Delete position----------------------"+deleteposition.toString());
                       pointInterstDataitem!.removeAt(deleteposition);
                     }
                   }
@@ -1051,9 +1051,9 @@ class _PointOfInterestScreenState extends State<PointOfInterestScreen> {
                                           ),
                                           GestureDetector(
                                             onTap: () {
-                                              print(
-                                                  "here is your delete index------------>" +
-                                                      index.toString());
+                                              //print(
+                                                //  "here is your delete index------------>" +
+                                                  //    index.toString());
                                               deleteposition=index;
                                               //! --Delete Alert Box--------------------------------
                                               showDialog(

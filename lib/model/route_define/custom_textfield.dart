@@ -1,10 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-// import 'package:google_maps_webservice/places.dart';
-import 'package:google_places_flutter/model/prediction.dart';
-import 'package:http/http.dart' as http;
+import 'package:google_maps_webservice/places.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../util/MyColor.dart';
@@ -12,7 +8,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class CustomTextformfield extends StatefulWidget {
   final TextEditingController controller;
-  final Function(List<Prediction>)? onTextChanged;
+  final Function(PlacesAutocompleteResponse) onTextChanged;
+
   CustomTextformfield({
     Key? key,
     required this.controller,
@@ -53,19 +50,23 @@ getData();
           onChanged: (value) async {
             if (value.isNotEmpty) {
               customtextclicked = true;
-
-              final predictions = await getPlaces(value);
-
+              setState(() {});
+              final _placesApiClient =
+              GoogleMapsPlaces(apiKey: googleMapApiKey);
+              PlacesAutocompleteResponse response =
+                  await _placesApiClient.autocomplete(
+                value,
+                language: "en",
+                types: [],
+                components: [Component(Component.country, "IND")],
+              );
               setState(() {
-                _predictions = predictions;
+                _predictions = response.predictions;
               });
-
-              widget.onTextChanged?.call(predictions);
+              widget.onTextChanged(response);
             } else {
-              setState(() {
-                customtextclicked = false;
-                _predictions.clear();
-              });
+              customtextclicked = false;
+              setState(() {});
             }
           },
           controller: widget.controller,
@@ -142,31 +143,9 @@ getData();
     }*/
     String? mapKey = await storage.read(key: 'GoogleMapApiKey');
     googleMapApiKey=mapKey!;
-    print("googleMapApiKey----"+googleMapApiKey.toString());
+    //print("googleMapApiKey----"+googleMapApiKey.toString());
 
   }
 
-  Future<List<Prediction>> getPlaces(String input) async {
-    final url =
-        'https://maps.googleapis.com/maps/api/place/autocomplete/json'
-        '?input=$input'
-        '&components=country:in'
-        '&language=en'
-        '&key=$googleMapApiKey';
-
-    final response = await http.get(Uri.parse(url));
-
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-
-      if (data['predictions'] != null) {
-        return (data['predictions'] as List)
-            .map((e) => Prediction.fromJson(e))
-            .toList();
-      }
-    }
-
-    return [];
-  }
 
 }

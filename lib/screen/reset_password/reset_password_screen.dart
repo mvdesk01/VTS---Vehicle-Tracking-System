@@ -150,11 +150,11 @@ class _ResetPasswordState extends State<ResetPassword> {
                           for(int i=0;i<data.length;i++){
                             if(onChangeVal=="${data[i]["userId"]}"){
                               selectedusername=data[i]["userName"];
-                              print(data[i]["userName"]);
+                              //print(data[i]["userName"]);
                             }
                           }
                           userid1=int.parse(onChangeVal);
-                          print("Selected Product : $onChangeVal");
+                          //print("Selected Product : $onChangeVal");
                         });
 
                       },
@@ -178,7 +178,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                   // token=="" ? Container() :
                  /* GestureDetector(
                     onTap: (){
-                      print("click");
+                      //print("click");
                       setState(() {
                         _dropdownclick=true;
                       });
@@ -207,7 +207,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                         ),
                         // iconSize:_dropdownclick ? 12:0,
                         onTap: (){
-                          print("click");
+                          //print("click");
                         },
                         items: data.map((item) {
                           setState(() {
@@ -226,16 +226,16 @@ class _ResetPasswordState extends State<ResetPassword> {
                         onChanged: (newVal) {
                           setState(() {
                             usernamedropdown = newVal.toString();
-                            print(newVal.toString());
+                            //print(newVal.toString());
                             for(int i=0;i<data.length;i++){
                               if(data[i]['userName']==newVal){
                                 // userid=data[i]['userId'];
                                 userid1=data[i]['userId'];
 
-                                print(data[i]['userId']);
+                                //print(data[i]['userId']);
                               }
                             }
-                            // print();
+                            // //print();
                           });
                         },
                         value: usernamedropdown,
@@ -267,7 +267,7 @@ class _ResetPasswordState extends State<ResetPassword> {
 
                         GestureDetector(
                           onTap:(){
-                            // print(userid1);
+                            // //print(userid1);
                             _validation();
                           },
                           child: Container(
@@ -306,8 +306,8 @@ class _ResetPasswordState extends State<ResetPassword> {
       );
     } else {
 
-      // print(userid);
-      // print(selectedusername);
+      // //print(userid);
+      // //print(selectedusername);
 
       _mainBloc.add(ResetPasswordEvents(
           token:token,
@@ -340,7 +340,7 @@ class _ResetPasswordState extends State<ResetPassword> {
     userid=int.parse(userIdd!);
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -371,7 +371,7 @@ class _ResetPasswordState extends State<ResetPassword> {
 
 
 
-    print("token: $token");
+    //print("token: $token");
 
     if(token!=""){
       getusers();
@@ -384,7 +384,7 @@ class _ResetPasswordState extends State<ResetPassword> {
       _isLoading=true;
     });
 
-    print(Constant.userNameUrl+"" +vendorid.toString()+"/"+branchid.toString());
+    //print(Constant.userNameUrl+"" +vendorid.toString()+"/"+branchid.toString());
     var response = await http.get(Uri.parse(Constant.userNameUrl+"" +vendorid.toString()+"/"+branchid.toString()
     ),  headers: <String, String>{
       'Authorization': "Bearer $token",
@@ -403,7 +403,7 @@ class _ResetPasswordState extends State<ResetPassword> {
         data = resBody['data'];
       });
 
-      print(resBody);
+      //print(resBody);
 
       return "Success";
     }else{

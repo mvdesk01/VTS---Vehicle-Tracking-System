@@ -22,7 +22,7 @@ class SessionManager {
   }
 
   void onLogout() {
-    print('Logging out due to inactivity');
+    //print('Logging out due to inactivity');
     // Navigate to login screen
     navigatorKey.currentState?.pushReplacementNamed('/login');
   }

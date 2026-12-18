@@ -22,6 +22,7 @@ import '../../../model/report/vehicle_vsrno.dart';
 import '../../../model/vehicle/all_vehicle_detail_response.dart';
 import 'package:google_maps_webservice/directions.dart' as stepdirection;
 import 'package:google_maps_webservice/places.dart' as places;
+import 'package:flutter_map_text_marker/flutter_map_text_marker.dart';
 import 'package:label_marker/label_marker.dart';
 import 'package:intl/intl.dart';
 import 'dart:math' as math;
@@ -201,15 +202,15 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
 
     });
 
-    print("routetoaddress:"+routetoaddress);
-    print("midaddress:"+midaddress);
+    //print("routetoaddress:"+routetoaddress);
+    //print("midaddress:"+midaddress);
     /*  addressList = midaddress.split('\$');
     for (String address in addressList) {
 
-      print("address-----:"+address);
+      //print("address-----:"+address);
 
     }
-    print(fromlatitude.toString() + fromlongitude.toString());
+    //print(fromlatitude.toString() + fromlongitude.toString());
     // LatLng midpoint = LatLng(midlatitude!, midlongitude!);
 //midpointlist.clear();
     markers.clear();
@@ -230,32 +231,32 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
       return midpointlist.any((element) => element.values.contains(tolatitude)) &&  midpointlist.any((element) => element.values.contains(tolongitude));
     }
     bool a= doesItContainValue(tolatitude,tolongitude);
-    print("aa======================="+a.toString());
+    //print("aa======================="+a.toString());
     addressList.add(routetoaddress);
 
     if(a==true)
       {
-        print("midpointlist contains destationpointcoordinates");
+        //print("midpointlist contains destationpointcoordinates");
 
       }
     else {
       midpointlist.add(destationpointcoordinates);
     }
-    print("Here is your starting point----" + startingpoint.toString());
-    print("Here is your destationpoint point----" + destationpoint.toString());
-    print("Here is your midpointlist point---" + midpointlist.toString());
-    print("from address:"+routefromaddress);
-    print("addressList:------------"+addressList.toString());
+    //print("Here is your starting point----" + startingpoint.toString());
+    //print("Here is your destationpoint point----" + destationpoint.toString());
+    //print("Here is your midpointlist point---" + midpointlist.toString());
+    //print("from address:"+routefromaddress);
+    //print("addressList:------------"+addressList.toString());
       String fromAdd=routefromaddress;
 
     *//* var arrOfStr = routefromaddress.split(",", 2);
      String b="";
     for (String a in arrOfStr){
-      print("fromAddress a-----"+a);
+      //print("fromAddress a-----"+a);
       b=a;
     }*//*
 
-    print("fromAddress-----"+fromAdd);
+    //print("fromAddress-----"+fromAdd);
     // midpointlist.forEach((element) {
     //   midlatitude = element['latitude'];
     //   midlongitude = element['longitude'];
@@ -267,7 +268,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
     String firstChar;
     for (int i = 0; i < midpointlist.length; i++) {
       firstChar=Str.characters.elementAt(i);
-      print ("firstChar = "+firstChar);
+      //print ("firstChar = "+firstChar);
 
       address=addressList.elementAt(i);
       int j = i + 1;
@@ -391,11 +392,11 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
   routemake(List<LatLng> overviewPath, double totaldistance)
 
   {
-          print("Total Distance-----------"+totaldistance.toString());
+          //print("Total Distance-----------"+totaldistance.toString());
 
           totaldistance = totaldistance / 1000.0;
 
-          print("Total Distance 22-----------"+totaldistance.toString());
+          //print("Total Distance 22-----------"+totaldistance.toString());
 
           if (totaldistance < 25) {
             totaldistance = .0 + totaldistance;
@@ -410,13 +411,13 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
           totaldistance = totaldistance * 1.609344;
           var distance = totaldistance / 111.12;// Roughly 2km distence arround the route
 
-          print("distance-----------"+distance.toString());
+          //print("distance-----------"+distance.toString());
 
           var overviewPathGeo = [];
           for (var i = 0; i < overviewPath.length; i++) {
             overviewPathGeo.add([overviewPath[i].longitude, overviewPath[i].latitude]);
           }
-          print("overviewPathGeo------------"+overviewPathGeo.length.toString());
+          //print("overviewPathGeo------------"+overviewPathGeo.length.toString());
       // var distance = 10 / 111.12;// Roughly 10km
           var distance1 = 2 / 111.12;
           var geoInput = {
@@ -424,14 +425,14 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
             'coordinates': overviewPathGeo
           };
           List<jts.Coordinate> geoInputJTS = googleMaps2JTS(overviewPath);
-          print("geoInputJTS------------"+geoInputJTS.length.toString());
+          //print("geoInputJTS------------"+geoInputJTS.length.toString());
           var geometryFactory = jts.GeometryFactory.defaultPrecision();
           var shell = geometryFactory.createLineString(geoInputJTS);
-          //    print("shell------------"+shell.points.getCoordinate(1).toString());
-          print("shell Size ------------"+shell.points.size().toString());
+          //    //print("shell------------"+shell.points.getCoordinate(1).toString());
+          //print("shell Size ------------"+shell.points.size().toString());
 
           var polygon = shell.buffer(distance);
-          print("polygon------------"+polygon.toString());
+          //print("polygon------------"+polygon.toString());
 
           var oLanLng = [];
           var oCoordinates = polygon.getCoordinates();
@@ -442,7 +443,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
             oLanLng.add(LatLng(oItem.y, oItem.x));
           }
 
-          print(oLanLng.length.toString());
+          //print(oLanLng.length.toString());
           //  _polygons.clear();
           _polygons.add(Polygon(
             polygonId: PolygonId('polygon11111111111111111'),
@@ -472,7 +473,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
     int length=addPolygonLatlongList.length;
     double mid=length/2;
     int midValue=mid.toInt();
-    print("addPolygonLatlongList-------->>>>"+addPolygonLatlongList.length.toString());
+    //print("addPolygonLatlongList-------->>>>"+addPolygonLatlongList.length.toString());
     LatLng center =addPolygonLatlongList.elementAt(midValue);
     int i=160;
     //drawRoutePolygon(50000,center,i);
@@ -518,7 +519,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
 
        }
 
-       print("Point List Length----->>>>>>>>>>>>11111111"+pointss.length.toString());
+       //print("Point List Length----->>>>>>>>>>>>11111111"+pointss.length.toString());
        *//**//*   setState(() {
             _polygons.add(
               Polygon(
@@ -561,9 +562,9 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
       *//* double distanceInMeters = Geolocator.distanceBetween(latlongg.latitude,latlongg.longitude,
               pointss.elementAt(2).latitude,pointss.elementAt(2).longitude);
           double distanceInKilometers = distanceInMeters / 1000;
-          print("distanceInKilometers----===="+distanceInKilometers.toString());
+          //print("distanceInKilometers----===="+distanceInKilometers.toString());
 *//*
-      print("Point List Length----->>>>>>>>>>>>22222222"+pointss.length.toString());
+      //print("Point List Length----->>>>>>>>>>>>22222222"+pointss.length.toString());
       *//*   setState(() {
             _polygons.add(
               Polygon(
@@ -591,15 +592,15 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
       LatLng latlongg=addPolygonLatlongList.first;
       LatLng latlonggsecond=addPolygonLatlongList.elementAt(1);
 
-      print("latlongg--"+latlongg.latitude.toString()+","+latlongg.longitude.toString());
-      print("latlonggsecond--"+latlonggsecond.latitude.toString()+","+latlonggsecond.longitude.toString());
+      //print("latlongg--"+latlongg.latitude.toString()+","+latlongg.longitude.toString());
+      //print("latlonggsecond--"+latlonggsecond.latitude.toString()+","+latlonggsecond.longitude.toString());
 
       List<LatLng> pointss = [];//final-75 180
       //final-75 180
       double angle = calculateAngle(latlongg.latitude, latlongg.longitude, latlonggsecond.latitude, latlonggsecond.longitude);
       //Angle between the two points: 0.0037105998496224308 degrees(second point is right to first)
       // 0.000091977623588305 above same //0.0002236216643831369 degrees
-      print('Angle between the two points: $angle degrees');
+      //print('Angle between the two points: $angle degrees');
       for (int i = 180; i < 360; i += 1) {
         double lat = latlongg.latitude + radius * cos(i * pi / 180);
         double lng = latlongg.longitude + radius * sin(i * pi / 180);
@@ -622,11 +623,11 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
          });*//*
 
       }
-      print("Point List Length----->>>>>>>>>>>>"+pointss.length.toString());
+      //print("Point List Length----->>>>>>>>>>>>"+pointss.length.toString());
     }
-    print("pointssRight--"+pointssRight.length.toString());
+    //print("pointssRight--"+pointssRight.length.toString());
 
-    print("pointssLeft--"+pointssLeft.length.toString());
+    //print("pointssLeft--"+pointssLeft.length.toString());
 
 
     twoLatLng.add(right);
@@ -643,8 +644,8 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
     double midpointLat = (left.latitude + right.latitude) / 2;
     double midpointLon = (left.longitude + right.longitude) / 2;
 
-    print('Midpoint Latitude: $midpointLat');
-    print('Midpoint Longitude: $midpointLon');
+    //print('Midpoint Latitude: $midpointLat');
+    //print('Midpoint Longitude: $midpointLon');
     *//*  setState(() {
        _markers.add( Marker(
          //add first marker
@@ -698,10 +699,10 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
     addressList = midaddress.split('\$');
     for (String address in addressList) {
 
-      print("address-----:"+address);
+      //print("address-----:"+address);
 
     }
-    print(fromlatitude.toString() + fromlongitude.toString());
+    //print(fromlatitude.toString() + fromlongitude.toString());
     // LatLng midpoint = LatLng(midlatitude!, midlongitude!);
 //midpointlist.clear();
     markers.clear();
@@ -722,39 +723,39 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
       return midpointlist.any((element) => element.values.contains(tolatitude)) &&  midpointlist.any((element) => element.values.contains(tolongitude));
     }
     bool a= doesItContainValue(tolatitude,tolongitude);
-    print("aa======================="+a.toString());
+    //print("aa======================="+a.toString());
     addressList.add(routetoaddress);
 
     if(a==true)
     {
-      print("midpointlist contains destationpointcoordinates");
+      //print("midpointlist contains destationpointcoordinates");
 
     }
     else {
       midpointlist.add(destationpointcoordinates);
     }
-    print("Here is your starting point----" + startingpoint.toString());
-    print("Here is your destationpoint point----" + destationpoint.toString());
-    print("Here is your midpointlist point---" + midpointlist.toString());
-    print("from address:"+routefromaddress);
-    print("addressList:------------"+addressList.toString());
+    //print("Here is your starting point----" + startingpoint.toString());
+    //print("Here is your destationpoint point----" + destationpoint.toString());
+    //print("Here is your midpointlist point---" + midpointlist.toString());
+    //print("from address:"+routefromaddress);
+    //print("addressList:------------"+addressList.toString());
     String fromAdd=routefromaddress;
 
     /* var arrOfStr = routefromaddress.split(",", 2);
      String b="";
     for (String a in arrOfStr){
-      print("fromAddress a-----"+a);
+      //print("fromAddress a-----"+a);
       b=a;
     }*/
     /* addPolygonLatlongList.add(LatLng(
           fromlatitude!, fromlongitude!));*/
-    print("fromAddress-----"+fromAdd);
+    //print("fromAddress-----"+fromAdd);
     // midpointlist.forEach((element) {
     //   midlatitude = element['latitude'];
     //   midlongitude = element['longitude'];
     // });
     //! Markers are addeddd----------------
-    print("midpointlist.length----------->>>>>>>>"+midpointlist.length.toString());
+    //print("midpointlist.length----------->>>>>>>>"+midpointlist.length.toString());
     String Str="BCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
     String address;
     String firstChar;
@@ -764,7 +765,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
        addPolygonLatlongList.add(Latlongforpolygon);
 */
       firstChar=Str.characters.elementAt(i);
-      print ("firstChar = "+firstChar);
+      //print ("firstChar = "+firstChar);
 
       address=addressList.elementAt(i);
       int j = i + 1;
@@ -789,7 +790,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
 
 
       if(firstChar=="B"){
-        print("B------------------");
+        //print("B------------------");
         var m2=Marker(
             markerId:
             MarkerId("${i}.toString()"),
@@ -811,7 +812,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
         _markers.add(m2);
       }
       else if(firstChar=="C"){
-        print("c------------------");
+        //print("c------------------");
 
         var m3=Marker(
             markerId:
@@ -833,7 +834,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
         _markers.add(m3);
       }
       else if(firstChar=="D"){
-        print("D------------------");
+        //print("D------------------");
 
         var m4=Marker(
             markerId:
@@ -854,7 +855,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
         _markers.add(m4);
       }
       else if(firstChar=="E"){
-        print("E------------------");
+        //print("E------------------");
 
         var m5=Marker(
             markerId:
@@ -875,7 +876,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
         _markers.add(m5);
       }
       else if(firstChar=="F"){
-        print("F------------------");
+        //print("F------------------");
 
         var m6=Marker(
             markerId:
@@ -1296,7 +1297,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
 
       }
       else{
-        print("Else part");
+        //print("Else part");
 
       }
     }
@@ -1377,7 +1378,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
                 title: searchliveTrackingResponse[i].driverName,
                 snippet: searchliveTrackingResponse[i].vehicleRegNo,
                 onTap: () {
-                  print("marker click");
+                  //print("marker click");
                   /* Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -1415,7 +1416,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
                 title: searchliveTrackingResponse[i].driverName,
                 snippet: searchliveTrackingResponse[i].vehicleRegNo,
                 onTap: () {
-                  print("marker click");
+                  //print("marker click");
                   /* Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -1457,7 +1458,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
 
@@ -1467,7 +1468,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
 
     String? mapKey = await storage.read(key: 'GoogleMapApiKey');
     googleMapApiKey=mapKey!;
-    print("googleMapApiKey----"+googleMapApiKey.toString());
+    //print("googleMapApiKey----"+googleMapApiKey.toString());
 
     String? userNamee = await storage.read(key: 'Username');
     userName=userNamee!;
@@ -1480,17 +1481,17 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
     }
     if (sharedPreferences.getInt("BranchId") != null) {
       branchId = sharedPreferences.getInt("BranchId")!;
-      print("branchId :: "+branchId.toString());
+      //print("branchId :: "+branchId.toString());
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorId = sharedPreferences.getInt("VendorId")!;
-      print("VendorId :: "+vendorId.toString());
+      //print("VendorId :: "+vendorId.toString());
 
     }
     if (sharedPreferences.getString("GoogleMapApiKey") != null) {
       googleMapApiKey = sharedPreferences.getString("GoogleMapApiKey")!;
     }
-    print("googleMapApiKey--................--"+googleMapApiKey.toString());
+    //print("googleMapApiKey--................--"+googleMapApiKey.toString());
     if (sharedPreferences.getString("Username") != null) {
       userName = sharedPreferences.getString("Username")!;
     }*/
@@ -1532,40 +1533,40 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
       coordinatesListForSteps.add(coordinatesList[i]);
 
     }
-    // print("coordinatesListForSteps--------------" +
+    // //print("coordinatesListForSteps--------------" +
     //   coordinatesListForSteps.toString());
 
     for(int i=0;i<coordinatesList.length;i++) {
       // coordinatesListForSteps.add(coordinatesList[i]);
-      // print("coordinatesListForSteps--------------" +
+      // //print("coordinatesListForSteps--------------" +
       //   coordinatesListForSteps.toString());
-      // print("coordinatesListForSteps--------------keys" + coordinatesList.elementAt(i).keys.toString());
-      // print("coordinatesListForSteps--------------values" +coordinatesList.elementAt(i).values.toString());
+      // //print("coordinatesListForSteps--------------keys" + coordinatesList.elementAt(i).keys.toString());
+      // //print("coordinatesListForSteps--------------values" +coordinatesList.elementAt(i).values.toString());
       String coordinate=coordinatesList.elementAt(i).values.toString();
       String coordinate1 = coordinate.replaceAll("(","");
       String coordinate2 = coordinate1.replaceAll(")","");
 
-      //    print("coordinate1"+coordinate2.toString());
+      //    //print("coordinate1"+coordinate2.toString());
       List<String> LatLongList=coordinate2.split(",");
       String latitudeForStep=LatLongList[0];
       String longitudeForStep=LatLongList[1];
 
-      //  print("latitudeForStep:======"+latitudeForStep.toString());
-      //  print("longitudeForStep:======"+longitudeForStep.toString());
+      //  //print("latitudeForStep:======"+latitudeForStep.toString());
+      //  //print("longitudeForStep:======"+longitudeForStep.toString());
       /*    for(int i=0;i<coordinatesListForSteps.length;i++) {
-        print("coordinatesListForSteps keys" + coordinatesListForSteps.elementAt(i).keys.toString());
-        print("coordinatesListForSteps--------------values" +coordinatesListForSteps.elementAt(i).values.toString());
+        //print("coordinatesListForSteps keys" + coordinatesListForSteps.elementAt(i).keys.toString());
+        //print("coordinatesListForSteps--------------values" +coordinatesListForSteps.elementAt(i).values.toString());
         String coordinate=coordinatesListForSteps.elementAt(i).values.toString();
         String coordinate1 = coordinate.replaceAll("(","");
         String coordinate2 = coordinate1.replaceAll(")","");
 
-        print("coordinate1----------"+coordinate2.toString());
+        //print("coordinate1----------"+coordinate2.toString());
         List<String> LatLongList=coordinate2.split(",");
         String latitudeForStep1=LatLongList[0];
         String longitudeForStep1=LatLongList[1];
 
-        print("latitudeForStep1:----------"+latitudeForStep1.toString());
-        print("longitudeForStep1:---------"+longitudeForStep1.toString());
+        //print("latitudeForStep1:----------"+latitudeForStep1.toString());
+        //print("longitudeForStep1:---------"+longitudeForStep1.toString());
 */
 
 
@@ -1591,7 +1592,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
           time = totalTimeInSeconds ~/ 60;
           hour = time ~/ 60;
           min = time % 60;
-          /*   print("here is your steps and time of the Api---------->" +
+          /*   //print("here is your steps and time of the Api---------->" +
             waypoints.toString() +
             "-------------->" +
             min.toString());*/
@@ -1615,13 +1616,13 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
               break;
           }
           stepsList.add({"instruction": instruction, "icon": icon});
-          // print("stepList--------"+stepsList.toString());
+          // //print("stepList--------"+stepsList.toString());
         });
         stepsList.add({"instruction": routetoaddress, "icon":"assets/markerimage.png"});
 
         setState(() {});
       } else {
-        print('Error getting directions: ${response.errorMessage}');
+        //print('Error getting directions: ${response.errorMessage}');
       }}
     //}
   }
@@ -1641,13 +1642,13 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
     midAddressAdress = midaddress.split('\$');
     for (String address in midAddressAdress) {
 
-      //  print("address-----:"+address);
+      //  //print("address-----:"+address);
       completeAddressList.add(address.toString());
 
     }
     completeAddressList.add(routetoaddress);
 
-    print("Complete Address-------------"+completeAddressList.toString());
+    //print("Complete Address-------------"+completeAddressList.toString());
 
 
     coordinatesListForSteps1.clear();
@@ -1660,26 +1661,26 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
       coordinatesListForSteps1.add(coordinatesList[i]);
 
     }
-    print("coordinatesListForSteps--------------" +
-        coordinatesListForSteps1.toString());
+    //print("coordinatesListForSteps--------------" +
+      //  coordinatesListForSteps1.toString());
 
     //-----------------------------------------------------------------
 
 
     for(int i=0;i<completeAddressList.length;i++)
     {
-      print("Complete Address element-------------"+completeAddressList[i]);
+      //print("Complete Address element-------------"+completeAddressList[i]);
       for(int j=i;j<coordinatesListForSteps1.length;j++) {
-        print("coordinatesListForSteps--------------keys" +
+      /*  //print("coordinatesListForSteps--------------keys" +
             coordinatesListForSteps1
                 .elementAt(j)
                 .keys
                 .toString());
-        print("coordinatesListForSteps--------------values" +
+        //print("coordinatesListForSteps--------------values" +
             coordinatesListForSteps1
                 .elementAt(j)
                 .values
-                .toString());
+                .toString());*/
         String coordinate = coordinatesListForSteps1
             .elementAt(j)
             .values
@@ -1687,21 +1688,21 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
         String coordinate1 = coordinate.replaceAll("(", "");
         String coordinate2 = coordinate1.replaceAll(")", "");
 
-        print("coordinate1" + coordinate2.toString());
+        //print("coordinate1" + coordinate2.toString());
         List<String> LatLongList = coordinate2.split(",");
         String latitudeForStep = LatLongList[0];
         String longitudeForStep = LatLongList[1];
 
-        print("latitudeForStep:======" + latitudeForStep.toString());
-        print("longitudeForStep:======" + longitudeForStep.toString());
+        //print("latitudeForStep:======" + latitudeForStep.toString());
+        //print("longitudeForStep:======" + longitudeForStep.toString());
 
         for (int k = j; k < coordinatesList.length; k++) {
 
-          print("coordinatesListForSteps--------------values" +
+         /* //print("coordinatesListForSteps--------------values" +
               coordinatesList
                   .elementAt(k)
                   .values
-                  .toString());
+                  .toString());*/
           String coordinate11 = coordinatesList
               .elementAt(k)
               .values
@@ -1709,13 +1710,13 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
           String coordinate22 = coordinate11.replaceAll("(", "");
           String coordinate33 = coordinate22.replaceAll(")", "");
 
-          print("coordinate1" + coordinate33.toString());
+          //print("coordinate1" + coordinate33.toString());
           List<String> LatLongList1 = coordinate33.split(",");
           String latitudeForStep1 = LatLongList1[0];
           String longitudeForStep1 = LatLongList1[1];
 
-          print("latitudeForStep:======" + latitudeForStep1.toString());
-          print("longitudeForStep:======" + longitudeForStep1.toString());
+          //print("latitudeForStep:======" + latitudeForStep1.toString());
+          //print("longitudeForStep:======" + longitudeForStep1.toString());
 
           final googledirections = stepdirection.GoogleMapsDirections(
               apiKey: googleMapApiKey);
@@ -1733,17 +1734,17 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
             //["routes"][0]["overview_polyline"]['points'];
             PolylinePoints points = new PolylinePoints();
             List<PointLatLng> result = points.decodePolyline(directions);
-            print("result length------>>>"+result.length.toString());
+            //print("result length------>>>"+result.length.toString());
             List<LatLng> po = [];
             result.forEach((f) {
               po.add(LatLng(f.latitude, f.longitude));
               addPolygonLatlongList.add(LatLng(f.latitude, f.longitude));
             });
 
-            print("po length------>>>"+po.length.toString());
+            //print("po length------>>>"+po.length.toString());
 
             /*addPolyLine(addPolygonLatlongList);
-          print(" addPolyLine(addPolygonLatlongList)---------"+addPolygonLatlongList.length.toString());
+          //print(" addPolyLine(addPolygonLatlongList)---------"+addPolygonLatlongList.length.toString());
            getAroundLatLong();
 */
 
@@ -1756,18 +1757,18 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
 
             totaldistance+=totalDistance;
 
-            print("totaldistance=========="+totaldistance.toString());
+            //print("totaldistance=========="+totaldistance.toString());
             setState(() {
               distance = totalDistance / 1; // convert to kilometers
               time = totalTimeInSeconds ~/ 60;
               hour = time ~/ 60;
               min = time % 60;
-              print("here is your steps and time of the Api---------->" +
-                  waypoints1.toString() +
+              //print("here is your steps and time of the Api---------->" +
+             /*     waypoints1.toString() +
                   "-------------->" +
                   min.toString()
                   +"------distance:---------->"+distance.toString()
-              );
+              );*/
             });
             stepsList1.add({
               "instruction": completeAddressList[i],
@@ -1817,7 +1818,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
                   break;
               }
               stepsList1.add({"instruction": instruction, "icon": icon});
-              // print("stepList--------"+stepsList.toString());
+              // //print("stepList--------"+stepsList.toString());
             });
             /* stepsList1.add({
              "instruction": completeAddressList[i + 1],
@@ -1828,7 +1829,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
             break;
 //continue;
           } else {
-            print('Error getting directions: ${response.errorMessage}');
+            //print('Error getting directions: ${response.errorMessage}');
           }
         }
         break;
@@ -1838,12 +1839,12 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
          "instruction": routetoaddress,
          "icon": "assets/markerimage.png"
        });*/
-      print("completeAddressList[i]"+i.toString());
-      print("completeAddressList.length-"+completeAddressList.length.toString());
+      //print("completeAddressList[i]"+i.toString());
+      //print("completeAddressList.length-"+completeAddressList.length.toString());
 
       if(i==completeAddressList.length-1)
       {
-        print("if block..");
+        //print("if block..");
 
         stepsList1.add({
           "instruction": routetoaddress,
@@ -1851,7 +1852,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
         });
       }
       else{
-        print("else block..");
+        //print("else block..");
       }
       continue;
 
@@ -1860,26 +1861,26 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
     // @@@
     addPolyLine(addPolygonLatlongList);
 
-    print(" addPolyLine(addPolygonLatlongList)---------"+addPolygonLatlongList.length.toString());
+    //print(" addPolyLine(addPolygonLatlongList)---------"+addPolygonLatlongList.length.toString());
     // getAroundLatLong();
 
     /* for(int i=0;i<coordinatesList.length;i++) {
       // coordinatesListForSteps.add(coordinatesList[i]);
-      // print("coordinatesListForSteps--------------" +
+      // //print("coordinatesListForSteps--------------" +
       //   coordinatesListForSteps.toString());
-      print("coordinatesListForSteps--------------keys" + coordinatesList.elementAt(i).keys.toString());
-      print("coordinatesListForSteps--------------values" +coordinatesList.elementAt(i).values.toString());
+      //print("coordinatesListForSteps--------------keys" + coordinatesList.elementAt(i).keys.toString());
+      //print("coordinatesListForSteps--------------values" +coordinatesList.elementAt(i).values.toString());
       String coordinate=coordinatesList.elementAt(i).values.toString();
       String coordinate1 = coordinate.replaceAll("(","");
       String coordinate2 = coordinate1.replaceAll(")","");
 
-      print("coordinate1"+coordinate2.toString());
+      //print("coordinate1"+coordinate2.toString());
       List<String> LatLongList=coordinate2.split(",");
       String latitudeForStep=LatLongList[0];
       String longitudeForStep=LatLongList[1];
 
-      print("latitudeForStep:======"+latitudeForStep.toString());
-      print("longitudeForStep:======"+longitudeForStep.toString());
+      //print("latitudeForStep:======"+latitudeForStep.toString());
+      //print("longitudeForStep:======"+longitudeForStep.toString());
 
 
 
@@ -1905,7 +1906,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
           time = totalTimeInSeconds ~/ 60;
           hour = time ~/ 60;
           min = time % 60;
-          print("here is your steps and time of the Api---------->" +
+          //print("here is your steps and time of the Api---------->" +
               waypoints1.toString() +
               "-------------->" +
               min.toString());
@@ -1929,13 +1930,13 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
               break;
           }
           stepsList1.add({"instruction": instruction, "icon": icon});
-          // print("stepList--------"+stepsList.toString());
+          // //print("stepList--------"+stepsList.toString());
         });
         stepsList1.add({"instruction": routetoaddress, "icon":"assets/markerimage.png"});
 
         setState(() {});
       } else {
-        print('Error getting directions: ${response.errorMessage}');
+        //print('Error getting directions: ${response.errorMessage}');
       }}*/
     //}
   }
@@ -1966,13 +1967,13 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
         // addPolygonLatlongList.add(LatLng(point.latitude, point.longitude));
         //  addPolygonLatlongList1.add(LatLng(point.latitude, point.longitude));
 
-        print("polylineCoordinates length----"+polylineCoordinates.length.toString());
+        //print("polylineCoordinates length----"+polylineCoordinates.length.toString());
       });
     } else if (result.errorMessage != null) {
-      print("Error message: ${result.errorMessage}");
+      //print("Error message: ${result.errorMessage}");
     } else {
-      print(polylineWayPoints.toList().toString());
-      print("No route found");
+      //print(polylineWayPoints.toList().toString());
+      //print("No route found");
     }
     //polulineCoordinates is the List of longitute and latidtude.
     double totalDistance = 0;
@@ -1998,16 +1999,16 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
           polylineCoordinates[i + 1].latitude,
           polylineCoordinates[i + 1].longitude);
     }
-    print("Total distance to calculate--------->" + totalDistance.toString());
+    //print("Total distance to calculate--------->" + totalDistance.toString());
 
     setState(() {
       distance = totalDistance;
       time = distance ~/ 60;
     });
 // addPolyLine(polylineCoordinates);
-    print("polylineCoordinates length----"+polylineCoordinates.length.toString());
+    //print("polylineCoordinates length----"+polylineCoordinates.length.toString());
 
-    print("addPolygonLatlongList length----"+addPolygonLatlongList.length.toString());
+    //print("addPolygonLatlongList length----"+addPolygonLatlongList.length.toString());
     //getAroundLatLong();
   }
 
@@ -2107,24 +2108,24 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
         listener: (context, state) {
           //! VechileId and vechile number in flutter---------------------
           if (state is VehicleVSrNoLoadingState) {
-            print("Over speed enter in the loading sate");
+            //print("Over speed enter in the loading sate");
             const Center(
               child: CircularProgressIndicator(),
             );
           } else if (state is VehicleVSrNoLoadedState) {
             if (state.vehiclevsrnoresponse.data != null) {
-              print("overspeed vehicle filter data is Loaded state");
+              //print("overspeed vehicle filter data is Loaded state");
               osvfdata!.clear();
               osvfdata!.addAll(state.vehiclevsrnoresponse.data!);
               osvfdata!.removeAt(0);
 
               // overspeedfilter!.addAll(state.overspeedFilter.data!);
               osvfdata!.forEach((element) {
-                print("Overspeed vehicle filter element is Printed");
+                //print("Overspeed vehicle filter element is Printed");
               });
             }
           } else if (state is VehicleVSrNoErorrState) {
-            print("Something went Wrong  data VehicleVSrNoErorrState");
+            //print("Something went Wrong  data VehicleVSrNoErorrState");
             Fluttertoast.showToast(
               msg: state.msg,
               toastLength: Toast.LENGTH_SHORT,
@@ -2136,7 +2137,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
               //  _isLoading = true;
             });
           } else if (state is SearchLiveTrackingLoadedState) {
-            print("Enter in the search loaded state--------->");
+            //print("Enter in the search loaded state--------->");
 
             setState(() {
               searchliveTrackingResponse = state.searchliveTrackingResponse;
@@ -2158,7 +2159,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
 
             });
             getmarker(1);
-            // print("Your Start location is there---------->" +
+            // //print("Your Start location is there---------->" +
             //     state.searchliveTrackingResponse[0].latitude.toString());
           } else if (state is SearchLiveTrackingErrorState) {
             setState(() {
@@ -2173,7 +2174,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
           }
 
           else if (state is VTSLiveGeofenceLoadingState) {
-            print("Enter in the  GEO loading state--------");
+            //print("Enter in the  GEO loading state--------");
             setState(() {
               //     _isLoading = true;
             });
@@ -2187,7 +2188,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
             routemake(addPolygonLatlongList, totaldistance);
             /*  centerlat = double.parse(state.vtsLiveGeo[0].circleCenterLat);
           centerlng = double.parse(state.vtsLiveGeo[0].circleCenterLng);
-          print("Center lan" +
+          //print("Center lan" +
               centerlat.toString() +
               "---------->" +
               centerlng.toString());
@@ -2200,12 +2201,12 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
           }
 
           else if (state is VTSLivePOILoadingState) {
-            print("Enter in the  VTSLivePOI loading state--------");
+            //print("Enter in the  VTSLivePOI loading state--------");
             setState(() {
               //_isLoading = true;
             });
           } else if (state is VTSLivePOILoadedState) {
-            print("Enter in the  VTSLivePoi  Loaded  state--------");
+            //print("Enter in the  VTSLivePoi  Loaded  state--------");
 
             setState(() {
               //  _isLoading = false;
@@ -2241,14 +2242,14 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
                     double.parse(state.liveTrackingByIdResponse[0].latitude!);
                 livlong =
                     double.parse(state.liveTrackingByIdResponse[0].longitude!) ;
-                print("longiiiiitude"+state.liveTrackingByIdResponse[0].longitude!);
+                //print("longiiiiitude"+state.liveTrackingByIdResponse[0].longitude!);
 
-                print("livlong========================="+livlong.toString());
+                //print("livlong========================="+livlong.toString());
 
                 // nextliveeelng=livlong;
                 //  nextliveeelat=livelat;
 
-                /*  print("---nextliveeelat--"+nextliveeelat.toString() +
+                /*  //print("---nextliveeelat--"+nextliveeelat.toString() +
                   "---nextliveeelng--"+nextliveeelng.toString()
                   );*/
 /*=========================================================================================*/
@@ -2269,14 +2270,14 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
           }
 
           else if (state is StartLocationIMEILoadingState) {
-            print("Enter in the loading state--------------->");
+            //print("Enter in the loading state--------------->");
             setState(() {
               //  _isLoading = true;
             });
           }
           else if (state is StartLocationIMEILoadedState)
           {
-            print("Your Start location is there---------->");
+            //print("Your Start location is there---------->");
 
             setState(() async {
               //   _isLoading = false;
@@ -2292,11 +2293,11 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
               setState(() {
                 livelat = double.parse(state.startLocationResponse[0].latitude);
                 livlong = double.parse(state.startLocationResponse[0].longitude);
-                // print("livelat==="+livelat.toString()+"livelong==="+livelong.toString());
+                // //print("livelat==="+livelat.toString()+"livelong==="+livelong.toString());
                 nextliveeelat=livelat;
                 nextliveeelng=livelong;
                 firstcallapi=1;
-                print("nextliveeelat==="+nextliveeelat.toString()+"nextliveeelng==="+nextliveeelng.toString());
+                //print("nextliveeelat==="+nextliveeelat.toString()+"nextliveeelng==="+nextliveeelng.toString());
                 startLocVehicleStatus=state.startLocationResponse[0].vehicleStatus;
               });
 
@@ -2371,7 +2372,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
 
 
 
-              print("start location marker added------------------");
+              //print("start location marker added------------------");
               imei=state.startLocationResponse[0].imei;
               transcationID=state.startLocationResponse[0].transactionId;
               prevTime= state.startLocationResponse[0].previousTime;
@@ -2399,12 +2400,12 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
             //! NextLocationIMIEState----------->
           }
           else if (state is NextLocationIMEILoadingState) {
-            print("Enter in the next loading locationIMEI----------");
+            //print("Enter in the next loading locationIMEI----------");
             setState(() {
               //  _isLoading = true;
             });
           } else if (state is NextLocationIMEILoadedState) {
-            print("Enter in the next loaded locationIMEI----------");
+            //print("Enter in the next loaded locationIMEI----------");
             setState(()   {
               //   _isLoading = false;
 
@@ -2436,7 +2437,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
                   timeInSecForIosWeb: 1,
                   msg: "${alertIndication}",
                 );
-                print("IF PART___________________");
+                //print("IF PART___________________");
                 setState(() {
                   PrevalertIndication=alertIndication;
                 });
@@ -2448,28 +2449,28 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
                   timeInSecForIosWeb: 1,
                   msg: "${alertIndication}",
                 );
-                print("Else IF PART___________________");
+                //print("Else IF PART___________________");
 
               }
               else{
-                print("Else PART___________________");
+                //print("Else PART___________________");
               }
 
-              print(nextliveeelat.toString() +
-                  nextliveeelng.toString() +
+              //print(nextliveeelat.toString() +
+               /*   nextliveeelng.toString() +
                   "next location latitude and longitude start from here----------->" +
                   nextlivelat.toString() +
-                  nextlivelng.toString());
+                  nextlivelng.toString());*/
               listtLatLong.add(new LatLng(nextlivelat!, nextlivelng!));
               if(firstcallapi==1){
 
-                print("iffff");
+                //print("iffff");
                 //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
                 textselected==vehicelRegNo?
                   getNextlocation(imei, transcationID, prevTime, formattedDate, prevImei)
                 :
-                    print("Not Same----2");
+                    //print("Not Same----2");
                 setState(() {
                   firstcallapi=2;
                //   _markers.clear();
@@ -2477,7 +2478,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
               }
               else
               {
-                print("else-----------------------------------");
+                //print("else-----------------------------------");
                 stop=false;
 
                 _onMapTap1(LatLng(nextlivelat!, nextlivelng!));
@@ -2496,7 +2497,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
                 livelat!, livlong!, nextlivelat!, nextlivelng!);
             int speed = int.parse(state.startLocationResponse[0].speed);
             int time = distance ~/ speed;
-            print("Here is the total time taken for the devices----------->" +
+            //print("Here is the total time taken for the devices----------->" +
                 time.toString());*/
 
               /*   animateCar(
@@ -2785,7 +2786,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
                               children: [
                                 ElevatedButton(
                                     onPressed: () {
-                                      print("textselected"+textselected.toString());
+                                      //print("textselected"+textselected.toString());
                                       // textselected != null;
                                       if (textselected!="Select Vehicle") {
                                         track = true;
@@ -3065,13 +3066,13 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
   }
 
   getgeodetailscreen(String vehicleno) {
-    print("getgeodetail called----");
+    //print("getgeodetail called----");
 
     _mainBloc.add(VTSLiveGeofenceEvent(
         token: token, vendorid: vendorId, branchid: branchId, vehicleregNo: vehicleno));
   }
   getpoidetailscreen(String vehicleno) {
-    print("getPOIIIIIdetail called----");
+    //print("getPOIIIIIdetail called----");
 
     _mainBloc.add(VTSLivePOIEvent(
         token: token, vendorid: vendorId, branchid: branchId, vehicleregNo: vehicleno));
@@ -3079,13 +3080,13 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
 
   geofenceDraw(  List<VtsLiveGeo> vtslivegeo )
   {
-    print("geofence data==="+vtslivegeo.length.toString());
+    //print("geofence data==="+vtslivegeo.length.toString());
     for(int i=0;i<vtslivegeo.length;i++)
     {
-      print("----${i}---");
-      print("circle Radius ${i}---------"+vtslivegeo.elementAt(i).circleRadius);
-      print("circle centerlat ${i}---------"+vtslivegeo.elementAt(i).circleCenterLat);
-      print("circle centerlong ${i}---------"+vtslivegeo.elementAt(i).circleCenterLng);
+      //print("----${i}---");
+      //print("circle Radius ${i}---------"+vtslivegeo.elementAt(i).circleRadius);
+      //print("circle centerlat ${i}---------"+vtslivegeo.elementAt(i).circleCenterLat);
+      //print("circle centerlong ${i}---------"+vtslivegeo.elementAt(i).circleCenterLng);
       if(vtslivegeo.elementAt(i).circleRadius !="")
       {
         LatLng latLng=new LatLng(double.parse(vtslivegeo.elementAt(i).circleCenterLat),
@@ -3106,7 +3107,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
           // _showInfoWindowAtCircleCenter();
 
         });
-        print("Circle is Drawn-----------------------");
+        //print("Circle is Drawn-----------------------");
       }
 
       if(vtslivegeo.elementAt(i).rectangleBounds !="")
@@ -3114,7 +3115,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
         //  LatLng(18.4529856601215, 73.86535473167895)/500.0;
         if(vtslivegeo.elementAt(i).rectangleBounds.contains("/"))
         {
-          print("split string--"+vtslivegeo.elementAt(i).rectangleBounds!.split("/").toString());
+          //print("split string--"+vtslivegeo.elementAt(i).rectangleBounds!.split("/").toString());
           List<String> splitString=vtslivegeo.elementAt(i).rectangleBounds!.split("/");
           String s1=splitString[0];
           String s2=splitString[1];
@@ -3125,12 +3126,12 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
             String s=s1.replaceAll("LatLng(", "");
             String ss=s.replaceAll(")", "");
 
-            print("SS-------------"+ss.toString());
+            //print("SS-------------"+ss.toString());
             List<String> splitStringg=ss.split(",");
             latitude=splitStringg[0];
             longitude=splitStringg[1];
-            print("latitude-------------"+latitude.toString());
-            print("SSSS-------------"+longitude.toString());
+            //print("latitude-------------"+latitude.toString());
+            //print("SSSS-------------"+longitude.toString());
 
 
             double lat = double.parse(latitude!);
@@ -3142,8 +3143,8 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
               northeast: LatLng(lat + delta, lng + delta),
             );
 
-            print("southwest---------------------"+LatLng(lat - delta, lng - delta).toString());
-            print("northeast---------------------"+LatLng(lat + delta, lng + delta).toString());
+            //print("southwest---------------------"+LatLng(lat - delta, lng - delta).toString());
+            //print("northeast---------------------"+LatLng(lat + delta, lng + delta).toString());
             rectangles.add(Rectangle(
                 LatLngBounds(
                   southwest: LatLng(lat - delta, lng - delta),
@@ -3151,7 +3152,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
                 )
             ));
 
-            print("Addedddd-------------");
+            //print("Addedddd-------------");
             /*setState(() {
               // _polygons.clear();
               _polygons.add(
@@ -3170,11 +3171,11 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
               );
             });*/
           }
-          print("S1-------------"+s1.toString());
-          print("S2-------------"+s2.toString());
+          //print("S1-------------"+s1.toString());
+          //print("S2-------------"+s2.toString());
         }
         else{
-          print("else---");
+          //print("else---");
         }
         /*  double lat = center.latitude;
             double lng = center.longitude;
@@ -3203,9 +3204,9 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
             });*/
 
 
-        //  print("rectangle is Drawn-----------------------");
+        //  //print("rectangle is Drawn-----------------------");
       }
-      print(" polygonPath ${i}---------"+vtslivegeo.elementAt(i).polygonPath);
+      //print(" polygonPath ${i}---------"+vtslivegeo.elementAt(i).polygonPath);
       /*  [LatLng(18.492458156265428, 73.82225632667542), LatLng(18.491434626181604, 73.82283568382263),
             LatLng(18.490732237444792, 73.82140304893255), LatLng(18.491198059178544, 73.82071070373058),
             LatLng(18.49206864957621, 73.8208394497633),
@@ -3220,23 +3221,23 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
           {
             String s1=splitString[i].replaceAll("LatLng(", "").replaceAll("[", "").replaceAll(")]", "");
             splitStringg!.add(s1);
-            print("splitString  ${i}"+s1.toString());
+            //print("splitString  ${i}"+s1.toString());
           }
           List<LatLng> listLatlonggg=[];
           for(int i=0;i<splitStringg.length;i++)
           {
             String finalStringg=splitStringg.elementAt(i);
-            print("splitStringgggggggggg ${i}"+splitStringg.elementAt(i).toString());
+            //print("splitStringgggggggggg ${i}"+splitStringg.elementAt(i).toString());
 
             List<String> finalString=finalStringg.split(",");
             String s1=finalString[0];
             String s2=finalString[1];
             LatLng latlong=new LatLng(double.parse(s1), double.parse(s2));
-            print("LATLONGGGGGG---"+latlong.toString());
+            //print("LATLONGGGGGG---"+latlong.toString());
             listLatlonggg.add(latlong);
           }
           coordinatesList1.add(listLatlonggg);
-          print("LATLONGGG LISTT LENGTH___"+listLatlonggg.length.toString());
+          //print("LATLONGGG LISTT LENGTH___"+listLatlonggg.length.toString());
           /*polylines.add(
                 Polyline(
                   polylineId: PolylineId('polyline'),
@@ -3269,7 +3270,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
               ),
             ),
           );*/
-          print("PolyLine Added--------");
+          //print("PolyLine Added--------");
 
         }
       }
@@ -3289,7 +3290,7 @@ class _VTSGeofenceMapState extends State<VTSGeofenceMap>  with TickerProviderSta
       ),
     ),
   );*//*
-print("length------------------------->>>>>>>>>>>"+midpointlist.length.toString());
+//print("length------------------------->>>>>>>>>>>"+midpointlist.length.toString());
 
   for (int i = 0; i < midpointlist.length; i++) {
 
@@ -3313,7 +3314,7 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
   {
 
     bool isInside = isPointInsideRectangles(tapPosition);
-    print('Tapped point is inside rectangles:-------------------- $isInside');
+    //print('Tapped point is inside rectangles:-------------------- $isInside');
 
     // You can perform actions based on whether the point is inside a rectangle or not
     if(isInside==true)
@@ -3332,14 +3333,14 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
     _onMapTap(tapPosition, imei, vehicleRegNo, vehicleType);
   }
   isPointInsideCircle(LatLng point,String imei,String vehicleRegNo,String vehicleType) {
-    print("CIRCLE_________________"+_circle.toString());
-    print("CIRCLE_________________"+_circle.first.toString());
+    //print("CIRCLE_________________"+_circle.toString());
+    //print("CIRCLE_________________"+_circle.first.toString());
 
 
     for (Circle circle in _circle) {
       final double distance = calculateDistancee(circle.center, point);
       if (distance <= circle.radius!) {
-        print('Tapped point is inside ${circle.fillColor.value.toString()}');
+        //print('Tapped point is inside ${circle.fillColor.value.toString()}');
         // Perform actions as needed when point is inside the circle
         //break;
         if(circle.fillColor.value.toString()=="871646006") {
@@ -3396,7 +3397,7 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
           timeInSecForIosWeb: 1,
           msg: "inside geofence(Polygon).... !",
         );
-        print("Tapped point is inside the polygon:" );
+        //print("Tapped point is inside the polygon:" );
 
         String alertCode="GEO" ;
         String alertIndication="geofence" ;
@@ -3405,22 +3406,22 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
         return;
       }
     }
-    print('Tapped point is outside all polygons');
+    //print('Tapped point is outside all polygons');
     // Do something when a tap is outside all polygons
   }
 
   void _onMapTap1(LatLng tappedPoint) {
-    print("ontap called....");
-    print("prevRouteAlert---------"+prevRouteAlert.toString());
-    print("prevGeofencePolygonAlert---------"+prevGeofencePolygonAlert.toString());
-    print("prevRouteOutsideAlert---------"+prevRouteOutsideAlert.toString());
+    //print("ontap called....");
+    //print("prevRouteAlert---------"+prevRouteAlert.toString());
+    //print("prevGeofencePolygonAlert---------"+prevGeofencePolygonAlert.toString());
+    //print("prevRouteOutsideAlert---------"+prevRouteOutsideAlert.toString());
 
     // Check if the tapped point is inside any of the polygons
     for (Polygon polygon in _polygons) {
 
       if (isPointInsidePolygon(tappedPoint, polygon.points))
       {
-        print("Color---------"+polygon.fillColor.value.toString());
+        //print("Color---------"+polygon.fillColor.value.toString());
 
 
         if(flag==1){
@@ -3433,7 +3434,7 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
           String alertIndicationn="  Vehicle is inside the defined route ";
           String vehicleType="1";
           postAlertNotification( imei, textselected, vehicleType, alertCode, alertIndicationn);
-          print("Vehicle is inside Route " );
+          //print("Vehicle is inside Route " );
           flag++;
           outFlag=1;
 
@@ -3452,7 +3453,7 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
             timeInSecForIosWeb: 1,
             msg: "Vehicle is Outside of the Route",
           );
-          print("Vehicle is ouside of the  Route " );
+          //print("Vehicle is ouside of the  Route " );
           outFlag++;
           flag=1;
           String alertCode="NR01";
@@ -3469,7 +3470,7 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
 
   postAlertNotification(String imei,String vehicleRegNo,String vehicleType,String alertCode,String alertIndication)
   {
-    print("  postAlertNotification-------------------------Called");
+    //print("  postAlertNotification-------------------------Called");
     _mainBloc.add(PostLiveAlertNotificationEvents(
         vendorId: vendorId,
         branchId: branchId,
@@ -3519,14 +3520,14 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
   }
   poiDraw(List<VtsLivePoi> vtslivepoi)
   {
-    print("POI  data==="+vtslivepoi.length.toString());
+    //print("POI  data==="+vtslivepoi.length.toString());
     for(int i=0;i<vtslivepoi.length;i++)
     {
-      print("----${i}---");
-      print("circle Radius ${i}---------"+vtslivepoi.elementAt(i).tolerance.toString());
-      print("circle centerlat ${i}---------"+vtslivepoi.elementAt(i).locationLatitude);
+      //print("----${i}---");
+      //print("circle Radius ${i}---------"+vtslivepoi.elementAt(i).tolerance.toString());
+      //print("circle centerlat ${i}---------"+vtslivepoi.elementAt(i).locationLatitude);
 
-      print("circle centerlong ${i}---------"+vtslivepoi.elementAt(i).locationLongitude);
+      //print("circle centerlong ${i}---------"+vtslivepoi.elementAt(i).locationLongitude);
 
       if(vtslivepoi.elementAt(i).tolerance.toString() !="")
       {
@@ -3548,7 +3549,7 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
           // _showInfoWindowAtCircleCenter();
 
         });
-        print("POI Circle is Drawn###########################");
+        //print("POI Circle is Drawn###########################");
       }
     }
   }
@@ -3576,8 +3577,8 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
   getNextlocation(String imei, int transcationID, String prevTime,
       String prevDate, String prevImei) {
    // timer = Timer.periodic(Duration(seconds: 10), (Timer t) {
-      print("Every 10 second-------");
-      print("Date------------"+prevDate.toString());
+      //print("Every 10 second-------");
+      //print("Date------------"+prevDate.toString());
       // _mainBloc.add(NextLocationEvents(vendorId: vendorid,branchId: branchid,token: token, araiNonarai: 'nonarai'));
       _mainBloc.add(NextLocationIMEIEvents(
           vendorId: vendorId,
@@ -3600,10 +3601,10 @@ final polygonPoints = geodesy.buffer(routeCoordinates, 100) // Buffer the route 
 //! GetDirection for Polyline---------------------
   getDirectionss(double? fromlatitude, double? fromlongitude, double? tolatitude,
       double? tolongitude ,String speedForCarMove,String VahicleStatus ,String vehicleType) async {
-    print("Direction Called***************");
+    //print("Direction Called***************");
 if(stop)
   {
-    print("Stop----------------");
+    //print("Stop----------------");
     _markers.clear();
     polyliness.clear();
     routemake(addPolygonLatlongList, totaldistance);
@@ -3611,11 +3612,11 @@ if(stop)
 else {
   List<LatLng> polylineCoordinates = [];
   polylineCoordinates.clear();
-  print("getDirection called----");
-  print("Here is your polylines lat and long------>" +
-      fromlatitude.toString() +
+  //print("getDirection called----");
+  //print("Here is your polylines lat and long------>" +
+     /* fromlatitude.toString() +
       "------->" +
-      tolatitude.toString());
+      tolatitude.toString());*/
   PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
     "AIzaSyBq-UKJ9jnohrxF_fG4dnhTgRDoSkuWxSM",
     PointLatLng(fromlatitude!, fromlongitude!),
@@ -3629,21 +3630,21 @@ else {
       setState(() {});
     });
   } else if (result.errorMessage != null) {
-    print("Error message: ${result.errorMessage}");
+    //print("Error message: ${result.errorMessage}");
   } else {
-    print("No route found");
+    //print("No route found");
   }
   //polulineCoordinates is the List of longitute and latidtude.
 
   //addPolyLine(polylineCoordinates);
 
-  print("now called------------");
+  //print("now called------------");
 
   for (int i = 0; i < polylineCoordinates.length; i++) {
     //Future.delayed(const Duration(seconds: 10)).then((value) {
-    print("latLongggggg  iii------------>" +
-        polylineCoordinates[i].latitude.toString() + "," +
-        polylineCoordinates[i].longitude.toString());
+    //print("latLongggggg  iii------------>" +
+   /*     polylineCoordinates[i].latitude.toString() + "," +
+        polylineCoordinates[i].longitude.toString());*/
     setState(() {
       livelat = polylineCoordinates[i].latitude;
       livelong = polylineCoordinates[i].longitude;
@@ -3651,9 +3652,9 @@ else {
 
     //  Future.delayed(const Duration(seconds: 10)).then((value) {
     for (int j = i + 1; j < polylineCoordinates.length; j++) {
-      print("latLongggggg jjjj------------>" +
-          polylineCoordinates[j].latitude.toString() + "," +
-          polylineCoordinates[j].longitude.toString());
+      //print("latLongggggg jjjj------------>" +
+         /* polylineCoordinates[j].latitude.toString() + "," +
+          polylineCoordinates[j].longitude.toString());*/
       setState(() {
         nextlivelat = polylineCoordinates[j].latitude;
         nextlivelong = polylineCoordinates[j].longitude;
@@ -3661,8 +3662,8 @@ else {
       newLatlongCoordinates.add(new LatLng(livelat!, livelong!));
       newLatlongCoordinates.add(new LatLng(nextlivelat!, nextlivelong!));
 
-      print(
-          "Polyline cleared----------=======================================================================-");
+      //print(
+         // "Polyline cleared----------=======================================================================-");
       // Future.delayed(const Duration(seconds: 1)).then((value) {
       animateCar(
           livelat!,
@@ -3690,10 +3691,10 @@ else {
 
       double distance = calculateDistance(
           livelat!, livelong!, nextlivelat!, nextlivelong!);
-      print("DISTANCE IS HERE FOR ${i}  ---  " + distance.toString());
+      //print("DISTANCE IS HERE FOR ${i}  ---  " + distance.toString());
       /*   if(speedForCarMove.contains("005"))
         {
-          print("IF BLOCK_______"+dropdownvalue.toString());
+          //print("IF BLOCK_______"+dropdownvalue.toString());
           animateCar(
               livelat!,
               livelong!,
@@ -3707,7 +3708,7 @@ else {
           await Future.delayed(const Duration(milliseconds: 100));
         }
         else if(speedForCarMove.contains("004")){
-          print("Else IF  BLOCK_______"+dropdownvalue.toString());
+          //print("Else IF  BLOCK_______"+dropdownvalue.toString());
           animateCar(
               livelat!,
               livelong!,
@@ -3722,7 +3723,7 @@ else {
         }
         else if(speedForCarMove.contains("003")){
 
-          print("Else IF  BLOCK_______"+dropdownvalue.toString());
+          //print("Else IF  BLOCK_______"+dropdownvalue.toString());
 
           animateCar(
               livelat!,
@@ -3739,7 +3740,7 @@ else {
         }
         else if(speedForCarMove.contains("002")){
 
-          print("Else IF  BLOCK_______"+dropdownvalue.toString());
+          //print("Else IF  BLOCK_______"+dropdownvalue.toString());
 
           animateCar(
               livelat!,
@@ -3755,7 +3756,7 @@ else {
 
         }
         else {
-          print("Else BLOCK_______"+dropdownvalue.toString());
+          //print("Else BLOCK_______"+dropdownvalue.toString());
           animateCar(
               livelat!,
               livelong!,
@@ -3797,7 +3798,7 @@ else {
       String vehicleStatus,
       String vehicleType
       ) async {
-    print("animatecar called---------");
+    //print("animatecar called---------");
     //  status=true;
     LatLng newPosforCamera = LatLng(fromLat, fromLong);
     controller.animateCamera(CameraUpdate.newCameraPosition(
@@ -3805,7 +3806,7 @@ else {
     setState(() async {
       final double bearing =
       getBearing(LatLng(fromLat, fromLong), LatLng(toLat, toLong));
-      print("Bearing-=-=-=-=-=-=-=-=-=-=-=-=-=-=-="+bearing.toString());
+      //print("Bearing-=-=-=-=-=-=-=-=-=-=-=-=-=-=-="+bearing.toString());
       var carMarker = Marker(
         markerId: const MarkerId("driverMarker"),
         position: LatLng(fromLat, fromLong),
@@ -3849,7 +3850,7 @@ else {
           LatLng newPos = LatLng(lat, lng);
 
           // checkMarkerInsideGeoPoi( newPos, imei, vehicleRegNo, vehicleType);
-          //print("new latlong"+newPos.toString());
+          ////print("new latlong"+newPos.toString());
           //Removing old marker if present in the marker array
           /* setState(() {
            polyliness.clear();
@@ -3857,7 +3858,7 @@ else {
 
           newLatlongCoordinates.add(newPos);
 */
-          print("newLatlongCoordinates Length--------------------"+newLatlongCoordinates.length.toString());
+          //print("newLatlongCoordinates Length--------------------"+newLatlongCoordinates.length.toString());
           //     addPolyLine(newLatlongCoordinates);
           if (_markers.contains(carMarker)) _markers.remove(carMarker);
 /*
@@ -3945,11 +3946,11 @@ else {
             }
           }
           else{
-            print("ELSE PART____________________________");
+            //print("ELSE PART____________________________");
             markerIcon =
             await _getBytesFromAsset("assets/live_track_running_car.png", 85);
           }*/
-          print("Vehicle Status===-----------------------"+vehicleStatus.toString());
+          //print("Vehicle Status===-----------------------"+vehicleStatus.toString());
           //New marker location
           carMarker = Marker(
             markerId: const MarkerId("driverMarker"),
@@ -4054,7 +4055,7 @@ else {
             math.sin(dLon / 2) *
             math.sin(dLon / 2));
     double c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
-    print("Here is your C value---------->" + c.toString());
+    //print("Here is your C value---------->" + c.toString());
     return earthRadius * c;
   }
 }

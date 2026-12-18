@@ -166,12 +166,12 @@ List<Data1> DriverNameCompleteList=[];
     _mainBloc = BlocProvider.of(context);
 
 
-    print(widget.datum.vehicleType);
+    //print((widget.datum.vehicleType);
     getdata();
     if(widget.flag==2){
 
       if(widget.searchText){
-        print(widget.datum.vsrNo.toString());
+        //print((widget.datum.vsrNo.toString());
         _vehicleidcontroller.text=widget.searchData.vsrNo!.toString();
         _vehicleNamecontroller.text=widget.searchData.vehicleName!;
         // _vendorNamecontroller.text=widget.datum;
@@ -195,7 +195,7 @@ List<Data1> DriverNameCompleteList=[];
         selectedVendorid=vendorid;
         selectedbranchid=branchid;
         fromDate=widget.searchData.vehicleExpireDate.toString().split("T").first.toString();
-        print("fromDate--->>>>>"+fromDate.toString());
+        //print(("fromDate--->>>>>"+fromDate.toString());
 
         _fromdatecontroller.text=widget.searchData.vehicleExpireDate.toString().split("T").first.toString();
         //getDriverId(DriverName);
@@ -232,7 +232,7 @@ List<Data1> DriverNameCompleteList=[];
         });
       }else{
         int vName,bName;
-        print(widget.datum.vsrNo.toString());
+        //print((widget.datum.vsrNo.toString());
         _vehicleidcontroller.text=widget.datum.vsrNo!.toString();
         _vehicleNamecontroller.text=widget.datum.vehicleName!;
         // _vendorNamecontroller.text=widget.datum;
@@ -258,7 +258,7 @@ List<Data1> DriverNameCompleteList=[];
         selectedVendorid=vendorid;
         selectedbranchid=branchid;
         fromDate=widget.datum.vehicleExpireDate.toString().split("T").first.toString();
-        print("fromDate--->>>>>"+fromDate.toString());
+        //print(("fromDate--->>>>>"+fromDate.toString());
         //getDriverId(DriverName);
         // _vehicleTypecontroller.text=widget.datum.vehicleType.toString();
       /*  _getdocuments(widget.datum.vehicleRc==null ? "" :widget.datum.vehicleRc!,widget.datum.vehicleInsurance==null ? "" :widget.datum.vehicleInsurance!,widget.datum.vehiclePuc==null ? "" :widget.datum.vehiclePuc!,widget.datum.vehicleOther==null ? "" :widget.datum.vehicleOther!);
@@ -299,60 +299,60 @@ List<Data1> DriverNameCompleteList=[];
 
    /* _rcDocumentfileName=widget.datum.vehicleRc!;
     var decoded = base64.decode(widget.datum.vehicleRc!);
-    print('Decoded: $decoded');
-    print(utf8.decode(decoded));
+    //print(('Decoded: $decoded');
+    //print((utf8.decode(decoded));
     // Converting the decoded result to string
 
     String credentials = "Techno@5421&";
     Codec<String, String> stringToBase64 = utf8.fuse(base64);
     String encoded = stringToBase64.encode(credentials);      // dXNlcm5hbWU6cGFzc3dvcmQ=
-    print('Password: $encoded');
+    //print(('Password: $encoded');
 
     String decodedd = stringToBase64.decode(encoded);
-    print('Decoded2: $decodedd');*/
+    //print(('Decoded2: $decodedd');*/
   }
 
   _getdocuments(String rcdocument,String insurrancedocument,String pucdocument,String otherdocument){
     var decodeByte=base64.decode(rcdocument);
     var decodeString=utf8.decode(decodeByte);
-    print("document url : ${decodeString}");
+    //print(("document url : ${decodeString}");
     setState(() {
 
       _rcDocumentfileName=decodeString.split('/').last;
       // rcselecteddocument=decodeString.split('/').last;
       if(_rcDocumentfileName.length!=0){
-        print("*******************************Length ${_rcDocumentfileName.length}");
+        //print(("*******************************Length ${_rcDocumentfileName.length}");
       }else{
-        print("*******************************Length 0");
+        //print(("*******************************Length 0");
       }
-      print(_rcDocumentfileName);
+      //print((_rcDocumentfileName);
       if(_rcDocumentfileName==""){
           _rcDocumentfileName="No file Chosen";
       }
       if(decodeString.split('/').last==""){
-        print(_rcDocumentfileName);
+        //print((_rcDocumentfileName);
       }
     });
 
-    print(decodeString.split('/').last);
+    //print((decodeString.split('/').last);
 
     var insurancedecodeByte=base64.decode(insurrancedocument);
     var insurancedecodeString=utf8.decode(insurancedecodeByte);
-    print("document url : ${insurancedecodeString}");
+    //print(("document url : ${insurancedecodeString}");
     _insuranceDocumentfileName=insurancedecodeString.split('/').last;
-    print(insurancedecodeString.split('/').last);
+    //print((insurancedecodeString.split('/').last);
 
     var pucdecodeByte=base64.decode(pucdocument);
     var pucdecodeString=utf8.decode(pucdecodeByte);
-    print("document url : ${pucdecodeString}");
+    //print(("document url : ${pucdecodeString}");
    _pucDocumentfileName=pucdecodeString.split('/').last;
-    print(pucdecodeString.split('/').last);
+    //print((pucdecodeString.split('/').last);
 
     var otherdecodeByte=base64.decode(otherdocument);
     var otherdecodeString=utf8.decode(otherdecodeByte);
-    print("document url : ${otherdecodeString}");
+    //print(("document url : ${otherdecodeString}");
     _otherDocumentfileName=otherdecodeString.split('/').last;
-    print(otherdecodeString.split('/').last);
+    //print((otherdecodeString.split('/').last);
   }
 
 
@@ -376,7 +376,7 @@ List<Data1> DriverNameCompleteList=[];
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -415,7 +415,7 @@ List<Data1> DriverNameCompleteList=[];
 
 
 
-    print("superUser----"+superUser.toString());
+    //print(("superUser----"+superUser.toString());
     VendorName=vendorName;
     BranchName=branchName;
     selectedVendorid=vendorid;
@@ -513,7 +513,7 @@ List<Data1> DriverNameCompleteList=[];
               ),
               GestureDetector(
                 onTap: (){
-                  print("Values : $vehicleid , $driverid , $deviceid  ");
+                  //print(("Values : $vehicleid , $driverid , $deviceid  ");
                   _validation();
 
                   // CustomDialog().popUp(context,"Record successfully updated.");
@@ -609,7 +609,7 @@ List<Data1> DriverNameCompleteList=[];
           }else  if (state is SerialNumberLoadedState) {
             setState(() {
               _isLoading = false;
-              print(state.serialNumberResponse.value!);
+              //print((state.serialNumberResponse.value!);
               _vehicleidcontroller.text=state.serialNumberResponse.value!;
               getvehicleType();
               getCompanylist();
@@ -624,7 +624,8 @@ List<Data1> DriverNameCompleteList=[];
             });
           }
         },
-        child: SingleChildScrollView(
+        child:
+        SingleChildScrollView(
           child: Padding(
             padding:  EdgeInsets.only(top:20.0,left: 15,right: 15,bottom: 20),
             child: Column(
@@ -1001,8 +1002,8 @@ List<Data1> DriverNameCompleteList=[];
                                     .vendorName
                                     .toString();
                                 setState(() {});
-                                print("VendorName---"+VendorName.toString());
-                                print("selectedVendorid---"+selectedVendorid.toString());
+                                //print(("VendorName---"+VendorName.toString());
+                                //print(("selectedVendorid---"+selectedVendorid.toString());
                                 branchList.clear();
                                // vehicleSrNolist.clear();
                                 BranchName="--Select--";
@@ -1052,7 +1053,7 @@ List<Data1> DriverNameCompleteList=[];
                     )),
                /* GestureDetector(
                   onTap: () {
-                    print("vendor Name---"+VendorName.toString());
+                    //print(("vendor Name---"+VendorName.toString());
                     if(VendorName==null)
                     {
                       Fluttertoast.showToast(
@@ -1091,7 +1092,7 @@ List<Data1> DriverNameCompleteList=[];
                 ),*/
                 GestureDetector(
                   onTap: () {
-                    print("vendor Name---"+VendorName.toString());
+                    //print(("vendor Name---"+VendorName.toString());
                     if(VendorName==null)
                     {
                       Fluttertoast.showToast(
@@ -1226,7 +1227,7 @@ List<Data1> DriverNameCompleteList=[];
                                 _mainBloc.add(AllBranchNamesEvents(token: token,vendorId:  selectedVendorid,branchId: selectedbranchid));
                                 //  getvehiclelist();
 
-                                print("selectedbranchid---"+selectedbranchid.toString());
+                                //print(("selectedbranchid---"+selectedbranchid.toString());
                                 //  osvfdata!.clear();
                                 setState(() {});
 
@@ -1477,7 +1478,7 @@ List<Data1> DriverNameCompleteList=[];
                        setState(() {
                          this.vehicletypedropdown=onChangeVal;
                          vehicleid=int.parse(onChangeVal);
-                         print("Selected Product : $onChangeVal");
+                         //print(("Selected Product : $onChangeVal");
                        });
 
                       },
@@ -1524,16 +1525,16 @@ List<Data1> DriverNameCompleteList=[];
                     onChanged: (newVal) {
                       setState(() {
                         vehicletypedropdown = newVal.toString();
-                        print(newVal.toString());
+                        //print((newVal.toString());
                         for(int i=0;i<data.length;i++){
                           if(data[i]['vehicleType']==newVal){
                             // userid=data[i]['userId'];
                             vehicleid=data[i]['srNo'];
 
-                            print(data[i]['srNo']);
+                            //print((data[i]['srNo']);
                           }
                         }
-                        // print();
+                        // //print(();
                       });
                     },
                     value: vehicletypedropdown,
@@ -1664,7 +1665,7 @@ List<Data1> DriverNameCompleteList=[];
                 ),
                 GestureDetector(
                   onTap: () {
-                    print("BranchName Name---"+BranchName.toString());
+                    //print(("BranchName Name---"+BranchName.toString());
                     if(BranchName==null)
                     {
                       Fluttertoast.showToast(
@@ -1766,9 +1767,9 @@ List<Data1> DriverNameCompleteList=[];
                                 isDrivercontainerselected = false;
                                 selectedDriver = DriverNameCompleteList![index].driverName;
                                 DriverName = DriverNameCompleteList![index].driverName;
-                                print("selectedDriver---"+selectedDriver.toString());
+                                //print(("selectedDriver---"+selectedDriver.toString());
                                 /*driverid=int.parse(DriverNameCompleteList![index].driverCode.toString());
-                                print("driverid---"+driverid.toString());*/
+                                //print(("driverid---"+driverid.toString());*/
                                 getDriverId(DriverName);
 
                                 isDevicecontainerselected=false;
@@ -1817,13 +1818,13 @@ List<Data1> DriverNameCompleteList=[];
                     onChanged: (newVal) {
                       setState(() {
                         deviceNamedropdown = newVal.toString();
-                        print(newVal.toString());
+                        //print((newVal.toString());
                         for(int i=0;i<deviceData.length;i++){
                           if(deviceData[i]['deviceName']==newVal){
                             // userid=data[i]['userId'];
                             deviceid=deviceData[i]['deviceId'];
 
-                            print(deviceData[i]['deviceId']);
+                            //print((deviceData[i]['deviceId']);
                           }
                         }
                       });
@@ -1876,7 +1877,7 @@ List<Data1> DriverNameCompleteList=[];
 
                 GestureDetector(
                   onTap: () {
-                    print("BranchName Name---"+BranchName.toString());
+                    //print(("BranchName Name---"+BranchName.toString());
                     if(BranchName==null)
                     {
                       Fluttertoast.showToast(
@@ -1986,8 +1987,8 @@ List<Data1> DriverNameCompleteList=[];
                                 selectedDriver = DeviceNameCompleteList![index].deviceName;
                                 DeviceName = DeviceNameCompleteList![index].deviceName;
                                 deviceid=DeviceNameCompleteList![index].deviceId;
-                                print("selectedDriver---"+selectedDriver.toString());
-                                print("deviceid---"+deviceid.toString());
+                                //print(("selectedDriver---"+selectedDriver.toString());
+                                //print(("deviceid---"+deviceid.toString());
                                 isDrivercontainerselected=false;
                                 isVendorcontainerselected=false;
                                 isBranchcontainerselected=false;
@@ -2029,7 +2030,7 @@ List<Data1> DriverNameCompleteList=[];
                       setState(() {
                         this.deviceNamedropdown=onChangeVal;
                         deviceid=int.parse(onChangeVal);
-                        print("Selected Product : $onChangeVal");
+                        //print(("Selected Product : $onChangeVal");
                       });
 
                     },
@@ -2073,12 +2074,12 @@ List<Data1> DriverNameCompleteList=[];
                     onChanged: (newVal) {
                       setState(() {
                         driverNamedropdown = newVal.toString();
-                        print(newVal.toString());
+                        //print((newVal.toString());
                         for(int i=0;i<driverData.length;i++){
                           if(driverData[i]['driverName']==newVal){
                             driverid=driverData[i]['driverId'];
 
-                            print(driverData[i]['driverId']);
+                            //print((driverData[i]['driverId']);
                           }
                         }
                       });
@@ -2137,7 +2138,7 @@ List<Data1> DriverNameCompleteList=[];
                           onChanged: (checkvalue) {
                             setState(() {
                               activeStatus = checkvalue!;
-                              print(checkvalue);
+                              //print((checkvalue);
                             });
                           }
                       ),
@@ -2327,7 +2328,7 @@ List<Data1> DriverNameCompleteList=[];
                               lastDate: DateTime(2100));
 
                           if (pickedDate != null) {
-                            print("Selected Date-----------"+pickedDate.toString());
+                            //print(("Selected Date-----------"+pickedDate.toString());
                             selectedDate=pickedDate;
                              fromDate =
                              //'dd-MMM-yyyy'
@@ -2342,7 +2343,7 @@ List<Data1> DriverNameCompleteList=[];
                             fromDateController = fromDate;
 
 
-                            print("fromDate Date-----------"+fromDate.toString());
+                            //print(("fromDate Date-----------"+fromDate.toString());
                             setState(() {
                               _fromdatecontroller.text =
                                   fromDateController;
@@ -2445,18 +2446,18 @@ List<Data1> DriverNameCompleteList=[];
                           );
                           if (result != null) {
                             File file = File(result.files.single.path!);
-                            print(file.path);
+                            //print((file.path);
                             setState(() {
                               _rcDocumentfileName=result.names[0]!;
-                              print(file.uri.toString());
+                              //print((file.uri.toString());
                               rcDocumentEncoded = base64.encode(utf8.encode(file.uri.toString()));
-                              print(rcDocumentEncoded);
+                              //print((rcDocumentEncoded);
 
                               /*var decodeByte=base64.decode(rcDocumentEncoded);
                               var decodeString=utf8.decode(decodeByte);
-                              print("document url : ${decodeString}");
+                              //print(("document url : ${decodeString}");
                               File file1 = File(decodeString);
-                              print(decodeString.split('/').last);*/
+                              //print((decodeString.split('/').last);*/
 
                             });
 
@@ -2520,12 +2521,12 @@ List<Data1> DriverNameCompleteList=[];
                           );
                           if (result != null) {
                             File file = File(result.files.single.path!);
-                            print(file.path);
+                            //print((file.path);
                             setState(() {
                               _insuranceDocumentfileName=result.names[0]!;
-                              print(file.uri.toString());
+                              //print((file.uri.toString());
                               insuranceDocumentEncoded = base64.encode(utf8.encode(file.uri.toString()));
-                              print(insuranceDocumentEncoded);
+                              //print((insuranceDocumentEncoded);
                             });
 
                           }
@@ -2579,12 +2580,12 @@ List<Data1> DriverNameCompleteList=[];
                           );
                           if (result != null) {
                             File file = File(result.files.single.path!);
-                            print(file.path);
+                            //print((file.path);
                             setState(() {
                               _pucDocumentfileName=result.names[0]!;
-                              print(file.uri.toString());
+                              //print((file.uri.toString());
                               pucDocumentEncoded = base64.encode(utf8.encode(file.uri.toString()));
-                              print(pucDocumentEncoded);
+                              //print((pucDocumentEncoded);
                             });
 
                           }
@@ -2637,12 +2638,12 @@ List<Data1> DriverNameCompleteList=[];
                           );
                           if (result != null) {
                             File file = File(result.files.single.path!);
-                            print(file.path);
+                            //print((file.path);
                             setState(() {
                               _otherDocumentfileName=result.names[0]!;
-                              print(file.uri.toString());
+                              //print((file.uri.toString());
                               otherDocumentEncoded = base64.encode(utf8.encode(file.uri.toString()));
-                              print(otherDocumentEncoded);
+                              //print((otherDocumentEncoded);
                             });
 
                           }
@@ -2693,19 +2694,19 @@ List<Data1> DriverNameCompleteList=[];
             "/" +
             selectedDate.year.toString();
         // date=selectedDate.year.toString()+"-"+selectedDate.month.toString()+"-"+selectedDate.day.toString();
-        date = DateFormat('d-MMMM-yyyy').format(DateTime.now());
-        print("Selected Date------------"+date);
+        date = Jiffy(selectedDate).format('d-MMMM-yyyy');
+        //print(("Selected Date------------"+date);
       });
     }
   }
   _validation(){
 
-    print("VendorName--"+VendorName.toString());
-    print("BranchName--"+BranchName.toString());
-    print("DriverName--"+DriverName.toString());
-    print("DeviceName--"+DeviceName.toString());
+    //print(("VendorName--"+VendorName.toString());
+    //print(("BranchName--"+BranchName.toString());
+    //print(("DriverName--"+DriverName.toString());
+    //print(("DeviceName--"+DeviceName.toString());
 
-    print("fromDate--"+fromDate.toString());
+    //print(("fromDate--"+fromDate.toString());
 
     if(VendorName==null){
       Fluttertoast.showToast(
@@ -2847,13 +2848,13 @@ List<Data1> DriverNameCompleteList=[];
       );
     }
     else {
-      print("driverid----->>>>>>>>>>>"+driverid.toString());
-      print("deviceid----->>>>>>>>>>>"+deviceid.toString());
+      //print(("driverid----->>>>>>>>>>>"+driverid.toString());
+      //print(("deviceid----->>>>>>>>>>>"+deviceid.toString());
 
-      print("deviceid----->>>>>>>>>>>"+fromDate.toString());
+      //print(("deviceid----->>>>>>>>>>>"+fromDate.toString());
 
       if(widget.flag==1){
-        // print("add" + rcDocumentEncoded+","+insuranceDocumentEncoded+","+pucDocumentEncoded+","+otherDocumentEncoded,);
+        // //print(("add" + rcDocumentEncoded+","+insuranceDocumentEncoded+","+pucDocumentEncoded+","+otherDocumentEncoded,);
 
         _mainBloc.add(AddVehicleEvents(
             addVehicleRequest: AddVehicleRequest(
@@ -2880,13 +2881,13 @@ List<Data1> DriverNameCompleteList=[];
         );
       }else{
         if(widget.searchText){
-          print("edit " +widget.searchData.vsrNo.toString());
+          //print(("edit " +widget.searchData.vsrNo.toString());
 
         }else{
-          print("edit " +widget.datum.vsrNo.toString());
+          //print(("edit " +widget.datum.vsrNo.toString());
 
         }
-        print(_rcDocumentfileName+","+_insuranceDocumentfileName+","+_pucDocumentfileName+","+_otherDocumentfileName);
+        //print((_rcDocumentfileName+","+_insuranceDocumentfileName+","+_pucDocumentfileName+","+_otherDocumentfileName);
         _mainBloc.add(EditVehicleEvents(
             editVehicleRequest: EditVehicleRequest(
               vsrNo:widget.searchText ? widget.searchData.vsrNo : widget.datum.vsrNo,
@@ -2921,12 +2922,22 @@ List<Data1> DriverNameCompleteList=[];
     setState(() {
       _isLoading=true;
     });
-    print(Constant.vehicleTypeUrl);
-    var response = await http.get(Uri.parse(Constant.vehicleTypeUrl),  headers: <String, String>{
-      'Authorization': "Bearer $token",
-    },);
+    //print((Constant.vehicleTypeUrl);
+
+    final HttpClient customClient = HttpClientManager().client;
+
+    // Create a POST request
+    final request = await customClient.getUrl(Uri.parse(Constant.vehicleTypeUrl));
+
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
     if (response.statusCode == 200) {
-      var resBody = json.decode(response.body);
+      var resBody = json.decode(responseBody);
       setState(() {
         _isLoading=false;
         vehicletypedropdown=resBody['data'][0]["vehicleType"];
@@ -2935,7 +2946,7 @@ List<Data1> DriverNameCompleteList=[];
           data = resBody['data'];
         }
       });
-      print(resBody);
+      //print((resBody);
       //getDriverlist();
       return "Success";
     }else{
@@ -2949,7 +2960,7 @@ List<Data1> DriverNameCompleteList=[];
     setState(() {
       _isLoading=true;
     });
-    print("Driver List URl---"+Constant.driverNamesUrl+""+selectedVendorid.toString()+"/"+selectedbranchid.toString()+token);
+    //print(("Driver List URl---"+Constant.driverNamesUrl+""+selectedVendorid.toString()+"/"+selectedbranchid.toString()+token);
     /*var response = await http.get(Uri.parse(Constant.driverNamesUrl+"/"+selectedVendorid.toString()+"/"+selectedbranchid.toString()),  headers: <String, String>{
       'Authorization': "Bearer $token",
     },);*/
@@ -2966,10 +2977,10 @@ List<Data1> DriverNameCompleteList=[];
     final responseBody = await response.transform(utf8.decoder).join();
 
 
-    print("Driver List ---"+response.statusCode.toString());
+    //print(("Driver List ---"+response.statusCode.toString());
 
 
-    print("Driver List ---"+responseBody.toString());
+    //print(("Driver List ---"+responseBody.toString());
     if (response.statusCode == 200) {
       var resBody = json.decode(responseBody);
       setState(() {
@@ -2982,10 +2993,10 @@ List<Data1> DriverNameCompleteList=[];
       });
       DriverNameCompleteList.clear();
     DriverData driverDataList= DriverData.fromJson(jsonDecode(responseBody));
-      print("driverName====================="+driverDataList!.data.first.driverName);
+      //print(("driverName====================="+driverDataList!.data.first.driverName);
       DriverNameCompleteList.addAll(driverDataList!.data);
       driverNotAvailable=false;
-      print(resBody);
+      //print((resBody);
       //getDevicelist();
       return "Success";
     }else{
@@ -3005,7 +3016,7 @@ List<Data1> DriverNameCompleteList=[];
     });
 
 
-    print("getDriverId Called------------------>>>>>>>>>>"+token.toString()+"////");
+    //print(("getDriverId Called------------------>>>>>>>>>>"+token.toString()+"////");
 int id;
 if(selectedVendorid==0){
   id=vendorid;
@@ -3013,7 +3024,7 @@ if(selectedVendorid==0){
 else{
   id=selectedVendorid;
 }
-print("id-->>>>>>>>"+id.toString());
+//print(("id-->>>>>>>>"+id.toString());
     int bId;
     if(selectedbranchid==0){
       bId=branchid;
@@ -3021,22 +3032,31 @@ print("id-->>>>>>>>"+id.toString());
     else{
       bId=selectedbranchid;
     }
-    print("bId-->>>>>>>>"+bId.toString());
+    //print(("bId-->>>>>>>>"+bId.toString());
     //  {VendorId}/{BranchId}/{DriverName}
 
-    print("Driver Id URl---"+Constant.driverIdUrl+""+id.toString()+"/"+
+    //print(("Driver Id URl---"+Constant.driverIdUrl+""+id.toString()+"/"+
 
-        bId.toString()+"/"+driverName.toString());
-    var response = await http.get(Uri.parse(
+     //   bId.toString()+"/"+driverName.toString());
+
+    final HttpClient customClient = HttpClientManager().client;
+
+    // Create a POST request
+    final request = await customClient.getUrl(Uri.parse(
         Constant.driverIdUrl+"/"+id.toString()+"/"+
-           bId.toString()+"/"+driverName.toString()),
-      headers: <String, String>{
-      'Authorization': "Bearer $token",
-    },);
+            bId.toString()+"/"+driverName.toString()));
+
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
    // "value": "25"
-    print("response.statusCode ---->>>>>>>"+response.statusCode.toString() );
+    //print(("response.statusCode ---->>>>>>>"+response.statusCode.toString() );
     if (response.statusCode == 200) {
-      var resBody = json.decode(response.body);
+      var resBody = json.decode(responseBody);
       setState(() {
         _isLoading=false;
         driverIdd=resBody['value'];
@@ -3044,19 +3064,19 @@ print("id-->>>>>>>>"+id.toString());
         // if(userName!=''){
         //driverData = resBody['data'];
         // }
-        print("driverIdd---->>>>>>>>>>>>>>>>>>"+driverIdd.toString());
+        //print(("driverIdd---->>>>>>>>>>>>>>>>>>"+driverIdd.toString());
       });
 
 
-      print(resBody);
+      //print((resBody);
       //getDevicelist();
       return "Success";
     }
    else if(response.statusCode==404)
     {
-      Errors e=   Errors.fromJson(jsonDecode(response.body));
-      print("Message---"+ e.message.toString());
-      print("Message---"+ e.succeeded.toString());
+      Errors e=   Errors.fromJson(jsonDecode(responseBody));
+      //print(("Message---"+ e.message.toString());
+      //print(("Message---"+ e.succeeded.toString());
 
 
       Fluttertoast.showToast(
@@ -3078,7 +3098,7 @@ print("id-->>>>>>>>"+id.toString());
     setState(() {
       _isLoading=true;
     });
-    print("Device List URL--------"+Constant.deviceNamesUrl+""+selectedVendorid.toString()+"/"+selectedbranchid.toString());
+    //print(("Device List URL--------"+Constant.deviceNamesUrl+""+selectedVendorid.toString()+"/"+selectedbranchid.toString());
 
    /* var response = await http.get(Uri.parse(Constant.deviceNamesUrl+"/"+selectedVendorid.toString()+
         "/"+selectedbranchid.toString()),
@@ -3100,7 +3120,7 @@ print("id-->>>>>>>>"+id.toString());
     final responseBody = await response.transform(utf8.decoder).join();
 
 
-    print("Device Response------"+responseBody.toString());
+    //print(("Device Response------"+responseBody.toString());
     if (response.statusCode == 200) {
       var resBody = json.decode(responseBody);
       setState(() {
@@ -3113,15 +3133,15 @@ print("id-->>>>>>>>"+id.toString());
         deviceData = resBody['data'];
         // }
       });
-      https://vtsgpsapi.m-techinnovations.com/api/Device/FillDeviceNoList/14/130
+      https://vtsapitesting.m-techinnovations.com:444/api/Device/FillDeviceNoList/14/130
       DeviceNameCompleteList.clear();
       DeviceDataResponse deviceDataList= DeviceDataResponse.fromJson(jsonDecode(responseBody));
       DeviceNameCompleteList.addAll(deviceDataList!.data);
-      print("device Name list length====================="+DeviceNameCompleteList!.length.toString());
+      //print(("device Name list length====================="+DeviceNameCompleteList!.length.toString());
 
       deviceNotAvailable=false;
 
-      //     print("device list----"+resBody);
+      //     //print(("device list----"+resBody);
       return "Success";
     }else{
       setState(() {
@@ -3129,7 +3149,7 @@ print("id-->>>>>>>>"+id.toString());
       });
       DeviceNameCompleteList.clear();
         deviceNotAvailable=true;
-      print(response.statusCode.toString());
+      //print((response.statusCode.toString());
       throw Exception('Failed to load data.');
     }
   }
@@ -3140,29 +3160,34 @@ print("id-->>>>>>>>"+id.toString());
     });
     String url = Constant.getLiveTrackingCompanyUrl;
 
-    print(url);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: <String, String>{
-        'Authorization': "Bearer ${token}",
-      },
-    );
-    print(response.body);
+    final HttpClient customClient = HttpClientManager().client;
+
+    // Create a POST request
+    final request = await customClient.getUrl(Uri.parse(url));
+
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
+    //print((response.body);
     // vendorList=vendorResponseFromJson(response.body);
     if(superUser=="Y") {
-      vendorList = vendorResponseFromJson(response.body).data!;
-      print("vendorList.length======================="+vendorList.length.toString());
+      vendorList = vendorResponseFromJson(responseBody).data!;
+      //print(("vendorList.length======================="+vendorList.length.toString());
       isInsideOneCompany=false;
 
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print(("vendorList.vendorid ---"+vendorid.toString());
+      //print(("vendorList.vendorName ---"+vendorName.toString());
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
-      print("Else---");
+      //print(("vendorList.length---"+vendorList.length.toString());
+      //print(("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print(("Else---");
       isInsideOneCompany=true;
 
     }
@@ -3179,22 +3204,26 @@ print("id-->>>>>>>>"+id.toString());
     String url =
         Constant.getLiveTrackingBranchUrl + "" + selectedvendoid.toString();
 
-    print(url);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: <String, String>{
-        'Authorization': "Bearer ${token}",
-      },
-    );
+    final HttpClient customClient = HttpClientManager().client;
 
-    var resBody = json.decode(response.body);
+    // Create a POST request
+    final request = await customClient.getUrl(Uri.parse(url));
 
-    print(response.body);
+    // Set headers (optional)
+    request.headers.set('Content-Type', 'application/json');
+    request.headers.set('Authorization', 'Bearer $token');
+
+    final response = await request.close();
+    final responseBody = await response.transform(utf8.decoder).join();
+
+    var resBody = json.decode(responseBody);
+
+    //print((response.body);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}");
+      //print(("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -3206,7 +3235,7 @@ print("id-->>>>>>>>"+id.toString());
       setState(() {
         _isLoading = false;
       });
-      branchList = branchResponseFromJson(response.body).data!;
+      branchList = branchResponseFromJson(responseBody).data!;
       if(superUser=="Y")
       {
         isBranchListOneItem=false;

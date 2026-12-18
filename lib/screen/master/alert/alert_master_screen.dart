@@ -74,7 +74,7 @@ class _AlertMasterScreenState extends State<AlertMasterScreen> {
 
         }else{
           setState(() {
-            print("Scroll ${pageNumber}");
+            //print(("Scroll ${pageNumber}");
             _getalertdetail();
           });
 
@@ -89,7 +89,7 @@ class _AlertMasterScreenState extends State<AlertMasterScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -118,9 +118,9 @@ class _AlertMasterScreenState extends State<AlertMasterScreen> {
 
 
 
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print(("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    //print((""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
 
 
     if(token!="" || vendorid!=0 || branchid!=0 ||vendorName!="" || branchName!=""){
@@ -263,7 +263,7 @@ class _AlertMasterScreenState extends State<AlertMasterScreen> {
                   _isLoading = false;
 
                 });
-                print("Delete position----------------------"+deleteposition.toString());
+                //print(("Delete position----------------------"+deleteposition.toString());
                   if(searchData!.length !=0)
                     {
                       searchData!.removeAt(deleteposition);
@@ -277,7 +277,7 @@ class _AlertMasterScreenState extends State<AlertMasterScreen> {
               }
             else
               {
-                print("NOT Succedded ----");
+                //print(("NOT Succedded ----");
               }
 
           }

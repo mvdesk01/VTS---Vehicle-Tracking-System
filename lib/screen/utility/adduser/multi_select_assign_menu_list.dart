@@ -40,9 +40,9 @@ class _MultiSelectAssignMenuListState extends State<MultiSelectAssignMenuList> {
   }
 
   void _submit() {
-    print(selectedassignallmenulist);
+    //print(selectedassignallmenulist);
     for(int i=0;i<selectedmenuList.length;i++){
-      print("selected list : ${selectedmenuList[i].menuCaption}");
+      //print("selected list : ${selectedmenuList[i].menuCaption}");
     }
 
     // Navigator.pop(context, _selectedItems);
@@ -154,7 +154,7 @@ class _MultiSelectAssignMenuListState extends State<MultiSelectAssignMenuList> {
   }
 
   void _itemChangee(String itemValue, bool isSelected) {
-    print("Called-------"+isSelected.toString()+itemValue.toString());
+    //print("Called-------"+isSelected.toString()+itemValue.toString());
     setState(() {
       if (isSelected) {
 
@@ -164,15 +164,15 @@ class _MultiSelectAssignMenuListState extends State<MultiSelectAssignMenuList> {
             selectedmenuList.add(MenuList(menuId: widget.menuList[i].menuId,menuCaption: widget.menuList[i].menuCaption));
 
           }
-        }        print("_selectedItems"+selectedmenuList.length.toString());
+        }        //print("_selectedItems"+selectedmenuList.length.toString());
 
         for(int i=0;i<selectedassignallmenulist.length;i++)
         {
           String aa=selectedassignallmenulist.elementAt(i);
-          print("aa"+aa.toString());
+          //print("aa"+aa.toString());
           if(aa=="ALL")
           {
-            print("Contains");
+            //print("Contains");
             selectedassignallmenulist.remove("ALL");
             selectedmenuList.removeWhere((item) => item.menuCaption == itemValue);
 
@@ -184,10 +184,10 @@ class _MultiSelectAssignMenuListState extends State<MultiSelectAssignMenuList> {
         /* for(int i=0;i<_selectedItems.length;i++)
         {
           String aa=_selectedItems.elementAt(i);
-          print("aa"+aa.toString());
+          //print("aa"+aa.toString());
           if(aa=="ALL")
           {
-            print("Contains");
+            //print("Contains");
             _selectedItems.remove("ALL");
 
 
@@ -207,7 +207,7 @@ class _MultiSelectAssignMenuListState extends State<MultiSelectAssignMenuList> {
         });
 
 
-       // print("_selectedItems"+_selectedItems.length.toString());
+       // //print("_selectedItems"+_selectedItems.length.toString());
 
 
 
@@ -222,9 +222,9 @@ class _MultiSelectAssignMenuListState extends State<MultiSelectAssignMenuList> {
   }
 
   void _submit() {
-    print(selectedassignallmenulist);
+    //print(selectedassignallmenulist);
     for(int i=0;i<selectedmenuList.length;i++){
-      print("selected list : ${selectedmenuList[i].menuCaption}");
+      //print("selected list : ${selectedmenuList[i].menuCaption}");
     }
 
     // Navigator.pop(context, _selectedItems);
