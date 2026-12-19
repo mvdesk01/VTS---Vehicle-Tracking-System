@@ -74,7 +74,7 @@ class _SubscriptionMasterScreenState extends State<SubscriptionMasterScreen> {
 
         }else{
           setState(() {
-            print("Scroll ${pageNumber}");
+            //print(("Scroll ${pageNumber}");
             _getsubscriptiondetail();
           });
 
@@ -89,7 +89,7 @@ class _SubscriptionMasterScreenState extends State<SubscriptionMasterScreen> {
    /* sharedPreferences = await SharedPreferences.getInstance();
     if(sharedPreferences.getString("auth_token")!=null){
       token=sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print(("token ${token}");
 
     }
     if(sharedPreferences.getInt("VendorId")!=null){
@@ -114,7 +114,7 @@ class _SubscriptionMasterScreenState extends State<SubscriptionMasterScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -142,9 +142,9 @@ class _SubscriptionMasterScreenState extends State<SubscriptionMasterScreen> {
 
 
 
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print(("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    //print((""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
 
 
     if(token!="" || vendorid!=0 || branchid!=0 ||vendorName!="" || branchName!=""){
@@ -209,7 +209,7 @@ class _SubscriptionMasterScreenState extends State<SubscriptionMasterScreen> {
   _subscriptionMaster(){
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+     // opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,
@@ -278,9 +278,9 @@ class _SubscriptionMasterScreenState extends State<SubscriptionMasterScreen> {
             {
               setState(() {
                 _isLoading = false;
-                print("Delete position----------------------"+deleteposition.toString());
+                //print(("Delete position----------------------"+deleteposition.toString());
               });
-              print("Delete position----------------------"+deleteposition.toString());
+              //print(("Delete position----------------------"+deleteposition.toString());
 
               CustomDialog().popUp(context,
                   "Well done! Record Delete Successfully....!!");
@@ -298,7 +298,7 @@ class _SubscriptionMasterScreenState extends State<SubscriptionMasterScreen> {
             }
             else
             {
-              print("NOT Succedded ----");
+              //print(("NOT Succedded ----");
             }
 
           }else if (state is DeleteUserSubscriptionErrorState) {

@@ -315,13 +315,10 @@ class _AlertNotificationScreenState extends State<AlertNotificationScreen> {
                                                               borderSide:
                                                                   BorderSide(
                                                                       width: 1,
-                                                                      color: Colors
-                                                                          .grey)),
+                                                                      color: Colors.grey)),
                                                           // hintText: "HintText",
-                                                          alignLabelWithHint:
-                                                              true,
-                                                          hintStyle:
-                                                              const TextStyle(
+                                                          alignLabelWithHint: true,
+                                                          hintStyle: const TextStyle(
                                                             fontSize: 14,
                                                             color: Colors.grey,
                                                           ),
@@ -362,43 +359,22 @@ class _AlertNotificationScreenState extends State<AlertNotificationScreen> {
                                                   children: [
                                                     Expanded(
                                                       child: TextFormField(
-                                                        enabled:
-                                                            true, // to trigger disabledBorder
-                                                        decoration:
-                                                            InputDecoration(
-                                                          suffixIcon:
-                                                              const Icon(Icons
-                                                                  .calendar_today_rounded),
+                                                        enabled: true, // to trigger disabledBorder
+                                                        decoration: InputDecoration(
+                                                          suffixIcon: const Icon(Icons.calendar_today_rounded),
                                                           isDense: true,
-
-                                                          hintText:
-                                                              "DD/MM/YYYY",
-
-                                                          fillColor:
-                                                              const Color(
-                                                                  0xFFF2F2F2),
-                                                          focusedBorder:
-                                                              OutlineInputBorder(
-                                                            borderRadius:
-                                                                const BorderRadius
-                                                                        .all(
-                                                                    Radius
-                                                                        .circular(
-                                                                            4)),
+                                                          hintText: "DD/MM/YYYY",
+                                                          fillColor: const Color(0xFFF2F2F2),
+                                                          focusedBorder: OutlineInputBorder(
+                                                            borderRadius: const BorderRadius.all(
+                                                                Radius.circular(4)),
                                                             borderSide: BorderSide(
                                                                 width: 0.5,
-                                                                color: Colors
-                                                                    .grey
-                                                                    .withOpacity(
-                                                                        0.5)),
-                                                          ),
+                                                                color: Colors.grey.withOpacity(0.5)),),
                                                           disabledBorder:
                                                               const OutlineInputBorder(
                                                             borderRadius:
-                                                                BorderRadius
-                                                                    .all(Radius
-                                                                        .circular(
-                                                                            4)),
+                                                                BorderRadius.all(Radius.circular(4)),
                                                             borderSide:
                                                                 BorderSide(
                                                                     width: 1,

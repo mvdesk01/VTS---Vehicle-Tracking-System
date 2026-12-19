@@ -28,7 +28,7 @@ class CustomDialog{
                     ),
                     MaterialButton(
                       onPressed: () {
-                        print("exist");
+                        //print(("exist");
                         Navigator.of(context).pop();
                         Navigator.pop(context, true);
 

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:bcrypt/bcrypt.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -191,10 +192,10 @@ class _AddUserScreenState extends State<AddUserScreen> {
     /*String credentials = "Techno@5421&";
       Codec<String, String> stringToBase64 = utf8.fuse(base64);
       String encoded = stringToBase64.encode(credentials);      // dXNlcm5hbWU6cGFzc3dvcmQ=
-      print('Password: $encoded');
+      //print('Password: $encoded');
 
       String decodedd = stringToBase64.decode(encoded);
-      print('Decoded2: $decodedd');*/
+      //print('Decoded2: $decodedd');*/
 
     if(widget.flag==2){
       if(widget.searchText){
@@ -244,14 +245,14 @@ class _AddUserScreenState extends State<AddUserScreen> {
         }
       }else{
 
-        print( "password  " +widget.datum.userPwd.toString());
-        print( "decrypted  " +decrypted.toString());
-        print("vendorname..."+widget.datum.vendorName!.toString());
-        //  print("profileDocumentEncoded."+profileDocumentEncoded);
-        // print("profileDocumentEncoded.."+widget.datum.image!);
+        //print( "password  " +widget.datum.userPwd.toString());
+        //print( "decrypted  " +decrypted.toString());
+        //print("vendorname..."+widget.datum.vendorName!.toString());
+        //  //print("profileDocumentEncoded."+profileDocumentEncoded);
+        // //print("profileDocumentEncoded.."+widget.datum.image!);
         _passwordcontroller.text=widget.datum.userPwd.toString();
         _confirmpasswordcontroller.text=widget.datum.userPwd.toString();
-        print(widget.datum.userPwd);
+        //print(widget.datum.userPwd);
         _useridcontroller.text=widget.datum.userId.toString();
         _userNamecontroller.text=widget.datum.userName.toString();
         _emailidcontroller.text=widget.datum.emailId.toString();
@@ -296,7 +297,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
       }
     }else{
       /* randomNumber = random.nextInt(100); // from 0 upto 99 included
-      print('Random number ${randomNumber}');
+      //print('Random number ${randomNumber}');
       if(randomNumber!=0){
         _useridcontroller.text=randomNumber.toString();
       }*/
@@ -313,7 +314,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
       userName = sharedPreferences.getString("Username")!;
     }
     superUser = sharedPreferences.getString("superUser")!;
-    print("superUser----"+superUser.toString());
+    //print("superUser----"+superUser.toString());
     vendorName = sharedPreferences.getString("VendorName")!;
     branchName = sharedPreferences.getString("BranchName")!;
     userType = sharedPreferences.getString("UserType")!;
@@ -325,7 +326,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -452,18 +453,18 @@ class _AddUserScreenState extends State<AddUserScreen> {
               ),
               GestureDetector(
                 onTap: () {
-                  // print(fromDate);
-                  // print(tilldate);
-                  //   print(fromselectedDate);
-                  // print(profileDocumentEncoded);
+                  // //print(fromDate);
+                  // //print(tilldate);
+                  //   //print(fromselectedDate);
+                  // //print(profileDocumentEncoded);
 
                   _validation();
                   //  firstdata();
 
                   /*for(int i=0;i<selectedvehicleIDlist.length;i++) {
-                    print(selectedvehicleIDlist[i].vehicleId);
+                    //print(selectedvehicleIDlist[i].vehicleId);
                   }*/
-                  // print(selectedmenuList);
+                  // //print(selectedmenuList);
 
                   // CustomDialog().popUp(context,"Record successfully updated.");
                 },
@@ -498,11 +499,11 @@ class _AddUserScreenState extends State<AddUserScreen> {
       setState(() {
         //_isLoading = true;
       });
-      print(" get Vehicle list Called-----------------");
+      //print(" get Vehicle list Called-----------------");
       String url = Constant.vehiclelistUrl + "" + vendorid.toString() + "/" +
           branchid.toString();
 
-      print(url);
+      //print(url);
       final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
@@ -510,10 +511,10 @@ class _AddUserScreenState extends State<AddUserScreen> {
           'Authorization': "Bearer ${token}",
         },
       );
-      print("Vehicle List------------"+response.body);
+      //print("Vehicle List------------"+response.body);
       var resBody = json.decode(response.body);
       if(response.statusCode==404){
-        print("IF________________");
+        //print("IF________________");
         setState(() {
           //  _isLoading=false;
         });
@@ -529,16 +530,16 @@ class _AddUserScreenState extends State<AddUserScreen> {
           list = resBody['data'];
           //  _isLoading = false;
         });
-        https://vtsgpsapi.m-techinnovations.com/api/Vehicles/FillVehiclevsrno/1/1
-        print("list legth 1 ${list.length}");
-        print("list legth ${resBody['data'][1]['imeino']}");
+        https://vtsgpsapiv2.m-techinnovations.com/api/Vehicles/FillVehiclevsrno/1/1
+        //print("list legth 1 ${list.length}");
+        //print("list legth ${resBody['data'][1]['imeino']}");
 
         for (int i = 0; i <= list.length; i++) {
-          print("list legth ${resBody['data'][i]['imeino']}");
-          print("list legth ${resBody['data'][i]['vehicleRegNo']}");
+          //print("list legth ${resBody['data'][i]['imeino']}");
+          //print("list legth ${resBody['data'][i]['vehicleRegNo']}");
           vehicleno.add(resBody['data'][i]['vehicleRegNo']);
           Imeino.add(resBody['data'][i]['imeino']);
-          print("vehicle no list" + vehicleno.toString());
+          //print("vehicle no list" + vehicleno.toString());
         }}
     }catch(error){
       setState(() {
@@ -550,8 +551,8 @@ class _AddUserScreenState extends State<AddUserScreen> {
   Future<String> getCompanylist() async {
 
     // String url = Constant.getLiveTrackingCompanyUrl;
-    String url  ="https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseTravelHistoryReport/FillVendor";
-    print(url);
+    String url  ="https://vtsgpsapiv2.m-techinnovations.com/api/VehicleWiseTravelHistoryReport/FillVendor";
+    //print(url);
 
     final response = await http.get(
       Uri.parse(url),
@@ -559,18 +560,18 @@ class _AddUserScreenState extends State<AddUserScreen> {
         'Authorization': "Bearer ${token}",
       },
     );
-    print("--------------"+response.body.length.toString());
+    //print("--------------"+response.body.length.toString());
 
     // vendorList=vendorResponseFromJson(response.body);
     if(superUser=="Y") {
       vendorList = vendorResponseFromJson(response.body).data!;
-      print("vendorelist"+vendorList.first.vendorName.toString());
+      //print("vendorelist"+vendorList.first.vendorName.toString());
       isInsideOneCompany=false;
 
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print("vendorList.vendorid ---"+vendorid.toString());
+      //print("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
@@ -578,7 +579,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
       isInsideOneCompany=true;
 
 
-      print("Else---");
+      //print("Else---");
     }
 
     return "Success";
@@ -590,7 +591,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
     String url =
         Constant.getLiveTrackingBranchUrl + "" + vendoreSr.toString();
 
-    print(url);
+    //print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -600,12 +601,12 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
     var resBody = json.decode(response.body);
 
-    print(response.body);
+    //print(response.body);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}");
+      //print("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -618,7 +619,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         _isLoading = false;
       });
       branchList = branchResponseFromJson(response.body).data!;
-      print("branch list lenght"+branchList.length.toString());
+      //print("branch list lenght"+branchList.length.toString());
       if(superUser=="Y")
       {
         isBranchListOneItem=false;
@@ -627,7 +628,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         isBranchListOneItem=true;
 
       }
-      print("isBranchListOneItem---"+isBranchListOneItem.toString());
+      //print("isBranchListOneItem---"+isBranchListOneItem.toString());
 
 
     }
@@ -639,7 +640,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
   _adduser() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -687,10 +688,10 @@ class _AddUserScreenState extends State<AddUserScreen> {
             setState(() {
               _isLoading = false;
               profiledata?.addAll(state.getProfileResponse.data!);
-              print("profiledata"+profiledata!.length.toString());
+              //print("profiledata"+profiledata!.length.toString());
 
               profileimage=profiledata!.first.profilePhoto.toString();
-              print("profileimage..."+profileimage);
+              //print("profileimage..."+profileimage);
             });
           }else
           if(state is GetProfileDetailsErrorState){
@@ -735,7 +736,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
           }else  if (state is SerialNumberLoadedState) {
             setState(() {
               _isLoading = false;
-              print(state.serialNumberResponse.value!);
+              //print(state.serialNumberResponse.value!);
               _useridcontroller.text=state.serialNumberResponse.value!;
               getUserlist();
             });
@@ -948,8 +949,8 @@ class _AddUserScreenState extends State<AddUserScreen> {
                                     .vendorName
                                     .toString();
                                 setState(() {});
-                                print("VendorName---"+vendorName.toString());
-                                print("selectedVendorid---"+vendoreSr.toString());
+                                //print("VendorName---"+vendorName.toString());
+                                //print("selectedVendorid---"+vendoreSr.toString());
                                 branchList.clear();
                                   osvfbranchlist="--Select--";
                                   list.clear();
@@ -1071,13 +1072,13 @@ class _AddUserScreenState extends State<AddUserScreen> {
                         icon:
                         Icon(Icons.keyboard_arrow_down),
                         onPressed: () {
-                          print("osvfvendorelist name"+osvfvendorelist);
+                          //print("osvfvendorelist name"+osvfvendorelist);
                           if(osvfvendorelist=="-Select-"){
                             Fluttertoast.showToast(msg: "Please select Vendore name",
                                 toastLength: Toast.LENGTH_SHORT,
                                 timeInSecForIosWeb: 1);
                           }else{
-                            print("else bloc..");
+                            //print("else bloc..");
                             isbranchsf = true;
 
                           }
@@ -1088,7 +1089,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
                 GestureDetector(
                   onTap: () {
-                    print("vendor Name---"+osvfvendorelist.toString());
+                    //print("vendor Name---"+osvfvendorelist.toString());
                     if(osvfvendorelist==null)
                     {
                       Fluttertoast.showToast(
@@ -1227,7 +1228,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
                                 FontWeight.w400),
                           ),
                           onTap: () {
-                            // print(article.vehicleRegNo);
+                            // //print(article.vehicleRegNo);
 
                             setState(() {
                               isbranchsf = false;
@@ -1237,8 +1238,8 @@ class _AddUserScreenState extends State<AddUserScreen> {
                               brancfSr=
                                   branchList[index].branchId;
                               // brancfSr = branchId[index].toString();
-                              print(" brancfSr "+brancfSr.toString());
-                              print("branchosvfvehnolisttiletext"+osvfbranchlist);
+                              //print(" brancfSr "+brancfSr.toString());
+                              //print("branchosvfvehnolisttiletext"+osvfbranchlist);
                             //  list.clear();
                               getvehiclelist();
 
@@ -1409,16 +1410,16 @@ class _AddUserScreenState extends State<AddUserScreen> {
                     onChanged: (newVal) {
                       setState(() {
                         userTypedropdown = newVal.toString();
-                        print(newVal.toString());
+                        //print(newVal.toString());
                         for (int i = 0; i < data.length; i++) {
                           if (data[i]['userType'] == newVal) {
                             // userid=data[i]['userId'];
                             userTypeid = data[i]['srNo'];
 
-                            print(data[i]['srNo']);
+                            //print(data[i]['srNo']);
                           }
                         }
-                        // print();
+                        // //print();
                       });
                     },
                     value: userTypedropdown,
@@ -1442,7 +1443,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
                       setState(() {
                         this.userTypedropdown=onChangeVal;
                         userTypeid=int.parse(onChangeVal);
-                        print("Selected Product : $onChangeVal");
+                        //print("Selected Product : $onChangeVal");
                       });
 
                     },
@@ -1540,7 +1541,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
                           onChanged: (checkvalue) {
                             setState(() {
                               activeStatus = checkvalue!;
-                              print(checkvalue);
+                              //print(checkvalue);
                             });
                           }
                       ),
@@ -2244,13 +2245,13 @@ class _AddUserScreenState extends State<AddUserScreen> {
                 //      onChanged: (newVal) {
                 //        setState(() {
                 //          deviceNamedropdown = newVal.toString();
-                //          print(newVal.toString());
+                //          //print(newVal.toString());
                 //          for(int i=0;i<deviceData.length;i++){
                 //            if(deviceData[i]['deviceName']==newVal){
                 //              // userid=data[i]['userId'];
                 //              deviceid=deviceData[i]['deviceId'];
                 //
-                //              print(deviceData[i]['deviceId']);
+                //              //print(deviceData[i]['deviceId']);
                 //            }
                 //          }
                 //        });
@@ -2329,12 +2330,12 @@ class _AddUserScreenState extends State<AddUserScreen> {
                 //      onChanged: (newVal) {
                 //        setState(() {
                 //          driverNamedropdown = newVal.toString();
-                //          print(newVal.toString());
+                //          //print(newVal.toString());
                 //          for(int i=0;i<driverData.length;i++){
                 //            if(driverData[i]['driverName']==newVal){
                 //              driverid=driverData[i]['driverId'];
                 //
-                //              print(driverData[i]['driverId']);
+                //              //print(driverData[i]['driverId']);
                 //            }
                 //          }
                 //        });
@@ -2389,15 +2390,15 @@ class _AddUserScreenState extends State<AddUserScreen> {
                                 profileImageIUrl= file!.name;
                                 uploadFile=File(file!.path.toString());
                                 // profileDocumentEncoded = base64.encode(utf8.encode(file1.uri.toString()));
-                                // print(profileDocumentEncoded);
+                                // //print(profileDocumentEncoded);
 
                                 // var base64string = Base64String.encode( "somestring" );
-                                // print("Base 64");
+                                // //print("Base 64");
                                 convertImageBase64();
                               });
                             }
                           }catch(e){
-                            print(e.toString());
+                            //print(e.toString());
                           }
                         },
                         child: Container(
@@ -2459,66 +2460,46 @@ class _AddUserScreenState extends State<AddUserScreen> {
     final encrypter = encrypt.Encrypter(
         encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
     final encrypted = encrypter.encrypt(_passwordcontroller.text, iv: iv);
-    print(
+    //print(
         "here is your ecrypyted data:  " + encrypted.base64.toString());
     String aaa=widget.datum.userPwd.toString();
     //encryptedPassword= encrypted.base64.toString();
     decrypted = encrypter.decrypt64(aaa, iv: iv);
 
-    print("Decrypted=--==="+decrypted.toString());
+    //print("Decrypted=--==="+decrypted.toString());
     setState(() {
     //  _passwordcontroller.text = encryptedPassword;
     });
 
-    print(
+    //print(
         "_passwordcontroller text  "+_passwordcontroller.text);*/
 
 
+/*
 
 
-    final input = _passwordcontroller.text;
     final bytes = utf8.encode(input); // Convert string to bytes
 
     final password = sha256.convert(bytes); // Perform SHA-256 hashing
 
     encryptedPassword=password.toString();
-    print('SHA-256 Hash encryptedPassword : ${encryptedPassword.toString()}');
-    print('SHA-256 Hash encryptedPassword:  ${encryptedPassword.toString()}');
-
-
-
+    //print('SHA-256 Hash encryptedPassword : ${encryptedPassword.toString()}');
+    //print('SHA-256 Hash encryptedPassword:  ${encryptedPassword.toString()}');*/
+ /*   final input = _passwordcontroller.text;
+    final String passwordHashed = BCrypt.hashpw(
+      input,
+      BCrypt.gensalt(),
+    );
+    //print('passwordHashed user Addd : $passwordHashed');
+    encryptedPassword=passwordHashed;*/
   }
 
-  firsstdata() {
-    String keySTR = "abcdefghijklmno9"; //16 byte
-    String ivSTR = "abcdefghijklmnop"; //16 byte
-    final key = encrypt.Key.fromUtf8(keySTR);
-    final iv = encrypt.IV.fromUtf8(ivSTR);
-    final encrypter = encrypt.Encrypter(
-        encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
-    String password=widget.datum.userPwd.toString();
-    final encrypted = encrypter.encrypt("admin@123", iv: iv);
-    String aaa=widget.datum.userPwd.toString();
 
-   // decrypted
-
-    print("here is your ecrypyted data:==============  " + encrypted.base64.toString());
-    encryptedPassword= encrypted.base64.toString();
-    decrypted = encrypter.decrypt64(aaa, iv: iv);
-    if(aaa.contains("@") )
-    {
-      print("decrypted:===@ is present");
-    }
-    else{
-      print("decrypted:===@ not is present");
-    }
-    print('decrypted:=================='+decrypted.toString());
-  }
 
   getprofiledetails(){
-    print("vendorid..."+vendorid.toString());
-    print("branchid..."+branchid.toString());
-    print("userTypeid..."+_useridcontroller.text.toString());
+    //print("vendorid..."+vendorid.toString());
+    //print("branchid..."+branchid.toString());
+    //print("userTypeid..."+_useridcontroller.text.toString());
     _mainBloc.add(ProfileDetailsEvents(token:token,vendorId:vendorid, branchId: branchid,profileid:int.parse(_useridcontroller.text )));
 
   }
@@ -2527,11 +2508,11 @@ class _AddUserScreenState extends State<AddUserScreen> {
     File imagefile = File(result!.files.single.path!); //convert Path to File
     Uint8List imagebytes = await imagefile.readAsBytes(); //convert to bytes
     String base64string = base64.encode(imagebytes); //convert bytes to base64 string
-    print("Base 64"+imagefile.path);
+    //print("Base 64"+imagefile.path);
     setState(() {
       profileDocumentEncoded= base64.encode(imagebytes);
     });
-    print("profileDocumentEncoded"+profileDocumentEncoded);
+    //print("profileDocumentEncoded"+profileDocumentEncoded);
 
 
     // List<int> test = imagefile.readAsBytesSync();
@@ -2539,20 +2520,20 @@ class _AddUserScreenState extends State<AddUserScreen> {
     // setState(() {
     //     profileDocumentEncoded=test2;
     //   });
-    // print(test2);
+    // //print(test2);
   }
 
   Future<String> getUserlist() async {
     setState(() {
       _isLoading = true;
     });
-    print(Constant.userTypeUrl);
+    //print(Constant.userTypeUrl);
 
     var response = await http.get(
       Uri.parse(Constant.userTypeUrl), headers: <String, String>{
       'Authorization': "Bearer $token",
     },);
-    print("getUserlist..."+response.statusCode.toString());
+    //print("getUserlist..."+response.statusCode.toString());
 
     if (response.statusCode == 200) {
       var resBody = json.decode(response.body);
@@ -2562,7 +2543,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         // userTypeid = resBody[0]["srNo"];
         data = resBody['data'];
       });
-      print(resBody);
+      //print(resBody);
       //getvehiclelist();
       return "Success";
     } else {
@@ -2578,7 +2559,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
     //     branchid.toString();
     String url=Constant.vehicleFillSrnoUrl+""+vendoreSr.toString()+"/"+brancfSr.toString();
 
-    print(url);
+    //print(url);
 
     final response = await http.get(
       Uri.parse(url),
@@ -2587,7 +2568,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         'Authorization': "Bearer ${token}",
       },
     );
-    print(response.body);
+    //print(response.body);
     var resBody = json.decode(response.body);
     vehicleSrNolist=vehicleFillSrNoResponseFromJson(response.body).data!;
     setState(() {
@@ -2600,14 +2581,14 @@ class _AddUserScreenState extends State<AddUserScreen> {
     }
 
     getAssignMenuList();
-    /*print(response.body);
+    /*//print(response.body);
     var resBody = json.decode(response.body);
     vehiclelist = vehicleFillResponseFromJson(response.body);
     for (int i = 0; i < vehiclelist.length; i++) {
       list.add(vehiclelist[i].vehicleRegNo!);
     }*/
-    print("list legth ${resBody['data'][0]['vehicleRegNo']}");
-    print("list legth 1 ${list.length}");
+    //print("list legth ${resBody['data'][0]['vehicleRegNo']}");
+    //print("list legth 1 ${list.length}");
 
     return "Success";
   }
@@ -2615,7 +2596,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
   Future<String> getAssignMenuList() async {
     String url=Constant.assignMenuListUrl;
 
-    print(url);
+    //print(url);
 
     final response = await http.get(
       Uri.parse(url),
@@ -2623,7 +2604,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         'Authorization': "Bearer ${token}",
       },
     );
-    print(response.body);
+    //print(response.body);
     var resBody = json.decode(response.body);
     assignmenulist=assignMenuListResponseFromJson(response.body).data!;
     setState(() {
@@ -2635,8 +2616,8 @@ class _AddUserScreenState extends State<AddUserScreen> {
       menuList.add(MenuList(menuId: assignmenulist[i].menuId,menuCaption: assignmenulist[i].menuCaption!));
     }
 
-    print("list menu length ${resBody['data'][0]['menuCaption']}");
-    print("list length 1 ${list.length}");
+    //print("list menu length ${resBody['data'][0]['menuCaption']}");
+    //print("list length 1 ${list.length}");
 
     return "Success";
   }
@@ -2646,9 +2627,9 @@ class _AddUserScreenState extends State<AddUserScreen> {
     selectedvehicleIDlist.length == list.length-1 ?
     selectedvehicleIDlist.add(VehicleList(vehicleId: 0,vehicleRegNo: "ALL")) :
     "" ;
-    print("selectedvehicleIDlist length----"+selectedvehicleIDlist.length.toString());
+    //print("selectedvehicleIDlist length----"+selectedvehicleIDlist.length.toString());
 
-print("list length----"+list.length.toString());
+//print("list length----"+list.length.toString());
     vehicleresult=await showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -2660,14 +2641,14 @@ print("list length----"+list.length.toString());
 
     if (vehicleresult != null && vehicleresult.containsKey('SelectedUserItemsList')) {
       setState(() {
-        print("vehicle list : ${vehicleresult["SelectedUserItemsList"]}");
+        //print("vehicle list : ${vehicleresult["SelectedUserItemsList"]}");
       });
     }
     if (vehicleresult != null && vehicleresult.containsKey('SelectedUserVehicleList')) {
       setState(() {
         selectedvehicleIDlist=vehicleresult["SelectedUserVehicleList"];
         if(selectedvehicleIDlist.length!=0){
-          print("Name ${selectedvehicleIDlist[0].vehicleRegNo}");
+          //print("Name ${selectedvehicleIDlist[0].vehicleRegNo}");
         }
       });
     }
@@ -2688,14 +2669,14 @@ print("list length----"+list.length.toString());
 
     if (assignMenuresult != null && assignMenuresult.containsKey('SelectedAssignMenuItemsList')) {
       setState(() {
-        print("Assign Menu list : ${assignMenuresult["SelectedAssignMenuItemsList"]}");
+        //print("Assign Menu list : ${assignMenuresult["SelectedAssignMenuItemsList"]}");
       });
     }
     if (assignMenuresult != null && assignMenuresult.containsKey('SelectedAssignMenuList')) {
       setState(() {
         selectedmenuList=assignMenuresult["SelectedAssignMenuList"];
         if(selectedmenuList.length!=0){
-          print("Assign Menu ${selectedmenuList[0].menuCaption}");
+          //print("Assign Menu ${selectedmenuList[0].menuCaption}");
         }
       });
     }
@@ -2874,13 +2855,13 @@ print("list length----"+list.length.toString());
     timeInSecForIosWeb: 1,
     );
     }else{
-      print("vendorId----"+vendorid.toString()+"vendoreSr"+vendoreSr.toString());
-      print("branchId----"+branchid.toString()+"brancfSr"+brancfSr.toString());
+      //print("vendorId----"+vendorid.toString()+"vendoreSr"+vendoreSr.toString());
+      //print("branchId----"+branchid.toString()+"brancfSr"+brancfSr.toString());
 
-      print(selectedvehicleIDlist);
+      //print(selectedvehicleIDlist);
       if(widget.flag==1)
       {
-        firstdata();
+      //  firstdata();
 
         _mainBloc.add(AddUserEvents(
             addUserRequest: AddUserRequest(
@@ -2888,7 +2869,7 @@ print("list length----"+list.length.toString());
               userName:_userNamecontroller.text,
               vendorSrNo:vendorid!=vendoreSr?vendoreSr:vendorid,
               branchSrNo:branchid!=brancfSr?brancfSr:branchid,
-              userPwd:encryptedPassword,
+              userPwd:_passwordcontroller.text,
               userType:userTypeid.toString(),
               emailId:_emailidcontroller.text,
               acUser:userName,
@@ -2902,9 +2883,9 @@ print("list length----"+list.length.toString());
             token: token));
       }
       else{
-        print("branch id..."+brancfSr.toString());
-        print(tilldate);
-        print("vendor id...."+vendorid.toString());
+        //print("branch id..."+brancfSr.toString());
+        //print(tilldate);
+        //print("vendor id...."+vendorid.toString());
         _mainBloc.add(EditUserEvents(
 
             addUserRequest: AddUserRequest(
@@ -2932,13 +2913,13 @@ print("list length----"+list.length.toString());
     }else{
 
 
-      print("vendorId----"+vendorid.toString()+"vendoreSr"+vendoreSr.toString());
-      print("branchId----"+branchid.toString()+"brancfSr"+brancfSr.toString());
+      //print("vendorId----"+vendorid.toString()+"vendoreSr"+vendoreSr.toString());
+      //print("branchId----"+branchid.toString()+"brancfSr"+brancfSr.toString());
 
-      print(selectedvehicleIDlist);
+      //print(selectedvehicleIDlist);
       if(widget.flag==1)
       {
-        firstdata();
+       // firstdata();
 
         _mainBloc.add(AddUserEvents(
             addUserRequest: AddUserRequest(
@@ -2946,7 +2927,7 @@ print("list length----"+list.length.toString());
               userName:_userNamecontroller.text,
               vendorSrNo:vendorid!=vendoreSr?vendoreSr:vendorid,
               branchSrNo:branchid!=brancfSr?brancfSr:branchid,
-              userPwd:encryptedPassword,
+              userPwd:_passwordcontroller.text,
               userType:userTypeid.toString(),
               emailId:_emailidcontroller.text,
               acUser:userName,
@@ -2960,9 +2941,9 @@ print("list length----"+list.length.toString());
             token: token));
       }
       else{
-        print("branch id..."+brancfSr.toString());
-        print(tilldate);
-        print("vendor id...."+vendorid.toString());
+        //print("branch id..."+brancfSr.toString());
+        //print(tilldate);
+        //print("vendor id...."+vendorid.toString());
         _mainBloc.add(EditUserEvents(
 
             addUserRequest: AddUserRequest(

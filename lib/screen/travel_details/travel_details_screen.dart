@@ -36,7 +36,7 @@ class _TravelDetailsScreenState extends State<TravelDetailsScreen> {
   _traveldetail(){
     return LoadingOverlay(
         isLoading: _isLoading,
-        opacity: 0.5,
+       // opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: Color(0xFFCE4A6F),
@@ -84,7 +84,7 @@ class _TravelDetailsScreenState extends State<TravelDetailsScreen> {
                         setState(() {
                           this.vehicletypedropdown=onChangeVal;
                           vehicleid=int.parse(onChangeVal);
-                          print("Selected Product : $onChangeVal");
+                          //print("Selected Product : $onChangeVal");
                         });
 
                       },

@@ -41,9 +41,9 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
 
     initRootTester();
-    _checkIntegrity();
+    // _checkIntegrity();  // NEED UNCOMMENT
 
- //   _checkBatteryOptimization();
+    //   _checkBatteryOptimization();
 
 
     //_showDialog(context);
@@ -52,7 +52,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     //  checkPermissions(context);
     //openBatteryOptimizationSettings();
-  // gotonextpage();
+    // gotonextpage();
   }
 
 
@@ -90,18 +90,17 @@ class _SplashScreenState extends State<SplashScreen> {
             // Prevent the dialog from being dismissed by the system back button
             return false;
           },
-          child: const AlertDialog(
+          child:  AlertDialog(
             title: Icon(Icons.crisis_alert_outlined),
             content: Text("Integrity Check Failed"),
-            // actions: <Widget>[
-            //   TextButton(
-            //     child: Text("OK"),
-            //     onPressed: () {
-            //       Navigator.of(context).pop();
-            //       // Optionally, you can close the app or take other actions here
-            //     },
-            //   ),
-            // ],
+            actions: <Widget>[
+              TextButton(
+                child: Text("OK"),
+                onPressed: () {
+              exit(0);                  // Optionally, you can close the app or take other actions here
+                },
+              ),
+            ],
           ),
         );
       },
@@ -119,18 +118,17 @@ class _SplashScreenState extends State<SplashScreen> {
             // Prevent the dialog from being dismissed by the system back button
             return false;
           },
-          child: const AlertDialog(
+          child:  AlertDialog(
             title: Icon(Icons.crisis_alert_outlined),
             content: Text("Integrity Check Failed, Device is Rooted or jail broken"),
-            // actions: <Widget>[
-            //   TextButton(
-            //     child: Text("OK"),
-            //     onPressed: () {
-            //       Navigator.of(context).pop();
-            //       // Optionally, you can close the app or take other actions here
-            //     },
-            //   ),
-            // ],
+            actions: <Widget>[
+              TextButton(
+                child: Text("OK"),
+                onPressed: () {
+                exit(0);                  // Optionally, you can close the app or take other actions here
+                },
+              ),
+            ],
           ),
         );
       },
@@ -146,7 +144,7 @@ class _SplashScreenState extends State<SplashScreen> {
     if(aks != PermissionState.GRANTED)
       resBattery = await PermissionsPlugin.requestIgnoreBatteryOptimization;
 
-   // print(resBattery);
+   // //print(resBattery);
 
   *//*  Map<Permission, PermissionState> permission = await PermissionsPlugin
         .checkPermissions([
@@ -173,12 +171,12 @@ class _SplashScreenState extends State<SplashScreen> {
       if( permission[Permission.ACCESS_FINE_LOCATION] == PermissionState.GRANTED &&
           permission[Permission.ACCESS_COARSE_LOCATION] == PermissionState.GRANTED &&
           permission[Permission.READ_PHONE_STATE] == PermissionState.GRANTED )
-        print("Login ok");
+        //print("Login ok");
       else
         permissionsDenied(context);
 
     } else {
-      print("Login ok");*//*
+      //print("Login ok");*//*
     }*/
 
 
@@ -211,10 +209,10 @@ class _SplashScreenState extends State<SplashScreen> {
     try {
       await platform.invokeMethod('Battery Usage');
     } on PlatformException catch (e) {
-      print("Failed to open battery optimization settings: '${e.message}'.");
+      //print("Failed to open battery optimization settings: '${e.message}'.");
     }
   }*/
- /* void openBatteryOptimizationSettings() async {
+  /* void openBatteryOptimizationSettings() async {
     const url = 'package:android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS';
     if (await canLaunch(url)) {
       await launch(url);
@@ -223,13 +221,13 @@ class _SplashScreenState extends State<SplashScreen> {
     }
   }*/
 
- /* Future<void> _checkBatteryOptimization() async {
+  /* Future<void> _checkBatteryOptimization() async {
     bool isOptimized = await BatteryOptimization.isBatteryOptimizationEnabled();
     setState(() {
       _isOptimized = isOptimized;
     });
 
-    print("_isOptimized--"+_isOptimized.toString());
+    //print("_isOptimized--"+_isOptimized.toString());
   }*/
 
   void _showDialog(BuildContext context) {
@@ -263,7 +261,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
                 onTap: () {
                   // Handle the link tap
-                  print('Link tapped');
+                  //print('Link tapped');
 
                   openAppSettings();
                 },
@@ -271,7 +269,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ],
           ),
           actions: <Widget>[
-           /* ElevatedButton(
+            /* ElevatedButton(
               child: Text('Ok'),
               onPressed: () {
                 Navigator.of(context).pop();
@@ -296,10 +294,10 @@ class _SplashScreenState extends State<SplashScreen> {
                   onPressed: () {
                     // Print or use the selected value
                     // Close the dialog
-                   // _checkBackgroundRestriction();
-                    print('ok '+_isBackgroundRestricted.toString());
+                    // _checkBackgroundRestriction();
+                    //print('ok '+_isBackgroundRestricted.toString());
 
-                   /*if(_isBackgroundRestricted) {
+                    /*if(_isBackgroundRestricted) {
                      Fluttertoast.showToast(
                        msg: " Please Allow Background Activity ...! ",
                        toastLength: Toast.LENGTH_LONG,
@@ -318,7 +316,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   },
                   style: TextButton.styleFrom(
                     backgroundColor: Colors.blue,
-                    foregroundColor: Colors.white,
+                    //primary: Colors.white,
                     padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
@@ -332,7 +330,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     ),
                   ),
                 ),
-               /* SizedBox(width: 16),
+                /* SizedBox(width: 16),
                 // Cancel Button
                 TextButton(
                   onPressed: () {
@@ -366,7 +364,7 @@ class _SplashScreenState extends State<SplashScreen> {
     );
   }
   void openAppSettings() async {
-   /* final intent = AndroidIntent(
+    /* final intent = AndroidIntent(
       action: 'android.settings.APPLICATION_DETAILS_SETTINGS',
       package: 'com.vts.gps', // Replace with your app's package name
       //data: Uri.parse('package:com.yourcompany.yourapp'), // Replace with your app's package name
@@ -380,13 +378,13 @@ class _SplashScreenState extends State<SplashScreen> {
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     startActivity(intent);
 */
-   /* AndroidIntent intent = AndroidIntent(
+    /* AndroidIntent intent = AndroidIntent(
       action: 'android.settings.SETTINGS',
     );
     await intent.launch();*/
 
 
-   /* AndroidIntent intent1 = AndroidIntent(
+    /* AndroidIntent intent1 = AndroidIntent(
       action: 'android.settings.SETTINGS',
       package: 'com.vts.gps',
       flags: <int>[Flag.FLAG_ACTIVITY_NEW_TASK],
@@ -395,7 +393,7 @@ class _SplashScreenState extends State<SplashScreen> {
     await intent1.launch();*/
     OpenSettingsPlusAndroid settings=OpenSettingsPlusAndroid();
     settings.applicationDetails();
-    print(settings.deviceInfo());
+    //print(settings.deviceInfo());
     //await AndroidIntent.resolveIntent(intent); // Use this to resolve the intent before launching
     //await AndroidIntent.launch(intent); // Launch the intent
   }
@@ -404,16 +402,16 @@ class _SplashScreenState extends State<SplashScreen> {
     setState(() {
       _isBackgroundRestricted = isRestricted;
     });
-    print("_isBackgroundRestricted--"+_isBackgroundRestricted.toString());
+    //print("_isBackgroundRestricted--"+_isBackgroundRestricted.toString());
     if(_isBackgroundRestricted){
       //  AppSettings.openBatteryUsageSettings();
       _showDialog(context);
     }
     else
     {
-     // OpenSettingsPlusAndroid settings=OpenSettingsPlusAndroid();
+      // OpenSettingsPlusAndroid settings=OpenSettingsPlusAndroid();
       //settings.applicationDetails();
-     // print(settings.deviceInfo());
+      // //print(settings.deviceInfo());
       _checkFirstTime();
     }
   }
@@ -422,7 +420,7 @@ class _SplashScreenState extends State<SplashScreen> {
     setState(() {
       _isBackgroundRestricted = isRestricted;
     });
-    print("_isBackgroundRestricted--"+_isBackgroundRestricted.toString());
+    //print("_isBackgroundRestricted--"+_isBackgroundRestricted.toString());
 
     if(_isBackgroundRestricted){
       //  AppSettings.openBatteryUsageSettings();
@@ -451,11 +449,11 @@ class _SplashScreenState extends State<SplashScreen> {
     } on PlatformException {
       isRooted = false;
     }
-    print("initRootTester--"+isRooted.toString());
+    //print("initRootTester--"+isRooted.toString());
     if(isRooted)
     {
-      print("initRootTester--"+"device is rooted ");
-     // Toast.makeText(this, "Root access detected. This app cannot run on rooted devices.", Toast.LENGTH_LONG).show();
+      //print("initRootTester--"+"device is rooted ");
+      // Toast.makeText(this, "Root access detected. This app cannot run on rooted devices.", Toast.LENGTH_LONG).show();
 
       Fluttertoast.showToast(
         msg: " Root access detected. This application cannot run on rooted devices...! ",
@@ -470,9 +468,9 @@ class _SplashScreenState extends State<SplashScreen> {
       });
     }else
     {
-      print("initRootTester--"+"elseeee"+_isBackgroundRestricted.toString());
+      //print("initRootTester--"+"elseeee"+_isBackgroundRestricted.toString());
       _checkBackgroundRestriction();
-      print("initRootTester--"+"elseeee"+_isBackgroundRestricted.toString());
+      //print("initRootTester--"+"elseeee"+_isBackgroundRestricted.toString());
 
 
 
@@ -482,30 +480,30 @@ class _SplashScreenState extends State<SplashScreen> {
 
 
   Future<void> _checkFirstTime() async {
- //   SharedPreferences prefs = await SharedPreferences.getInstance();
+    //   SharedPreferences prefs = await SharedPreferences.getInstance();
 
     final storage = FlutterSecureStorage();
- //   bool isFirstTime = prefs.getBool('isFirstTime') ?? true;
+    //   bool isFirstTime = prefs.getBool('isFirstTime') ?? true;
     String? value = await storage.read(key: 'isFirstTime');
 
-    print("value---"+value.toString());
+    //print("value---"+value.toString());
 
     if(value=="true"){
-    setState(() {
-      _isFirstTime =true;
-    });
-    }
-    else if(value=="false")
-      {
-        setState(() {
-          _isFirstTime =false;
-        });
-      }else{
       setState(() {
         _isFirstTime =true;
       });
     }
-    print("_isFirstTime---"+_isFirstTime.toString());
+    else if(value=="false")
+    {
+      setState(() {
+        _isFirstTime =false;
+      });
+    }else{
+      setState(() {
+        _isFirstTime =true;
+      });
+    }
+    //print("_isFirstTime---"+_isFirstTime.toString());
 
 
     if (_isFirstTime) {
@@ -514,9 +512,10 @@ class _SplashScreenState extends State<SplashScreen> {
       // Once done, update the value in shared preferences
 
       gotonextpage();
-  //    prefs.setBool('isFirstTime', false);
+      //    prefs.setBool('isFirstTime', false);
       await storage.write(key: 'isFirstTime', value: "false");
-    }else {
+    }else
+    {
       Timer(Duration(seconds:1), () {
         Navigator.pushReplacement(
             context,
@@ -527,10 +526,9 @@ class _SplashScreenState extends State<SplashScreen> {
                           webService: WebService());
                     },
                     child: LoginScreen())));
-       });
+      });
     }
   }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -574,7 +572,7 @@ class AppIntegrityChecker {
       final bool result = await platform.invokeMethod('checkAppIntegrity');
       return result;
     } on PlatformException catch (e) {
-      print("Failed to check app integrity: ${e.message}");
+      //print("Failed to check app integrity: ${e.message}");
       return false;
     }
   }
@@ -583,8 +581,9 @@ class AppIntegrityChecker {
     try {
       final bool result = await platform.invokeMethod('isJailbroken');
       return result;
-    } on PlatformException catch (e) {
-      print("Failed to detect jailbroken device: ${e.message}");
+    } on PlatformException catch (e)
+    {
+      //print("Failed to detect jailbroken device: ${e.message}");
       return false;
     }
   }
@@ -594,7 +593,7 @@ class AppIntegrityChecker {
       final bool result = await platform.invokeMethod('isJailbroken01');
       return result;
     } on PlatformException catch (e) {
-      print("Failed to detect jailbroken device: ${e.message}");
+      //print("Failed to detect jailbroken device: ${e.message}");
       return false;
     }
   }

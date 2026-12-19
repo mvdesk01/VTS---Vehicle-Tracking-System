@@ -1,19 +1,14 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_vts/model/live/VtsLivePoi.dart';
-import 'package:flutter_vts/util/custom_app_bar.dart';
-import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_vts/bloc/main_bloc.dart';
 import 'package:flutter_vts/bloc/main_event.dart';
 import 'package:flutter_vts/bloc/main_state.dart';
 import 'package:flutter_vts/model/live/live_tracking_response.dart';
-import 'package:flutter_vts/model/vehicle_history/vehicle_history_filter_response.dart';
-import 'package:flutter_vts/screen/master/alert/alert_master_screen.dart';
-import 'package:flutter_session_manager/flutter_session_manager.dart';
+
 import 'dart:math' as math;
 import 'package:flutter_vts/screen/notification/notification_screen.dart';
 import 'package:flutter_vts/service/web_service.dart';
@@ -21,19 +16,14 @@ import 'package:flutter_vts/util/MyColor.dart';
 import 'package:solid_bottom_sheet/solid_bottom_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
-import 'package:loading_overlay/loading_overlay.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-// import 'package:google_maps_webservice/directions.dart' as stepdirection;
 
 import '../../model/live/nextlocation_imei.dart';
-import '../../model/live/start_location_response.dart';
 import '../../model/live/startlocation_imei.dart';
 import '../../model/live/vts_live_geo_response.dart';
-import '../../util/constant.dart';
 import 'dart:ui' as ui;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -41,18 +31,12 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 class LiveTrackingDetailsScreen extends StatefulWidget {
   int transactionId;
   String araiNonarai;
-  // double start_point_latitude;
-  // double start_point_longitude;
-  // double end_point_latitude;
-  // double end_point_longitude;
+
   LiveTrackingDetailsScreen({
     Key? key,
     required this.transactionId,
     required this.araiNonarai,
-    // required this.start_point_latitude,
-    // required this.start_point_longitude,
-    // required this.end_point_latitude,
-    // required this.end_point_longitude
+
   }) : super(key: key);
 
   @override
@@ -96,7 +80,10 @@ class _LiveTrackingDetailsScreenState extends State<LiveTrackingDetailsScreen>
   Map<PolylineId, Polyline> polylines = {};
   //Set<Polyline> _polylines = {};
 
-  PolylinePoints polylinePoints = PolylinePoints();
+ // PolylinePoints polylinePoints = PolylinePoints();
+  PolylinePoints polylinePoints = PolylinePoints(
+    apiKey: "AIzaSyBq-UKJ9jnohrxF_fG4dnhTgRDoSkuWxSM",
+  );
   Completer<GoogleMapController> googleMapController = Completer();
   List<StartLocationImei> startLocationResponseime = [];
   List<NextLocationImei> nextlocationresponseime = [];
@@ -179,7 +166,7 @@ class _LiveTrackingDetailsScreenState extends State<LiveTrackingDetailsScreen>
     getdata();
     // timer = Timer.periodic(
     //     Duration(seconds: 10), (Timer t) => getlivetackingByIdDetail());
-    print("We have call your getdata each and everytime 10 sec ");
+   // print("We have call your getdata each and everytime 10 sec ");
   }
 
   @override
@@ -204,7 +191,7 @@ class _LiveTrackingDetailsScreenState extends State<LiveTrackingDetailsScreen>
             math.sin(dLon / 2) *
             math.sin(dLon / 2));
     double c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
-    print("Here is your C value---------->" + c.toString());
+  //  print("Here is your C value---------->" + c.toString());
     return earthRadius * c;
   }
 
@@ -216,8 +203,8 @@ class _LiveTrackingDetailsScreenState extends State<LiveTrackingDetailsScreen>
   getNextlocation(String imei, int transcationID, String prevTime,
       String prevDate, String prevImei) {
    //timer = Timer.periodic(Duration(seconds: 10), (Timer t) {
-      print("Every 10 second-------");
-      print("Date------------"+prevDate.toString());
+    //  print("Every 10 second-------");
+    //  print("Date------------"+prevDate.toString());
       // _mainBloc.add(NextLocationEvents(vendorId: vendorid,branchId: branchid,token: token, araiNonarai: 'nonarai'));
       _mainBloc.add(NextLocationIMEIEvents(
           vendorId: vendorid,
@@ -281,7 +268,7 @@ class _LiveTrackingDetailsScreenState extends State<LiveTrackingDetailsScreen>
               onChanged: (checkvalue)  {
                 setState(()  {
                 activeStatus = checkvalue!;
-                print("checkvalue---" +activeStatus.toString());
+              //  print("checkvalue---" +activeStatus.toString());
                  });
               }),
         ],
@@ -1195,7 +1182,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
   {
 
     bool isInside = isPointInsideRectangles(tapPosition);
-    print('Tapped point is inside rectangles:-------------------- $isInside');
+   // print('Tapped point is inside rectangles:-------------------- $isInside');
 
     // You can perform actions based on whether the point is inside a rectangle or not
     if(isInside==true)
@@ -1220,16 +1207,23 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
 
     List<LatLng> polylineCoordinates = [];
     polylineCoordinates.clear();
-    print("getDirection called----");
-    print("Here is your polylines lat and long------>" +
+   // print("getDirection called----");
+  /* // print("Here is your polylines lat and long------>" +
         fromlatitude.toString( ) +
         "------->" +
-        tolatitude.toString());
+        tolatitude.toString());*/
+    // PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+    //   "AIzaSyBq-UKJ9jnohrxF_fG4dnhTgRDoSkuWxSM",
+    //   PointLatLng(fromlatitude!, fromlongitude!),
+    //   PointLatLng(tolatitude!, tolongitude!),
+    //   travelMode: TravelMode.driving,     //walking
+    // );
     PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-      "AIzaSyBq-UKJ9jnohrxF_fG4dnhTgRDoSkuWxSM",
-      PointLatLng(fromlatitude!, fromlongitude!),
-      PointLatLng(tolatitude!, tolongitude!),
-      travelMode: TravelMode.driving,     //walking
+      request: PolylineRequest(
+        origin: PointLatLng(fromlatitude!, fromlongitude!),
+        destination: PointLatLng(tolatitude!, tolongitude!),
+        mode: TravelMode.driving,
+      ),
     );
 
     if (result.points.isNotEmpty) {
@@ -1238,21 +1232,22 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
         setState(() {});
       });
     } else if (result.errorMessage != null) {
-      print("Error message: ${result.errorMessage}");
+     // print("Error message: ${result.errorMessage}");
+
     } else {
-      print("No route found");
+     // print("No route found");
     }
     //polulineCoordinates is the List of longitute and latidtude.
 
     //addPolyLine(polylineCoordinates);
 
-    print("now called------------");
+   // print("now called------------");
 
     for (int i = 0; i < polylineCoordinates.length; i++) {
       //Future.delayed(const Duration(seconds: 10)).then((value) {
-      print("latLongggggg  iii------------>" +
+    /*//  print("latLongggggg  iii------------>" +
           polylineCoordinates[i].latitude.toString() + "," +
-          polylineCoordinates[i].longitude.toString());
+          polylineCoordinates[i].longitude.toString());*/
       setState(() {
         livelat = polylineCoordinates[i].latitude;
         livelong = polylineCoordinates[i].longitude;
@@ -1260,18 +1255,20 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
 
       //  Future.delayed(const Duration(seconds: 10)).then((value) {
       for (int j = i + 1; j < polylineCoordinates.length; j++) {
-        print("latLongggggg jjjj------------>" +
+   /*  //   print("latLongggggg jjjj------------>" +
             polylineCoordinates[j].latitude.toString() + "," +
-            polylineCoordinates[j].longitude.toString());
+            polylineCoordinates[j].longitude.toString());*/
         setState(() {
           nextlivelat = polylineCoordinates[j].latitude;
           nextlivelong = polylineCoordinates[j].longitude;
+
+
 
         });
         newLatlongCoordinates.add(new LatLng(livelat!,  livelong!));
         newLatlongCoordinates.add(new LatLng(nextlivelat!,  nextlivelong!));
 
-        print("Polyline cleared----------=======================================================================-");
+     //   print("Polyline cleared----------=======================================================================-");
         // Future.delayed(const Duration(seconds: 1)).then((value) {
         animateCar(
             livelat!,
@@ -1296,7 +1293,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
         addPolyLine(newLatlongCoordinates);
 
         double distance=calculateDistance(livelat!,livelong!,nextlivelat!,nextlivelong!);
-        print("DISTANCE IS HERE FOR ${i}  ---  "+distance.toString());
+     //   print("DISTANCE IS HERE FOR ${i}  ---  "+distance.toString());
         /*   if(speedForCarMove.contains("005"))
         {
           print("IF BLOCK_______"+dropdownvalue.toString());
@@ -1413,7 +1410,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
       String vehicleStatus,
       String vehicleType
       ) async {
-    print("animatecar called---------");
+  //  print("animatecar called---------");
     //  status=true;
     LatLng newPosforCamera = LatLng(fromLat, fromLong);
     controller.animateCamera(CameraUpdate.newCameraPosition(
@@ -1421,7 +1418,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
     setState(() async {
       final double bearing =
       getBearing(LatLng(fromLat, fromLong), LatLng(toLat, toLong));
-      print("Bearing-=-=-=-=-=-=-=-=-=-=-=-=-=-=-="+bearing.toString());
+    //  print("Bearing-=-=-=-=-=-=-=-=-=-=-=-=-=-=-="+bearing.toString());
       var carMarker = Marker(
         markerId: const MarkerId("driverMarker"),
         position: LatLng(fromLat, fromLong),
@@ -1472,7 +1469,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
 
           newLatlongCoordinates.add(newPos);
 */
-          print("newLatlongCoordinates Length--------------------"+newLatlongCoordinates.length.toString());
+       //   print("newLatlongCoordinates Length--------------------"+newLatlongCoordinates.length.toString());
           //     addPolyLine(newLatlongCoordinates);
           if (_markers.contains(carMarker)) _markers.remove(carMarker);
 /*
@@ -1564,7 +1561,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
             markerIcon =
             await _getBytesFromAsset("assets/live_track_running_car.png", 85);
           }*/
-          print("Vehicle Status===-----------------------"+vehicleStatus.toString());
+      //    print("Vehicle Status===-----------------------"+vehicleStatus.toString());
           //New marker location
           carMarker = Marker(
             markerId: const MarkerId("driverMarker"),
@@ -1688,7 +1685,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+  //  print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -1714,9 +1711,9 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
     String? userTypee = await storage.read(key: 'UserType');
     userType=userTypee!;
 
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+  //  print("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    print("" +
+   /* print("" +
         vendorid.toString() +
         " " +
         branchid.toString() +
@@ -1727,7 +1724,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
         " " +
         branchName +
         " " +
-        userType);
+        userType);*/
 
     if (token != "" ||
         vendorid != 0 ||
@@ -1869,7 +1866,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
 
   postAlertNotification(String imei,String vehicleRegNo,String vehicleType,String alertCode,String alertIndication)
   {
-    print("  postAlertNotification-------------------------Called");
+   // print("  postAlertNotification-------------------------Called");
     _mainBloc.add(PostLiveAlertNotificationEvents(
         vendorId: vendorid,
         branchId: branchid,
@@ -1909,13 +1906,13 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
   }
 
   getgeodetailscreen(String vehicleno) {
-    print("getgeodetail called----");
+   // print("getgeodetail called----");
 
     _mainBloc.add(VTSLiveGeofenceEvent(
         token: token, vendorid: vendorid, branchid: branchid, vehicleregNo: vehicleno));
   }
   getpoidetailscreen(String vehicleno) {
-    print("getPOIIIIIdetail called----");
+   // print("getPOIIIIIdetail called----");
 
     _mainBloc.add(VTSLivePOIEvent(
         token: token, vendorid: vendorid, branchid: branchid, vehicleregNo: vehicleno));
@@ -1939,9 +1936,9 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
             getstartlocation(state.liveTrackingByIdResponse[0].imei!);
 
             mobileNo=state.liveTrackingByIdResponse[0].mobileNo!;
-            print("MOBILE NO---------------------------------------->>>>>>>>>>>"+mobileNo.toString());
+         //   print("MOBILE NO---------------------------------------->>>>>>>>>>>"+mobileNo.toString());
             licenseExpireDate=state.liveTrackingByIdResponse[0].licenseExpireDate!;
-            print("licenseExpireDate NO---------------------------------------->>>>>>>>>>>"+licenseExpireDate.toString());
+          //  print("licenseExpireDate NO---------------------------------------->>>>>>>>>>>"+licenseExpireDate.toString());
 
             // callFirstApiThenSecondApi(
             //     token, 1, 1, "arai", state.liveTrackingByIdResponse[0].imei!);
@@ -1950,9 +1947,9 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
                   double.parse(state.liveTrackingByIdResponse[0].latitude!);
               livlong =
                   double.parse(state.liveTrackingByIdResponse[0].longitude!) ;
-              print("longiiiiitude"+state.liveTrackingByIdResponse[0].longitude!);
+             // print("longiiiiitude"+state.liveTrackingByIdResponse[0].longitude!);
 
-              print("livlong========================="+livlong.toString());
+            //  print("livlong========================="+livlong.toString());
 
               // nextliveeelng=livlong;
               //  nextliveeelat=livelat;
@@ -1977,14 +1974,14 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
           setState(() {});
         }
         else if (state is StartLocationIMEILoadingState) {
-          print("Enter in the loading state--------------->");
+        //  print("Enter in the loading state--------------->");
           setState(() {
             _isLoading = true;
           });
         }
         else if (state is StartLocationIMEILoadedState)
         {
-          print("Your Start location is there---------->");
+        //  print("Your Start location is there---------->");
 
           setState(() async {
             _isLoading = false;
@@ -2000,11 +1997,11 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
             setState(() {
               livelat = double.parse(state.startLocationResponse[0].latitude);
               livlong = double.parse(state.startLocationResponse[0].longitude);
-              print("livelat==="+livelat.toString()+"livelong==="+livelong.toString());
+           //   print("livelat==="+livelat.toString()+"livelong==="+livelong.toString());
               nextliveeelat=livelat;
               nextliveeelng=livelong;
               firstcallapi=1;
-              print("nextliveeelat==="+nextliveeelat.toString()+"nextliveeelng==="+nextliveeelng.toString());
+             // print("nextliveeelat==="+nextliveeelat.toString()+"nextliveeelng==="+nextliveeelng.toString());
               startLocVehicleStatus=state.startLocationResponse[0].vehicleStatus;
             });
 
@@ -2048,7 +2045,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
 
 
 
-            print("start location marker added------------------");
+          //  //print(("start location marker added------------------");
             imei=state.startLocationResponse[0].imei;
             transcationID=state.startLocationResponse[0].transactionId;
             prevTime= state.startLocationResponse[0].previousTime;
@@ -2070,12 +2067,12 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
           //! NextLocationIMIEState----------->
         }
         else if (state is NextLocationIMEILoadingState) {
-          print("Enter in the next loading locationIMEI----------");
+         // //print(("Enter in the next loading locationIMEI----------");
           setState(() {
             _isLoading = true;
           });
         } else if (state is NextLocationIMEILoadedState) {
-          print("Enter in the next loaded locationIMEI----------");
+       //   //print(("Enter in the next loaded locationIMEI----------");
           setState(()   {
             _isLoading = false;
 
@@ -2105,14 +2102,14 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
                     timeInSecForIosWeb: 1,
                     msg: "   ${alertIndication}...!   ",
                   );
-                  print("IF PART___________________");
+               //   //print(("IF PART___________________");
                   setState(() {
                     PrevalertIndication=alertIndication;
                   });
                   checkAlertINdication(alertIndication);
             }
-            print("PrevalertIndication=============================="+PrevalertIndication.toString());
-            print("alertIndication=============================="+alertIndication.toString());
+         //   //print(("PrevalertIndication=============================="+PrevalertIndication.toString());
+         //   print("alertIndication=============================="+alertIndication.toString());
 
             if(PrevalertIndication!=alertIndication){
 
@@ -2124,22 +2121,22 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
 
               checkAlertINdication(alertIndication);
 
-              print("Else IF PART___________________");
+           //   print("Else IF PART___________________");
 
             }
             else{
-              print("Else PART___________________");
+            //  print("Else PART___________________");
             }
 
-            print(nextliveeelat.toString() +
+       /*     print(nextliveeelat.toString() +
                 nextliveeelng.toString() +
                 "next location latitude and longitude start from here----------->" +
                 nextlivelat.toString() +
-                nextlivelng.toString());
+                nextlivelng.toString());*/
             listtLatLong.add(new LatLng(nextlivelat!, nextlivelng!));
             if(firstcallapi==1){
 
-              print("iffff");
+             // print("iffff");
               //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
               getNextlocation(imei, transcationID, prevTime, formattedDate, prevImei);
               setState(() {
@@ -2149,7 +2146,7 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
             }
             else
             {
-              print("else-----------------------------------");
+            //  print("else-----------------------------------");
               getDirections(nextliveeelat, nextliveeelng, nextlivelat!, nextlivelng!,speedforCar,status,vehicleType);
               //checkMarkerInsideGeoPoi( LatLng(nextliveeelat!, nextliveeelng!), imei, vehicleRegNo, vehicleType);
 

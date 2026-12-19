@@ -14,21 +14,29 @@ class MainBloc extends Bloc<MainEvent, MainState> {
 
   var changepassword_Response;
 
-  MainBloc({required this.webService}) : super(MainInitialState());
+  //MainBloc({required this.webService}) : super(MainInitialState());
+  MainBloc({required this.webService}) : super(MainInitialState()) {
+    on<MainEvent>((event, emit) async {
+      await emit.forEach<MainState>(
+        mapEventToState(event),
+        onData: (state) => state,
+      );
+    });
+  }
 
   //get changepassword_Response => null;
 
-  @override
+
   Stream<MainState> mapEventToState(MainEvent event) async* {
     {
       if (event is LoginEvents) {
         try {
           yield LoginLoadingState();
           var loginresponse =
-          await webService.userLogin(event.username, event.password);
+          await webService.userLogin(event.username, event.password,event.dataTag);
           yield LoginLoadedState(loginResponse: loginresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield LoginErrorState(msg: e.toString());
         }
       }
@@ -44,7 +52,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token);
           yield UpdateLoginLoadedState(loginResponse: loginresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield UpdateLoginErrorState(msg: e.toString());
         }
       }
@@ -57,7 +65,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token);
           yield GoogleMapKeyLoadedState(keyResponse: keyResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield GoogleMapKeyErrorState(msg: e.toString());
         }
       }
@@ -74,7 +82,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           );
           yield CheckMenuRightsLoadedState(assignMenuRights: checkAssignMenuRightsRsponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield CheckMenuRightsErrorState(msg: e.toString());
         }
       }
@@ -88,7 +96,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield CheckForgetPasswordUserLoadedState(
               checkForgetPasswordUserResponse: checkForgetPasswordUserResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield CheckForgetPasswordUserErrorState(msg: e.toString());
         }
       } else if (event is ForgetPasswordEvents) {
@@ -99,7 +107,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield ForgetPasswordLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield ForgetPasswordErrorState(msg: e.toString());
         }
       } /*else if (event is ForgetPasswordEvents) {
@@ -110,7 +118,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield ForgetPasswordLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield ForgetPasswordErrorState(msg: e.toString());
         }
       } */else if (event is DashboradEvents) {
@@ -127,7 +135,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token);
           yield DashbordLoadedState(dashbordResponse: dashbordResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DashbordErrorState(msg: e.toString());
         }
       } else if (event is ResetPasswordEvents) {
@@ -138,7 +146,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield ResetPasswordLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield ResetPasswordErrorState(msg: e.toString());
         }
       }
@@ -151,11 +159,11 @@ class MainBloc extends Bloc<MainEvent, MainState> {
             event.token,
             event.email,
           );
-          print("Api response in event is--------${vehDetailResp}");
+          //print("Api response in event is--------${vehDetailResp}");
           yield ForgotpasswordLoadedState(
               forgotpassResponse: vehDetailResp);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield ForgotpasswordErrorState(msg: e.toString());
         }
       }
@@ -172,7 +180,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield OtpVerificationLoadedState(
               otpVerificationResponse: otpVerificationResp);
         } catch(e){
-          print(e.toString());
+          //print(e.toString());
           yield OtpVerificationErrorState(msg: e.toString());
         }
       } //End
@@ -185,7 +193,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield GetProfileDetailsLoadedState(
               getProfileResponse: getProfileResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield GetProfileDetailsErrorState(msg: e.toString());
         }
       } else if (event is UpdateProfileEvents) {
@@ -196,7 +204,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield UpdateProfileLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield UpdateProfileErrorState(msg: e.toString());
         }
       } else if (event is AllVehicleDetailEvents) {
@@ -211,7 +219,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AllVehicleDetailLoadedState(
               allVehicleDetailResponse: allVehicleDetailResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AllVehicleDetailErrorState(msg: e.toString());
         }
       }else if (event is ChangeOldPasswordEvents) {
@@ -223,7 +231,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           /* yield ChangeOldPasswordUserLoadedState(
               changepassword_Response: changepassword_Response);*/
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield ChangeOldPasswordUserErrorState(msg: e.toString());
         }
       }
@@ -238,7 +246,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           /* yield ChangeOldPasswordUserLoadedState(
               changepassword_Response: changepassword_Response);*/
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield UpdatePasswordUserErrorState(msg: e.toString());
         }
       }
@@ -250,7 +258,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchVehicleDetailLoadedState(
               searchVehicleResponse: searchVehicleResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchVehicleDetailErrorState(msg: e.toString());
         }
       } else if (event is AddVehicleEvents) {
@@ -260,7 +268,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.addVehicleRequest, event.token);
           yield AddVehicleLoadedState(addVehicleResponse: addVehicleResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AddVehicleErrorState(msg: e.toString());
         }
       } else if (event is EditVehicleEvents) {
@@ -270,7 +278,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.editVehicleRequest, event.vehicleid, event.token);
           yield EditVehicleLoadedState(editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield EditVehicleErrorState(msg: e.toString());
         }
       } else if (event is AllVendorDetailEvents) {
@@ -281,7 +289,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AllVendorDetailLoadedState(
               allVendorDetailResponse: allVendorDetailResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AllVendorDetailErrorState(msg: e.toString());
         }
       } else if (event is SearchVendorEvents) {
@@ -292,7 +300,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchVendorLoadedState(
               searchVendorResponse: searchVendorResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchVendorErrorState(msg: e.toString());
         }
       } else if (event is AddVendorEvents) {
@@ -303,7 +311,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AddVendorLoadedState(
               addNewVendorResponse: addNewVendorResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AddVendorErrorState(msg: e.toString());
         }
       } else if (event is EditVendorEvents) {
@@ -313,7 +321,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.editVendorRequest, event.vendorid, event.token);
           yield EditVendorLoadedState(editVendorResponse: editVendorResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield EditVendorErrorState(msg: e.toString());
         }
       } else if (event is AllDeviceEvents) {
@@ -323,7 +331,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.branchId, event.pageNumber, event.pageSize, event.token);
           yield AllDeviceLoadedState(allDeviceResponse: allDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AllDeviceErrorState(msg: e.toString());
         }
       } else if (event is AddDeviceEvents) {
@@ -333,7 +341,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.adddeviceRequest, event.token);
           yield AddDeviceLoadedState(addDeviceResponse: addDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AddDeviceErrorState(msg: e.toString());
         }
       } else if (event is SearchDeviceEvents) {
@@ -344,7 +352,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchDeviceLoadedState(
               searchDeviceResponse: searchDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchDeviceErrorState(msg: e.toString());
         }
       } else if (event is EditDeviceEvents) {
@@ -354,7 +362,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.adddeviceRequest, event.deviceId, event.token);
           yield EditDeviceLoadedState(editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield EditDeviceErrorState(msg: e.toString());
         }
       } else if (event is AllVendorNamesEvents) {
@@ -364,7 +372,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AllVendorNamesLoadedState(
               vendorNameResponse: vendorNameResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AllVendorNamesErrorState(msg: e.toString());
         }
       }
@@ -376,7 +384,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DeleteVendorMasterEventsLoadedState(
               vendorNameResponse: vendorNameResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DeleteVendorMasterEventsErrorState(msg: e.toString());
         }
       }
@@ -390,7 +398,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AllBranchNamesLoadedState(
               branchnameresponse: branchnameresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AllBranchNamesErrorState(msg: e.toString());
         }
       } else if (event is EditVendorEvents) {
@@ -400,7 +408,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.editVendorRequest, event.vendorid, event.token);
           yield EditVendorLoadedState(editVendorResponse: editVendorResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield EditVendorErrorState(msg: e.toString());
         }
       } else if (event is AllDriverEvents) {
@@ -410,7 +418,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.branchId, event.pageNumber, event.pageSize, event.token);
           yield AllDriverLoadedState(allDriverResponse: allDriverResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AllDriverErrorState(msg: e.toString());
         }
       }
@@ -423,7 +431,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token);
           yield SearchDriverLoadedState(searchDriverResponse: searchDriverResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchDriverErrorState(msg: e.toString());
         }
       }
@@ -435,7 +443,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.addDriverRequest, event.token);
           yield AddDriverLoadedState(addDriverResponse: addDriverResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AddDriverErrorState(msg: e.toString());
         }
       } else if (event is EditDriverEvents) {
@@ -445,7 +453,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.addDriverRequest, event.srno, event.token);
           yield EditDriverLoadedState(editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield EditDriverErrorState(msg: e.toString());
         }
       } else if (event is AllSubscriptionEvents) {
@@ -460,7 +468,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AllSubscriptionLoadedState(
               subscriptionMasterRespose: subscriptionMasterRespose);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AllSubscriptionErrorState(msg: e.toString());
         }
       } else if (event is SearchSubscriptionEvents) {
@@ -471,7 +479,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchSubscriptionLoadedState(
               searchSubscriptionResponse: searchSubscriptionResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchSubscriptionErrorState(msg: e.toString());
         }
       } else if (event is AddSubscriptionEvents) {
@@ -482,7 +490,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AddSubscriptionLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AddSubscriptionErrorState(msg: e.toString());
         }
       } else if (event is UpdateSubscriptionEvents) {
@@ -493,7 +501,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield UpdateSubscriptionLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield UpdateSubscriptionErrorState(msg: e.toString());
         }
       } else if (event is AllBranchMasterEvents) {
@@ -504,7 +512,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AllBranchMasterLoadedState(
               allBranchMasterResponse: allBranchMasterResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AllBranchMasterErrorState(msg: e.toString());
         }
       } else if (event is EditBranchEvents) {
@@ -514,7 +522,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.srno, event.vendorid, event.editBranchRequest, event.token);
           yield EditBranchLoadedState(editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield EditBranchErrorState(msg: e.toString());
         }
       } else if (event is SearchDriverMasterReportEvent) {
@@ -531,7 +539,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchDriverMasterReportLoadedState(
               searchResponse: driverMasterReportresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchDriverMasterReportErrorState(msg: e.toString());
         }
       } else if (event is SearchDatewiseTravelReportEvent) {
@@ -551,7 +559,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchDatewiseTravelReportLoadedState(
               searchResponse: driverMasterReportresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchDatewiseTravelReportErrorState(msg: e.toString());
         }
       }
@@ -574,7 +582,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DateWiseTravelHFilterSearchLoadedState(
               datedisetravelhistoryresponse: driverMasterReportresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DateWiseTravelHFilterSearchErrorState(msg: e.toString());
         }
       }
@@ -595,7 +603,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchOverSpeedCreateLoadedState(
               searchOverSpeedCreateResponse: search_overspeed_response);
         } catch (e) {
-          // print(e.toString());
+          // //print(e.toString());
           yield SearchOverSpeedCreateErrorState(msg: e.toString());
         }
       }
@@ -617,7 +625,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
       //         searchResponse: driverMasterReportresponse  );
 
       //   } catch (e) {
-      //     print(e.toString());
+      //     //print(e.toString());
       //     yield SearchDriverMasterReportErrorState(msg: e.toString());
       //   }
       // }
@@ -639,7 +647,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
       //         searchResponse: driverMasterReportresponse  );
 
       //   } catch (e) {
-      //     print(e.toString());
+      //     //print(e.toString());
       //     yield SearchDatewiseTravelReportErrorState(msg: e.toString());
       //   }
       // }
@@ -652,7 +660,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchBranchLoadedState(
               searchBranchResponse: searchDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchBranchErrorState(msg: e.toString());
         }
       } else if (event is AddBranchEvents) {
@@ -662,7 +670,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.addBranchRequest, event.token);
           yield AddBranchLoadedState(addBranchResponse: addBranchResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AddBranchErrorState(msg: e.toString());
         }
       } else if (event is AllAlertMasterEvents) {
@@ -672,7 +680,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.vendorId, event.branchId, event.pagenumber, event.pagesize);
           yield AllAlertLoadedState(alertMasterResponse: alertMasterResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AllAlertErrorState(msg: e.toString());
         }
       }
@@ -683,7 +691,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token, event.vendorId, event.branchId, event.AlertGroupName);
           yield DeleteAlertLoadedState(alertMasterResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DeleteAlertErrorState(msg: e.toString());
         }
       }
@@ -696,7 +704,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token, event.vendorId, event.branchId);
           yield DeleteBranchLoadedState(alertMasterResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DeleteBranchErrorState(msg: e.toString());
         }
       }
@@ -709,7 +717,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token, event.vendorId, event.branchId,event.id);
           yield DeleteDeviceLoadedState(alertMasterResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DeleteDeviceErrorState(msg: e.toString());
         }
       }
@@ -723,7 +731,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
     event.token, event.vendorId, event.branchId,event.id);
     yield DeleteUserLoadedState(alertMasterResponse: editDeviceResponse);
     } catch (e) {
-    print(e.toString());
+    //print(e.toString());
     yield DeleteUserErrorState(msg: e.toString());
     }
     }
@@ -738,7 +746,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
     event.token, event.vendorId, event.branchId,event.id);
     yield DeleteDriverLoadedState(alertMasterResponse: editDeviceResponse);
     } catch (e) {
-    print(e.toString());
+    //print(e.toString());
     yield DeleteDriverErrorState(msg: e.toString());
     }
     }
@@ -752,7 +760,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token, event.vendorId, event.branchId,event.id);
           yield DeleteVehicleLoadedState(alertMasterResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DeleteVehicleErrorState(msg: e.toString());
         }
       }
@@ -767,7 +775,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token, event.vendorId, event.branchId,event.userId,event.id);
           yield DeleteUserSubscriptionLoadedState(alertMasterResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DeleteUserSubscriptionErrorState(msg: e.toString());
         }
       }
@@ -779,7 +787,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchAlertLoadedState(
               searchAlertMasterResponse: searchAlertMasterResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchAlertErrorState(msg: e.toString());
         }
       } else if (event is AddAlertEvents) {
@@ -790,7 +798,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AddAlertLoadedState(
               addAlertMasterResponse: addAlertMasterResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AddAlertErrorState(msg: e.toString());
         }
       }
@@ -808,8 +816,8 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleExpiryLoadedState(
               getvehicleexpiryResponse: getvehicleexpiryResponse);
         } catch (e) {
-          print(e.toString());
-          print(e.toString());
+          //print(e.toString());
+          //print(e.toString());
         }
         //
         //! Travel Summary Search Event-------------------------
@@ -828,8 +836,8 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield filterVehicleExpiryLoadedState(
               filtervehicleexpiryResponse: filtervehicleexpiryResponse);
         } catch (e) {
-          print(e.toString());
-          print(e.toString());
+          //print(e.toString());
+          //print(e.toString());
         }
         //
         //! Travel Summary Search Event-------------------------
@@ -850,8 +858,8 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield searchVehicleExpiryLoadedState(
               searchvehicleexpiryResponse: searchvehicleexpiryResponse);
         } catch (e) {
-          print(e.toString());
-          print(e.toString());
+          //print(e.toString());
+          //print(e.toString());
         }
         //
         //! Travel Summary Search Event-------------------------
@@ -871,8 +879,8 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield filtersearchVehicleExpiryLoadedState(
               filtersearchvehicleexpiryResponse: filtersearchvehicleexpiryResponse);
         } catch (e) {
-          print(e.toString());
-          print(e.toString());
+          //print(e.toString());
+          //print(e.toString());
         }
         //
         //! Travel Summary Search Event-------------------------
@@ -884,7 +892,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.addAlertMasterRequest, event.alerttext, event.token);
           yield EditAlertLoadedState(editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield EditAlertErrorState(msg: e.toString());
         }
       } else if (event is AllCreateUserEvents) {
@@ -895,7 +903,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AllCreatedUserLoadedState(
               getAllCreateUserResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AllCreatedUserErrorState(msg: e.toString());
         }
       } else if (event is SearchCreateUserEvents) {
@@ -906,7 +914,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchCreatedUserLoadedState(
               searchCreatedUserResponse: searchCreatedUserResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchCreatedUserErrorState(msg: e.toString());
         }
       } else if (event is AddUserEvents) {
@@ -917,7 +925,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AddUserLoadedState(
               addCreatedUserResponse: addCreatedUserResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AddUserErrorState(msg: e.toString());
         }
       } else if (event is EditUserEvents) {
@@ -927,7 +935,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.addUserRequest, event.userId, event.token);
           yield EditUserLoadedState(editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield EditUserErrorState(msg: e.toString());
         }
       } else if (event is SerialNumberEvents) {
@@ -938,7 +946,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SerialNumberLoadedState(
               serialNumberResponse: serialNumberResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SerialNumberErrorState(msg: e.toString());
         }
       } else if (event is AlertNotificationEvents) {
@@ -956,7 +964,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AlertNotificationLoadedState(
               alertNotificationResponse: alertNotificationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AlertNotificationErrorState(msg: e.toString());
         }
       }
@@ -977,7 +985,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AlertNotificationEventsForDashBoardLoadedState(
               alertNotificationResponse: alertNotificationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AlertNotificationEventsForDashBoardErrorState(msg: e.toString());
         }
       }
@@ -998,7 +1006,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchNotificationLoadedState(
               searchAlertNotificationResponse: searchAlertNotificationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchNotificationErrorState(msg: e.toString());
         }
       } else if (event is DateWiseSearchAlertNotificationEvents) {
@@ -1022,7 +1030,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               dateWiseSearchAlertNotificationResponse:
               dateWiseSearchAlertNotificationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DateWiseSearchNotificationErrorState(msg: e.toString());
         }
       } else if (event is AnalyticsReportsStatusEvents) {
@@ -1042,7 +1050,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               analyticReportStatusClickResponse:
               analyticReportStatusClickResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AnalyticsReportsStatusErrorState(msg: e.toString());
         }
       } else if (event is SearchAnalyticsReportsStatusEvents) {
@@ -1061,7 +1069,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               searchAnalyticReportStatusClickResponse:
               searchAnalyticReportStatusClickResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchAnalyticsReportsStatusErrorState(msg: e.toString());
         }
       } else if (event is AnalyticsReportsDetailsEvents) {
@@ -1079,7 +1087,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AnalyticsReportsDetailsLoadedState(
               analyticReportDetailsResponse: analyticReportDetailsResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AnalyticsReportsDetailsErrorState(msg: e.toString());
         }
       } else if (event is FilteralertNotificationEvents) {
@@ -1100,7 +1108,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FilteralertNotificationLoadedState(
               filterAlertNotificationResponse: filterAlertNotificationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield FilteralertNotificationErrorState(msg: e.toString());
         }
       } else
@@ -1123,7 +1131,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchFilteralertNotificationLoadedState(
               filterAlertNotificationResponse: filterAlertNotificationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchFilteralertNotificationErrorState(msg: e.toString());
         }
       }
@@ -1140,7 +1148,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield ClearAlertNotificationByIdLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield ClearAlertNotificationByIdErrorState(msg: e.toString());
         }
       } else if (event is ClearAllAlertNotificationByIdEvents) {
@@ -1156,7 +1164,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield ClearAllAlertNotificationByIdLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield ClearAllAlertNotificationByIdErrorState(msg: e.toString());
         }
       }
@@ -1178,7 +1186,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleStatusLoadedState(
               vehicleStatusResponse: vehicleStatusResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VehicleStatusErrorState(msg: e.toString());
         }
       }
@@ -1202,7 +1210,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleSatusEventsForFilterLoadedState(
               vehicleStatusResponse: vehicleStatusResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VehicleSatusEventsForFilterErrorState(msg: e.toString());
         }
       }
@@ -1226,7 +1234,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleHistoryFilterLoadedState(
               vehicleHistoryFilterResponse: vehicleHistoryFilterResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VehicleHistoryFilterErrorState(msg: e.toString());
         }
       } else if (event is VehicleHistorySearchFilterEvents) {
@@ -1250,7 +1258,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleHistorySearchFilterLoadedState(
               vehicleHistoryFilterResponse: vehicleHistoryFilterResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VehicleHistorySearchFilterErrorState(msg: e.toString());
         }
       } else if (event is VehicleHistoryByIdDetailEvents) {
@@ -1271,7 +1279,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               vehicleHistoryByIdDetailResponse:
               vehicleHistoryByIdDetailResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VehicleHistoryByIdDetailErrorState(msg: e.toString());
         }
       } else if (event is VehicleStatusWithCountEvents) {
@@ -1283,7 +1291,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleStatusWithCountLoadedState(
               vehicleStatusWithCountResponse: vehicleStatusWithCountResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VehicleStatusWithCountErrorState(msg: e.toString());
         }
       } else if (event is LiveTrackingEvents) {
@@ -1298,7 +1306,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield LiveTrackingLoadedState(
               liveTrackingResponse: liveTrackingResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield LiveTrackingErrorState(msg: e.toString());
         }
       } else if (event is LiveTrackingByIdEvents) {
@@ -1313,7 +1321,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield LiveTrackingByIdLoadedState(
               liveTrackingByIdResponse: liveTrackingResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield LiveTrackingByIdErrorState(msg: e.toString());
         }
       } else if (event is StartLocationEvents) {
@@ -1324,7 +1332,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield StartLocationLoadedState(
               startLocationResponse: startLocationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield StartLocationErrorState(msg: e.toString());
         }
       } else if (event is StartLocationIMEIEvents) {
@@ -1339,7 +1347,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield StartLocationIMEILoadedState(
               startLocationResponse: startLocationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield StartLocationIMEIErrorState(msg: e.toString());
         }
       } else if (event is NextLocationEvents) {
@@ -1350,7 +1358,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield NextLocationLoadedState(
               startLocationResponse: startLocationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield NextLocationErrorState(msg: e.toString());
         }
       } else if (event is NextLocationIMEIEvents) {
@@ -1369,7 +1377,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield NextLocationIMEILoadedState(
               startLocationResponse: startLocationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield NextLocationIMEIErrorState(msg: e.toString());
         }
       } else if (event is LiveTrackingFilterEvents) {
@@ -1385,7 +1393,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield LiveTrackingFilterLoadedState(
               liveTrackingFilterResponse: liveTrackingFilterResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield LiveTrackingFilterErrorState(msg: e.toString());
         }
       } else if (event is SearchLiveTrackingFilterEvents) {
@@ -1402,7 +1410,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchLiveTrackingFilterLoadedState(
               liveTrackingFilterResponse: liveTrackingFilterResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchLiveTrackingFilterErrorState(msg: e.toString());
         }
       } else if (event is SearchLiveTrackingEvents) {
@@ -1419,7 +1427,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchLiveTrackingLoadedState(
               searchliveTrackingResponse: searchliveTrackingResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchLiveTrackingErrorState(msg: e.toString());
         }
       } else if (event is GetGeofenceCreateDetailEvents) {
@@ -1435,7 +1443,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield GetGeofenceCreateDetailLoadedState(
               geofenceCreateDetailsResponse: geofenceCreateDetailsResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield GetGeofenceCreateDetailErrorState(msg: e.toString());
         }
       }
@@ -1458,7 +1466,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield PostLiveAlertNotificationEventsLoadedState(
               alertNotificationResponse: alertNotificationResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield PostLiveAlertNotificationEventsErrorState(msg: e.toString());
         }
       }
@@ -1472,7 +1480,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchGeofenceCreateLoadedState(
               searchGeofenceCreateResponse: searchGeofenceCreateResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchGeofenceCreateErrorState(msg: e.toString());
         }
       } else if (event is DeleteGeofenceCreateEvents) {
@@ -1483,7 +1491,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DelectGeofenceCreateLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DeleteGeofenceCreateErrorState(msg: e.toString());
         }
       } else if (event is AddGeofenceEvents) {
@@ -1526,7 +1534,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield AddGeofenceLoadedState(
               addGeofenceResponse: addGeofenceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield AddGeofenceErrorState(msg: e.toString());
         }
       }
@@ -1556,7 +1564,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
       //     yield AddGeofenceLoadedState(
       //         addGeofenceResponse: addGeofenceResponse);
       //   } catch (e) {
-      //     print(e.toString());
+      //     //print(e.toString());
       //     yield AddGeofenceErrorState(msg: e.toString());
       //   }
       // }
@@ -1568,7 +1576,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield CreateAssignMenuRightsLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield CreateAssignMenuRightsErrorState(msg: e.toString());
         }
       } else if (event is RemoveAssignMenuRightsEvents) {
@@ -1579,7 +1587,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield RemoveAssignMenuRightsLoadedState(
               editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield RemoveAssignMenuRightsErrorState(msg: e.toString());
         }
       } else if (event is OverSpeedEvents) {
@@ -1598,7 +1606,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield OverSpeedLoadedState(
               OverspeedReportResponse: getOverspeedREportResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield OverSpeedErrorState(msg: e.toString());
         }
       } else if (event is SearchOverSpeedCreateEvents) {
@@ -1617,7 +1625,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchOverSpeedCreateLoadedState(
               searchOverSpeedCreateResponse: search_overspeed_response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           //   yield SearchOverSpeedCreateErrorState(msg: e.toString());
           // }
         }
@@ -1644,9 +1652,9 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           );
           yield SearchFramePacketGridLoadedState(
               searchFramePacketgrid: frame_packet_grid_response);
-          print("Serch pkt res------$frame_packet_grid_response");
+          //print("Serch pkt res------$frame_packet_grid_response");
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchFramePacketGridErrorState(msg: e.toString());
         }
         //! VTSLive Geofence ----------------->
@@ -1658,7 +1666,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token, event.vendorid, event.branchid, event.vehicleregNo);
           yield VTSLiveGeofenceLoadedState(vtsLiveGeo: vts_live_response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VTSLiveGeofenceErrorState(msg: e.toString());
         }
       }
@@ -1671,7 +1679,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token, event.vendorid, event.branchid, event.vehicleregNo);
           yield VTSLivePOILoadedState(vtsLivepoi: vts_live_response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VTSLivePOIErrorState(msg: e.toString());
         }
       }
@@ -1694,8 +1702,8 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield TravelSummaryReportLoadedState(
               TravelSummaryResponse: travelsummaryresponse);
         } catch (e) {
-          print(e.toString());
-          print(e.toString());
+          //print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -1719,7 +1727,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield TravelSummarySearchLoadedState(
               travelSummaryResponse: travelsummarysearch);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
 //! Travel Summary Filter Event-------------------------
       }else if (event is TravelSummaryFilterEvent) {
@@ -1740,7 +1748,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield TravelSummaryFilterLoadedState(
               travelSummaryFilterResponse: travelsummaryfilter);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
         //! Distance Summary Alldata Event-------------------------
       }
@@ -1764,7 +1772,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield TravelSummaryFiltersearchLoadedState(
               travelSummaryFilterResponse: travelsummaryfilter);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
         //! Distance Summary Alldata Event-------------------------
       }
@@ -1787,7 +1795,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DistanceSummaryLoadedState(
               DistanceSummaryResponse: distancesummaryresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       } else if (event is VTSHistorySpeedParameterEvent) {
         try {
@@ -1807,7 +1815,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VTSHistorySpeedParameterLoadedState(
               vtsLiveGeo: vts_history_speed_parameter);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VTSHistorySpeedParameterErrorState(msg: e.toString());
         }
       }
@@ -1829,7 +1837,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DistanceSummaryFilterLoadedState(
               DistanceSummaryFilterResponse: distancesummaryfilterresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       else if (event is DistanceSummaryFilterSearchEvent) {
@@ -1850,7 +1858,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DistanceSummaryFilterSearchLoadedState(
               DistanceSummaryFilterResponse: distancesummaryfilterSearchresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -1873,7 +1881,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DistanceSummarySearchLoadedState(
               distancesummarysearch: distancesummarysearchresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DistanceSummaryErrorState(msg: e.toString());
         }
       } else if (event is DriverWiseVehicleAssignEvent) {
@@ -1890,7 +1898,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DriverWiseVehicleAssignLoadedState(
               DriverWiseVehicleAssignResponse: driverwisevehicleassignresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       } else if (event is DriverVehicleFilterEvent) {
         try {
@@ -1907,12 +1915,12 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DriverWiseVehicleFilterLoadedState(
               DriverWiseVehicleFilterResponse: driverwisevehicleassignresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //! Main bloc for search element of driver wise Assign  Master report
       else if (event is SearchDriverwiseVehAssignDetailsEvent) {
-        print("Enter in main bloc event.......${event.searchText}");
+        //print("Enter in main bloc event.......${event.searchText}");
         try {
           yield SearchDriverVehAssignReportLoadingState();
           var findstrDetailResp =
@@ -1924,17 +1932,17 @@ class MainBloc extends Bloc<MainEvent, MainState> {
             event.pageNumber,
             event.pageSize,
           );
-          print("Api response in event is--------${findstrDetailResp}");
+          //print("Api response in event is--------${findstrDetailResp}");
           yield SearchDriverVehAssignReportLoadedState(
               searchvehassignResponse: findstrDetailResp);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchDriverVehAssignReportErrorState(msg: e.toString());
         }
       }
       //End.
       else if (event is DriverwiseVAFilterSearchEvent) {
-        print("Enter in main bloc event.......${event.searchText}");
+        //print("Enter in main bloc event.......${event.searchText}");
         try {
           yield DriverWiseVAFilterSearchLoadingState();
           var findstrDetailResp = await webService.driverwisevafiltersearch(
@@ -1946,11 +1954,11 @@ class MainBloc extends Bloc<MainEvent, MainState> {
             event.pageNumber,
             event.pageSize,
           );
-          print("Api response in event is--------${findstrDetailResp}");
+          //print("Api response in event is--------${findstrDetailResp}");
           yield DriverWiseVAFilterSearchLoadedState(
               searchvehassignResponse: findstrDetailResp);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DriverWiseVAFilterSearchErrorState(msg: e.toString());
         }
       } else if (event is DateWiseTravelHistoryEvent) {
@@ -1971,7 +1979,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DateWiseTravelHistoryLoadedState(
               datedisetravelhistoryresponse: datewisetravelhistoryresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       } else if (event is DriverMasterEvent) {
         try {
@@ -1986,7 +1994,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DriverMasterLoadedState(
               drivermasterreportresponse: DriverMasterReportresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //Main bloc for get vehicle reports event-----
@@ -1999,11 +2007,11 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.branchid,
               event.pageNumber,
               event. pageSize);
-          print("Api response in event is--------${vehDetailResp}");
+          //print("Api response in event is--------${vehDetailResp}");
           yield GetVehicleReportLoadedState(
               vehicleReportResponse: vehDetailResp);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield GetVehicleReportErrorState(msg: e.toString());
         }
       }
@@ -2018,11 +2026,11 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.branchid,
               event.pageNumber,
               event.pageSize);
-          print("Api response in event is--------${vehDetailResp}");
+          //print("Api response in event is--------${vehDetailResp}");
           yield GetVehicleMasterReportLoadedState(
               vehiclemasterReportResponse: vehDetailResp);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield GetVehicleMasterReportErrorState(msg: e.toString());
         }
       }
@@ -2043,7 +2051,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleMasterFilterSearchLoadedState(
               vehiclemasterfiltersearch: vehiclestatusreportfilterseachbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -2063,12 +2071,12 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleMasterFilterSearchLoadedState(
               vehiclemasterfiltersearch: vehiclestatusreportfilterseachbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //Main bloc for searching element in vehicle Details report
       else if (event is SearchVehReportDetailsEvent) {
-        print("Enter in main bloc event.......");
+        //print("Enter in main bloc event.......");
         try {
           yield SearchVehicleReportLoadingState();
           var vehDetailResp = await webService.findStringInvehicledetailReport(
@@ -2080,11 +2088,11 @@ class MainBloc extends Bloc<MainEvent, MainState> {
             event.pageNumber,
             event.pageSize,
           );
-          print("Api response in event is--------${vehDetailResp}");
+          //print("Api response in event is--------${vehDetailResp}");
           yield SearchVehicleReportLoadedState(
               searchVehicleReportResponse: vehDetailResp);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchVehicleReportErrorState(msg: e.toString());
         }
       }
@@ -2093,21 +2101,21 @@ class MainBloc extends Bloc<MainEvent, MainState> {
 
       //Main bloc for fetch element of Device Master report
       else if (event is DeviceMasterReportEvent) {
-        print("Enter in main bloc event.......");
+        //print("Enter in main bloc event.......");
         try {
           yield DeviceMasterFilterLoadingState();
           var deviceMaster = await webService.devicemasterreport(event.token,event.vendorid,
               event.branchid,  event.pagenumber, event.pagesize);
-          print("Api response in event is--------${deviceMaster}");
+          //print("Api response in event is--------${deviceMaster}");
           yield DeviceMasterReportLoadedState(deviceData: deviceMaster);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield DeviceMasterReportErorrState(msg: e.toString());
         }
       }
       // overspeed filter
       else if (event is OverSpeedFilterEvents) {
-        print("Enter in main bloc event.......");
+        //print("Enter in main bloc event.......");
         try {
           yield OverSpeedFilterLoadingState();
           var overspeed = await webService.overspeedfilter(
@@ -2120,17 +2128,17 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.vehiclelist,
               event.pagenumber,
               event.pagesize);
-          print("Api response in event is--------${overspeed}");
+          //print("Api response in event is--------${overspeed}");
           yield OverSpeedFilterLoadedState(overspeedFilter: overspeed);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield OverSpeedFilterErorrState(msg: e.toString());
         }
       }
       //End.
       // overspeed filter
       else if (event is OverSpeedFilterSearchEvents) {
-        print("Enter in main bloc event.......");
+        //print("Enter in main bloc event.......");
         try {
           yield OverSpeedFilterSearchLoadingState();
           var overspeed = await webService.overspeedfiltersearch(
@@ -2144,11 +2152,11 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.searchText,
               event.pageNumber,
               event.pageSize);
-          print("Api response in event is--------${overspeed}");
+          //print("Api response in event is--------${overspeed}");
           yield OverSpeedFilterSearchLoadedState(
               overspeedvehiclefilterresponse: overspeed);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield OverSpeedFilterSearchErorrState(msg: e.toString());
         }
       } else if (event is FramePacketEvents) {
@@ -2171,7 +2179,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FramePacketLoadedState(
               FramePacketResponse: frame_packet_response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       } else if (event is FrameFilterSearchEvent) {
         try {
@@ -2194,7 +2202,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameFilterSearchLoadedState(
               searchFramePacket: frame_packet_response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       else if (event is FrameGridFilterSearchEvent) {
@@ -2218,7 +2226,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameGridFilterSearchLoadedState(
               searchFrameGridPacket: frame_packet_response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       // frame packet grid ----------
@@ -2242,7 +2250,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FramePacketGridLoadedState(
               FramePacketGridResponse: framepacketgridresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //vehicle Status group
@@ -2265,11 +2273,11 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleStatusGroupLoadedState(
               VehicleStatusGroupResponse: vehiclestatusgroupresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       } else if (event is SearchDeviceMasterReportDetailsEvent) {
-        print(
-            "Enter in main bloc event of serach vehicle rept.......${event.searchText}");
+        //print(
+           // "Enter in main bloc event of serach vehicle rept.......${event.searchText}");
         try {
           yield SearchDeviceMasterReportLoadingState();
           var finddmDetailResp = await webService.findStringInDMReport(
@@ -2280,21 +2288,21 @@ class MainBloc extends Bloc<MainEvent, MainState> {
             event.pageNumber,
             event.pageSize,
           );
-          print("Api response in event is--------${finddmDetailResp}");
+          //print("Api response in event is--------${finddmDetailResp}");
           yield SearchDeviceMasterReportLoadedState(
               searchdmReportResponse: finddmDetailResp);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
 
           yield SearchDeviceMasterReportErrorState(msg: e.toString());
-          print("error msg--------${e.toString()}");
+          //print("error msg--------${e.toString()}");
         }
       }
 
       // device master filter search
       else if (event is DeviceMasterFilterSearchEvent) {
-        print(
-            "Enter in main bloc event of filter serach vehicle rept.......${event.searchText}");
+        //print(
+         //   "Enter in main bloc event of filter serach vehicle rept.......${event.searchText}");
         try {
           yield DeviceMasterFilterSearchLoadingState();
           var finddmDetailResp = await webService.devicemasterfiltersrch(
@@ -2306,21 +2314,21 @@ class MainBloc extends Bloc<MainEvent, MainState> {
             event.pageNumber,
             event.pageSize,
           );
-          print("Api response in event is--------${finddmDetailResp}");
+          //print("Api response in event is--------${finddmDetailResp}");
           yield DeviceMasterFilterSearchLoadedState(
               searchdmfReportResponse: finddmDetailResp);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
 
           yield DeviceMasterFilterSearchErrorState(msg: e.toString());
-          print("error msg--------${e.toString()}");
+          //print("error msg--------${e.toString()}");
         }
       }
 
       // drivermaster filter search
       else if (event is DriverMasterFilterSearchEvent) {
-        print(
-            "Enter in main bloc event of filter serach vehicle rept.......${event.searchText}");
+        //print(
+         //   "Enter in main bloc event of filter serach vehicle rept.......${event.searchText}");
         try {
           yield DriverMasterFilterSearchLoadingState();
           var finddmDetailResp = await webService.drivermasterfilsearch(
@@ -2332,14 +2340,14 @@ class MainBloc extends Bloc<MainEvent, MainState> {
             event.pagenumber,
             event.pagesize,
           );
-          print("Api response in event is--------${finddmDetailResp}");
+          //print("Api response in event is--------${finddmDetailResp}");
           yield DriverMasterFilterSearchLoadedState(
               searchResponse: finddmDetailResp);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
 
           yield DriverMasterFilterSearchErrorState(msg: e.toString());
-          print("error msg--------${e.toString()}");
+          //print("error msg--------${e.toString()}");
         }
       }
 
@@ -2364,7 +2372,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleStatusReportLoadedState(
               VehicleStatusReportResponse: vehiclestatusreportresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       else if (event is VehicleSatusEventsForMap) {
@@ -2385,7 +2393,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleSatusEventsForMapLoadedState(
               vehicleStatusResponse: vehicleStatusResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VehicleSatusEventsForMapErrorState(msg: e.toString());
         }
       }
@@ -2410,12 +2418,12 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleStatusSummaryLoadedState(
               VehicleStatusSummaryResponse: vehiclestatussummaryresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //Main bloc for search element of Device Master report
       else if (event is SearchDeviceMasterReportDetailsEvent) {
-        print("Enter in main bloc event.......");
+        //print("Enter in main bloc event.......");
         try {
           yield SearchDeviceMasterReportLoadingState();
           var finddmDetailResp = await webService.findStringInDMReport(
@@ -2426,11 +2434,11 @@ class MainBloc extends Bloc<MainEvent, MainState> {
             event.pageNumber,
             event.pageSize,
           );
-          print("Api response in event is--------${finddmDetailResp}");
+          //print("Api response in event is--------${finddmDetailResp}");
           yield SearchDeviceMasterReportLoadedState(
               searchdmReportResponse: finddmDetailResp);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchDeviceMasterReportErrorState(msg: e.toString());
         }
       }
@@ -2466,7 +2474,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleReportFilterLoadedState(
               vehicleReportFilter: vehiclereportfilterbloc);
         } catch (e) {
-          print("vehicle report went wrong in main bloc");
+          //print("vehicle report went wrong in main bloc");
           yield VehicleReportFilterErorrState(msg: e.toString());
         }
       }
@@ -2556,7 +2564,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameFilterSearchemrLoadedState(
               searchFramePacket: frame_packet_response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //login packt
@@ -2581,7 +2589,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameFilterSearchloginLoadedState(
               searchFramePacket: frame_packet_response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //health packet
@@ -2606,7 +2614,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameFilterSearchhealthLoadedState(
               searchFramePacket: frame_packet_response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //ota packet
@@ -2631,7 +2639,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameFilterSearchotaLoadedState(
               searchFramePacket: frame_packet_response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //frame emr packet option filter
@@ -2655,7 +2663,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               frameFilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
           yield FrameFilteremrpacketErorrState(msg:e.toString());
-          print(e.toString());
+          //print(e.toString());
         }
       }
       // frame packet otaoption
@@ -2679,7 +2687,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               frameFilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
           yield FrameFilterotapacketErorrState(msg:e.toString());
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //frame packet healthpacketoption
@@ -2703,7 +2711,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               frameFilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
           yield FrameFilterhealthpacketErorrState(msg:e.toString());
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //frame packet datapacketoption
@@ -2727,7 +2735,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               frameFilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
           yield FrameFilterdatapacketErorrState(msg:e.toString());
-          print(e.toString());
+          //print(e.toString());
         }
       }
       else if (event is Vehiclestatusreportfilter) {
@@ -2750,7 +2758,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleStatusFilterLoadedState(
               VehicleStatusReportResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -2772,7 +2780,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleWiseTravelLoadedState(
               vehiclewisetravelResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -2796,7 +2804,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleWiseTimeWiseTravelLoadedState(
               vehiclewisewimewisetravelResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //   Vehicle wise time wise driver code
@@ -2812,7 +2820,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleWiseTWiseDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -2834,7 +2842,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleWiseFilterLoadedState(
               vehiclewisefilterResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -2857,7 +2865,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleWiseFilterSearchLoadedState(
               vehiclewisefilterResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -2882,7 +2890,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleWiseTWiseFilterSearchLoadedState(
               vehiclewisefilterResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -2906,7 +2914,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleWiseTimeWiseFilterLoadedState(
               vehiclewisetimewisefilterResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -2928,7 +2936,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleWiseSearchLoadedState(
               vehiclewisesearchResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -2952,7 +2960,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleWiseTimeWiseSearchLoadedState(
               vehiclewisetimewisesearchResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //timewise travel history
@@ -2976,7 +2984,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield TimeWiseTravelhistoryLoadedState(
               timewisetravelhistoryResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       // date and time wise distance travel
@@ -2999,7 +3007,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DateAndTimeWiseTravelLoadedState(
               dateandtimewisetravelResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3023,7 +3031,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DateAndTimeWiseFilterLoadedState(
               dateandtimewisefilterResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3047,7 +3055,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DateAndTimeWiseSearchLoadedState(
               dateandtimewisesearchResponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3069,14 +3077,14 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.searchtext,
               event.pagenumber,
               event.pagesize);
-          print(
-              "Entering in main bloc of DateAndTimeWiseDFilterSearchLoadingState");
+          //print(
+          //    "Entering in main bloc of DateAndTimeWiseDFilterSearchLoadingState");
           yield DateAndTimeWiseDFilterSearchLoadedState(
               dateandtimewisetravelResponse: vehiclestatusreportfilterbloc);
-          print(
-              "Entering in main bloc of DateAndTimeWiseDFilterSearchLoadedState");
+          //print(
+         //     "Entering in main bloc of DateAndTimeWiseDFilterSearchLoadedState");
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       else if (event is otaFrameGridFilterSearchEvent) {
@@ -3101,7 +3109,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               searchFrameGridPacket: frame_packet_response);
         } catch (e) {
           otaFrameGridFilterSearchErrorState(msg: e.toString());
-          print("error"+e.toString());
+          //print("error"+e.toString());
         }
       }
 
@@ -3128,7 +3136,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               searchFrameGridPacket: frame_packet_response);
         } catch (e) {
           emrFrameGridFilterSearchErrorState(msg: e.toString());
-          print("error"+e.toString());
+          //print("error"+e.toString());
         }
       }
       // health packet filter search
@@ -3154,7 +3162,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               searchFrameGridPacket: frame_packet_response);
         } catch (e) {
           healthFrameGridFilterSearchErrorState(msg: e.toString());
-          print("error"+e.toString());
+          //print("error"+e.toString());
         }
       }
 
@@ -3181,7 +3189,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               searchFrameGridPacket: frame_packet_response);
         } catch (e) {
           loginFrameGridFilterSearchErrorState(msg: e.toString());
-          print("error"+e.toString());
+          //print("error"+e.toString());
         }
       }
       // Frame emrpacket grid filter
@@ -3206,7 +3214,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameemrGridFilterLoadedState(
               framegridFilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       // Frame otapacket grid filter
@@ -3231,7 +3239,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameotaGridFilterLoadedState(
               framegridFilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 // Frame healthpacket grid filter
@@ -3256,7 +3264,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FramehealthGridFilterLoadedState(
               framegridFilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       // Frame loginpacket grid filter
@@ -3281,7 +3289,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameloginGridFilterLoadedState(
               framegridFilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       // Frame packet filter
@@ -3304,7 +3312,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameFilterLoadedState(
               frameFilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3330,7 +3338,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FrameGridFilterLoadedState(
               framegridFilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3346,7 +3354,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DMFDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3362,7 +3370,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleVSrNoLoadedState(
               vehiclevsrnoresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       } else if (event is VehiclewiseDrivercode) {
         try {
@@ -3375,7 +3383,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleWiseDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3392,7 +3400,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleMasterVSrNoLoadedState(
               vehiclemastervsrnoresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3408,7 +3416,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FramePacketOptiongridLoadedState(
               vehiclevsrnoresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3424,7 +3432,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleStsRptDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3441,7 +3449,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DateWiseDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       } else if (event is DateAndTimeWiseDriverCode) {
         try {
@@ -3455,7 +3463,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DateAndTimeWiseDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3471,7 +3479,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleStatusSummaryDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3487,7 +3495,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleStatusReportDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3503,7 +3511,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehicleStatusGroupDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3520,7 +3528,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DriverWiseDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3537,7 +3545,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FramePacketDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3554,7 +3562,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield FramePacketGridDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3571,7 +3579,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield OverSpeedVehicleFilterLoadedState(
               overspeedvehiclefilterresponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       // search frame packet report ----------
@@ -3594,9 +3602,9 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           );
           yield SearchFramePacketLoadedState(
               searchFramePacket: frame_packet_response);
-          print("Serch pkt res------$frame_packet_response");
+          //print("Serch pkt res------$frame_packet_response");
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchFramePacketErrorState(msg: e.toString());
         }
       }
@@ -3622,9 +3630,9 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           );
           yield SearchFramePacketGridLoadedState(
               searchFramePacketgrid: frame_packet_grid_response);
-          print("Serch pkt res------$frame_packet_grid_response");
+          //print("Serch pkt res------$frame_packet_grid_response");
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchFramePacketGridErrorState(msg: e.toString());
         }
       } else if (event is SearchVehicleStatusGroupEvent) {
@@ -3644,9 +3652,9 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.pagesize);
           yield SearchVehicleStatusGroupLoadedState(
               searchVehicleStatusGroupResponse: response);
-          print("Serch pkt res------$response");
+          //print("Serch pkt res------$response");
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield SearchVehicleStatusGroupErrorState(msg: e.toString());
         }
       }
@@ -3671,7 +3679,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchVehicleStatusReportLoadedState(
               searchvehicleStatusGroupResponse: vehiclestatusreportresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
         yield SearchVehicleStatusReportErrorState(
             msg: "Enetr in Error state...");
@@ -3699,7 +3707,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchVehicleStatusSummaryLoadedState(
               searchVehicleStatusGroupResponse: vehiclestatussummaryresponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3723,7 +3731,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehStatusFilterSearchLoadedState(
               searchvehicleStatusGroupResponse: response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VehStatusFilterSearchErrorState(msg: e.toString());
         }
       }
@@ -3748,7 +3756,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehSummaryFilterSearchLoadedState(
               searchvehicleSummaryResponse: response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VehSummaryFilterSearchErrorState(msg: e.toString());
         }
       }
@@ -3773,7 +3781,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield VehGroupFilterSearchLoadedState(
               searchvehicleGroupResponse: response);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield VehGroupFilterSearchErrorState(msg: e.toString());
         }
       }
@@ -3791,7 +3799,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield DriverMasterDriverCodeLoadedState(
               dmfdriverCoderesponse: vehiclestatusreportfilterbloc);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
 
@@ -3830,7 +3838,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield PointOfInterestCreateLoadedState(
               createPointOfInterest: pointOfInterestCreateDetailsResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield PointOfInterestCreateErrorState(msg: e.toString());
         }
       }
@@ -3850,7 +3858,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield SearchPointOfInterestLoadedState(
               searchPointOfInterest: searchPointOfInterestDetailsResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield PointOfInterestCreateErrorState(msg: e.toString());
         }
         //! Dropdown Point Of Interest Bloc----------------
@@ -3862,7 +3870,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           yield PointofInterestDropdownLoadedState(
               dropdownPointOfInterest: dropdownpointofinterest);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield PointofInterestDropdownErrorState(msg: e.toString());
         }
       }
@@ -3873,7 +3881,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
           var poitypecode = await webService.poitypecode(event.token);
           yield POITypeLoadedState(poitypelist: poitypecode);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //! POI post data mainbloc----------------
@@ -3906,7 +3914,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token, event.vendorid, event.branchid, event.srno);
           yield POIDeleteLoadedState(editDeviceResponse: editDeviceResponse);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
           yield POIDeleteErrorState(msg: e.toString());
         }
       }
@@ -3918,7 +3926,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token, event.vendorid, event.branchid, event.routename);
           yield GetRoutesDetailLoadedState(routenamelist: routenamedetail);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
         //! VTS Geofence---------------------------------->
       } else if (event is GettingRouteGGR) {
@@ -3928,7 +3936,7 @@ class MainBloc extends Bloc<MainEvent, MainState> {
               event.token, event.vendorid, event.branchid);
           yield RouteNameListLoadedState(routenamelist: routenamelist);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
       //! Route Define Post Data-------------------------------->
@@ -3968,12 +3976,12 @@ class MainBloc extends Bloc<MainEvent, MainState> {
             event.pagenumber,
             event.pagesize,
           );
-          print(
-              "Enter in main bloc of speed data-----------${getvehspeedDetailres.data!.length}");
+          //print(
+            //  "Enter in main bloc of speed data-----------${getvehspeedDetailres.data!.length}");
           yield GetVehSpeedLoadedState(
               getVehSpeedResponse: getvehspeedDetailres);
         } catch (e) {
-          print(e.toString());
+          //print(e.toString());
         }
       }
     }

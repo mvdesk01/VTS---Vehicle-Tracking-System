@@ -13,7 +13,6 @@ import 'package:flutter_vts/model/device/Errors.dart';
 import 'package:flutter_vts/model/mapkey/GoogleMapKey.dart';
 import 'package:flutter_vts/screen/HttpClientManager.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-
 import 'package:flutter_vts/model/alert/search_alert_master_screen.dart';
 import 'package:flutter_vts/model/alert_notification/alert_notification_response.dart';
 import 'package:flutter_vts/model/alert_notification/date_wise_search_alert_notification_response.dart';
@@ -210,47 +209,22 @@ class WebService {
   bool calledOneTime=false;
   final HttpClient customClient = HttpClientManager().client;
 
-  Future<HttpClient> setupHttpClient() async {
-    final securityContext = SecurityContext.defaultContext;
-    try {
-      final certificate = await rootBundle.load('assets/m-techinnovations-com.pem');
-      securityContext.setTrustedCertificatesBytes(certificate.buffer.asUint8List());
-    } catch (e) {
-      print('Error loading certificate: $e');
-      throw Exception('Failed to load certificate, cannot proceed securely.');
-      //  return null;
-    }
-    //  customClient=HttpClient(context: securityContext);
-    return HttpClient(context: securityContext);
-  }
-
   SearchStringClass searchStrClass = SearchStringClass(searchStr: '');
-  Future<LoginResponse> userLogin(String username, String password) async {
 
-    /*  if(calledOneTime==false) {
+  Future<LoginResponse> userLogin(String username, String password, String datatag) async {
 
-      final customClient = await setupHttpClient();
-      calledOneTime=true;
-      print('calledOneTime Iffff : $calledOneTime');
-
-    }
-    else{
-      print('calledOneTime Else : $calledOneTime');
-
-    }*/
-    //  final customClient = HttpClientSingleton().client;
-
-    // Define the URL and the data to send
     final url = Uri.parse(Constant.loginUrl);
     final requestData = {
       'username': username,
       'password': password,
+      'dbpara' : datatag
     };
 
+    print('userid - password: $username - $password');
+    print('login url: $url');
 
-    // Create a POST request
+    // Create a POST requesthttp.
     final request = await customClient.postUrl(url);
-
 
     // Set headers (optional)
     request.headers.set('Content-Type', 'application/json');
@@ -263,10 +237,22 @@ class WebService {
 
     // Handle the response
     final responseBody = await response.transform(utf8.decoder).join();
+    print('Response data: $responseBody'+"Statuscode--"+response.statusCode.toString());
+
     if (response.statusCode == HttpStatus.ok) {
-      print('Response data: $responseBody');
-    } else {
+     print('Response data: $responseBody');
+    } else  if(response.statusCode == HttpStatus.badRequest) {
+      Fluttertoast.showToast(
+        msg: " Please Enter Correct Username and Password...!",
+        toastLength: Toast.LENGTH_LONG,
+        timeInSecForIosWeb: 1,
+        backgroundColor: Colors.red, // Set the background color
+        textColor: Colors.white, // Set the text color
+      );
       print('Request failed with status: ${response.statusCode}');
+    }
+    else{
+
     }
 
 
@@ -336,17 +322,18 @@ class WebService {
     return LoginResponse.fromJson(jsonDecode(response.body));*/
 
   }
+
   Future<LoginResponse> updateLogin(String menuCaption, int vendorSrNo,
       int branchsrno, int userId, String sessionId, String token) async {
-    print(Constant.updateloginUrl +menuCaption
+  /*  print(Constant.updateloginUrl +menuCaption
         +"vendor--"+vendorSrNo.toString()
         +"branchsrno--"+branchsrno.toString()
         +"userId--"+userId.toString()
-        +"sessionId--"+sessionId.toString()
+        +"sessionId--"+sessionId.toString()*/
 
 
 
-    );
+    //);
 
 
     //   final customClient = await setupHttpClient();
@@ -379,7 +366,7 @@ class WebService {
     // Handle the response
     final responseBody = await response.transform(utf8.decoder).join();
     if (response.statusCode == HttpStatus.ok) {
-      print('Response data: $responseBody');
+    print('Response data: $responseBody');
     } else {
       print('Request failed with status: ${response.statusCode}');
     }
@@ -453,6 +440,7 @@ class WebService {
       ) async {
     print(Constant.baseUrl + "" + api);
 
+
     final response = await http.get(
       Uri.parse(Constant.baseUrl + "" + api),
       headers: <String, String>{
@@ -477,13 +465,13 @@ class WebService {
       int branchid,
       int userId,
       String token) async {
-    print("******Check Menu Rights Url************"+Constant.checkAssignMenuRights +
+  /*  print("******Check Menu Rights Url************"+Constant.checkAssignMenuRights +
         "" +
         vendorId.toString() +
         "/" +
         branchid.toString() +
         "/" +
-        userId.toString()+token);
+        userId.toString()+token);*/
 
        final response = await http.get(
       Uri.parse(Constant.checkAssignMenuRights +
@@ -679,10 +667,10 @@ class WebService {
       },
     );*/
 
-    print("Dashboard url====="+Constant.dashboardUrl);
+    // print("Dashboard url====="+Constant.dashboardUrl);
     // final customClient = await setupHttpClient();
 
-    //print("custom client====="+customClient);
+ //   print("custom client====="+customClient);
 
     final url =Uri.parse(Constant.dashboardUrl +
         "" +
@@ -700,6 +688,7 @@ class WebService {
         "&PageSize=" +
         PageSize.toString());
     //   try{
+    print("Dashboard url====="+url.toString());
 
     // Open the request with the custom HttpClient
     final request =  await customClient.getUrl(url);
@@ -763,6 +752,7 @@ class WebService {
       },
 
     );
+    print("forgotpass response..."+response.body);
 
     if(response.statusCode.toString() == "200"){
       Fluttertoast.showToast(msg: "OTP Send Successfully",
@@ -774,7 +764,7 @@ class WebService {
           timeInSecForIosWeb: 3 );
     }
 
-    print("forgotpass response..."+response.body);
+   print("forgotpass response..."+response.body);
     print("forgotpass status code"+response.statusCode.toString());
     return Forgotpassword.fromJson(jsonDecode(response.body));
   }
@@ -800,7 +790,7 @@ class WebService {
   {
     print(Constant.forgetPasswordOtpVerification+
         userId.toString() + "?" +"OTPCode="+ otp.toString());
-    //  https://vtsgpsapi.m-techinnovations.com/api/ForgetPassword/VerifyOTP/145?OTPCode=246213
+    //  https://vtsgpsapiv2.m-techinnovations.com/api/ForgetPassword/VerifyOTP/145?OTPCode=246213
 
     final response = await http.post(
       Uri.parse(Constant.forgetPasswordOtpVerification+
@@ -1114,7 +1104,7 @@ class WebService {
       AddVehicleRequest addVehicleRequest, String token) async {
     print("ADD Vehicle Master--------"+Constant.addNewVehicleUrl+
 
-        addVehicleRequest.vendorSrNo.toString()+"/"+
+       addVehicleRequest.vendorSrNo.toString()+"/"+
         addVehicleRequest.branchSrNo.toString()+"/"+
         addVehicleRequest.vehicleRegNo.toString()+"/"+
         addVehicleRequest.vehicleName.toString()+"/"+
@@ -1699,7 +1689,7 @@ class WebService {
       String token,int vendorId, int branchid,
 
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/Branch/1/1
+    // https://vtsgpsapiv2.m-techinnovations.com/api/Branch/1/1
     String getbranchnameUrl = Constant.branchNameUrl +vendorId.toString()+"/"+
         branchid.toString();
 
@@ -1760,7 +1750,7 @@ class WebService {
       AddDeviceRequest addDeviceRequest, String token) async {
     print("ADD DEvice--------------"+Constant.addNewDeviceUrl+
 
-        addDeviceRequest.srNo.toString()+"/"+
+     addDeviceRequest.srNo.toString()+"/"+
         addDeviceRequest.vendorSrNo.toString()+"/"+
         addDeviceRequest.branchSrNo.toString()+"/"+
         addDeviceRequest.deviceNo.toString()+"/"+
@@ -2003,7 +1993,7 @@ class WebService {
   Future<AddBranchResponse> addnewbranch(
       AddBranchRequest addBranchRequest, String token) async {
     print("addNewBranchUrl=========="+Constant.addNewBranchUrl+addBranchRequest.vendorSrNo.toString()+
-        addBranchRequest.branchName.toString());
+       addBranchRequest.branchName.toString());
 
     // String addNewVendorRequest=addNewVendorRequestToJson(addNewVendorRequest);
    /* final response = await http.post(
@@ -2341,7 +2331,7 @@ class WebService {
 
 
     print("ADD ALert ==="+Constant.addAlertUrl+addAlertMasterRequest.vendorSrNo.toString()+"/"+
-        addAlertMasterRequest.branchSrNo.toString()+"/"+
+       addAlertMasterRequest.branchSrNo.toString()+"/"+
         addAlertMasterRequest.alertDetails!.length.toString()+"/"
         +addAlertMasterRequest.vehicleDetails!.length.toString()+"/"+
         addAlertMasterRequest.acUser.toString()+"/"+
@@ -2451,7 +2441,7 @@ class WebService {
       ) async
   {
     var deleteresponse =
-        "https://vtsgpsapi.m-techinnovations.com/api/AlertGroup/${vendorid}/${branchid}/${AlertGroupName}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/AlertGroup/${vendorid}/${branchid}/${AlertGroupName}";
 
     // /api/AlertGroup/{VendorId}/{BranchId}/{AlertGroupName}
     print(deleteresponse.toString());
@@ -2491,7 +2481,7 @@ class WebService {
       ) async
   {
     var deleteresponse =
-        "https://vtsgpsapi.m-techinnovations.com/api/Vendors/${vendorid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/Vendors/${vendorid}";
     // /api/AlertGroup/{VendorId}/{BranchId}/{AlertGroupName}
     print(deleteresponse.toString());
 
@@ -2529,7 +2519,7 @@ class WebService {
       ) async
   {
     var deleteresponse =
-        "https://vtsgpsapi.m-techinnovations.com/api/Branch/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/Branch/${vendorid}/${branchid}";
 
     // /api/AlertGroup/{VendorId}/{BranchId}/{AlertGroupName}
     print(deleteresponse.toString());
@@ -2573,7 +2563,7 @@ class WebService {
       ) async
   {
     var deleteresponse =
-        "https://vtsgpsapi.m-techinnovations.com/api/Device/${vendorid}/${branchid}/${id}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/Device/${vendorid}/${branchid}/${id}";
     // /api/AlertGroup/{VendorId}/{BranchId}/{AlertGroupName}
     print(deleteresponse.toString());
 
@@ -2618,7 +2608,7 @@ class WebService {
       ) async
   {
     var deleteresponse =
-        "https://vtsgpsapi.m-techinnovations.com/api/Users/${vendorid}/${branchid}/${id}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/Users/${vendorid}/${branchid}/${id}";
     // /api/AlertGroup/{VendorId}/{BranchId}/{AlertGroupName}
     print(deleteresponse.toString());
 
@@ -2655,7 +2645,7 @@ class WebService {
       ) async
   {
     var deleteresponse =
-        "https://vtsgpsapi.m-techinnovations.com/api/Drivers/${vendorid}/${branchid}/${id}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/Drivers/${vendorid}/${branchid}/${id}";
     // /api/AlertGroup/{VendorId}/{BranchId}/{AlertGroupName}
     print(deleteresponse.toString());
 
@@ -2693,7 +2683,7 @@ class WebService {
       ) async
   {
     var deleteresponse =
-        "https://vtsgpsapi.m-techinnovations.com/api/Vehicles/${vendorid}/${branchid}/${id}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/Vehicles/${vendorid}/${branchid}/${id}";
     // /api/AlertGroup/{VendorId}/{BranchId}/{AlertGroupName}
     print(deleteresponse.toString());
 
@@ -2734,7 +2724,7 @@ class WebService {
       ) async
   {
     var deleteresponse =
-        "https://vtsgpsapi.m-techinnovations.com/api/Subscription/${vendorid}/${branchid}/${userId}/${id}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/Subscription/${vendorid}/${branchid}/${userId}/${id}";
     // /api/AlertGroup/{VendorId}/{BranchId}/{AlertGroupName}
     print(deleteresponse.toString());
 
@@ -2936,18 +2926,20 @@ class WebService {
   Future<AddCreatedUserResponse> addUser(
       AddUserRequest addUserRequest, String token) async {
     print(Constant.addUserUrl);
-
-    // String addNewVendorRequest=addNewVendorRequestToJson(addNewVendorRequest);
-  /*  final response = await http.post(
-      Uri.parse(Constant.addUserUrl),
-      headers: <String, String>{
-        'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': 'Bearer $token',
-      },
-      body: jsonEncode(addUserRequest),
-    );
-*/
-
+    print("userId: "+addUserRequest.userId.toString());
+    print("userName: "+addUserRequest.userName.toString());
+    print("userPwd: "+addUserRequest.userPwd.toString());
+    print("userTypeId: "+addUserRequest.userType.toString());
+    print("emailId: "+addUserRequest.emailId.toString());
+    print("acUser: "+addUserRequest.acUser.toString());
+    print("acFlag: "+addUserRequest.acFlag.toString());
+    print("validFrom: "+addUserRequest.validFrom.toString());
+    print("validTill: "+addUserRequest.validTill.toString());
+    print("profilePhoto: "+addUserRequest.profilePhoto.toString());
+    print("vehicleList vehicleId: "+addUserRequest.vehicleList!.first.vehicleId.toString());
+    print("vehicleList vehicleId: "+addUserRequest.vehicleList!.first.vehicleRegNo.toString());
+    print("menuList menuId: "+addUserRequest.menuList!.first.menuId.toString());
+    print("menuList menuCaption: "+addUserRequest.menuList!.first.menuCaption.toString());
 
 
     final url =  Uri.parse(Constant.addUserUrl);
@@ -3004,6 +2996,7 @@ class WebService {
       AddUserRequest addUserRequest, String userid, String token) async {
     print(Constant.editUserUrl + "" +
 
+
         userid+ "/"+addUserRequest.userName.toString()+
         "/"+addUserRequest.vendorSrNo.toString()+
         "/"+addUserRequest.branchSrNo.toString()+
@@ -3017,11 +3010,8 @@ class WebService {
         "/"+addUserRequest.profilePhoto.toString()+
         "/"+addUserRequest.vehicleList.toString()+
         "/"+addUserRequest.menuList.toString()
-
-
-
-
     );
+
 
 
 
@@ -3143,7 +3133,7 @@ class WebService {
       String displayStatus,
       int pageNumber,
       int pageSize) async {
-    print(Constant.alertNotificationUrl +
+    /*print(Constant.alertNotificationUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -3158,7 +3148,7 @@ class WebService {
         pageNumber.toString() +
         "&PageSize=" +
         pageSize.toString());
-
+*/
  /*   final response = await http.get(
       Uri.parse(Constant.alertNotificationUrl +
           "" +
@@ -3226,7 +3216,7 @@ class WebService {
       String displayStatus,
       int pageNumber,
       int pageSize) async {
-    print(Constant.alertNotificationUrl +
+   /* print(Constant.alertNotificationUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -3240,7 +3230,7 @@ class WebService {
         "&PageNumber=" +
         pageNumber.toString() +
         "&PageSize=" +
-        pageSize.toString());
+        pageSize.toString());*/
 
     final url =Uri.parse(Constant.alertNotificationUrl +
         "" +
@@ -3308,7 +3298,7 @@ class WebService {
       String search,
       int pageNumber,
       int pageSize) async {
-    print(Constant.searchAlertNotificationUrl +
+  /*  print(Constant.searchAlertNotificationUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -3324,7 +3314,7 @@ class WebService {
         "&PageNumber=" +
         pageNumber.toString() +
         "&PageSize=" +
-        pageSize.toString());
+        pageSize.toString());*/
 
 /*
     final response = await http.get(
@@ -3425,6 +3415,7 @@ class WebService {
       String toTime,
       int pagenumber,
       int pagesize) async {
+/*
     print(Constant.dateWiseSearchAlertNotificationUrl +
         "" +
         vendorId.toString() +
@@ -3448,6 +3439,7 @@ class WebService {
         pagenumber.toString() +
         "&PageSize=" +
         pagesize.toString());
+*/
 
    /* final response = await http.get(
       Uri.parse(Constant.dateWiseSearchAlertNotificationUrl +
@@ -3527,7 +3519,7 @@ class WebService {
       String username,
       int alertNotificatioID,
       String token) async {
-    print(Constant.clearAlertNotificationUrl +
+ /*   print(Constant.clearAlertNotificationUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -3537,7 +3529,7 @@ class WebService {
         "&UserName=" +
         username +
         "&AlertNotificationId=" +
-        alertNotificatioID.toString());
+        alertNotificatioID.toString());*/
 
   /*  final response = await http.delete(
       Uri.parse(Constant.clearAlertNotificationUrl +
@@ -3583,7 +3575,7 @@ class WebService {
 
   Future<EditDeviceResponse> clearallAlertNotificationById(int vendorId,
       int branchid, String aRAI_NONARAI, String username, String token) async {
-    print(Constant.clearAllNotificationUrl +
+  /*  print(Constant.clearAllNotificationUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -3592,7 +3584,7 @@ class WebService {
         aRAI_NONARAI +
         "&UserName=" +
         username);
-
+*/
 
 
 
@@ -3647,7 +3639,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       String username,
       int pagenumber,
       int pagesize) async {
-    print(Constant.getAnalyticReportStatusClick +
+ /*   print(Constant.getAnalyticReportStatusClick +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -3661,7 +3653,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&PageNumber=" +
         pagenumber.toString() +
         "&PageSize=" +
-        pagesize.toString());
+        pagesize.toString());*/
 
     final response = await http.get(
       Uri.parse(Constant.getAnalyticReportStatusClick +
@@ -3697,6 +3689,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       String araiNoarai,
       String username,
       String vehicleno) async {
+/*
     print(Constant.getSearchAnalyticReportStatusClick +
         "" +
         vendorId.toString() +
@@ -3710,6 +3703,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         username +
         "&VehicleRegNo=" +
         vehicleno.toString());
+*/
 
     final response = await http.get(
       Uri.parse(Constant.getSearchAnalyticReportStatusClick +
@@ -3772,7 +3766,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       String araiNoarai,
       String username,
       int vehiclesrno) async {
-    print(Constant.getAnalyticReportDetails +
+  /*  print(Constant.getAnalyticReportDetails +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -3785,7 +3779,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         username +
         "&VehicleSrNo=" +
         vehiclesrno.toString());
-
+*/
     final response = await http.get(
       Uri.parse(Constant.getAnalyticReportDetails +
           "" +
@@ -3837,7 +3831,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     if (vehiclelistnumbers != "" && alertCodelist != "") {
       print("-------------------------------${vehiclelistnumbers}");
       print(Constant.getFilteralertNotificationClick +
-          vendorId.toString() +
+         vendorId.toString() +
           "&BranchId=" +
           branchId.toString() +
           "&ARAI_NONARAI=" +
@@ -3854,8 +3848,8 @@ final responseBody = await response.transform(utf8.decoder).join();
           pageNumber.toString() +
           "&PageSize=" +
           pagesize.toString());
-      // print("https://vtsgpsapi.m-techinnovations.com/api/AlertNotification/AlertFilter?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&UserName=satyam&DisplayStatus=n&VehicleList=8&VehicleList=55&AlertCodeList=geo&AlertCodeList=RT15&AlertCodeList=NR01");
-      // print("https://vtsgpsapi.m-techinnovations.com/api/AlertNotification/AlertFilter?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&UserName=Techno&DisplayStatus=n&VehicleList=8,55,39,86,&AlertCodeList=RT15,poi,geo,stop&PageNumber=1&PageSize=10");
+      // print("https://vtsgpsapiv2.m-techinnovations.com/api/AlertNotification/AlertFilter?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&UserName=satyam&DisplayStatus=n&VehicleList=8&VehicleList=55&AlertCodeList=geo&AlertCodeList=RT15&AlertCodeList=NR01");
+      // print("https://vtsgpsapiv2.m-techinnovations.com/api/AlertNotification/AlertFilter?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&UserName=Techno&DisplayStatus=n&VehicleList=8,55,39,86,&AlertCodeList=RT15,poi,geo,stop&PageNumber=1&PageSize=10");
      /* response = await http.get(
         Uri.parse(Constant.getFilteralertNotificationClick +
             vendorId.toString() +
@@ -3876,7 +3870,7 @@ final responseBody = await response.transform(utf8.decoder).join();
             "&PageSize=" +
             pagesize.toString()),
 
-        // Uri.parse("https://vtsgpsapi.m-techinnovations.com/api/AlertNotification/AlertFilter?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&UserName=satyam&DisplayStatus=n&VehicleList=8&VehicleList=55&AlertCodeList=geo&AlertCodeList=RT15&AlertCodeList=NR01"),
+        // Uri.parse("https://vtsgpsapiv2.m-techinnovations.com/api/AlertNotification/AlertFilter?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&UserName=satyam&DisplayStatus=n&VehicleList=8&VehicleList=55&AlertCodeList=geo&AlertCodeList=RT15&AlertCodeList=NR01"),
         // Uri.parse(Constant.getFilteralertNotificationClick+""+vendorId.toString()+"&BranchId=1&ARAI_NONARAI=nonarai&UserName=Techno&DisplayStatus=n&VehicleList=8,55,39,86,&AlertCodeList=RT15,poi,geo,stop&PageNumber=1&PageSize=10"),
 
         headers: <String, String>{
@@ -3975,7 +3969,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       alertCodelist = alertCodelist + alertcode[i].toString() + ",";
     }
     if (vehiclelistnumbers != "" && alertCodelist != "") {
-      print(Constant.getSearchFilteralertNotification +
+ /*     print(Constant.getSearchFilteralertNotification +
           vendorId.toString() +
           "&BranchId=" +
           branchId.toString() +
@@ -3995,7 +3989,7 @@ final responseBody = await response.transform(utf8.decoder).join();
           pageNumber.toString() +
           "&PageSize=" +
           pagesize.toString());
-
+*/
 
       final url = Uri.parse(Constant.getSearchFilteralertNotification +
           vendorId.toString() +
@@ -4033,9 +4027,9 @@ final responseBody = await response.transform(utf8.decoder).join();
 
 
 
-      /*// print("https://vtsgpsapi.m-techinnovations.com/api/AlertNotification/SearchAlertFilter?VendorId=1&BranchId=1&Arai_Nonarai=nonarai&UserName=satyam&DisplayStatus=n&VehicleList=8&VehicleList=55&AlertCodeList=poi&AlertCodeList=rt15&Search=vehicl");
+      /*// print("https://vtsgpsapiv2.m-techinnovations.com/api/AlertNotification/SearchAlertFilter?VendorId=1&BranchId=1&Arai_Nonarai=nonarai&UserName=satyam&DisplayStatus=n&VehicleList=8&VehicleList=55&AlertCodeList=poi&AlertCodeList=rt15&Search=vehicl");
       response = await http.get(
-        // Uri.parse("https://vtsgpsapi.m-techinnovations.com/api/AlertNotification/SearchAlertFilter?VendorId=1&BranchId=1&Arai_Nonarai=nonarai&UserName=satyam&DisplayStatus=n&VehicleList=8&VehicleList=55&AlertCodeList=poi&AlertCodeList=rt15&Search=vehicl"),
+        // Uri.parse("https://vtsgpsapiv2.m-techinnovations.com/api/AlertNotification/SearchAlertFilter?VendorId=1&BranchId=1&Arai_Nonarai=nonarai&UserName=satyam&DisplayStatus=n&VehicleList=8&VehicleList=55&AlertCodeList=poi&AlertCodeList=rt15&Search=vehicl"),
 
         Uri.parse(Constant.getSearchFilteralertNotification +
             vendorId.toString() +
@@ -4101,7 +4095,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&PageSize=" +
         pageSize.toString();
 
-    print("This is vehicle status url " + vehiclestatusurl);
+print("This is vehicle status url " + vehiclestatusurl);
 
    /* final response = await http.get(
       Uri.parse(vehiclestatusurl),
@@ -4124,7 +4118,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     final responseBody = await response.transform(utf8.decoder).join();
 
 
-
+    print("statuscodevehical ${response.statusCode}");
     print("getVehicleStatus-"+responseBody);
     return VehicleStatusResponse.fromJson(jsonDecode(responseBody));
   }
@@ -4139,7 +4133,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       String formTime,
       String toTime,
       int vehicleHistoryId) async {
-    print(Constant.getVehicleHistoryById +
+ print(Constant.getVehicleHistoryById +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -4220,19 +4214,19 @@ final responseBody = await response.transform(utf8.decoder).join();
           vehiclelistnumbers.substring(0, vehiclelistnumbers.length - 1);
     }
     print("vehiclelistnumbers IMEI---"+vehiclelistnumbers);
-    https://vtsgpsapi.m-techinnovations.com/api/VTSHistory/ApplyVehicleHistoryAPI?VendorId=1
+    https://vtsgpsapiv2.m-techinnovations.com/api/VTSHistory/ApplyVehicleHistoryAPI?VendorId=1
     // &BranchId=1&ARAI_NONARAI=arai&FromDate=29-February-2024&FromTime=0%3A36&ToDate=29-February-2024&
     // ToTime=11%3A55&VehicleStatusList=Idle%2CInactive%2C
     // NoData%2COverspeed%2CRunning%2CStop&VehicleList_IMEINO=85693214587965&PageNumber=1&PageSize=10
 
 
-    https://vtsgpsapi.m-techinnovations.com/api/VTSHistory/
+    https://vtsgpsapiv2.m-techinnovations.com/api/VTSHistory/
     // ApplyVehicleHistoryAPi?VendorId=1&BranchId=1&Arai_Nonarai=arai&FromDate=29-February-2024&
     // FromTime=0:36&ToDate=29-February-2024&ToTime=23:36&VehicleStatusList=Idle,Inactive,NoData,
     // Overspeed,
     // Running,Stop&VehicleList_IMEINO=85693214587965&PageNumber=1&PageSize=10
     if (vehiclestatusList != "") {
-      print(Constant.getVehicleHistoryFilterDetail +
+   /*   print(Constant.getVehicleHistoryFilterDetail +
           "" +
           vendorId.toString() +
           "&BranchId=" +
@@ -4254,7 +4248,7 @@ final responseBody = await response.transform(utf8.decoder).join();
           "&PageNumber=" +
           pageNUmber.toString() +
           "&PageSize=" +
-          pageSize.toString());
+          pageSize.toString());*/
 
       response = await http.get(
         Uri.parse(Constant.getVehicleHistoryFilterDetail +
@@ -4324,7 +4318,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     print(vehiclelistnumbers);
 
     if (vehiclestatusList != "") {
-      print(Constant.getVehicleHistorySearchFilterDetail +
+ /*     print(Constant.getVehicleHistorySearchFilterDetail +
           "" +
           vendorId.toString() +
           "&BranchId=" +
@@ -4349,7 +4343,7 @@ final responseBody = await response.transform(utf8.decoder).join();
           pageNUmber.toString() +
           "&PageSize=" +
           pageSize.toString());
-
+*/
       response = await http.get(
         Uri.parse(Constant.getVehicleHistorySearchFilterDetail +
             "" +
@@ -4388,13 +4382,13 @@ final responseBody = await response.transform(utf8.decoder).join();
 
   Future<List<VehicleStatusWithCountResponse>> getvehiclestatuswithcount(
       String token, int vendorId, int branchId, String araiNonarai) async {
-    print(" getvehiclestatuswithcount--"+Constant.getVehilcStatusWithCountUrl +
+ /*   print(" getvehiclestatuswithcount--"+Constant.getVehilcStatusWithCountUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
         branchId.toString() +
         "&ARAI_NONARAI=" +
-        araiNonarai.toString());
+        araiNonarai.toString());*/
 
    /* final response = await http.get(
       Uri.parse(Constant.getVehilcStatusWithCountUrl +
@@ -4435,33 +4429,8 @@ final responseBody = await response.transform(utf8.decoder).join();
   }
 
   Future<LiveTrackingResponse> getlivetracking(String token, int vendorId,
-      int branchId, String trackingStatus, String araiNonarai) async {
-    print("getlivetracking--"+Constant.getLiveTrackingUrl +
-        "" +
-        vendorId.toString() +
-        "&BranchId=" +
-        branchId.toString() +
-        "&TrackingStatus=" +
-        trackingStatus.toString() +
-        "&ARAI_NONARAI=" +
-        araiNonarai.toString());
-
-  /*  final response = await http.get(
-      Uri.parse(Constant.getLiveTrackingUrl +
-          "" +
-          vendorId.toString() +
-          "&BranchId=" +
-          branchId.toString() +
-          "&TrackingStatus=" +
-          trackingStatus.toString() +
-          "&ARAI_NONARAI=" +
-          araiNonarai.toString()),
-      headers: <String, String>{
-        'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': 'Bearer $token',
-      },
-    );*/
-
+      int branchId, String trackingStatus, String araiNonarai) async
+  {
 
     final url =  Uri.parse(Constant.getLiveTrackingUrl +
         "" +
@@ -4473,6 +4442,17 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&ARAI_NONARAI=" +
         araiNonarai.toString());
 
+    print("getLiveTrackingUrl: "+Constant.getLiveTrackingUrl +
+    "" +
+        vendorId.toString() +
+        "&BranchId=" +
+        branchId.toString() +
+        "&TrackingStatus=" +
+        trackingStatus.toString() +
+        "&ARAI_NONARAI=" +
+        araiNonarai.toString());
+
+
     // Open the request with the custom HttpClient
     final request = await customClient.getUrl(url);
     request.headers.set('Content-Type', 'application/json');
@@ -4481,20 +4461,16 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     // Send the request and get the response
     final response = await request.close();
+    print("resopse code ${response.statusCode}");
     final responseBody = await response.transform(utf8.decoder).join();
-    print("getlivetracking------"+responseBody);
-
-
-
-
-
+    print("getlivetrackinggg------"+responseBody);
 
     return LiveTrackingResponse.fromJson(jsonDecode(responseBody));
   }
 
   Future<List<LiveTrackingByIdResponse>> getlivetrackingById(String token,
       int vendorId, int branchId, String araiNonarai, int transId) async {
-    print(Constant.getLiveTrackingByIdUrl +
+  /*  print(Constant.getLiveTrackingByIdUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -4502,7 +4478,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&ARAI_NONARAI=" +
         araiNonarai.toString() +
         "&TransID=" +
-        transId.toString());
+        transId.toString());*/
 
    /* final response = await http.get(
       Uri.parse(Constant.getLiveTrackingByIdUrl +
@@ -4546,13 +4522,13 @@ final responseBody = await response.transform(utf8.decoder).join();
 
   Future<List<StartLocationResponse>> getStartLocation(
       String token, int vendorId, int branchId, String araiNonarai) async {
-    print(Constant.getStartLocationUrl +
+   /* print(Constant.getStartLocationUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
         branchId.toString() +
         "&ARAI_NONARAI=" +
-        araiNonarai.toString());
+        araiNonarai.toString());*/
 
     final response = await http.get(
       Uri.parse(Constant.getStartLocationUrl +
@@ -4647,7 +4623,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
   Future<List<StartLocationImei>> getStartLocationImei(String token,
       int vendorId, int branchId, String araiNonarai, String imeino) async {
-    print(Constant.getStartLocationImeiUrl +
+   /* print(Constant.getStartLocationImeiUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -4655,7 +4631,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&ARAI_NONARAI=" +
         araiNonarai.toString() +
         "&IMEINO=" +
-        imeino.toString());
+        imeino.toString());*/
 
  /*   final response = await http.get(
       Uri.parse(Constant.getStartLocationImeiUrl +
@@ -4763,13 +4739,13 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       String vehicleno,
       ) async {
-    print("getvtslivegeo URL------"+   Constant.vtslivegeo +
+    /*print("getvtslivegeo URL------"+   Constant.vtslivegeo +
         "" +
         vendorid.toString() +
         "&BranchId=" +
         branchid.toString() +
         "&VehicleRegNo=" +
-        vehicleno.toString());
+        vehicleno.toString());*/
 /*    final response = await http.get(
       Uri.parse(Constant.vtslivegeo +
           "" +
@@ -4828,13 +4804,13 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       String vehicleno,
       ) async {
-    print("getvtslivepoiiiiii URL------"+   Constant.vtslivepoi +
+ /*   print("getvtslivepoiiiiii URL------"+   Constant.vtslivepoi +
         "" +
         vendorid.toString() +
         "&BranchId=" +
         branchid.toString() +
         "&VehicleRegNo=" +
-        vehicleno.toString());
+        vehicleno.toString());*/
    /* final response = await http.get(
       Uri.parse(Constant.vtslivepoi +
           "" +
@@ -4894,7 +4870,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       String prevTime,
       String prevIMEINo) async {
 
-    print("getNextLocationImeiUrl============"+Constant.getNextLocationImeiUrl+
+   print("getNextLocationImeiUrl============"+Constant.getNextLocationImeiUrl+
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -4910,7 +4886,8 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&PreviousTime=" +
         prevTime.toString() +
         "&PreviousIMEINo=" +
-        prevIMEINo.toString());
+        prevIMEINo.toString()
+   );
    /* final response = await http.get(
       Uri.parse(Constant.getNextLocationImeiUrl +
           "" +
@@ -4987,7 +4964,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       vehiclelistnumbers =
           vehiclelistnumbers + vehicleSrNolist[i].toString() + ",";
     }
-    print(Constant.getLiveTrackingFilterUrl +
+   /* print(Constant.getLiveTrackingFilterUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -4996,7 +4973,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         araiNonarai.toString() +
         "&VehicleList_IMEINO=" +
         vehiclelistnumbers.toString());
-
+*/
     if (vehiclelistnumbers != "") {
      /* response = await http.get(
         Uri.parse(Constant.getLiveTrackingFilterUrl +
@@ -5037,7 +5014,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
 
     }
-    https://vtsgpsapi.m-techinnovations.com/api/VTSLive/PostApplyFilter?VendorId=14&BranchId=130&ARAI_NONARAI=nonarai&VehicleList_IMEINO=865006049169254
+    https://vtsgpsapiv2.m-techinnovations.com/api/VTSLive/PostApplyFilter?VendorId=14&BranchId=130&ARAI_NONARAI=nonarai&VehicleList_IMEINO=865006049169254
     print("Response=============="+responseBody);
     return liveTrackingFilterResponseFromJson(responseBody);
   }
@@ -5058,7 +5035,7 @@ final responseBody = await response.transform(utf8.decoder).join();
           vehiclelistnumbers + vehicleSrNolist[i].toString() + ",";
     }
 
-    print(Constant.getSearchLiveTrackingFilterUrl +
+  /*  print(Constant.getSearchLiveTrackingFilterUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -5068,7 +5045,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&VehicleList_IMEINO=" +
         vehiclelistnumbers.toString() +
         "&SearchText_VehicleRegNo=" +
-        searchText);
+        searchText);*/
 
     if (vehiclelistnumbers != "") {
   /*   response = await http.get(
@@ -5140,7 +5117,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
 
     String url1 =
-        "https://vtsgpsapi.m-techinnovations.com/api/VTSLive/SearchLiveVehicle?VendorId=" +
+        "https://vtsgpsapiv2.m-techinnovations.com/api/VTSLive/SearchLiveVehicle?VendorId=" +
             vendorId.toString() +
             "&BranchId=" +
             branchId.toString() +
@@ -5190,7 +5167,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchId,
       int pageNUmber,
       int pageSize) async {
-    print(Constant.getGeofenceCreateDetailsUrl +
+    /*print(Constant.getGeofenceCreateDetailsUrl +
         "" +
         vendorId.toString() +
         "&BranchId=" +
@@ -5198,7 +5175,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "PageNumber=" +
         pageNUmber.toString() +
         "&PageSize=" +
-        pageSize.toString());
+        pageSize.toString());*/
 
    /* final response = await http.get(
       Uri.parse(Constant.getGeofenceCreateDetailsUrl +
@@ -5243,6 +5220,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
   Future<EditDeviceResponse> deleteGeofenceCreateById(
       String token, int vendorId, int branchId, int geofenceId) async {
+/*
     print(Constant.deleteGeofenceCreateByIdUrl +
         "" +
         vendorId.toString() +
@@ -5250,6 +5228,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         branchId.toString() +
         "/" +
         geofenceId.toString());
+*/
 
 
 
@@ -5292,13 +5271,13 @@ final responseBody = await response.transform(utf8.decoder).join();
 
   Future<SearchGeofenceCreateResponse> searchGeofenceCreateDetails(
       String token, int vendorId, int branchId, String searchText) async {
-    print(Constant.searchGeofenceCreateByIdUrl +
+ /*   print(Constant.searchGeofenceCreateByIdUrl +
         "" +
         vendorId.toString() +
         "/" +
         branchId.toString() +
         "/" +
-        searchText);
+        searchText);*/
 
     final response = await http.get(
       Uri.parse(Constant.searchGeofenceCreateByIdUrl +
@@ -5586,8 +5565,6 @@ final responseBody = await response.transform(utf8.decoder).join();
     final responseBody = await response.transform(utf8.decoder).join();
 
 
-
-
     print(responseBody);
     return EditDeviceResponse.fromJson(jsonDecode(responseBody));
   }
@@ -5647,7 +5624,8 @@ final responseBody = await response.transform(utf8.decoder).join();
     final response = await request.close();
     final responseBody = await response.transform(utf8.decoder).join();
 
-
+print("travelsummary ${response.statusCode}");
+print("travelsummary "+responseBody);
 
 
     if (response.statusCode == 200) {
@@ -5705,7 +5683,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&PageSize=" +
         pagesize.toString();
     // var travelsearchurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/TravelSummaryReport/SearchTravelSummaryReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=10:30&ToDate=30-sep-2022&ToTime=15:30&SearchText=MH12&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/TravelSummaryReport/SearchTravelSummaryReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=10:30&ToDate=30-sep-2022&ToTime=15:30&SearchText=MH12&PageNumber=1&PageSize=10";
     print("This is travel summary search " + travelsearchurl);
 
 
@@ -5781,7 +5759,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     print("This is travel filter " + travelfilterurl);
 
     // var travelfilterurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/TravelSummaryReport/FilterTravelSummaryReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=02-sep-2022&FromTime=13:30&ToDate=30-sep-2022&ToTime=19:30&VehicleList=86,76&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/TravelSummaryReport/FilterTravelSummaryReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=02-sep-2022&FromTime=13:30&ToDate=30-sep-2022&ToTime=19:30&VehicleList=86,76&PageNumber=1&PageSize=10";
     /*final response =
     await http.get(Uri.parse(travelfilterurl), headers: <String, String>{
       'Content-Type': 'application/json; charset=UTF-8',
@@ -5864,7 +5842,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&PageSize=" +
         pagesize.toString();
     // var travelsearchurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/TravelSummaryReport/SearchTravelSummaryReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=10:30&ToDate=30-sep-2022&ToTime=15:30&SearchText=MH12&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/TravelSummaryReport/SearchTravelSummaryReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=10:30&ToDate=30-sep-2022&ToTime=15:30&SearchText=MH12&PageNumber=1&PageSize=10";
     print("This is travel summary search " + travelsearchurl);
    /* final response =
     await http.get(Uri.parse(travelsearchurl), headers: <String, String>{
@@ -5928,7 +5906,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     };
     print(body.toString());
     final response = await http.post(
-      Uri.parse("https://vtsgpsapi.m-techinnovations.com/api/RouteDefine"),
+      Uri.parse("https://vtsgpsapiv2.m-techinnovations.com/api/RouteDefine"),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': "Bearer $token",
@@ -5937,7 +5915,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     );*/
 
 
-    final url =  Uri.parse("https://vtsgpsapi.m-techinnovations.com/api/RouteDefine");
+    final url =  Uri.parse("https://vtsgpsapiv2.m-techinnovations.com/api/RouteDefine");
     final requestData = {
       "vendorSrNo": vendorid,
       "branchSrNo": branchid,
@@ -6015,7 +5993,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&PageSize=" +
         pagesize.toString();
     /*
-    var distanceurl ="https://vtsgpsapi.m-techinnovations.com/api/DistanceTravelSummary/GetDistanceTravelSummaryReport?"
+    var distanceurl ="https://vtsgpsapiv2.m-techinnovations.com/api/DistanceTravelSummary/GetDistanceTravelSummaryReport?"
         "VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=06:30&ToDate=30-sep-2022&ToTime=18:00&IMEINO"
         "=867322033819244&PageNumber=1&PageSize=10";
 
@@ -6067,7 +6045,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("Distance summary url dropdownselection------------------"+distanceurl.toString());
     // var distanceurl =
-    //   "https://vtsgpsapi.m-techinnovations.com/api/DistanceTravelSummary/FilterDistanceTravelSummaryReport_SummaryRange?VendorId=1&BranchId=1&ARAI_NONARAI=arai&SummaryRange=months&VehicleList=86,76&PageNumber=1&PageSize=10";
+    //   "https://vtsgpsapiv2.m-techinnovations.com/api/DistanceTravelSummary/FilterDistanceTravelSummaryReport_SummaryRange?VendorId=1&BranchId=1&ARAI_NONARAI=arai&SummaryRange=months&VehicleList=86,76&PageNumber=1&PageSize=10";
     final response =
     await http.get(Uri.parse(distanceurl), headers: <String, String>{
       'Content-Type': 'application/json; charset=UTF-8',
@@ -6119,7 +6097,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("Distance summary url filter searchhhh------------------"+distanceurl.toString());
     // var distanceurl =
-    //   "https://vtsgpsapi.m-techinnovations.com/api/DistanceTravelSummary/FilterDistanceTravelSummaryReport_SummaryRange?VendorId=1&BranchId=1&ARAI_NONARAI=arai&SummaryRange=months&VehicleList=86,76&PageNumber=1&PageSize=10";
+    //   "https://vtsgpsapiv2.m-techinnovations.com/api/DistanceTravelSummary/FilterDistanceTravelSummaryReport_SummaryRange?VendorId=1&BranchId=1&ARAI_NONARAI=arai&SummaryRange=months&VehicleList=86,76&PageNumber=1&PageSize=10";
     final response =
     await http.get(Uri.parse(distanceurl), headers: <String, String>{
       'Content-Type': 'application/json; charset=UTF-8',
@@ -6203,7 +6181,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("This is driver wise url " + driverwisevehicleassignurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
    /* final response = await http
@@ -6268,7 +6246,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("This is driver wise url " + driverwisevehiclefilternurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
 /*
@@ -6328,7 +6306,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var datewisetravelfilterurl = Constant.datewisetravelfilter +
         "?VendorId=" +
         vendorId.toString() +
@@ -6408,7 +6386,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var framegridreportfilterurl = Constant.framegridfilterurl +
         "?VendorId=" +
         vendorId.toString() +
@@ -6434,11 +6412,11 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var datewisetravelfilterurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10';
 
     print("This is frame packet grid filter url " + framegridreportfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
    /* final response = await http
@@ -6480,7 +6458,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       var driverwisevehiclejson = FrameGridFilterMode.fromJson(jsonbody);
       print("Json decoded body_" + framegridreportfilterurl.toString());
       print("this is packet frame grid filter data" +
-          driverwisevehiclejson.toString());
+         driverwisevehiclejson.toString());
       return driverwisevehiclejson;
     }
 
@@ -6505,7 +6483,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var framepacketfilterurl = Constant.framefilterurl +
         "?VendorId=" +
         vendorId.toString() +
@@ -6531,11 +6509,11 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var datewisetravelfilterurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/FramePacketReport/FilterFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=09:30&ToDate=30-sep-2022&ToTime=20:30&VehicleList=86,76&FramePacketOption=loginpacket&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketReport/FilterFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=09:30&ToDate=30-sep-2022&ToTime=20:30&VehicleList=86,76&FramePacketOption=loginpacket&PageNumber=1&PageSize=10';
 
     print("This is Frame packet filter url " + framepacketfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
   /*  final response = await http
@@ -6618,7 +6596,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("This is Frame packet filter search url " + framepacketfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
 /*    final response = await http
@@ -6838,7 +6816,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     // print("This is driver wise url "+drivervehicleassigsearchnurl);
     /*
-    var driverwisevehicleassignsearch ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/SearchDriverVehicleAssign?VendorId=1&BranchId=1&SearchText=sandhya&PageNumber=1&PageSize=10";
+    var driverwisevehicleassignsearch ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/SearchDriverVehicleAssign?VendorId=1&BranchId=1&SearchText=sandhya&PageNumber=1&PageSize=10";
 
      */
     final response = await http
@@ -6973,7 +6951,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
 
     print(
-        "This is Vehicle wise travel history url " + vehiclewisetravelhistory);
+       "This is Vehicle wise travel history url " + vehiclewisetravelhistory);
 
  /*   final response = await http
         .get(Uri.parse(vehiclewisetravelhistory), headers: <String, String>{
@@ -7052,7 +7030,7 @@ final responseBody = await response.transform(utf8.decoder).join();
             pageSize.toString();
 
     print("This is vehicle wise Time wise travel history url " +
-        vehiclewisetimewisetravelhistory);
+     vehiclewisetimewisetravelhistory);
 
    /* final response = await http.get(Uri.parse(vehiclewisetimewisetravelhistory),
         headers: <String, String>{
@@ -7125,7 +7103,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
 
     print("This is vehicle wise Time wise travel filter url " +
-        vehiclewisefilter);
+       vehiclewisefilter);
 
   /*  final response =
     await http.get(Uri.parse(vehiclewisefilter), headers: <String, String>{
@@ -7199,7 +7177,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
 
     print("This is vehicle wise Time wise travel filter search url " +
-        vehiclewisefilter);
+       vehiclewisefilter);
 
   /*  final response =
     await http.get(Uri.parse(vehiclewisefilter), headers: <String, String>{
@@ -7345,7 +7323,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
 
     print("This is vehicle wise Time wise travel filter url " +
-        vehiclewisetimewisefilter);
+      vehiclewisetimewisefilter);
 
   /*  final response = await http
         .get(Uri.parse(vehiclewisetimewisefilter), headers: <String, String>{
@@ -7420,7 +7398,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
 
     print(
-        "This is vehicle wise travel search url " + vehiclewisetimewisefilter);
+       "This is vehicle wise travel search url " + vehiclewisetimewisefilter);
 
  /*   final response = await http
         .get(Uri.parse(vehiclewisetimewisefilter), headers: <String, String>{
@@ -7575,7 +7553,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     ;
     print("from date....."+ fromdate.toString());
     print("This is date and Time wise travel history url " +
-        dateandtimewisetravelhistory);
+       dateandtimewisetravelhistory);
 
   /*  final response = await http
         .get(Uri.parse(dateandtimewisetravelhistory), headers: <String, String>{
@@ -8123,7 +8101,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var framegridreportfilterurl = Constant.framegridfilterurl +
         "?VendorId=" +
         vendorId.toString() +
@@ -8149,11 +8127,11 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var datewisetravelfilterurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10';
 
     print("This is frame packet grid filter url " + framegridreportfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
   /*  final response = await http
@@ -8197,7 +8175,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       var driverwisevehiclejson = emrpacketgridviewModel.fromJson(jsonbody);
       print("Json decoded body_" + framegridreportfilterurl.toString());
       print("this is packet frame grid filter data" +
-          driverwisevehiclejson.toString());
+        driverwisevehiclejson.toString());
       return driverwisevehiclejson;
     }
     else {
@@ -8221,7 +8199,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var framegridreportfilterurl = Constant.framegridfilterurl +
         "?VendorId=" +
         vendorId.toString() +
@@ -8247,11 +8225,11 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var datewisetravelfilterurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10';
 
     print("This is frame packet grid filter url " + framegridreportfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
  /*   final response = await http
@@ -8290,7 +8268,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       var driverwisevehiclejson = otapacketgridviewModel.fromJson(jsonbody);
       print("Json decoded body_" + framegridreportfilterurl.toString());
       print("this is packet frame grid filter data" +
-          driverwisevehiclejson.toString());
+         driverwisevehiclejson.toString());
       return driverwisevehiclejson;
     }
     else {
@@ -8313,7 +8291,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var framegridreportfilterurl = Constant.framegridfilterurl +
         "?VendorId=" +
         vendorId.toString() +
@@ -8339,11 +8317,11 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var datewisetravelfilterurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10';
 
     print("This is frame packet grid filter url " + framegridreportfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
    /* final response = await http
@@ -8384,7 +8362,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       var driverwisevehiclejson = healthpacketgridviewModel.fromJson(jsonbody);
       print("Json decoded body_" + framegridreportfilterurl.toString());
       print("this is packet frame grid filter data" +
-          driverwisevehiclejson.toString());
+        driverwisevehiclejson.toString());
       return driverwisevehiclejson;
     }
     else {
@@ -8407,7 +8385,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var framegridreportfilterurl = Constant.framegridfilterurl +
         "?VendorId=" +
         vendorId.toString() +
@@ -8433,11 +8411,11 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var datewisetravelfilterurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10';
 
     print("This is frame packet grid filter url " + framegridreportfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
     /*final response = await http
@@ -8467,7 +8445,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       var driverwisevehiclejson = loginpacketgridviewModel.fromJson(jsonbody);
       print("Json decoded body_" + framegridreportfilterurl.toString());
       print("this is packet frame grid filter data" +
-          driverwisevehiclejson.toString());
+         driverwisevehiclejson.toString());
       return driverwisevehiclejson;
     }else
     if (response.statusCode == 404) {
@@ -8477,7 +8455,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       var driverwisevehiclejson = loginpacketgridviewModel.fromJson(jsonbody);
       print("Json decoded body_" + framegridreportfilterurl.toString());
       print("this is packet frame grid filter data" +
-          driverwisevehiclejson.toString());
+         driverwisevehiclejson.toString());
       return driverwisevehiclejson;
     }
     else {
@@ -8661,7 +8639,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     print("IMEINO"+ imeno.toString());
     print("This is overspeed url " + overspeedurl);
     // var overspeedurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseOverSpeedReport/GetOverSpeedReport?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&FromDate=01-sep-2022&ToDate=30-sep-2022&IMEINO=862430050555255&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleWiseOverSpeedReport/GetOverSpeedReport?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&FromDate=01-sep-2022&ToDate=30-sep-2022&IMEINO=862430050555255&PageNumber=1&PageSize=10";
 
   /*  final response =
     await http.get(Uri.parse(overspeedurl), headers: <String, String>{
@@ -8736,7 +8714,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     print("Over speed filter url " + overspeedurl);
 
     // var overspeedurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseOverSpeedReport/FilterOverSpeed?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=8,46&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleWiseOverSpeedReport/FilterOverSpeed?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=8,46&PageNumber=1&PageSize=10";
 
    /* final response =
     await http.get(Uri.parse(overspeedurl), headers: <String, String>{
@@ -8816,7 +8794,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     print("Over speed filter search url " + overspeedurl);
 
     // var overspeedurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseOverSpeedReport/FilterOverSpeed?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=8,46&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleWiseOverSpeedReport/FilterOverSpeed?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=8,46&PageNumber=1&PageSize=10";
 /*
     final response =
     await http.get(Uri.parse(overspeedurl), headers: <String, String>{
@@ -9022,7 +9000,7 @@ final responseBody = await response.transform(utf8.decoder).join();
   //       // pageNumber.toString() +
   //       "&PageSize=10";
   //   // pageSize.toString();
-  //   // String searchdmdataurl ='https://vtsgpsapi.m-techinnovations.com/api/DeviceMasterReports/SearchDeviceMasterReport?
+  //   // String searchdmdataurl ='https://vtsgpsapiv2.m-techinnovations.com/api/DeviceMasterReports/SearchDeviceMasterReport?
   //   // VendorId=1&BranchId=1&SearchText=AIS&PageNumber=1&PageSize=8';
   //   https: //vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/SearchDatewiseTravelHistory?
   //   // VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&SearchText=MH12&PageNumber=1&PageSize=10
@@ -9065,7 +9043,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageNumber.toString() +
         "&PageSize=" +
         pageSize.toString();
-    // String searchurl ='https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseOverSpeedReport/SearchOverSpeedReport?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&FromDate=01-sep-2022&ToDate=30-sep-2022&SearchText=MH&PageNumber=1&PageSize=10';
+    // String searchurl ='https://vtsgpsapiv2.m-techinnovations.com/api/VehicleWiseOverSpeedReport/SearchOverSpeedReport?VendorId=1&BranchId=1&ARAI_NONARAI=nonarai&FromDate=01-sep-2022&ToDate=30-sep-2022&SearchText=MH&PageNumber=1&PageSize=10';
 
     print("URi of search overspeed is ----------$searchurl");
    /* final response = await http.get(
@@ -9325,7 +9303,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 //         "&PageSize=" +
 //         pagesize.toString();
 //     // String searchdmdataurl =
-//     //     "  https://vtsgpsapi.m-techinnovations.com/api/FramePacketReport/SearchFramePacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=07:00&ToDate=30-sep-2022&ToTime=18:00&SearchText=MH12&FramePacketOption=loginpacket&PageNumber=1&PageSize=10";
+//     //     "  https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketReport/SearchFramePacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=07:00&ToDate=30-sep-2022&ToTime=18:00&SearchText=MH12&FramePacketOption=loginpacket&PageNumber=1&PageSize=10";
 //     https: //vtsgpsapi.m-techinnovations.com/api/FramePacketReport/
 //     // SearchFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai
 //     // &FromDate=01-sep-2022&FromTime=07:00&ToDate=30-sep-2022&ToTime=18:00
@@ -9434,7 +9412,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&PageSize=" +
         pagesize.toString();
     // String searchdmdataurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusGroupByReport/SearchVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12%3A30&ToDate=30-sep-2022&ToTime=18%3A30&SearchText=MH12&PageNumber=1&PageSize=10 ";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusGroupByReport/SearchVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12%3A30&ToDate=30-sep-2022&ToTime=18%3A30&SearchText=MH12&PageNumber=1&PageSize=10 ";
     print("Search frame url is:----$searchdmdataurl");
    /* final response = await http.get(
       Uri.parse(searchdmdataurl),
@@ -9517,7 +9495,7 @@ final responseBody = await response.transform(utf8.decoder).join();
   //       "&PageSize=" +
   //       pagesize.toString();
   //   // String searchdmdataurl =
-  //   //     "https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusGroupByReport/SearchVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12%3A30&ToDate=30-sep-2022&ToTime=18%3A30&SearchText=MH12&PageNumber=1&PageSize=10 ";
+  //   //     "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusGroupByReport/SearchVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12%3A30&ToDate=30-sep-2022&ToTime=18%3A30&SearchText=MH12&PageNumber=1&PageSize=10 ";
   //   print("Search frame url is:----$searchdmdataurl");
   //   final response = await http.get(
   //     Uri.parse(searchdmdataurl),
@@ -9867,7 +9845,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pageNumber,
       int pageSize) async {
     print(
-        "${searchStrClass.searchStr}-----Enter in SEARCH dm future api ----$searchText");
+       "${searchStrClass.searchStr}-----Enter in SEARCH dm future api ----$searchText");
     String searchdmdataurl = Constant.searchDeviceMasterReportUrl +
         vendorId.toString() +
         "&BranchId=" +
@@ -9881,7 +9859,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("page number....."+ pageNumber.toString());
     print("page size....."+ pageSize.toString());
-    // String searchdmdataurl ='https://vtsgpsapi.m-techinnovations.com/api/DeviceMasterReports/SearchDeviceMasterReport?
+    // String searchdmdataurl ='https://vtsgpsapiv2.m-techinnovations.com/api/DeviceMasterReports/SearchDeviceMasterReport?
     // VendorId=1&BranchId=1&SearchText=AIS&PageNumber=1&PageSize=8';
     print("URi is DM Report---------$searchdmdataurl");
     /*final response = await http.get(
@@ -9935,7 +9913,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pageNumber,
       int pageSize) async {
     print(
-        "${searchStrClass.searchStr}-----Enter in SEARCH dm future api ----$searchText");
+    "${searchStrClass.searchStr}-----Enter in SEARCH dm future api ----$searchText");
     String searchdmdataurl = Constant.DeviceMasterFilterSearchUrl +
         vendorId.toString() +
         "&BranchId=" +
@@ -10013,7 +9991,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
     print("urrrrl------"+devicemasterurl);
     // var devicemasterurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/DeviceMasterReports/FilterApplyDeviceReport?VendorId=1&BranchId=1&DeviceNo=DC00001&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/DeviceMasterReports/FilterApplyDeviceReport?VendorId=1&BranchId=1&DeviceNo=DC00001&PageNumber=1&PageSize=10";
 
     print("This is device master filter url " + devicemasterurl);
 
@@ -10058,10 +10036,10 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusReport/FillVehicleListIMEINo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusReport/FillVehicleListIMEINo/${vendorid}/${branchid}";
 
     print("This is vehicle status report filter driver code url " +
-        dmfdrivercodeurl);
+      dmfdrivercodeurl);
 
    /* final response =
     await http.get(Uri.parse(dmfdrivercodeurl), headers: <String, String>{
@@ -10118,10 +10096,10 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusSummaryReport/FillVehicleListIMEINo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusSummaryReport/FillVehicleListIMEINo/${vendorid}/${branchid}";
 
     print("This is vehicle status report filter driver code url " +
-        dmfdrivercodeurl);
+   dmfdrivercodeurl);
 
     /*final response =
     await http.get(Uri.parse(dmfdrivercodeurl), headers: <String, String>{
@@ -10178,10 +10156,10 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusGroupByReport/FillVehicleListIMEINo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusGroupByReport/FillVehicleListIMEINo/${vendorid}/${branchid}";
 
     print("This is vehicle status report filter driver code url " +
-        dmfdrivercodeurl);
+           dmfdrivercodeurl);
 
   /*  final response =
     await http.get(Uri.parse(dmfdrivercodeurl), headers: <String, String>{
@@ -10237,7 +10215,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseTravelHistoryReport/FillVehicleList_IMEINo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleWiseTravelHistoryReport/FillVehicleList_IMEINo/${vendorid}/${branchid}";
 
     print("This is vehicle status report filter driver code url " +
         dmfdrivercodeurl);
@@ -10297,10 +10275,10 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/VehiclewiseTimewiseTravelHistoryReport/FillVehicleList_IMEINo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/VehiclewiseTimewiseTravelHistoryReport/FillVehicleList_IMEINo/${vendorid}/${branchid}";
 
     print("This is vehicle status report filter driver code url " +
-        dmfdrivercodeurl);
+       dmfdrivercodeurl);
 
   /*  final response =
     await http.get(Uri.parse(dmfdrivercodeurl), headers: <String, String>{
@@ -10363,7 +10341,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/Vehicles/FillVehicleListVSrNoAll/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/Vehicles/FillVehicleListVSrNoAll/${vendorid}/${branchid}";
     print("This is vehicle vsrno url " + dmfdrivercodeurl);
 
  /*   final response =
@@ -10427,7 +10405,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/VehicleMasterReports/FillVehicleVSrNo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleMasterReports/FillVehicleVSrNo/${vendorid}/${branchid}";
 
     print("This is vehicle vsrno url " + dmfdrivercodeurl);
 
@@ -10458,7 +10436,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/VehicleMasterReports/FillVehicleVSrNo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleMasterReports/FillVehicleVSrNo/${vendorid}/${branchid}";
 
     print("This is vehicle vsrno url " + dmfdrivercodeurl);
 
@@ -10513,7 +10491,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       String arai,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/FramePacketGridviewReport/FillFramePacket?ARAI_NONARAI=arai";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketGridviewReport/FillFramePacket?ARAI_NONARAI=arai";
 
     print("This is vehicle vsrno url " + dmfdrivercodeurl);
 
@@ -10556,10 +10534,10 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/DriverMasterReports/FillDriver/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/DriverMasterReports/FillDriver/${vendorid}/${branchid}";
 
     print("This is vehicle status report filter driver code url " +
-        dmfdrivercodeurl);
+       dmfdrivercodeurl);
 
    /* final response =
     await http.get(Uri.parse(dmfdrivercodeurl), headers: <String, String>{
@@ -10614,7 +10592,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/DeviceMasterReports/FillDevice/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/DeviceMasterReports/FillDevice/${vendorid}/${branchid}";
 
     print("This is device master filter driver code url " + dmfdrivercodeurl);
 
@@ -10668,10 +10646,10 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/FillVehicleList_IMEINo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/FillVehicleList_IMEINo/${vendorid}/${branchid}";
 
     print("This is date wise vehicle assign filter driver code url " +
-        dmfdrivercodeurl);
+       dmfdrivercodeurl);
 
 /*
     final response =
@@ -10725,10 +10703,10 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/TimeWiseTravelHistoryReport/FillVehicleList_IMEINo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/TimeWiseTravelHistoryReport/FillVehicleList_IMEINo/${vendorid}/${branchid}";
 
     print("This is date and time wise vehicle assign filter driver code url " +
-        dmfdrivercodeurl);
+       dmfdrivercodeurl);
 
     /*final response =
     await http.get(Uri.parse(dmfdrivercodeurl), headers: <String, String>{
@@ -10787,10 +10765,10 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/FillVehicleVSrNo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/FillVehicleVSrNo/${vendorid}/${branchid}";
 
     print("This is driver wise vehicle assign filter driver code url " +
-        dmfdrivercodeurl);
+     dmfdrivercodeurl);
 
  /*   final response =
     await http.get(Uri.parse(dmfdrivercodeurl), headers: <String, String>{
@@ -10842,7 +10820,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/FramePacketReport/FillVehicleListIMEINo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketReport/FillVehicleListIMEINo/${vendorid}/${branchid}";
 
     print("This is frame packet filter driver code url " + dmfdrivercodeurl);
 
@@ -10895,7 +10873,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var dmfdrivercodeurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/FramePacketGridviewReport/FillVehicleListIMEINo/${vendorid}/${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketGridviewReport/FillVehicleListIMEINo/${vendorid}/${branchid}";
 
     print(
         "This is frame packet grid filter driver code url " + dmfdrivercodeurl);
@@ -10950,7 +10928,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchId,
       ) async {
     var overspeedvehiclefilterurl =
-        "https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseOverSpeedReport/FillVehicleList_IMEINo/${vendorId}/${branchId}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleWiseOverSpeedReport/FillVehicleList_IMEINo/${vendorId}/${branchId}";
 
     print("This is overspeed vehicle filter  url " + overspeedvehiclefilterurl);
 
@@ -11012,7 +10990,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
 
     // String allvehicledetailurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/VehicleMasterReports/GetVehicleReport?VendorId=1&BranchId=1&PageNumber=1&PageSize=5';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/VehicleMasterReports/GetVehicleReport?VendorId=1&BranchId=1&PageNumber=1&PageSize=5';
     print("uri is------------" + allvehicledetailurl);
 /*
     final response = await http.get(
@@ -11202,7 +11180,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var vehiclereporturl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/VehicleMasterReports/ApplyFilterVehicleMaster?VendorId=1&BranchId=1&VSrNo=8&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleMasterReports/ApplyFilterVehicleMaster?VendorId=1&BranchId=1&VSrNo=8&PageNumber=1&PageSize=10";
 
     print("This is vehicle report filter url " + vehiclereporturl);
 
@@ -11287,7 +11265,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var vehiclereporturl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusSummaryReport/FilterVehicleStatusSummaryReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=08:30&ToDate=30-sep-2022&ToTime=19:30&VehicleList=86,76&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusSummaryReport/FilterVehicleStatusSummaryReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=08:30&ToDate=30-sep-2022&ToTime=19:30&VehicleList=86,76&PageNumber=1&PageSize=10";
 
     print(
         "This is vehicle status summary report filter url " + vehiclereporturl);
@@ -11372,7 +11350,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var vehiclereporturl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusGroupByReport/FilterVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=08:30&ToDate=30-sep-2022&ToTime=19:30&VehicleList=86,76&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusGroupByReport/FilterVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=08:30&ToDate=30-sep-2022&ToTime=19:30&VehicleList=86,76&PageNumber=1&PageSize=10";
 
     print("This is vehicle status group report filter url " + vehiclereporturl);
 
@@ -11452,7 +11430,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
     // pageSize.toString();
     // String searchdmdataurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/FramePacketReport/SearchFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12%3A30&ToDate=30-sep-2022&ToTime=18%3A30&SearchText=MH12&FramePacketOption=loginpacket&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketReport/SearchFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12%3A30&ToDate=30-sep-2022&ToTime=18%3A30&SearchText=MH12&FramePacketOption=loginpacket&PageNumber=1&PageSize=10";
     // https: //vtsgpsapi.m-techinnovations.com/api/FramePacketReport/SearchFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=07:00&ToDate=30-sep-2022&ToTime=18:00&SearchText=MH12&FramePacketOption=loginpacket&PageNumber=1&PageSize=10
 
     print("Search frame url is:----$searchdmdataurl");
@@ -11580,7 +11558,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&PageSize=" +
         pagesize.toString();
     // String searchdmdataurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusGroupByReport/SearchVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12%3A30&ToDate=30-sep-2022&ToTime=18%3A30&SearchText=MH12&PageNumber=1&PageSize=10 ";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusGroupByReport/SearchVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12%3A30&ToDate=30-sep-2022&ToTime=18%3A30&SearchText=MH12&PageNumber=1&PageSize=10 ";
     print("Search frame url is:----$searchdmdataurl");
  /*   final response = await http.get(
       Uri.parse(searchdmdataurl),
@@ -11645,7 +11623,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
 
     //  var uriString =
-    //    'https://vtsgpsapi.m-techinnovations.com/api/PointOfInterestCreate/GetPointofInterestDetails?VendorId=1&BranchId=1&PageNumber=1&PageSize=10';
+    //    'https://vtsgpsapiv2.m-techinnovations.com/api/PointOfInterestCreate/GetPointofInterestDetails?VendorId=1&BranchId=1&PageNumber=1&PageSize=10';
 
     // var uriString ='${Constant.getPointOfInterstCreateUrl}?VendorId=${vendorId}&BranchId=${branchId}&PageNumber=${pageNumber}&PageSize=${pageSize}';
 
@@ -11664,7 +11642,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
       // Uri.parse('${Constant.getPointOfInterstCreateUrl}VendorId=${vendorId}&BranchId=${branchId}&PageNumber=${pageNumber}&PageSize=${pageSize}'),
 
-      // Uri.parse('https://vtsgpsapi.m-techinnovations.com/api/PointOfInterestCreate/GetPointofInterestDetails?VendorId=1&BranchId=1PageNumber=1&PageSize=10'),
+      // Uri.parse('https://vtsgpsapiv2.m-techinnovations.com/api/PointOfInterestCreate/GetPointofInterestDetails?VendorId=1&BranchId=1PageNumber=1&PageSize=10'),
 */
     /*  Uri.parse(uriString),
       headers: <String, String>{
@@ -11721,7 +11699,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     //  searchtext.toString();
 
     // var searchurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/PointOfInterestCreate/1/1/air";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/PointOfInterestCreate/1/1/air";
     https: //vtsgpsapi.m-techinnovations.com/api/PointOfInterestCreate?VendorId=1&BranchId=1&IMEINO=867322033819244&searchString=c
     print("Uri is-----------${searchurl}");
 
@@ -11782,7 +11760,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
 
     var routenamelist =
-        "https://vtsgpsapi.m-techinnovations.com/api/PointOfInterestCreate/GETPOITypeDetails";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/PointOfInterestCreate/GETPOITypeDetails";
    /* final response =
     await http.get(Uri.parse(routenamelist), headers: <String, String>{
       'Content-Type': 'application/json; charset=UTF-8',
@@ -11851,7 +11829,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     print("BODYYYY----"+body.toString());
     final response = await http.post(
       Uri.parse(
-          "https://vtsgpsapi.m-techinnovations.com/api/PointOfInterestCreate"),
+          "https://vtsgpsapiv2.m-techinnovations.com/api/PointOfInterestCreate"),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': "Bearer $token",
@@ -11861,7 +11839,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
 
 
-    final url =Uri.parse("https://vtsgpsapi.m-techinnovations.com/api/PointOfInterestCreate");
+    final url =Uri.parse("https://vtsgpsapiv2.m-techinnovations.com/api/PointOfInterestCreate");
     final requestData = {
       "vendorSrNo": vendorid,
       "branchSrNo": branchid,
@@ -11917,7 +11895,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       ) async
   {
     var deleteresponse =
-        "https://vtsgpsapi.m-techinnovations.com/api/PointOfInterestCreate/${vendorid}/${branchid}/${srno}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/PointOfInterestCreate/${vendorid}/${branchid}/${srno}";
     print("delete poi--"+deleteresponse.toString());
 
 /*
@@ -11955,7 +11933,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       ) async {
     var routenamelist =
-        "https://vtsgpsapi.m-techinnovations.com/api/RouteDefine/FillRoute?VendorId=${vendorId}&BranchId=${branchid}";
+        "https://vtsgpsapiv2.m-techinnovations.com/api/RouteDefine/FillRoute?VendorId=${vendorId}&BranchId=${branchid}";
 
     /*print("routenamelist url:"+routenamelist);
     final response =
@@ -12053,13 +12031,13 @@ final responseBody = await response.transform(utf8.decoder).join();
       int branchid,
       String routename,
       ) async {
-    print(Constant.routesdetailbyname +
+   /* print(Constant.routesdetailbyname +
         "/" +
         vendorId.toString() +
         "/" +
         branchid.toString() +
         "/" +
-        routename.toString());
+        routename.toString());*/
     var routenamelist = Constant.routesdetailbyname +
         "/" +
         vendorId.toString() +
@@ -12069,7 +12047,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         routename.toString();
 
     // var routenamelist =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/RouteDefine/GetRoutesDetailsByRouteName/1/1/h";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/RouteDefine/GetRoutesDetailsByRouteName/1/1/h";
    /* final response =
     await http.get(Uri.parse(routenamelist), headers: <String, String>{
       'Content-Type': 'application/json; charset=UTF-8',
@@ -12125,7 +12103,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var drivermasterurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/DriverMasterReports/FilterApplyDriverReport?VendorId=1&BranchId=1&DriverCode=DC0214&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/DriverMasterReports/FilterApplyDriverReport?VendorId=1&BranchId=1&DriverCode=DC0214&PageNumber=1&PageSize=10";
 
     print("This is drivermaster filter url " + drivermasterurl);
 
@@ -12188,7 +12166,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
 
     print("searchdmdataurl  " + searchdmdataurl+token);
-    // String searchdmdataurl ='https://vtsgpsapi.m-techinnovations.com/api/DeviceMasterReports/SearchDeviceMasterReport?
+    // String searchdmdataurl ='https://vtsgpsapiv2.m-techinnovations.com/api/DeviceMasterReports/SearchDeviceMasterReport?
     // VendorId=1&BranchId=1&SearchText=AIS&PageNumber=1&PageSize=8';
     //vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/
     // SearchDriverVehicleAssign?VendorId=1&BranchId=1&SearchText=as&PageNumber=1&PageSize=10
@@ -12282,6 +12260,10 @@ final responseBody = await response.transform(utf8.decoder).join();
       throw Exception('Failed to load data');
     }
   }
+
+
+  /// Frame Packet Records
+
   //filter search emr packet
   Future<Frampacketfiltersearchemrpacket> framefiltersearchemrpacket(
       String token,
@@ -12326,7 +12308,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("This is Frame packet filter search url " + framepacketfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
  /*   final response = await http
@@ -12402,7 +12384,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("This is Frame packet filter search url " + framepacketfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
   /*  final response = await http
@@ -12491,7 +12473,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("This is Frame packet filter search url " + framepacketfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
  /*   final response = await http
@@ -12568,7 +12550,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("This is Frame packet filter search url " + framepacketfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
  /*   final response = await http
@@ -12616,7 +12598,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var framepacketfilterurl = Constant.framefilterurl +
         "?VendorId=" +
         vendorId.toString() +
@@ -12642,11 +12624,11 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var datewisetravelfilterurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/FramePacketReport/FilterFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=09:30&ToDate=30-sep-2022&ToTime=20:30&VehicleList=86,76&FramePacketOption=loginpacket&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketReport/FilterFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=09:30&ToDate=30-sep-2022&ToTime=20:30&VehicleList=86,76&FramePacketOption=loginpacket&PageNumber=1&PageSize=10';
 
     print("This is Frame packet filter url " + framepacketfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
     /*final response = await http
@@ -12699,7 +12681,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var framepacketfilterurl = Constant.framefilterurl +
         "?VendorId=" +
         vendorId.toString() +
@@ -12725,11 +12707,11 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var datewisetravelfilterurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/FramePacketReport/FilterFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=09:30&ToDate=30-sep-2022&ToTime=20:30&VehicleList=86,76&FramePacketOption=loginpacket&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketReport/FilterFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=09:30&ToDate=30-sep-2022&ToTime=20:30&VehicleList=86,76&FramePacketOption=loginpacket&PageNumber=1&PageSize=10';
 
     print("This is Frame packet filter url " + framepacketfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
 /*    final response = await http
@@ -12785,7 +12767,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var framepacketfilterurl = Constant.framefilterurl +
         "?VendorId=" +
         vendorId.toString() +
@@ -12811,11 +12793,11 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var datewisetravelfilterurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/FramePacketReport/FilterFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=09:30&ToDate=30-sep-2022&ToTime=20:30&VehicleList=86,76&FramePacketOption=loginpacket&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketReport/FilterFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=09:30&ToDate=30-sep-2022&ToTime=20:30&VehicleList=86,76&FramePacketOption=loginpacket&PageNumber=1&PageSize=10';
 
     print("This is Frame packet filter url " + framepacketfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
     /*final response = await http
@@ -12867,7 +12849,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int pagenumber,
       int pagesize,
       ) async {
-    // https://vtsgpsapi.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
+    // https://vtsgpsapiv2.m-techinnovations.com/api/DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&ToDate=30-sep-2022&VehicleList=86,76&PageNumber=1&PageSize=10
     var framepacketfilterurl = Constant.framefilterurl +
         "?VendorId=" +
         vendorId.toString() +
@@ -12893,11 +12875,11 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var datewisetravelfilterurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/FramePacketReport/FilterFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=09:30&ToDate=30-sep-2022&ToTime=20:30&VehicleList=86,76&FramePacketOption=loginpacket&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketReport/FilterFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=09:30&ToDate=30-sep-2022&ToTime=20:30&VehicleList=86,76&FramePacketOption=loginpacket&PageNumber=1&PageSize=10';
 
     print("This is Frame packet filter url " + framepacketfilterurl);
     /*
-    var driverwisevehicleassign ="https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    var driverwisevehicleassign ="https://vtsgpsapiv2.m-techinnovations.com/api/DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
      */
  /*   final response = await http
@@ -12933,11 +12915,10 @@ final responseBody = await response.transform(utf8.decoder).join();
       return driverwisevehiclejson;
     } else {
       print(responseBody);
-      throw Exception('Failed to load data');
+      throw Exception(responseBody);
     }
   }
   //Frame packet
-
   Future<FramePacketData> getframepacketreport(
       String token,
       int vendorId,
@@ -12976,7 +12957,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var framepacketurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/FramePacketReport/GetFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12:30&ToDate=30-sep-2022&ToTime=18:30&IMEINO=867322033819244&FramePacketOption=datapacket&PageNumber=1&PageSize=10";
+       // "https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketReport/GetFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12:30&ToDate=30-sep-2022&ToTime=18:30&IMEINO=867322033819244&FramePacketOption=datapacket&PageNumber=1&PageSize=10";
 
     print("this is frame paket url " + framepacketurl);
 
@@ -13009,12 +12990,23 @@ final responseBody = await response.transform(utf8.decoder).join();
       print("Json decoded body_" + framepacketurl.toString());
       return framepacketurljson;
     } else {
-      print(responseBody);
+       print(responseBody);
+       var jsonbody = jsonDecode(responseBody) as Map<String, dynamic>;
+       var framepacketurljson = FramePacketData.fromJson(jsonbody);
+       if( framepacketurljson.succeeded == false){
+         return framepacketurljson;
+       }
       throw Exception('Failed to load data');
     }
   }
 
-// Frame packet grid ------------------------
+
+
+
+
+
+
+/// Frame packet grid ------------------------
   Future<FramePacketGridModel> framepacketgrid(
       String token,
       int vendorId,
@@ -13053,7 +13045,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // var framepacketgridurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/FramePacketGridviewReport/FilterFramePacketGridViewReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=10:20&ToDate=30-sep-2022&ToTime=19:30&VehicleList=86,76&FramePacketOption=healthpacket&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/FramePacketGridviewReport/FilterFramePacketGridViewReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=10:20&ToDate=30-sep-2022&ToTime=19:30&VehicleList=86,76&FramePacketOption=healthpacket&PageNumber=1&PageSize=10";
 
     print("this is frame paket grid url " + framepacketgridurl);
 
@@ -13085,7 +13077,13 @@ final responseBody = await response.transform(utf8.decoder).join();
       print("Json decoded body_" + framepacketgridurl.toString());
       return framepacketgridurl;
     } else {
-      print(responseBody);
+      var jsonbody = jsonDecode(responseBody) as Map<String, dynamic>;
+
+      var framePacketGrid = FramePacketGridModel.fromJson(jsonbody);
+      print("frame packate grid body: $responseBody");
+      if(framePacketGrid.succeeded == false){
+        return framePacketGrid;
+      }
       throw Exception('Failed to load data');
     }
   }
@@ -13113,7 +13111,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     print("This is driver master report url " + drivermasterreportyurl);
 
     // var drivermasterreportyurl =
-    //     "https://vtsgpsapi.m-techinnovations.com/api/DriverMasterReports/DriverMasterReport?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
+    //     "https://vtsgpsapiv2.m-techinnovations.com/api/DriverMasterReports/DriverMasterReport?VendorId=1&BranchId=1&PageNumber=1&PageSize=10";
 
     print("This is driver master report url " + drivermasterreportyurl);
 
@@ -13134,7 +13132,6 @@ final responseBody = await response.transform(utf8.decoder).join();
     // Send the request and get the response
     final response = await request.close();
     final responseBody = await response.transform(utf8.decoder).join();
-
 
 
     if (response.statusCode == 200) {
@@ -13210,7 +13207,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     print("Respnse body of speed details is----------${response.body}");
     var jsonBody = VTSHistorySpeedParameter.fromJson(json.decode(response.body));
     print(
-        "json responce body of speed details is----------${jsonBody.details!.data!.length}");
+       "json responce body of speed details is----------${jsonBody.details!.data!.length}");
     return jsonBody;
   }
 
@@ -13229,7 +13226,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
 
     // String allvehicledetailurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/VehicleMasterReports/GetVehicleReport?VendorId=1&BranchId=1&PageNumber=1&PageSize=5';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/VehicleMasterReports/GetVehicleReport?VendorId=1&BranchId=1&PageNumber=1&PageSize=5';
     print("uri is------------" + allvehicledetailurl);
   /*  final response = await http.get(
       Uri.parse(allvehicledetailurl),
@@ -13292,7 +13289,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&pageSize=10";
     // pageSize.toString();
 
-    // String searchvehicledetailurl = 'https://vtsgpsapi.m-techinnovations.com/api/VehicleMasterReports/SearchVehicleReport?VendorId=1&BranchId=1&SearchText=MH12&PageNumber=1&PageSize=10';
+    // String searchvehicledetailurl = 'https://vtsgpsapiv2.m-techinnovations.com/api/VehicleMasterReports/SearchVehicleReport?VendorId=1&BranchId=1&SearchText=MH12&PageNumber=1&PageSize=10';
     print("uri is------------" + searchvehicledetailurl);
     final response = await http.get(
       Uri.parse(searchvehicledetailurl),
@@ -13329,7 +13326,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "&PageSize="+
         pageSize.toString();
     print("page size"+pageSize.toString());
-    // String searchvehicledetailurl = 'https://vtsgpsapi.m-techinnovations.com/api/VehicleMasterReports/SearchVehicleReport?VendorId=1&BranchId=1&SearchText=MH12&PageNumber=1&PageSize=10';
+    // String searchvehicledetailurl = 'https://vtsgpsapiv2.m-techinnovations.com/api/VehicleMasterReports/SearchVehicleReport?VendorId=1&BranchId=1&SearchText=MH12&PageNumber=1&PageSize=10';
     print("uri is------------" + searchvehicledetailurl);
    /* final response = await http.get(
       Uri.parse(searchvehicledetailurl),
@@ -13395,7 +13392,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pageSize.toString();
 
     // String urlString =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/DeviceMasterReports/DeviceMasterReport?VendorId=1&BranchId=1&PageNumber=1&PageSize=4';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/DeviceMasterReports/DeviceMasterReport?VendorId=1&BranchId=1&PageNumber=1&PageSize=4';
     print("device master report url is------------" + devicemasterurl);
     print("page num..."+ pageNumber.toString());
    /* final response = await http.get(
@@ -13479,7 +13476,7 @@ final responseBody = await response.transform(utf8.decoder).join();
 
     print("This is vehicle status report url " + vehiclestatusurl);
     // String vehiclestatusurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusGroupByReport/GetVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=08:30&ToDate=30-sep-2022&ToTime=18:30&IMEINO=867322033819244&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusGroupByReport/GetVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=08:30&ToDate=30-sep-2022&ToTime=18:30&IMEINO=867322033819244&PageNumber=1&PageSize=10';
 
   /*  final response = await http.get(
       Uri.parse(vehiclestatusurl),
@@ -13560,7 +13557,7 @@ final responseBody = await response.transform(utf8.decoder).join();
     print("This is vehicle status report url " + vehiclestatusreporturl);
 
     // String vehiclestatusreporturl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusGroupByReport/GetVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=08:30&ToDate=30-sep-2022&ToTime=18:30&IMEINO=867322033819244&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusGroupByReport/GetVehicleStatusGroupByReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=08:30&ToDate=30-sep-2022&ToTime=18:30&IMEINO=867322033819244&PageNumber=1&PageSize=10';
 /*
 
     final response = await http
@@ -13640,7 +13637,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         pagesize.toString();
 
     // String vehiclestatussummaryurl =
-    //     'https://vtsgpsapi.m-techinnovations.com/api/VehicleStatusSummaryReport/GetVehicleStatusSummaryReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12:30&ToDate=30-sep-2022&ToTime=19:30&IMEINO=867322033819244&PageNumber=1&PageSize=10';
+    //     'https://vtsgpsapiv2.m-techinnovations.com/api/VehicleStatusSummaryReport/GetVehicleStatusSummaryReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12:30&ToDate=30-sep-2022&ToTime=19:30&IMEINO=867322033819244&PageNumber=1&PageSize=10';
 
     print("This is vehicle status summary url " + vehiclestatussummaryurl);
  /*   final response = await http
@@ -13701,7 +13698,7 @@ final responseBody = await response.transform(utf8.decoder).join();
       int distancetravel,
       int speedLimit,
       String searchText) async {
-    print(Constant.searchOverSpeedReportUrl +
+ /*   print(Constant.searchOverSpeedReportUrl +
         "" +
         vehicleRegNo.toString() +
         "/" +
@@ -13727,7 +13724,7 @@ final responseBody = await response.transform(utf8.decoder).join();
         "/" +
         speedLimit.toString() +
         "/" +
-        searchText);
+        searchText);*/
 
     //required this.vehicleRegNo,required this.imeino,required this.latitude,required this.longitude,required this.address,required this.transDate,
     //     required this.transTime,required this.speed,required this.overSpeed,required this.updatedOn,required this.distancetravel,required this.speedLimit,required this.searchText

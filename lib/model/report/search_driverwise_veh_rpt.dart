@@ -52,7 +52,7 @@ class SearchDriverwiseVehRpt {
         data: json["data"] == null
             ? []
             : List<Searchdetaildriverwise>.from(json["data"]!.map((x) {
-              print("Search data of X-----------$x");
+           //   print("Search data of X-----------$x");
 
           return Searchdetaildriverwise.fromJson(x);
 

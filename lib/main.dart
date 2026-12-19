@@ -23,7 +23,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   WidgetsBinding.instance.addObserver(InactivityManager());
   TaskManager.setupTaskListener();
-  await HttpClientManager().initialize();
+  await HttpClientManager().initialize();  ///need to resolve and uncomment this line
 
 
   runApp(
@@ -78,7 +78,7 @@ class MyApp extends StatelessWidget {
 
   @override
   void dispose() {
-    print("Your application is disposed....");
+    //print("Your application is disposed....");
 
     WidgetsBinding.instance.removeObserver(InactivityManager());
   }
@@ -88,7 +88,7 @@ class MyApp extends StatelessWidget {
       if (call.method == 'onAppBackgrounded') {
        // _handleLogout();
 
-        print("Your application is onAppBackgrounded....");
+        //print("Your application is onAppBackgrounded....");
 
 
       }
@@ -167,7 +167,7 @@ class InactivityDetectionWrapper extends StatefulWidget {
 
   @override
   void dispose() {
-    print("Your application is disposed....!!!!!!!!");
+    //print("Your application is disposed....!!!!!!!!");
 
   }
 }*/
@@ -205,7 +205,7 @@ class _InactivityDetectionWrapperState extends State<InactivityDetectionWrapper>
 
   @override
   void dispose() {
-    print("Your application is disposed....!!!!!!!!");
+    //print("Your application is disposed....!!!!!!!!");
     super.dispose();
   }
 }

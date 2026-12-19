@@ -7,7 +7,7 @@ class AppSettings {
     try {
       await platform.invokeMethod('openBatteryUsageSettings');
     } on PlatformException catch (e) {
-      print("Failed to open battery usage settings: '${e.message}'.");
+      //print("Failed to open battery usage settings: '${e.message}'.");
     }
   }
 }

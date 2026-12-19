@@ -55,7 +55,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
   /*  sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print(("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -82,7 +82,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -112,9 +112,9 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
     String? userIdd = await storage.read(key: 'UserID');
     userId=int.parse(userIdd!);
 
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print(("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    print("" +
+  /*  //print(("" +
         vendorid.toString() +
         " " +
         branchid.toString() +
@@ -125,7 +125,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
         " " +
         branchName +
         " " +
-        userType);
+        userType);*/
 
     if (token != "" ||
         vendorid != 0 ||
@@ -183,7 +183,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
   _profiledetail(){
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,
@@ -887,7 +887,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   _editProfile(){
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,
@@ -1329,7 +1329,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                       setState(() {
                         this.userTypedropdown=onChangeVal;
                         userTypeid=int.parse(onChangeVal).toString();
-                        print("Selected Product : $onChangeVal");
+                        //print(("Selected Product : $onChangeVal");
                       });
 
                     },
@@ -1427,7 +1427,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     setState(() {
       _isLoading = true;
     });
-    print(Constant.userTypeUrl);
+    //print((Constant.userTypeUrl);
 
     var response = await http.get(
       Uri.parse(Constant.userTypeUrl), headers: <String, String>{
@@ -1439,7 +1439,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         _isLoading = false;
         data = resBody['data'];
       });
-      print(resBody);
+      //print((resBody);
       return "Success";
     } else {
       setState(() {

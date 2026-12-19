@@ -66,12 +66,12 @@ class _VendorMasterScreenState extends State<VendorMasterScreen> {
    /* Future<String> authToken = sessionManager.getUserToken();
     authToken.then((data) {
       token=data.toString();
-      print("authToken " + data.toString());
+      //print(("authToken " + data.toString());
       if(token!=""){
         _getallvendors();
       }
     },onError: (e) {
-      print(e);
+      //print((e);
     });*/
 
     vendorScrollController.addListener(() {
@@ -81,7 +81,7 @@ class _VendorMasterScreenState extends State<VendorMasterScreen> {
         }
         else{
           setState(() {
-            print("Scroll ${pageNumber}");
+            //print(("Scroll ${pageNumber}");
             _getallvendors();
           });
         }
@@ -90,7 +90,7 @@ class _VendorMasterScreenState extends State<VendorMasterScreen> {
       }
     });
 
-    // print(SessionManager.getUserToken());
+    // //print((SessionManager.getUserToken());
 
   }
 
@@ -105,7 +105,7 @@ class _VendorMasterScreenState extends State<VendorMasterScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
 
@@ -180,7 +180,7 @@ class _VendorMasterScreenState extends State<VendorMasterScreen> {
   _vendorMaster(){
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -202,7 +202,7 @@ class _VendorMasterScreenState extends State<VendorMasterScreen> {
 
             if(state.allVendorDetailResponse.data!.length==0){
 
-              print("++++++++++++");
+              //print(("++++++++++++");
               Fluttertoast.showToast(
                 toastLength: Toast.LENGTH_SHORT,
                 timeInSecForIosWeb: 1,
@@ -255,18 +255,18 @@ class _VendorMasterScreenState extends State<VendorMasterScreen> {
 
               setState(() {
                 _isLoading = false;
-                print("Delete position----------------------" +
-                    deleteposition.toString());
+                //print(("Delete position----------------------" +
+                   // deleteposition.toString());
                 data!.removeAt(deleteposition);
               });
-              print("Delete position----------------------" +
-                  deleteposition.toString());
+              //print(("Delete position----------------------" +
+                //  deleteposition.toString());
 
               searchData!.removeAt(deleteposition);
             }
             else
               {
-                print("Not Succed");
+                //print(("Not Succed");
                 Fluttertoast.showToast(
                   toastLength: Toast.LENGTH_SHORT,
                   timeInSecForIosWeb: 1,

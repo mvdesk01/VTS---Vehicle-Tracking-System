@@ -1,6 +1,7 @@
 
 
 import 'dart:convert';
+import 'package:bcrypt/bcrypt.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:flutter/material.dart' hide Key;
 import 'package:flutter_vts/bloc/main_bloc.dart';
@@ -92,45 +93,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
 
 
   getdata() async {
-   /* sharedPreferences = await SharedPreferences.getInstance();
-    if (sharedPreferences.getString("auth_token") != null) {
-      token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
-    }
-    if (sharedPreferences.getInt("VendorId") != null) {
-      vendorid = sharedPreferences.getInt("VendorId")!;
-    }
-    if (sharedPreferences.getInt("BranchId") != null) {
-      branchid = sharedPreferences.getInt("BranchId")!;
-    }
-    if (sharedPreferences.getString("Username") != null) {
-      userName = sharedPreferences.getString("Username")!;
-    }
-    if (sharedPreferences.getString("VendorName") != null) {
-      vendorName = sharedPreferences.getString("VendorName")!;
-    }
-    if (sharedPreferences.getString("BranchName") != null) {
-      branchName = sharedPreferences.getString("BranchName")!;
-    }
-    if (sharedPreferences.getString("UserType") != null) {
-      userType = sharedPreferences.getString("UserType")!;
-    }
 
-    if (sharedPreferences.getInt("UserID") != null) {
-      userId = sharedPreferences.getInt("UserID")!;
-
-    }
-
-
-    if (sharedPreferences.getInt("branchSrNo") != null) {
-      branchSrNo = sharedPreferences.getInt("branchSrNo")!;
-      setState(() {
-        branchSrNoValue=branchSrNo;
-      });
-      print("branchSrNoValue ${branchSrNoValue}");
-
-    }
-*/
 
     String? branchSrNoo = await storage.read(key: 'branchSrNo');
     branchSrNo=int.parse(branchSrNoo!);
@@ -141,7 +104,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+   // print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -182,309 +145,10 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
     );
   }
 
-
-
-/*  _changePassword(){
-    return LoadingOverlay(
-      isLoading: _isLoading,
-      opacity: 0.5,
-      color: Colors.white,
-      progressIndicator: CircularProgressIndicator(
-        backgroundColor: Color(0xFFCE4A6F),
-        valueColor: AlwaysStoppedAnimation<Color>(Colors.grey),
-      ),
-      child: BlocListener<MainBloc, MainState>(
-        listener: (context,state){
-          if (state is ChangeOldPasswordUserLoadingState) {
-            setState(() {
-              _isLoading = true;
-            });
-          }else   if (state is ChangeOldPasswordUserLoadedState) {
-            setState(() {
-              _isLoading = false;
-            });
-            if (state.changepassword_Response.succeeded != null) {
-              if (state.changepassword_Response.succeeded!) {
-                Fluttertoast.showToast(
-                  msg: state.changepassword_Response.message!,
-                  toastLength: Toast.LENGTH_SHORT,
-                  timeInSecForIosWeb: 1,
-                );
-                Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          BlocProvider(
-                              create: (context){
-                                return MainBloc(webService: WebService());
-                              },
-                              child:HomeScreen()
-                          ),
-
-                    ),
-                        (Route<dynamic> route) => false);
-                // CustomDialog()
-                //     .popUp(context, state.checkForgetPasswordUserResponse.message!);
-              } else {
-                Fluttertoast.showToast(
-                  msg:state.changepassword_Response.message!,
-                  toastLength: Toast.LENGTH_SHORT,
-                  timeInSecForIosWeb: 1,
-                );
-              }
-            }
-          }else   if (state is ChangeOldPasswordUserErrorState) {
-            setState(() {
-              _isLoading = false;
-            });
-            Fluttertoast.showToast(
-              msg:"Something Went Wrong,Please try again",
-              toastLength: Toast.LENGTH_SHORT,
-              timeInSecForIosWeb: 1,
-            );
-          }
-        },
-        child: SingleChildScrollView(
-          child:Padding(
-            padding: const EdgeInsets.only(top:20.0,left: 15,right: 15,bottom: 20),
-            child: Column(
-              children: [
-
-                Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top:6.0,bottom: 8),
-                      child: Row(
-                        children: [
-                          Text("Old Password",style: TextStyle(fontSize: 18),),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 3.0),
-                            child: Text("*",style: TextStyle(fontSize: 18,color: MyColors.redColorCode)),
-                          )
-                        ],
-                      ),
-                    )
-                ),
-
-                TextField(
-                  controller: _oldmpasswordcontroller,
-                  enabled: true, // to trigger disabledBorder
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor:MyColors.whiteColorCode,
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                      borderSide: BorderSide(width: 1,color: MyColors.buttonColorCode),
-                    ),
-                    disabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                      borderSide: BorderSide(width: 1,color: Colors.orange),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                      borderSide: BorderSide(width: 1,color: MyColors.textBoxBorderColorCode),
-                    ),
-                    border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(4)),
-                        borderSide: BorderSide(width: 1,)
-                    ),
-                    errorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(4)),
-                        borderSide: BorderSide(width: 1,color: MyColors.textBoxBorderColorCode)
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(4)),
-                        borderSide: BorderSide(width: 2,color: MyColors.buttonColorCode)
-                    ),
-                    // hintText: "HintText",
-                    hintStyle: TextStyle(fontSize: 16,color:  MyColors.textBoxColorCode),
-                    errorText: "",
-                  ),
-                  // controller: _passwordController,
-                  // onChanged: _authenticationFormBloc.onPasswordChanged,
-                  obscureText: true,
-                ),
-
-                Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top:6.0,bottom: 8),
-                      child: Row(
-                        children: [
-                          Text("New Password",style: TextStyle(fontSize: 18),),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 3.0),
-                            child: Text("*",style: TextStyle(fontSize: 18,color: MyColors.redColorCode)),
-                          )
-                        ],
-                      ),
-                    )
-                ),
-                TextField(
-                  enabled: true, // to trigger disabledBorder
-                  controller: _newpasswordcontroller,
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor:MyColors.whiteColorCode,
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                      borderSide: BorderSide(width: 1,color: MyColors.buttonColorCode),
-                    ),
-                    disabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                      borderSide: BorderSide(width: 1,color: Colors.orange),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                      borderSide: BorderSide(width: 1,color: MyColors.textBoxBorderColorCode),
-                    ),
-                    border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(4)),
-                        borderSide: BorderSide(width: 1,)
-                    ),
-                    errorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(4)),
-                        borderSide: BorderSide(width: 1,color: MyColors.textBoxBorderColorCode)
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(4)),
-                        borderSide: BorderSide(width: 2,color: MyColors.buttonColorCode)
-                    ),
-                    // hintText: "HintText",
-                    hintStyle: TextStyle(fontSize: 16,color:  MyColors.textBoxColorCode),
-                    errorText: "",
-                  ),
-                  // controller: _passwordController,
-                  // onChanged: _authenticationFormBloc.onPasswordChanged,
-                  obscureText: true,
-                ),
-                Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top:6.0,bottom: 8),
-                      child: Row(
-                        children: [
-                          Text("Confirm Password",style: TextStyle(fontSize: 18),),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 3.0),
-                            child: Text("*",style: TextStyle(fontSize: 18,color: MyColors.redColorCode)),
-                          )
-                        ],
-                      ),
-                    )
-                ),
-
-                TextField(
-                  controller: _confirmpasswordcontroller,
-                  enabled: true, // to trigger disabledBorder
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor:MyColors.whiteColorCode,
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                      borderSide: BorderSide(width: 1,color: MyColors.buttonColorCode),
-                    ),
-                    disabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                      borderSide: BorderSide(width: 1,color: Colors.orange),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                      borderSide: BorderSide(width: 1,color: MyColors.textBoxBorderColorCode),
-                    ),
-                    border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(4)),
-                        borderSide: BorderSide(width: 1,)
-                    ),
-                    errorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(4)),
-                        borderSide: BorderSide(width: 1,color: MyColors.textBoxBorderColorCode)
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(4)),
-                        borderSide: BorderSide(width: 2,color: MyColors.buttonColorCode)
-                    ),
-                    // hintText: "HintText",
-                    hintStyle: TextStyle(fontSize: 16,color:  MyColors.textBoxColorCode),
-                    errorText: "",
-                  ),
-                  // controller: _passwordController,
-                  // onChanged: _authenticationFormBloc.onPasswordChanged,
-                  obscureText: true,
-                ),
-
-               *//* Padding(
-                    padding: const EdgeInsets.only(top: 10.0),
-                    child:*//*
-                    Expanded(
-                      flex: 2,
-                      child:
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        GestureDetector(
-                          onTap:(){
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (_) => BlocProvider(
-                                        create: (context) {
-                                          return MainBloc(webService: WebService());
-                                        },
-                                        child: HomeScreen()))
-                            );
-                          },
-                          child:Container(
-                            alignment: Alignment.center,
-                            width: 128,
-                            height: 48,
-                            padding: const EdgeInsets.only(top:6.0,bottom: 6,left: 2,right: 2),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(Radius.circular(10)),
-                                border: Border.all(color: MyColors.dateIconColorCode)
-                            ),
-                            child: Text("Close",style: TextStyle(color: MyColors.text4ColorCode,fontSize: 20)),
-                          ),
-                        ),
-
-
-                        GestureDetector(
-                          onTap:(){
-                            _validation();
-                          },
-                          child: Container(
-                            alignment: Alignment.center,
-                            width: 128,
-                            height: 48,
-                            margin: const EdgeInsets.only(left: 15),
-                            padding: const EdgeInsets.only(top:6.0,bottom: 6,left: 2,right: 2),
-                            decoration: BoxDecoration(
-                                color: MyColors.blueColorCode,
-                                borderRadius: BorderRadius.all(Radius.circular(10)),
-                                border: Border.all(color: MyColors.textBoxBorderColorCode)
-                            ),
-                            child: Text("Save",style: TextStyle(color: MyColors.whiteColorCode,fontSize: 20),),
-                          ),
-                        )
-
-                      ],
-                    ),
-                  )
-
-              //  ),
-              ],
-            ),
-          ) ,
-        ),
-      ),
-    );
-  }*/
-
-
   _changePassword(){
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+     // opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -503,7 +167,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
             setState(() {
               _isLoading = false;
             });
-            print("OtpVerificationLoadedState"+state.changepassword_Response.succeeded!.toString());
+       //     print("OtpVerificationLoadedState"+state.changepassword_Response.succeeded!.toString());
                 Fluttertoast.showToast(
                     msg: state.changepassword_Response.message.toString(),
                   timeInSecForIosWeb: 1,
@@ -1001,41 +665,13 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
     final iv = encrypt.IV.fromUtf8(ivSTR);
     final encrypter = encrypt.Encrypter(
         encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
-  /*  final encrypted = encrypter.encrypt(_newpasswordcontroller.text, iv: iv);
-    print("here is your ecrypyted data:  " + encrypted.base64.toString());
-    encryptedPassword= encrypted.base64.toString();
-    setState(() {
-     // _newpasswordcontroller.text = encryptedPassword;
-    });
 
-    print("_passwordcontroller text  "+_newpasswordcontroller.text);
-
-    final encrypted1 = encrypter.encrypt(_confirmpasswordcontroller.text, iv: iv);
-    print("here is your ecrypyted data:  " + encrypted1.base64.toString());
-    encryptedconfirmPassword= encrypted1.base64.toString();
-    setState(() {
-      //_confirmpasswordcontroller.text = encryptedconfirmPassword;
-    });*/
     final input1 = _confirmpasswordcontroller.text;
-    final bytes1 = utf8.encode(input1); // Convert string to bytes
-
-    final password1 = sha256.convert(bytes1); // Perform SHA-256 hashing
-
-    encryptedconfirmPassword=password1.toString();
-    print('SHA-256 Hash encryptedconfirmPassword : ${encryptedconfirmPassword.toString()}');
-
-    final input2 = _newpasswordcontroller.text;
-    final bytes2 = utf8.encode(input2); // Convert string to bytes
-
-    final password2 = sha256.convert(bytes2); // Perform SHA-256 hashing
-
-    encryptedPassword=password2.toString();
-    print('SHA-256 Hash encryptedPassword : ${encryptedPassword.toString()}');
 
     setState(() {
       updatePasswordRequest.userId=widget.userid;
-      updatePasswordRequest.newPassword=encryptedPassword;
-      updatePasswordRequest.confirmPassword=encryptedconfirmPassword;
+      updatePasswordRequest.newPassword=_newpasswordcontroller.text;
+      updatePasswordRequest.confirmPassword=_confirmpasswordcontroller.text;
 
     });
 

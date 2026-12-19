@@ -57,13 +57,13 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
   TextEditingController fromTimeInput = TextEditingController();
   TextEditingController toTimrInput = TextEditingController();
   SearchStringClass searchClass = SearchStringClass(searchStr: '');
-  String fromdate = "01-sep-2022";
-  String arainonari = "arai";
-  String todate = "30-sep-2022";
+  String fromdate = "01-August-2025";
+  String arainonari = "ARAI";
+  String todate = "27-August-2025";
   String searchtext = "MH12";
-  String fromtime = "00:00";
+  String fromtime = "00:01";
   String totime = "23:59";
-  String imeiNo="ALL";
+  String imeiNo="865006042732090";
   String searchtotime = "18:30";
   String vehiclelist = "ALL";
   String searchfromtime = "10:30";
@@ -96,7 +96,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
           notificationController.offset) {
 
         if(foo==1){
-          print("scroll called");
+          //print("scroll called");
           _mainBloc.add(TravelSummaryReportEvent(
             token: token,
             vendorid: vendorid,
@@ -159,7 +159,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
           ));
         }
         else{
-          print("no output");
+          //print("no output");
         }
       }
     });
@@ -174,18 +174,18 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
     }
     if(sharedPreferences.getInt("VendorId")!=null)
     if (token != "" || vendorid != 0 || branchid != 0) {
-      print(token);
+      //print(token);
       getallbranch();
       setState(() {});
     } else {
-      print("null");
+      //print("null");
     }
   }*/
   getdata() async {
     // sharedPreferences = await SharedPreferences.getInstance();
     // if (sharedPreferences.getString("auth_token") != null) {
     //   token = sharedPreferences.getString("auth_token")!;
-    //   print("token ${token}");
+    //   //print("token ${token}");
     // }
     // vendorid = sharedPreferences.getInt("VendorId")!;
     // branchid = sharedPreferences.getInt("BranchId")!;
@@ -193,7 +193,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -208,25 +208,34 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
 
 
 
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    //print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    ////print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
     getallbranch();
 
 
 
 
   }
-  currentdatetime(){
-    var now = DateTime.now();
-    var formatterDate = DateFormat('dd-MMM-yyyy',
-        'en_US');
-    var formatterTime = DateFormat('H:mm');
+  // currentdatetime(){
+  //   var now = DateTime.now();
+  //   var formatterDate = DateFormat('dd-MMM-yyyy',
+  //       'en_US');
+  //   var formatterTime = DateFormat('H:mm');
+  //
+  //   actualDate = formatterDate.format(now);
+  //   print("actualdate"+actualDate);
+  //
+  //   //actualTime = formatterTime.format(now);
+  //   //print("actual date"+actualDate);
+  //   //  //print ("actual time" +actualTime);
+  // }
 
+  void currentdatetime() {
+    var now = DateTime.now();
+    var formatterDate = DateFormat('dd-MMMM-yyyy', 'en_US');
     actualDate = formatterDate.format(now);
-    //actualTime = formatterTime.format(now);
-    print("actual date"+actualDate);
-    //  print ("actual time" +actualTime);
+    print("actualDate: $actualDate"); // → 27-August-2025
   }
   getallbranch() {
     _mainBloc.add(TravelSummaryReportEvent(
@@ -260,7 +269,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
   _vehicleStatus() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -283,7 +292,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
             else
 
             if (state.travelSummaryFilterResponse.data!.first.datewiseStatusWiseTravelSummaryData != null) {
-              print("Filter data is printed!!");
+              //print("Filter data is //printed!!");
               setState(() {
 
                 _isLoading = false;
@@ -310,7 +319,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
             setState(() {
               _isLoading = false;
             });
-            print("Something went Wrong Filter data");
+            //print("Something went Wrong Filter data");
             setState(() {
               _isLoading = false;
             });
@@ -323,7 +332,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
           }
           else if (state is TravelSummaryFilterLoadedState) {
             if (state.travelSummaryFilterResponse.datewise != null) {
-              print("Filter data is printed!!");
+              //print("Filter data is //printed!!");
               searhcontroller.text="";
 
               setState(() {
@@ -357,7 +366,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
             setState(() {
               _isLoading = false;
             });
-            print("Something went Wrong Filter data");
+            //print("Something went Wrong Filter data");
             setState(() {
               _isLoading = false;
             });
@@ -369,7 +378,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
             });
           } else if (state is TravelSummarySearchLoadedState) {
             if (state.travelSummaryResponse.datewise != null) {
-              print("Search data is printed!!");
+              //print("Search data is //printed!!");
               setState(() {
                 // traveldata!.clear();
                 _isLoading = false;
@@ -392,7 +401,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
             }
 
           } else if (state is TravelSummarySearchErrorState) {
-            print("Something went Wrong search data");
+            //print("Something went Wrong search data");
             setState(() {
               _isLoading = false;
             });
@@ -405,12 +414,12 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
           } else if (state is TravelSummaryReportLoadedState) {
             // setState(() {
             if (state.TravelSummaryResponse.datewise != null) {
-              print("All travel Summary data is printed!!");
+              //print("All travel Summary data is //printed!!");
               setState(() {
                 _isLoading = false;
                 value = state.TravelSummaryResponse.totalRecords!;
                 traveldata!.addAll(state.TravelSummaryResponse.datewise!);
-                print("Length-----"+traveldata!.length.toString());
+                //print("Length-----"+traveldata!.length.toString());
                 if(traveldata!.length==1)
                   {
                     Fluttertoast.showToast(msg: "Record Not Found....!",
@@ -442,7 +451,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
 
             // });
           } else if (state is TravelSummaryErrorState) {
-            print("Something went Wrong");
+            //print("Something went Wrong");
             setState(() {
               _isLoading = false;
             });
@@ -900,7 +909,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
                           shrinkWrap: true,
                           itemCount: filtersearchdata!.length,
                           itemBuilder: (context, index) {
-                            // print("Filter data is printed");
+                            // //print("Filter data is //printed");
                             return
                               Card(
                               shape: RoundedRectangleBorder(
@@ -1159,7 +1168,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
                             shrinkWrap: true,
                             itemCount:  filterdata!.length-1,
                             itemBuilder: (context, index) {
-                              print("filter records"+filterdata!.length.toString());
+                              //print("filter records"+filterdata!.length.toString());
                               return Card(
                                 shape: RoundedRectangleBorder(
                                   side: const BorderSide(
@@ -1527,7 +1536,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
                                         itemCount: filterdata!.length,
 
                                         itemBuilder: (context, index) {
-                                          // print("Filter data is printed");
+                                          // //print("Filter data is //printed");
                                           return
 
                                             Card(
@@ -2156,7 +2165,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
                                             shrinkWrap: true,
                                             itemCount: traveldata!.length,
                                             itemBuilder: (context, index) {
-                                            //  print("Get data is printed");
+                                            //  //print("Get data is //printed");
 
                                               return
                                              *//* InkWell(
@@ -2795,7 +2804,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
                                           physics: const ScrollPhysics(),
                                           itemBuilder: (BuildContext context,
                                               int index) {
-                                            print(
+                                            //print(
                                                 "This is search list ------------------>");
                                             var article = searchdata![index];
                                             return Card(
@@ -3118,7 +3127,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
           pagesize: 200,
         ));
       }else{
-        print("...");
+        //print("...");
       }
 
     }
@@ -3169,7 +3178,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
                                   lastDate: DateTime(2100));
 
                               if (pickedDate != null) {
-                                print(pickedDate);
+                                //print(pickedDate);
                                 String formattedDate =
                                 DateFormat('dd-MMM-yyyy', 'en_US')
                                     .format(pickedDate);
@@ -3179,8 +3188,8 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
                                     formattedDate
                                         .substring(3, 6)
                                         .toLowerCase());
-                                print("FormatDate is Set-----------");
-                                print(formattedDate);
+                                //print("FormatDate is Set-----------");
+                                //print(formattedDate);
                                 fromDateController = formattedDate;
                                 setState(() {
                                   fromdateInput.text = fromDateController;
@@ -3367,13 +3376,13 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
                                   lastDate: DateTime(2100));
 
                               if (pickedDate != null) {
-                                print(pickedDate);
+                                //print(pickedDate);
                                 String toDate =
                                 DateFormat('dd-MMM-yyyy', 'en_US')
                                     .format(pickedDate);
                                 toDate = toDate.replaceRange(
                                     3, 6, toDate.substring(3, 6).toLowerCase());
-                                print("toDate is Set-----------");
+                                //print("toDate is Set-----------");
                                 toDateController = toDate;
                                 setState(() {
                                   todateInput.text = toDateController;

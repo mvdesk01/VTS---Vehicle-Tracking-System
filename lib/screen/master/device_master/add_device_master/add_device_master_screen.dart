@@ -113,8 +113,8 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
     getdata();
     if (widget.flag == 2) {
       if (widget.searchText) {
-        print("VendorName----------"+VendorName.toString());
-        print("BranchName----------"+BranchName.toString());
+        //print(("VendorName----------"+VendorName.toString());
+        //print(("BranchName----------"+BranchName.toString());
 
         _devicesrnocontroller.text = widget.searchData.srNo!.toString();
         _deviceNumbercontroller.text = widget.searchData.deviceNo!;
@@ -144,8 +144,8 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
           });
         }
       } else {
-        print("VendorName----------"+VendorName.toString());
-        print("BranchName----------"+BranchName.toString());
+        //print(("VendorName----------"+VendorName.toString());
+        //print(("BranchName----------"+BranchName.toString());
         _devicesrnocontroller.text = widget.datum.srNo!.toString();
         _deviceNumbercontroller.text = widget.datum.deviceNo!;
         _deviceNmaecontroller.text = widget.datum.deviceName!;
@@ -175,7 +175,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
       }
     }else{
       /*randomNumber = random.nextInt(100); // from 0 upto 99 included
-      print('Random number ${randomNumber}');
+      //print(('Random number ${randomNumber}');
       if(randomNumber!=0){
         _devicesrnocontroller.text=randomNumber.toString();
       }*/
@@ -197,7 +197,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -228,14 +228,14 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
     superUser=superUserr!;
 
 
-    print("superUser----"+superUser.toString());
-    print(token);
+    //print(("superUser----"+superUser.toString());
+    //print((token);
     VendorName=vendorName;
     BranchName=branchName;
     selectedVendorid=vendorid;
     selectedbranchid=branchid;
-    print("v=========="+VendorName);
-    print("" +
+    //print(("v=========="+VendorName);
+   /* //print(("" +
         vendorid.toString() +
         " " +
         branchid.toString() +
@@ -247,7 +247,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
         branchName +
         " " +
         userType);
-
+*/
     if (userType != "") {
       setState(() {
         _vendorNamecontroller.text = vendorName;
@@ -276,34 +276,34 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
     /*  Future<String> authToken = sessionManager.getUserToken();
     await authToken.then((data) {
       token=data.toString();
-      print("authToken " + data.toString());
+      //print(("authToken " + data.toString());
       if(token!=""){
 
       }
     },onError: (e) {
-      print(e);
+      //print((e);
     });
 
     Future<int> vendorId = sessionManager.getVendorId();
     await vendorId.then((data) {
       branchid=data.toString();
-      print("BranchId " + data.toString());
+      //print(("BranchId " + data.toString());
       if(branchid!=""){
 
       }
     },onError: (e) {
-      print(e);
+      //print((e);
     });
 
     Future<int> branchId = sessionManager.getBranchId();
     await branchId.then((data) {
       vendorid=data.toString();
-      print("VendorId " + data.toString());
+      //print(("VendorId " + data.toString());
       if(vendorid!=""){
 
       }
     },onError: (e) {
-      print(e);
+      //print((e);
     });
 
 
@@ -311,24 +311,24 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
     Future<String> username = sessionManager.getUserName();
     await username.then((data) {
       userName=data.toString();
-      print("Username " + data.toString());
+      //print(("Username " + data.toString());
     },onError: (e) {
-      print(e);
+      //print((e);
     });
 
 
     await sessionManager.getVendorName().then((data) {
       vendorName=data.toString();
-      print("VendorName " + data.toString());
+      //print(("VendorName " + data.toString());
     },onError: (e){
-      print(e);
+      //print((e);
     });
 
     await sessionManager.getBranchName().then((data) {
       branchName=data.toString();
-      print("BranchName " + data.toString());
+      //print(("BranchName " + data.toString());
     },onError: (e){
-      print(e);
+      //print((e);
     });
 
     sessionManager.getUserType().then((data) {
@@ -338,9 +338,9 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
         _vendorNamecontroller.text=vendorName;
         _branchNamecontroller.text=branchName;
       }
-      print("userType " + data.toString());
+      //print(("userType " + data.toString());
     },onError: (e){
-      print(e);
+      //print((e);
     });
 
     _mainBloc.add(AllVendorNamesEvents(token: token));
@@ -449,7 +449,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
       },
       child: LoadingOverlay(
         isLoading: _isLoading,
-        opacity: 0.5,
+       // opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: MyColors.appDefaultColorCode,
@@ -495,7 +495,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
                 _isLoading = false;
               });
               if (state.addDeviceResponse.succeeded!) {
-                print("add device");
+                //print(("add device");
                 CustomDialog()
                     .popUp(context, "New record has been successfully saved.");
               } else {
@@ -602,7 +602,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
             }else  if (state is SerialNumberLoadedState) {
               setState(() {
                 _isLoading = false;
-                print(state.serialNumberResponse.value!);
+                //print((state.serialNumberResponse.value!);
                 _devicesrnocontroller.text=state.serialNumberResponse.value!;
                 //getvendorname();
                 getCompanylist();
@@ -700,7 +700,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
                           if(data[i]["vendorName"]==newVal);
                         }*/ /*
                         vendordropdownname = newVal.toString();
-                        print(newVal.toString());
+                        //print((newVal.toString());
                       });
                     },
                     value: vendordropdownname,
@@ -889,8 +889,8 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
 
                           */ /*  List names = [];
                             for(int i=0;i<data.length;i++){
-                              if (data.contains(data[i]["vendorName"])) print("duplicate ${data[i]["vendorName"]}");
-                              else print("not duplicate");
+                              if (data.contains(data[i]["vendorName"])) //print(("duplicate ${data[i]["vendorName"]}");
+                              else //print(("not duplicate");
                             }
 */ /*
 
@@ -1053,8 +1053,8 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
                                       .vendorName
                                       .toString();
                                   setState(() {});
-                                  print("VendorName---"+VendorName.toString());
-                                  print("selectedVendorid---"+selectedVendorid.toString());
+                                  //print(("VendorName---"+VendorName.toString());
+                                  //print(("selectedVendorid---"+selectedVendorid.toString());
                                  branchList.clear();
                                   vehicleSrNolist.clear();
                             BranchName="--Select--";
@@ -1098,7 +1098,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
                       )),
                   GestureDetector(
                     onTap: () {
-                      print("vendor Name---"+VendorName.toString());
+                      //print(("vendor Name---"+VendorName.toString());
                       if(VendorName==null)
                       {
                         Fluttertoast.showToast(
@@ -1228,7 +1228,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
                                       .toString();
 
 
-                                  print("selectedbranchid---"+selectedbranchid.toString());
+                                  //print(("selectedbranchid---"+selectedbranchid.toString());
                                 //  osvfdata!.clear();
                                   setState(() {});
 
@@ -1616,7 +1616,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
                             onChanged: (checkvalue) {
                               setState(() {
                                 activeStatus = checkvalue!;
-                                print(checkvalue);
+                                //print((checkvalue);
                               });
                             }),
                         Text(
@@ -1667,8 +1667,8 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
   addnewdevice() {
     if (token != "" || branchid != "" || vendorid != "") {
 
-      print("vendorid--"+vendorid.toString()+"selectedVendorid--"+selectedVendorid.toString());
-      print("branchid--"+branchid.toString()+"selectedbranchid--"+selectedbranchid.toString());
+      //print(("vendorid--"+vendorid.toString()+"selectedVendorid--"+selectedVendorid.toString());
+      //print(("branchid--"+branchid.toString()+"selectedbranchid--"+selectedbranchid.toString());
 
       if (widget.flag == 1) {
         _mainBloc.add(AddDeviceEvents(
@@ -1690,7 +1690,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
             ),
             token: token));
       } else {
-       // print("EditDevice"+)
+       // //print(("EditDevice"+)
 
         _mainBloc.add(EditDeviceEvents(
             adddeviceRequest: AddDeviceRequest(
@@ -1865,7 +1865,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
         }
       });
 
-      print(resBody);
+      //print((resBody);
 
       return "Success";
     } else {
@@ -1879,33 +1879,33 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
     });
     String url = Constant.getLiveTrackingCompanyUrl;
 
-    print(url);
+    //print((url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
         'Authorization': "Bearer ${token}",
       },
     );
-    print(response.body);
+    //print((response.body);
 
     // vendorList=vendorResponseFromJson(response.body);
     if(superUser=="Y") {
       vendorList = vendorResponseFromJson(response.body).data!;
-      print("vendorList.length======================="+vendorList.length.toString());
+      //print(("vendorList.length======================="+vendorList.length.toString());
       isInsideOneCompany=false;
 
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print(("vendorList.vendorid ---"+vendorid.toString());
+      //print(("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print(("vendorList.length---"+vendorList.length.toString());
+      //print(("vendorList.length---"+vendorList.first.vendorName.toString());
       isInsideOneCompany=true;
 
-      print("Else---");
+      //print(("Else---");
     }
     setState(() {
       _isLoading = false;
@@ -1920,7 +1920,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
     String url =
         Constant.getLiveTrackingBranchUrl + "" + selectedvendoid.toString();
 
-    print(url);
+    //print((url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -1930,12 +1930,12 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
 
     var resBody = json.decode(response.body);
 
-    print(response.body);
+    //print((response.body);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}");
+      //print(("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -1947,7 +1947,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
       setState(() {
         _isLoading = false;
       });
-      print("acUser===========");
+      //print(("acUser===========");
       branchList = branchResponseFromJson(response.body).data!;
       if(superUser=="Y")
         {
@@ -1970,14 +1970,14 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
       });
       String url=Constant.alertFilterVehiclesrnoUrl+""+vendorid.toString()+"/"+branchid.toString();
 
-      print(url);
+      //print((url);
       final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
           'Authorization': "Bearer ${token}",
         },
       );
-      print(response.body);
+      //print((response.body);
       var resBody = json.decode(response.body);
       if(response.statusCode==404){
         setState(() {
@@ -1993,7 +1993,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
           _isLoading=false;
           vehicleSrNolist=fillAlertNotificationVehicleResponseFromJson(response.body).data!;
           _isvehicleChecked = List<bool>.filled(vehicleSrNolist.length, false);
-          print("vehicleSrNolist"+vehicleSrNolist.toString());
+          //print(("vehicleSrNolist"+vehicleSrNolist.toString());
 
         });
       }
@@ -2025,7 +2025,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
         }
       });
 
-      print(resBody);
+      //print((resBody);
 
       return "Sucess";
     }else{

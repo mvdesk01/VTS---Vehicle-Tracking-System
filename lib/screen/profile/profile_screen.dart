@@ -5,7 +5,6 @@ import 'package:flutter_vts/bloc/main_bloc.dart';
 import 'package:flutter_vts/model/login/login_response.dart';
 import 'package:flutter_vts/screen/Settings%20screen/setting_screen.dart';
 import 'package:flutter_vts/screen/change_password/change_old_password.dart';
-import 'package:flutter_vts/screen/change_password/change_password_screen.dart';
 import 'package:flutter_vts/screen/login/login_screen.dart';
 import 'package:flutter_vts/screen/profile/profile_detail/profile_detail_screen.dart';
 import 'package:flutter_vts/screen/vehicle_history_status/help.dart';
@@ -68,7 +67,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -94,10 +93,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     userType=userTypee!;
 
 
-    //print("getdata Called... ProfileScreen");
-    // print("getdata Called... ProfileScreen Name1"+Name1);
+    ////print(("getdata Called... ProfileScreen");
+    // //print(("getdata Called... ProfileScreen Name1"+Name1);
 
-    // print("getdata Called... ProfileScreen userName"+Name);
+    // //print(("getdata Called... ProfileScreen userName"+Name);
   }
   @override
   Widget build(BuildContext context) {
@@ -118,7 +117,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       int userId,
       String sessionId,
       String token) async {
-    print(Constant.updatelogoutUrl);
+    //print((Constant.updatelogoutUrl);
     final response = await http.post(
       Uri.parse(Constant.updatelogoutUrl),
       headers: <String, String>{
@@ -133,7 +132,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         'sessionId': sessionId.toString(),
       }),
     );
-    print(response.body);
+    //print((response.body);
 
     if (response.statusCode == 200) {
       _removedata(context);
@@ -166,7 +165,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("After Remove--------->>>>>>>>> ${token}");
+    //print(("After Remove--------->>>>>>>>> ${token}");
     // Navigator.pushAndRemoveUntil(
     //     context,
     //     MaterialPageRoute(
@@ -246,7 +245,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 "123456789123456",
                 token)
                 .then((value) =>
-                print("--------------${value.message}--------------"));
+                print("--------------${value.message}--------------")
+              //  print("--------------${value.message}--------------")
+
+            );
 
             Navigator.pushAndRemoveUntil(
                 context,
@@ -340,12 +342,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
           );
         }
         if(flag==4){
-          print("logout clicked");
+       //   print("logout clicked");
           //GestureDetector(
           //onTap: () async {
           // _removedata(context);
           // Navigator.of(context).pop();
-          print("logout clicked...........");
+      //    print("logout clicked...........");
 
           //     Future<SharedPreferences> sharedPreferences =
           //     SharedPreferences.getInstance();

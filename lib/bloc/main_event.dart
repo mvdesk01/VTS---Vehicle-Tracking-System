@@ -29,7 +29,8 @@ class MainEvent {}
 class LoginEvents extends MainEvent {
   String username;
   String password;
-  LoginEvents({required this.username, required this.password});
+  String dataTag;
+  LoginEvents({required this.username, required this.password,required this.dataTag,});
 }
 
 class UpdateLoginEvents extends MainEvent {

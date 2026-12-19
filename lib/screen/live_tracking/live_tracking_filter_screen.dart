@@ -89,53 +89,16 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
     getdata();
   }
 
-  /*getalertNotification(){
-    _mainBloc.add(AlertNotificationEvents(token: token,vendorId: vendorid,branchId:branchid,arai:"nonarai",username:userName,displayStatus:"Y",pagenumber: pageNumber,pagesize: 10));
-  }*/
 
   getdata() async {
-   /* sharedPreferences = await SharedPreferences.getInstance();
-    if (sharedPreferences.getString("auth_token") != null) {
-      token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
-    }
-    if (sharedPreferences.getInt("VendorId") != null) {
-      vendorid = sharedPreferences.getInt("VendorId")!;
-    }
-    if (sharedPreferences.getInt("BranchId") != null) {
-      branchid = sharedPreferences.getInt("BranchId")!;
-    }
-    if (sharedPreferences.getString("Username") != null) {
-      userName = sharedPreferences.getString("Username")!;
-    }
-    if (sharedPreferences.getString("VendorName") != null) {
-      vendorName = sharedPreferences.getString("VendorName")!;
-    }
-    if (sharedPreferences.getString("BranchName") != null) {
-      branchName = sharedPreferences.getString("BranchName")!;
-    }
-    if (sharedPreferences.getString("UserType") != null) {
-      userType = sharedPreferences.getString("UserType")!;
-    }
-    superUser = sharedPreferences.getString("superUser")!;
-*/
-
-
-
-
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
-
 
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
 
-
     String? branchidd = await storage.read(key: 'BranchId');
     branchid=int.parse(branchidd!);
-
-
 
     String? userNamee = await storage.read(key: 'Username');
     userName=userNamee!;
@@ -143,10 +106,8 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
     String? vendorNamee = await storage.read(key: 'VendorName');
     vendorName=vendorNamee!;
 
-
     String? branchNamee = await storage.read(key: 'BranchName');
     branchName=branchNamee!;
-
 
     String? userTypee = await storage.read(key: 'UserType');
     userType=userTypee!;
@@ -155,26 +116,11 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
     String? superUserr = await storage.read(key: 'superUser');
     superUser=superUserr!;
 
-    print("superUser----"+superUser.toString());
-    print("UserType-----------"+userType.toString());
+
     selectedVendorid=vendorid;
     selectedbranchid=branchid;
     VendorName=vendorName;
     BranchName=branchName;
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
-
-    print("" +
-        vendorid.toString() +
-        " " +
-        branchid.toString() +
-        " " +
-        userName +
-        " " +
-        vendorName +
-        " " +
-        branchName +
-        " " +
-        userType);
 
     if (token != "" ||
         vendorid != 0 ||
@@ -182,10 +128,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
         vendorName != "" ||
         branchName != "") {
       getCompanylist();
-
-
       getBranchList(vendorid);
-
       getvehiclelist(branchid);
     }
   }
@@ -210,12 +153,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
         msg: "Please Select Vehicles...!",
       );
     } else {
-      // Fluttertoast.showToast(
-      //   toastLength: Toast.LENGTH_SHORT,
-      //   timeInSecForIosWeb: 1,
-      //   msg: "Success!",
-      // );
-      print("lengthhhhhhhhhh----"+selectedvehicleSrNolist.length.toString());
+         //print("lengthhhhhhhhhh----"+selectedvehicleSrNolist.length.toString());
       for(int i=0;i<selectedvehicleSrNolist.length;i++)
         {
           String imeino=selectedvehicleSrNolist.elementAt(i);
@@ -226,11 +164,11 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
             }
 
         }
-      print("lengthhhhhhhhhh22222----"+selectedvehicleSrNolist.length.toString());
+      //print("lengthhhhhhhhhh22222----"+selectedvehicleSrNolist.length.toString());
 
-      print(selectedvehicleSrNolist[0]);
+      //print(selectedvehicleSrNolist[0]);
       if (isSearch) {
-        print(" search");
+        //print(" search");
         _mainBloc.add(SearchLiveTrackingFilterEvents(
             token: token,
             vendorId: selectedVendorid,
@@ -239,7 +177,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
             vehicleSrNolist: selectedvehicleSrNolist,
             searchText: searchController.text));
       } else {
-        print("not search");
+        //print("not search");
         _mainBloc.add(LiveTrackingFilterEvents(
             token: token,
             vendorId: selectedVendorid,
@@ -261,21 +199,12 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
           actions: [
             IconButton(
                 onPressed: () {
-                  /*for(int i=0;i<selectedalerttypeList.length;i++){
-                  print(selectedalerttypeList[i].alertIndication);
 
-                }
-                for(int i=0;i<selectedvehicleSrNolist.length;i++){
-                  print(selectedvehicleSrNolist[i].vehicleRegNo);
-
-                }*/
                   Navigator.pop(context);
                 },
                 icon: const Icon(
-                  // controller.page == 2
-                  //?
+
                   Icons.close,
-                  //  : Icons.help_outline,
                   size: 24,
                   color: MyColors.whiteColorCode,
                 )),
@@ -287,9 +216,6 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
         backgroundColor: Colors.white,
         body: _alertNotification()
 
-        // TabBarView(
-        //     physics: const NeverScrollableScrollPhysics(),
-        //     children: listScreens),
         );
   }
 
@@ -301,7 +227,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
       },
       child: LoadingOverlay(
         isLoading: _isLoading,
-        opacity: 0.5,
+        //opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: MyColors.appDefaultColorCode,
@@ -326,7 +252,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
                   "araiNonarai": activeStatus ? "arai" : 'nonarai'
                 });
               } else if (state.liveTrackingFilterResponse.succeeded == false) {
-                print("Record Not Found for given input");
+                ////print("Record Not Found for given input");
                 Fluttertoast.showToast(
                   toastLength: Toast.LENGTH_SHORT,
                   timeInSecForIosWeb: 1,
@@ -347,14 +273,14 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
                 _isLoading = true;
               });
             } else if (state is SearchLiveTrackingFilterLoadedState) {
-              print("entered in loaded state");
+              ////print("entered in loaded state");
               setState(() {
                 _isLoading = false;
               });
               if (state.liveTrackingFilterResponse.succeeded != null) {
-                print("1");
+                //print("1");
                 if (state.liveTrackingFilterResponse.succeeded!) {
-                  print("2");
+                  //print("2");
 
                   Navigator.pop(context, {
                     "LiveTrackingData": state.liveTrackingFilterResponse,
@@ -362,11 +288,11 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
                     "SelectedVehicleList": selectedvehicleSrNolist,
                   });
                 } else {
-                  print("3");
+                  //print("3");
 
                   if (state.liveTrackingFilterResponse.message != null) {
 
-                      print("4");
+                      //print("4");
                     Fluttertoast.showToast(
                       toastLength: Toast.LENGTH_SHORT,
                       timeInSecForIosWeb: 1,
@@ -375,7 +301,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
                   }
                   else if(state.liveTrackingFilterResponse.errors != null)
                   {
-                    print("5");
+                    //print("5");
 
                     Fluttertoast.showToast(
                       toastLength: Toast.LENGTH_SHORT,
@@ -389,7 +315,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
               }
 
               if (state.liveTrackingFilterResponse.errors != null){
-                print("----"+ state.liveTrackingFilterResponse.errors.toString());
+                //print("----"+ state.liveTrackingFilterResponse.errors.toString());
                 Fluttertoast.showToast(
                   toastLength: Toast.LENGTH_SHORT,
                   timeInSecForIosWeb: 1,
@@ -398,7 +324,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
 
               }
             } else if (state is SearchLiveTrackingFilterErrorState) {
-              print("entered in Error state");
+              //print("entered in Error state");
 
               setState(() {
                 _isLoading = false;
@@ -492,8 +418,8 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
                                     child: const Text("Apply",
                                         style: TextStyle(color: Colors.white)),
                                     onPressed: () {
-                                      // print(selectedalerttypeList.length);
-                                      // print(selectedvehicleSrNolist.length);
+                                      // //print(selectedalerttypeList.length);
+                                      // //print(selectedvehicleSrNolist.length);
                                       applyFilter();
                                     })),
                           ),
@@ -531,293 +457,6 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                       /*   TextFormField(
-                            controller: searchController,
-                            validator: (value) {
-                              if (value == "") {
-                                return "Please Enter Username";
-                              }
-                            },
-                            enabled: true, // to trigger disabledBorder
-                            decoration: const InputDecoration(
-                              isDense: true,
-                              prefixIcon: Icon(
-                                Icons.search,
-                                color: Colors.grey,
-                              ),
-
-                              hintText: "Search VehicleRegNo",
-
-                              fillColor: Color(0xFFF2F2F2),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(4)),
-                                borderSide:
-                                    BorderSide(width: 1, color: Colors.grey),
-                              ),
-                              disabledBorder: OutlineInputBorder(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(4)),
-                                borderSide:
-                                    BorderSide(width: 1, color: Colors.orange),
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(4)),
-                                borderSide:
-                                    BorderSide(width: 0.3, color: Colors.grey),
-                              ),
-                              border: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(4)),
-                                  borderSide: BorderSide(
-                                    width: 0.5,
-                                  )),
-                              // errorBorder: OutlineInputBorder(
-                              //     borderRadius:
-                              //     BorderRadius.all(Radius.circular(4)),
-                              //     borderSide: BorderSide(
-                              //         width: 1,
-                              //         color: MyColors.textBoxBorderColorCode)),
-                              focusedErrorBorder: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(4)),
-                                  borderSide:
-                                      BorderSide(width: 1, color: Colors.grey)),
-                              // hintText: "HintText",
-                              alignLabelWithHint: true,
-                              hintStyle: TextStyle(
-                                fontSize: 16,
-                                color: Colors.grey,
-                              ),
-                            ),
-                            // onChanged: _authenticationFormBloc.onPasswordChanged,
-                            obscureText: false,
-                            onChanged: (value) {
-                              if (searchController.text.isEmpty) {
-                                setState(() {
-                                  isSearch = false;
-                                });
-                              } else {
-                                setState(() {
-                                  isSearch = true;
-                                });
-                              }
-                            },
-                          ),*/
-                          /*  Align(
-                            alignment: Alignment.topRight,
-                            child: */
-                         /* Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Row(
-                                children: [
-                                  Checkbox(
-                                      value: activeStatus,
-                                      onChanged: (checkvalue) {
-                                        setState(() {
-                                          activeStatus = checkvalue!;
-                                          print(checkvalue);
-                                        });
-                                      }),
-                                  Text(
-                                    "Active",
-                                    // activeStatus ? "Read" : "Unread",
-                                    style: TextStyle(
-                                        fontSize: 20,
-                                        color: MyColors.blackColorCode),
-                                  )
-                                ],
-                              ),
-                            ],
-                          ),*/
-                          // ),
-                        /*  const SizedBox(
-                            height: 16,
-                          ),
-                          const Padding(
-                            padding: const EdgeInsets.only(left: 8.0),
-                            child: Text(
-                              "Company",
-                              style: TextStyle(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 22),
-                            ),
-                          ),
-                          ListView.builder(
-                              controller: vendorController,
-                              shrinkWrap: true,
-                              itemCount: vendorList.length,
-                              itemBuilder: (context, index) {
-                                return GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      selectedVendorid =
-                                          vendorList[index].vendorId!;
-                                      selectedbranchid = 0;
-                                      branchList.clear();
-                                      getBranchList(
-                                          vendorList[index].vendorId!);
-                                    });
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 10.0, top: 4, bottom: 4),
-                                    child:
-                                    Text(
-                                      vendorList[index].vendorName!,
-                                      style: TextStyle(fontSize: 18),
-                                    ),
-                                  ),
-                                );
-                              }),
-
-                          const SizedBox(
-                            height: 16,
-                          ),
-                          if (branchList.length != 0)
-                            const Padding(
-                              padding: const EdgeInsets.only(left: 8.0),
-                              child: Text(
-                                "Branch",
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 22),
-                              ),
-                            ),
-                          ListView.builder(
-                              controller: branchController,
-                              shrinkWrap: true,
-                              itemCount: branchList.length,
-                              itemBuilder: (context, index) {
-                                return GestureDetector(
-                                  onTap: () {
-                                    print(branchList[index].branchId!);
-                                    print(selectedVendorid);
-                                    setState(() {
-                                      vehicleSrNolist.clear();
-                                      selectedbranchid =
-                                          branchList[index].branchId!;
-                                    });
-                                    getvehiclelist(branchList[index].branchId!);
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 10.0, top: 4, bottom: 4),
-                                    child: Text(
-                                      branchList[index].branchName!,
-                                      style: TextStyle(fontSize: 16),
-                                    ),
-                                  ),
-                                );
-                              }),
-                          // CheckboxListTile(
-                          //   title: Text("All"), //    <-- label
-                          //   value: false,
-                          //   onChanged: (newValue) {},
-                          //   dense: true,
-                          //   controlAffinity: ListTileControlAffinity.leading,
-                          //   contentPadding: EdgeInsets.all(0),
-                          // ),
-                          // CheckboxListTile(
-                          //   title: Text("M-Tech LTD"), //    <-- label
-                          //   value: false,
-                          //   onChanged: (newValue) {},
-                          //   dense: true,
-                          //   controlAffinity: ListTileControlAffinity.leading,
-                          //   contentPadding: EdgeInsets.all(0),
-                          // ),
-                          const SizedBox(
-                            height: 16,
-                          ),
-                          const SizedBox(
-                            height: 16,
-                          ),
-                          if (vehicleSrNolist.length != 0)
-                            const Padding(
-                              padding: const EdgeInsets.only(left: 8.0),
-                              child: Text(
-                                "Vehicle",
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 22),
-                              ),
-                            ),
-                          ListView.builder(
-                              controller: vehicleController,
-                              shrinkWrap: true,
-                              itemCount: vehicleSrNolist
-                                  .length *//*vehicleSrNoslist.length*//*,
-                              itemBuilder: (context, position) {
-                                return CheckboxListTile(
-                                    title: Text(vehicleSrNolist[position]
-                                        .vehicleRegNo!),
-                                    value: _isvehicleChecked[position],
-                                    onChanged: (val) {
-                                      setState(() {
-                                        _isvehicleChecked[position] = val!;
-                                        print("---"+
-                                            _isvehicleChecked[position].toString());
-
-                                        if (_isvehicleChecked[position]) {
-                                          print(
-                                              vehicleSrNolist[position].imeino!);
-
-                                          selectedvehicleSrNolist.add(
-                                              vehicleSrNolist[position].imeino!);
-                                          // selectedvehicleSrNolist.add(vehicleSrNolist[position]);
-                                        } else {
-
-                                          // selectedvehicleSrNolist.removeAt(position);
-                                          selectedvehicleSrNolist.removeWhere(
-                                              (item) =>
-                                                  item ==
-                                                  vehicleSrNolist[position]
-                                                      .imeino!);
-
-                                          // selectedvehicleSrNolist.removeWhere((item) => item.vehicleRegNo == vehicleSrNolist[position].vehicleRegNo);
-                                        }
-                                      });
-                                    });
-                              }),*/
-                          // CheckboxListTile(
-                          //   title: Text("Type"), //    <-- label
-                          //   value: false,
-                          //   onChanged: (newValue) {},
-                          //   dense: true,
-                          //   controlAffinity: ListTileControlAffinity.leading,
-                          //   contentPadding: EdgeInsets.all(0),
-                          // ),
-                          // CheckboxListTile(
-                          //   title: Text("Type"), //    <-- label
-                          //   value: false,
-                          //   onChanged: (newValue) {},
-                          //   dense: true,
-                          //   controlAffinity: ListTileControlAffinity.leading,
-                          //   contentPadding: EdgeInsets.all(0),
-                          // ),
-                          // CheckboxListTile(
-                          //   title: Text("Type"), //    <-- label
-                          //   value: false,
-                          //   onChanged: (newValue) {},
-                          //   dense: true,
-                          //   controlAffinity: ListTileControlAffinity.leading,
-                          //   contentPadding: EdgeInsets.all(0),
-                          // ),
-                          // CheckboxListTile(
-                          //   title: Text("Type"), //    <-- label
-                          //   value: false,
-                          //   onChanged: (newValue) {},
-                          //   dense: true,
-                          //   controlAffinity: ListTileControlAffinity.leading,
-                          //   contentPadding: EdgeInsets.all(0),
-                          // ),
-
-
 
                           Align(
                               alignment: Alignment.centerLeft,
@@ -917,8 +556,8 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
                                               .vendorName
                                               .toString();
                                           setState(() {});
-                                          print("VendorName---"+VendorName.toString());
-                                          print("selectedVendorid---"+selectedVendorid.toString());
+                                          //print("VendorName---"+VendorName.toString());
+                                          //print("selectedVendorid---"+selectedVendorid.toString());
                                           branchList.clear();
                                           vehicleSrNolist.clear();
                                           BranchName="--Select--";
@@ -966,7 +605,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
                               )),
                           GestureDetector(
                             onTap: () {
-                              print("vendor Name---"+VendorName.toString());
+                              //print("vendor Name---"+VendorName.toString());
                               if(VendorName==null || VendorName=="--Select--")
                               {
                                 Fluttertoast.showToast(
@@ -1061,7 +700,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
                                               .toString();
 
 
-                                          print("selectedbranchid---"+selectedbranchid.toString());
+                                          //print("selectedbranchid---"+selectedbranchid.toString());
                                           //  osvfdata!.clear();
                                           setState(() {});
 
@@ -1189,14 +828,14 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
     });
     String url = Constant.getLiveTrackingCompanyUrl;
 
-    print(url);
+    //print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
         'Authorization': "Bearer ${token}",
       },
     );
-    print(response.body);
+    //print(response.body);
 
 
 
@@ -1206,16 +845,16 @@ if(superUser=="Y") {
   isInsideOneCompany=false;
 }
 else{
-  print("vendorList.vendorid ---"+vendorid.toString());
-  print("vendorList.vendorName ---"+vendorName.toString());
+  //print("vendorList.vendorid ---"+vendorid.toString());
+  //print("vendorList.vendorName ---"+vendorName.toString());
 
   VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
   vendorList.add(v);
   isInsideOneCompany=true;
-  print("vendorList.length---"+vendorList.length.toString());
-  print("vendorList.length---"+vendorList.first.vendorName.toString());
+  //print("vendorList.length---"+vendorList.length.toString());
+  //print("vendorList.length---"+vendorList.first.vendorName.toString());
 
-  print("Else---");
+  //print("Else---");
 }
     setState(() {
       _isLoading = false;
@@ -1231,7 +870,7 @@ else{
     String url =
         Constant.getLiveTrackingBranchUrl + "" + selectedvendoid.toString();
 
-    print(url);
+    //print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -1241,12 +880,12 @@ else{
 
     var resBody = json.decode(response.body);
 
-    print(response.body);
+    //print(response.body);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}");
+      //print("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -1261,12 +900,12 @@ else{
       branchList = branchResponseFromJson(response.body).data!;
       if(superUser=="Y")
         {
-          print("ifffff");
+          //print("ifffff");
           isBranchListOneItem=false;
 
         }
       else{
-        print("ELSE_______________");
+        //print("ELSE_______________");
 
         isBranchListOneItem=true;
 
@@ -1281,25 +920,25 @@ else{
       setState(() {
         _isLoading = true;
       });
-    //  https://vtsgpsapi.m-techinnovations.com/api/VTSLive/FillVehicleListIMEINo/14/130
+    //  https://vtsgpsapiv2.m-techinnovations.com/api/VTSLive/FillVehicleListIMEINo/14/130
      /* String url = Constant.alertFilterVehiclesrnoUrl +
           "" +
           selectedVendorid.toString() +
           "/" +
           selectedbranchid.toString();*/
 
-      String url = "https://vtsgpsapi.m-techinnovations.com/api/VTSLive/FillVehicleListIMEINo/" +
+      String url = "https://vtsgpsapiv2.m-techinnovations.com/api/VTSLive/FillVehicleListIMEINo/" +
           selectedVendorid.toString() +
           "/" +
           selectedbranchid.toString();
-      print("get vehicle list----"+url);
+      //print("get vehicle list----"+url);
       final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
           'Authorization': "Bearer ${token}",
         },
       );
-      print("get vehicle list---- response---"+response.body);
+      //print("get vehicle list---- response---"+response.body);
       var resBody = json.decode(response.body);
 
       if (response.statusCode == 404) {
@@ -1330,7 +969,7 @@ else{
         /* for(int i=0;i<resBody['data'].length;i++){
           vehicleSrNoslist.add(resBody['data']['vehicleRegNo']!);
         }
-        print(vehicleSrNoslist.length);*/
+        //print(vehicleSrNoslist.length);*/
 
         // vehicleSrNolist=vehicleFillSrNoResponseFromJson(response.body);
 

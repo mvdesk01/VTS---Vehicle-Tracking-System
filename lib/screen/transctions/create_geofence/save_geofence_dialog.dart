@@ -34,7 +34,7 @@ class SaveGeofenceDialog{
                     ),
                     MaterialButton(
                       onPressed: () {
-                        print("exist");
+                        //print("exist");
                            Navigator.of(context).pop(GeofenceCreateScreen());
 
                         Navigator.of(context).pop(PointOfInterestScreen());

@@ -47,12 +47,7 @@ class InactivityManager with WidgetsBindingObserver {
   }
   Future<void> getData()
   async {
-    // sharedPreferences = await SharedPreferences.getInstance();
-    // //if(await shared Preferences.setBool("isSwitched", isSwitched)!);
-    // if (sharedPreferences.getInt("InactivityTimeOut") != null) {
-    //   _inactivityDuration = sharedPreferences.getInt("InactivityTimeOut")!;
-    //   print("Setting _inactivityDuration-----------here" + _inactivityDuration.toString());
-    // }
+
 
     String? inactivityTimeOut = await storage.read(key: 'InactivityTimeOut');
 
@@ -69,8 +64,6 @@ class InactivityManager with WidgetsBindingObserver {
         _inactivityDuration=int.parse(inactivityTimeOut!)*60;
 
       }
-
-
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
     print("token--**********---- ${token}");
@@ -80,11 +73,8 @@ class InactivityManager with WidgetsBindingObserver {
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
 
-
     String? branchidd = await storage.read(key: 'BranchId');
     branchid=int.parse(branchidd!);
-
-
 
     String? userNamee = await storage.read(key: 'Username');
     userName=userNamee!;
@@ -99,10 +89,6 @@ class InactivityManager with WidgetsBindingObserver {
 
     String? userTypee = await storage.read(key: 'UserType');
     userType=userTypee!;
-
-
-
-
 
   }
 
@@ -123,7 +109,7 @@ class InactivityManager with WidgetsBindingObserver {
         userId,
         "123456789123456",
        token) .then((value) =>
-        print("--------------HERE---------------${value.message}--------------"));
+      print("--------------HERE---------------${value.message}--------------"));
     // Implement your logout logic here
     // Example:
     // Navigator.of(Navigator.of(context).context).pushReplacementNamed('/login');
@@ -160,7 +146,7 @@ class InactivityManager with WidgetsBindingObserver {
     print("updateLogout statusCode ------->"+response.statusCode.toString() );
 
     if (response.statusCode == 200) {
-
+storage.deleteAll();
     } else {
     }
     return LoginResponse.fromJson(jsonDecode(response.body));
@@ -188,7 +174,7 @@ class InactivityManager with WidgetsBindingObserver {
             "123456789123456",
             token
         ).then((value) =>
-            print("--------------HERE---------------${value
+           print("--------------HERE---------------${value
                 .message}--------------"));
       }
     }

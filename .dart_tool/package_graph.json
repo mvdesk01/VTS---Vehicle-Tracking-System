@@ -8,6 +8,7 @@
       "version": "1.0.0+1",
       "dependencies": [
         "android_intent_plus",
+        "bcrypt",
         "connectivity_plus",
         "cookie_jar",
         "crypto",
@@ -34,7 +35,6 @@
         "google_maps_cluster_manager",
         "google_maps_flutter",
         "google_maps_utils",
-        "google_places_flutter",
         "http",
         "http_certificate_pinning",
         "internet_connection_checker_plus",
@@ -61,8 +61,7 @@
         "syncfusion_flutter_charts",
         "syncfusion_flutter_pdfviewer",
         "url_launcher",
-        "vector_math",
-        "wakelock_plus"
+        "vector_math"
       ],
       "devDependencies": [
         "flutter_lints",
@@ -95,23 +94,33 @@
       ]
     },
     {
-      "name": "share_plus",
-      "version": "11.1.0",
+      "name": "internet_connection_checker_plus",
+      "version": "2.9.1+2",
       "dependencies": [
-        "cross_file",
-        "ffi",
-        "file",
+        "connectivity_plus",
+        "flutter",
+        "http"
+      ]
+    },
+    {
+      "name": "connectivity_plus",
+      "version": "7.3.1",
+      "dependencies": [
+        "collection",
+        "connectivity_plus_platform_interface",
         "flutter",
         "flutter_web_plugins",
         "meta",
-        "mime",
-        "share_plus_platform_interface",
-        "url_launcher_linux",
-        "url_launcher_platform_interface",
-        "url_launcher_web",
-        "url_launcher_windows",
-        "web",
-        "win32"
+        "nm",
+        "web"
+      ]
+    },
+    {
+      "name": "dart_jts",
+      "version": "0.3.0+1",
+      "dependencies": [
+        "collection",
+        "intl"
       ]
     },
     {
@@ -129,113 +138,8 @@
       ]
     },
     {
-      "name": "android_intent_plus",
-      "version": "5.3.1",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "platform"
-      ]
-    },
-    {
-      "name": "file_picker",
-      "version": "10.3.10",
-      "dependencies": [
-        "cross_file",
-        "dbus",
-        "ffi",
-        "flutter",
-        "flutter_plugin_android_lifecycle",
-        "flutter_web_plugins",
-        "path",
-        "plugin_platform_interface",
-        "web",
-        "win32"
-      ]
-    },
-    {
-      "name": "permission_handler",
-      "version": "12.0.3",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "permission_handler_android",
-        "permission_handler_apple",
-        "permission_handler_html",
-        "permission_handler_platform_interface",
-        "permission_handler_windows"
-      ]
-    },
-    {
-      "name": "connectivity_plus",
-      "version": "6.1.5",
-      "dependencies": [
-        "collection",
-        "connectivity_plus_platform_interface",
-        "flutter",
-        "flutter_web_plugins",
-        "meta",
-        "nm",
-        "web"
-      ]
-    },
-    {
-      "name": "package_info_plus",
-      "version": "9.0.1",
-      "dependencies": [
-        "clock",
-        "ffi",
-        "flutter",
-        "flutter_web_plugins",
-        "http",
-        "meta",
-        "package_info_plus_platform_interface",
-        "path",
-        "web",
-        "win32"
-      ]
-    },
-    {
-      "name": "device_info_plus",
-      "version": "9.1.2",
-      "dependencies": [
-        "device_info_plus_platform_interface",
-        "ffi",
-        "file",
-        "flutter",
-        "flutter_web_plugins",
-        "meta",
-        "win32",
-        "win32_registry"
-      ]
-    },
-    {
-      "name": "root_tester",
-      "version": "0.0.5",
-      "dependencies": [
-        "flutter"
-      ]
-    },
-    {
-      "name": "internet_connection_checker_plus",
-      "version": "2.7.2",
-      "dependencies": [
-        "connectivity_plus",
-        "flutter",
-        "http"
-      ]
-    },
-    {
-      "name": "dart_jts",
-      "version": "0.3.0+1",
-      "dependencies": [
-        "collection",
-        "intl"
-      ]
-    },
-    {
       "name": "syncfusion_flutter_pdfviewer",
-      "version": "24.2.8",
+      "version": "30.2.7",
       "dependencies": [
         "async",
         "device_info_plus",
@@ -245,13 +149,15 @@
         "syncfusion_flutter_core",
         "syncfusion_flutter_pdf",
         "syncfusion_flutter_signaturepad",
+        "syncfusion_pdfviewer_linux",
         "syncfusion_pdfviewer_macos",
         "syncfusion_pdfviewer_platform_interface",
         "syncfusion_pdfviewer_web",
         "syncfusion_pdfviewer_windows",
         "url_launcher",
         "uuid",
-        "vector_math"
+        "vector_math",
+        "web"
       ]
     },
     {
@@ -283,17 +189,17 @@
     },
     {
       "name": "google_maps_utils",
-      "version": "2.0.0+1",
+      "version": "5.0.0",
       "dependencies": []
     },
     {
       "name": "vector_math",
-      "version": "2.2.0",
+      "version": "2.4.4",
       "dependencies": []
     },
     {
       "name": "csv",
-      "version": "5.1.1",
+      "version": "8.1.0",
       "dependencies": []
     },
     {
@@ -304,28 +210,23 @@
       ]
     },
     {
-      "name": "google_places_flutter",
-      "version": "2.1.1",
+      "name": "share_plus",
+      "version": "10.1.4",
       "dependencies": [
-        "dio",
+        "cross_file",
+        "ffi",
+        "file",
         "flutter",
-        "rxdart"
-      ]
-    },
-    {
-      "name": "intl",
-      "version": "0.19.0",
-      "dependencies": [
-        "clock",
+        "flutter_web_plugins",
         "meta",
-        "path"
-      ]
-    },
-    {
-      "name": "jiffy",
-      "version": "6.3.2",
-      "dependencies": [
-        "intl"
+        "mime",
+        "share_plus_platform_interface",
+        "url_launcher_linux",
+        "url_launcher_platform_interface",
+        "url_launcher_web",
+        "url_launcher_windows",
+        "web",
+        "win32"
       ]
     },
     {
@@ -338,9 +239,10 @@
     },
     {
       "name": "flutter_des",
-      "version": "2.3.0",
+      "version": "3.0.0",
       "dependencies": [
-        "flutter"
+        "flutter",
+        "plugin_platform_interface"
       ]
     },
     {
@@ -357,17 +259,17 @@
     },
     {
       "name": "geocoding",
-      "version": "2.2.2",
+      "version": "5.1.0",
       "dependencies": [
         "flutter",
         "geocoding_android",
-        "geocoding_ios",
+        "geocoding_darwin",
         "geocoding_platform_interface"
       ]
     },
     {
       "name": "geolocator",
-      "version": "9.0.2",
+      "version": "12.0.0",
       "dependencies": [
         "flutter",
         "geolocator_android",
@@ -375,35 +277,6 @@
         "geolocator_platform_interface",
         "geolocator_web",
         "geolocator_windows"
-      ]
-    },
-    {
-      "name": "open_file",
-      "version": "3.5.11",
-      "dependencies": [
-        "flutter",
-        "open_file_android",
-        "open_file_ios",
-        "open_file_linux",
-        "open_file_mac",
-        "open_file_platform_interface",
-        "open_file_web",
-        "open_file_windows"
-      ]
-    },
-    {
-      "name": "pdf",
-      "version": "3.12.0",
-      "dependencies": [
-        "archive",
-        "barcode",
-        "bidi",
-        "crypto",
-        "image",
-        "meta",
-        "path_parsing",
-        "vector_math",
-        "xml"
       ]
     },
     {
@@ -431,29 +304,15 @@
     },
     {
       "name": "flutter_polyline_points",
-      "version": "2.1.0",
+      "version": "3.1.0",
       "dependencies": [
         "flutter",
         "http"
       ]
     },
     {
-      "name": "wakelock_plus",
-      "version": "1.5.2",
-      "dependencies": [
-        "dbus",
-        "flutter",
-        "flutter_web_plugins",
-        "meta",
-        "package_info_plus",
-        "wakelock_plus_platform_interface",
-        "web",
-        "win32"
-      ]
-    },
-    {
       "name": "location",
-      "version": "6.0.2",
+      "version": "10.2.0",
       "dependencies": [
         "flutter",
         "location_platform_interface",
@@ -492,8 +351,24 @@
       ]
     },
     {
+      "name": "file_picker",
+      "version": "10.3.10",
+      "dependencies": [
+        "cross_file",
+        "dbus",
+        "ffi",
+        "flutter",
+        "flutter_plugin_android_lifecycle",
+        "flutter_web_plugins",
+        "path",
+        "plugin_platform_interface",
+        "web",
+        "win32"
+      ]
+    },
+    {
       "name": "email_validator",
-      "version": "2.1.17",
+      "version": "3.0.0",
       "dependencies": []
     },
     {
@@ -521,18 +396,35 @@
     },
     {
       "name": "fluttertoast",
-      "version": "8.2.14",
+      "version": "10.0.3",
       "dependencies": [
         "flutter",
         "flutter_web_plugins",
+        "material_ui",
         "web"
       ]
     },
     {
       "name": "loading_overlay",
-      "version": "0.3.0",
+      "version": "0.7.0",
       "dependencies": [
         "flutter"
+      ]
+    },
+    {
+      "name": "package_info_plus",
+      "version": "8.3.1",
+      "dependencies": [
+        "clock",
+        "ffi",
+        "flutter",
+        "flutter_web_plugins",
+        "http",
+        "meta",
+        "package_info_plus_platform_interface",
+        "path",
+        "web",
+        "win32"
       ]
     },
     {
@@ -547,7 +439,7 @@
     },
     {
       "name": "flutter_bloc",
-      "version": "7.3.3",
+      "version": "9.1.4",
       "dependencies": [
         "bloc",
         "flutter",
@@ -571,13 +463,44 @@
     },
     {
       "name": "lottie",
-      "version": "2.7.0",
+      "version": "3.3.0",
       "dependencies": [
         "archive",
         "flutter",
+        "http",
         "path",
         "vector_math"
       ]
+    },
+    {
+      "name": "android_intent_plus",
+      "version": "6.1.0",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "platform"
+      ]
+    },
+    {
+      "name": "intl",
+      "version": "0.20.2",
+      "dependencies": [
+        "clock",
+        "meta",
+        "path"
+      ]
+    },
+    {
+      "name": "jiffy",
+      "version": "6.3.2",
+      "dependencies": [
+        "intl"
+      ]
+    },
+    {
+      "name": "bcrypt",
+      "version": "1.2.2",
+      "dependencies": []
     },
     {
       "name": "ssl_pinning_plugin",
@@ -616,16 +539,80 @@
       ]
     },
     {
+      "name": "device_info_plus",
+      "version": "11.5.0",
+      "dependencies": [
+        "device_info_plus_platform_interface",
+        "ffi",
+        "file",
+        "flutter",
+        "flutter_web_plugins",
+        "meta",
+        "web",
+        "win32",
+        "win32_registry"
+      ]
+    },
+    {
       "name": "open_settings_plus",
-      "version": "0.3.3",
+      "version": "0.5.1",
       "dependencies": [
         "flutter",
         "plugin_platform_interface"
       ]
     },
     {
+      "name": "root_tester",
+      "version": "0.0.5",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
+      "name": "pdf",
+      "version": "3.12.0",
+      "dependencies": [
+        "archive",
+        "barcode",
+        "bidi",
+        "crypto",
+        "image",
+        "meta",
+        "path_parsing",
+        "vector_math",
+        "xml"
+      ]
+    },
+    {
+      "name": "permission_handler",
+      "version": "13.1.1",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "permission_handler_android",
+        "permission_handler_apple",
+        "permission_handler_html",
+        "permission_handler_platform_interface",
+        "permission_handler_windows"
+      ]
+    },
+    {
+      "name": "open_file",
+      "version": "4.0.0",
+      "dependencies": [
+        "flutter",
+        "open_file_android",
+        "open_file_ios",
+        "open_file_linux",
+        "open_file_mac",
+        "open_file_platform_interface",
+        "open_file_web",
+        "open_file_windows"
+      ]
+    },
+    {
       "name": "cupertino_icons",
-      "version": "1.0.9",
+      "version": "2.0.0",
       "dependencies": []
     },
     {
@@ -634,6 +621,7 @@
       "dependencies": [
         "characters",
         "collection",
+        "listen",
         "material_color_utilities",
         "meta",
         "sky_engine",
@@ -654,7 +642,7 @@
     },
     {
       "name": "meta",
-      "version": "1.17.0",
+      "version": "1.19.0",
       "dependencies": []
     },
     {
@@ -675,14 +663,14 @@
     },
     {
       "name": "stack_trace",
-      "version": "1.12.1",
+      "version": "1.12.2",
       "dependencies": [
         "path"
       ]
     },
     {
       "name": "clock",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "dependencies": []
     },
     {
@@ -700,7 +688,7 @@
     },
     {
       "name": "matcher",
-      "version": "0.12.19",
+      "version": "0.12.20",
       "dependencies": [
         "async",
         "meta",
@@ -711,7 +699,7 @@
     },
     {
       "name": "test_api",
-      "version": "0.7.10",
+      "version": "0.7.14",
       "dependencies": [
         "async",
         "boolean_selector",
@@ -725,10 +713,10 @@
       ]
     },
     {
-      "name": "win32",
-      "version": "5.15.0",
+      "name": "nm",
+      "version": "0.5.0",
       "dependencies": [
-        "ffi"
+        "dbus"
       ]
     },
     {
@@ -737,24 +725,19 @@
       "dependencies": []
     },
     {
-      "name": "ffi",
-      "version": "2.2.0",
-      "dependencies": []
-    },
-    {
-      "name": "url_launcher_platform_interface",
-      "version": "2.3.2",
+      "name": "connectivity_plus_platform_interface",
+      "version": "2.1.0",
       "dependencies": [
         "flutter",
+        "meta",
         "plugin_platform_interface"
       ]
     },
     {
-      "name": "url_launcher_linux",
-      "version": "3.2.2",
+      "name": "flutter_web_plugins",
+      "version": "0.0.0",
       "dependencies": [
-        "flutter",
-        "url_launcher_platform_interface"
+        "flutter"
       ]
     },
     {
@@ -776,49 +759,24 @@
       ]
     },
     {
-      "name": "file",
-      "version": "7.0.1",
+      "name": "url_launcher_platform_interface",
+      "version": "2.3.2",
       "dependencies": [
-        "meta",
-        "path"
-      ]
-    },
-    {
-      "name": "share_plus_platform_interface",
-      "version": "6.1.0",
-      "dependencies": [
-        "cross_file",
         "flutter",
-        "meta",
-        "mime",
-        "path_provider",
-        "plugin_platform_interface",
-        "uuid"
-      ]
-    },
-    {
-      "name": "flutter_web_plugins",
-      "version": "0.0.0",
-      "dependencies": [
-        "flutter"
-      ]
-    },
-    {
-      "name": "mime",
-      "version": "2.0.0",
-      "dependencies": []
-    },
-    {
-      "name": "cross_file",
-      "version": "0.3.5+2",
-      "dependencies": [
-        "meta",
-        "web"
+        "plugin_platform_interface"
       ]
     },
     {
       "name": "url_launcher_macos",
       "version": "3.2.5",
+      "dependencies": [
+        "flutter",
+        "url_launcher_platform_interface"
+      ]
+    },
+    {
+      "name": "url_launcher_linux",
+      "version": "3.2.2",
       "dependencies": [
         "flutter",
         "url_launcher_platform_interface"
@@ -842,122 +800,8 @@
       ]
     },
     {
-      "name": "platform",
-      "version": "3.1.6",
-      "dependencies": []
-    },
-    {
-      "name": "dbus",
-      "version": "0.7.14",
-      "dependencies": [
-        "args",
-        "ffi",
-        "meta",
-        "xml"
-      ]
-    },
-    {
-      "name": "plugin_platform_interface",
-      "version": "2.1.8",
-      "dependencies": [
-        "meta"
-      ]
-    },
-    {
-      "name": "flutter_plugin_android_lifecycle",
-      "version": "2.0.35",
-      "dependencies": [
-        "flutter"
-      ]
-    },
-    {
-      "name": "permission_handler_platform_interface",
-      "version": "4.3.0",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "plugin_platform_interface"
-      ]
-    },
-    {
-      "name": "permission_handler_windows",
-      "version": "0.2.1",
-      "dependencies": [
-        "flutter",
-        "permission_handler_platform_interface"
-      ]
-    },
-    {
-      "name": "permission_handler_html",
-      "version": "0.1.3+5",
-      "dependencies": [
-        "flutter",
-        "flutter_web_plugins",
-        "permission_handler_platform_interface",
-        "web"
-      ]
-    },
-    {
-      "name": "permission_handler_apple",
-      "version": "9.4.9",
-      "dependencies": [
-        "flutter",
-        "permission_handler_platform_interface"
-      ]
-    },
-    {
-      "name": "permission_handler_android",
-      "version": "13.0.1",
-      "dependencies": [
-        "flutter",
-        "permission_handler_platform_interface"
-      ]
-    },
-    {
-      "name": "nm",
-      "version": "0.5.0",
-      "dependencies": [
-        "dbus"
-      ]
-    },
-    {
-      "name": "connectivity_plus_platform_interface",
-      "version": "2.1.0",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "plugin_platform_interface"
-      ]
-    },
-    {
-      "name": "package_info_plus_platform_interface",
-      "version": "3.2.1",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "plugin_platform_interface"
-      ]
-    },
-    {
-      "name": "win32_registry",
-      "version": "1.1.5",
-      "dependencies": [
-        "ffi",
-        "win32"
-      ]
-    },
-    {
-      "name": "device_info_plus_platform_interface",
-      "version": "7.0.3",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "plugin_platform_interface"
-      ]
-    },
-    {
       "name": "syncfusion_flutter_signaturepad",
-      "version": "24.2.9",
+      "version": "30.2.7",
       "dependencies": [
         "flutter",
         "syncfusion_flutter_core"
@@ -965,11 +809,12 @@
     },
     {
       "name": "syncfusion_flutter_pdf",
-      "version": "24.2.9",
+      "version": "30.2.7",
       "dependencies": [
         "convert",
         "crypto",
         "flutter",
+        "http",
         "intl",
         "syncfusion_flutter_core",
         "xml"
@@ -977,22 +822,30 @@
     },
     {
       "name": "syncfusion_flutter_core",
-      "version": "24.2.9",
+      "version": "30.2.7",
       "dependencies": [
         "flutter",
         "vector_math"
       ]
     },
     {
+      "name": "syncfusion_pdfviewer_linux",
+      "version": "30.2.7",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ]
+    },
+    {
       "name": "syncfusion_pdfviewer_windows",
-      "version": "24.2.9",
+      "version": "30.2.7",
       "dependencies": [
         "flutter"
       ]
     },
     {
       "name": "syncfusion_pdfviewer_macos",
-      "version": "24.2.9",
+      "version": "30.2.7",
       "dependencies": [
         "flutter",
         "syncfusion_pdfviewer_platform_interface"
@@ -1000,29 +853,20 @@
     },
     {
       "name": "syncfusion_pdfviewer_web",
-      "version": "24.2.8",
+      "version": "30.2.7",
       "dependencies": [
         "flutter",
         "flutter_web_plugins",
-        "js",
-        "meta",
-        "syncfusion_pdfviewer_platform_interface"
+        "syncfusion_pdfviewer_platform_interface",
+        "web"
       ]
     },
     {
       "name": "syncfusion_pdfviewer_platform_interface",
-      "version": "24.2.9",
+      "version": "30.2.7",
       "dependencies": [
         "flutter",
         "plugin_platform_interface"
-      ]
-    },
-    {
-      "name": "uuid",
-      "version": "4.5.3",
-      "dependencies": [
-        "crypto",
-        "fixnum"
       ]
     },
     {
@@ -1034,21 +878,57 @@
       ]
     },
     {
-      "name": "rxdart",
-      "version": "0.28.0",
+      "name": "uuid",
+      "version": "4.5.3",
+      "dependencies": [
+        "crypto",
+        "fixnum"
+      ]
+    },
+    {
+      "name": "win32",
+      "version": "5.15.0",
+      "dependencies": [
+        "ffi"
+      ]
+    },
+    {
+      "name": "ffi",
+      "version": "2.2.0",
       "dependencies": []
     },
     {
-      "name": "dio",
-      "version": "5.9.2",
+      "name": "file",
+      "version": "7.0.1",
       "dependencies": [
-        "async",
-        "collection",
-        "dio_web_adapter",
-        "http_parser",
+        "meta",
+        "path"
+      ]
+    },
+    {
+      "name": "share_plus_platform_interface",
+      "version": "5.0.2",
+      "dependencies": [
+        "cross_file",
+        "flutter",
         "meta",
         "mime",
-        "path"
+        "path_provider",
+        "plugin_platform_interface",
+        "uuid"
+      ]
+    },
+    {
+      "name": "mime",
+      "version": "2.0.0",
+      "dependencies": []
+    },
+    {
+      "name": "cross_file",
+      "version": "0.3.5+2",
+      "dependencies": [
+        "meta",
+        "web"
       ]
     },
     {
@@ -1063,6 +943,13 @@
         "image_picker_macos",
         "image_picker_platform_interface",
         "image_picker_windows"
+      ]
+    },
+    {
+      "name": "plugin_platform_interface",
+      "version": "2.1.8",
+      "dependencies": [
+        "meta"
       ]
     },
     {
@@ -1085,24 +972,26 @@
       "dependencies": []
     },
     {
-      "name": "geocoding_ios",
-      "version": "2.3.0",
+      "name": "geocoding_darwin",
+      "version": "1.1.1",
       "dependencies": [
         "flutter",
-        "geocoding_platform_interface"
+        "geocoding_platform_interface",
+        "plugin_platform_interface"
       ]
     },
     {
       "name": "geocoding_android",
-      "version": "3.3.1",
+      "version": "5.1.1",
       "dependencies": [
         "flutter",
-        "geocoding_platform_interface"
+        "geocoding_platform_interface",
+        "meta"
       ]
     },
     {
       "name": "geocoding_platform_interface",
-      "version": "3.2.0",
+      "version": "5.1.0",
       "dependencies": [
         "flutter",
         "meta",
@@ -1111,7 +1000,7 @@
     },
     {
       "name": "geolocator_windows",
-      "version": "0.1.3",
+      "version": "0.2.5",
       "dependencies": [
         "flutter",
         "geolocator_platform_interface"
@@ -1119,11 +1008,12 @@
     },
     {
       "name": "geolocator_web",
-      "version": "2.2.1",
+      "version": "4.2.0",
       "dependencies": [
         "flutter",
         "flutter_web_plugins",
-        "geolocator_platform_interface"
+        "geolocator_platform_interface",
+        "web"
       ]
     },
     {
@@ -1155,113 +1045,6 @@
       ]
     },
     {
-      "name": "open_file_platform_interface",
-      "version": "1.0.3",
-      "dependencies": [
-        "flutter",
-        "plugin_platform_interface"
-      ]
-    },
-    {
-      "name": "open_file_linux",
-      "version": "0.0.5",
-      "dependencies": [
-        "ffi",
-        "flutter",
-        "open_file_platform_interface"
-      ]
-    },
-    {
-      "name": "open_file_windows",
-      "version": "0.0.3",
-      "dependencies": [
-        "ffi",
-        "flutter",
-        "open_file_platform_interface"
-      ]
-    },
-    {
-      "name": "open_file_mac",
-      "version": "1.0.4",
-      "dependencies": [
-        "flutter",
-        "open_file_platform_interface"
-      ]
-    },
-    {
-      "name": "open_file_ios",
-      "version": "1.0.4",
-      "dependencies": [
-        "flutter",
-        "open_file_platform_interface"
-      ]
-    },
-    {
-      "name": "open_file_web",
-      "version": "0.0.4",
-      "dependencies": [
-        "flutter",
-        "flutter_web_plugins",
-        "open_file_platform_interface",
-        "web"
-      ]
-    },
-    {
-      "name": "open_file_android",
-      "version": "1.0.6",
-      "dependencies": [
-        "flutter",
-        "open_file_platform_interface"
-      ]
-    },
-    {
-      "name": "xml",
-      "version": "6.6.1",
-      "dependencies": [
-        "collection",
-        "meta",
-        "petitparser"
-      ]
-    },
-    {
-      "name": "path_parsing",
-      "version": "1.1.0",
-      "dependencies": [
-        "meta",
-        "vector_math"
-      ]
-    },
-    {
-      "name": "image",
-      "version": "4.3.0",
-      "dependencies": [
-        "archive",
-        "meta",
-        "xml"
-      ]
-    },
-    {
-      "name": "bidi",
-      "version": "2.0.13",
-      "dependencies": []
-    },
-    {
-      "name": "barcode",
-      "version": "2.2.9",
-      "dependencies": [
-        "meta",
-        "qr"
-      ]
-    },
-    {
-      "name": "archive",
-      "version": "3.6.1",
-      "dependencies": [
-        "crypto",
-        "path"
-      ]
-    },
-    {
       "name": "universal_io",
       "version": "2.3.1",
       "dependencies": [
@@ -1271,28 +1054,19 @@
       ]
     },
     {
-      "name": "wakelock_plus_platform_interface",
-      "version": "1.5.1",
-      "dependencies": [
-        "flutter",
-        "meta",
-        "plugin_platform_interface"
-      ]
-    },
-    {
       "name": "location_web",
-      "version": "5.0.1",
+      "version": "7.0.1",
       "dependencies": [
         "flutter",
         "flutter_web_plugins",
         "http_parser",
-        "js",
-        "location_platform_interface"
+        "location_platform_interface",
+        "web"
       ]
     },
     {
       "name": "location_platform_interface",
-      "version": "4.0.0",
+      "version": "7.1.0",
       "dependencies": [
         "flutter",
         "plugin_platform_interface"
@@ -1393,6 +1167,23 @@
       ]
     },
     {
+      "name": "dbus",
+      "version": "0.7.14",
+      "dependencies": [
+        "args",
+        "ffi",
+        "meta",
+        "xml"
+      ]
+    },
+    {
+      "name": "flutter_plugin_android_lifecycle",
+      "version": "2.0.35",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
       "name": "shared_preferences_windows",
       "version": "2.4.1",
       "dependencies": [
@@ -1451,6 +1242,22 @@
       ]
     },
     {
+      "name": "material_ui",
+      "version": "0.0.1",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
+      "name": "package_info_plus_platform_interface",
+      "version": "3.2.1",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ]
+    },
+    {
       "name": "http_parser",
       "version": "4.1.2",
       "dependencies": [
@@ -1471,9 +1278,35 @@
     },
     {
       "name": "bloc",
-      "version": "7.2.1",
+      "version": "9.2.3",
       "dependencies": [
         "meta"
+      ]
+    },
+    {
+      "name": "archive",
+      "version": "3.6.1",
+      "dependencies": [
+        "crypto",
+        "path"
+      ]
+    },
+    {
+      "name": "platform",
+      "version": "3.1.6",
+      "dependencies": []
+    },
+    {
+      "name": "dio",
+      "version": "5.9.2",
+      "dependencies": [
+        "async",
+        "collection",
+        "dio_web_adapter",
+        "http_parser",
+        "meta",
+        "mime",
+        "path"
       ]
     },
     {
@@ -1526,6 +1359,167 @@
       ]
     },
     {
+      "name": "win32_registry",
+      "version": "2.1.0",
+      "dependencies": [
+        "ffi",
+        "meta",
+        "win32"
+      ]
+    },
+    {
+      "name": "device_info_plus_platform_interface",
+      "version": "7.0.3",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ]
+    },
+    {
+      "name": "xml",
+      "version": "6.6.1",
+      "dependencies": [
+        "collection",
+        "meta",
+        "petitparser"
+      ]
+    },
+    {
+      "name": "path_parsing",
+      "version": "1.1.0",
+      "dependencies": [
+        "meta",
+        "vector_math"
+      ]
+    },
+    {
+      "name": "image",
+      "version": "4.3.0",
+      "dependencies": [
+        "archive",
+        "meta",
+        "xml"
+      ]
+    },
+    {
+      "name": "bidi",
+      "version": "2.0.13",
+      "dependencies": []
+    },
+    {
+      "name": "barcode",
+      "version": "2.2.9",
+      "dependencies": [
+        "meta",
+        "qr"
+      ]
+    },
+    {
+      "name": "permission_handler_platform_interface",
+      "version": "4.5.0",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ]
+    },
+    {
+      "name": "permission_handler_windows",
+      "version": "0.2.8",
+      "dependencies": [
+        "flutter",
+        "permission_handler_platform_interface"
+      ]
+    },
+    {
+      "name": "permission_handler_html",
+      "version": "0.1.5",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "permission_handler_platform_interface",
+        "web"
+      ]
+    },
+    {
+      "name": "permission_handler_apple",
+      "version": "9.7.0",
+      "dependencies": [
+        "flutter",
+        "permission_handler_platform_interface",
+        "yaml"
+      ]
+    },
+    {
+      "name": "permission_handler_android",
+      "version": "14.2.1",
+      "dependencies": [
+        "flutter",
+        "permission_handler_platform_interface"
+      ]
+    },
+    {
+      "name": "open_file_platform_interface",
+      "version": "1.1.0",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ]
+    },
+    {
+      "name": "open_file_linux",
+      "version": "1.1.0",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "open_file_platform_interface"
+      ]
+    },
+    {
+      "name": "open_file_windows",
+      "version": "1.1.0",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "open_file_platform_interface"
+      ]
+    },
+    {
+      "name": "open_file_mac",
+      "version": "1.1.0",
+      "dependencies": [
+        "flutter",
+        "open_file_platform_interface"
+      ]
+    },
+    {
+      "name": "open_file_ios",
+      "version": "1.1.0",
+      "dependencies": [
+        "flutter",
+        "open_file_platform_interface"
+      ]
+    },
+    {
+      "name": "open_file_web",
+      "version": "1.1.0",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "open_file_platform_interface",
+        "web"
+      ]
+    },
+    {
+      "name": "open_file_android",
+      "version": "1.1.0",
+      "dependencies": [
+        "flutter",
+        "open_file_platform_interface"
+      ]
+    },
+    {
       "name": "sky_engine",
       "version": "0.0.0",
       "dependencies": []
@@ -1535,6 +1529,13 @@
       "version": "0.13.0",
       "dependencies": [
         "collection"
+      ]
+    },
+    {
+      "name": "listen",
+      "version": "1.0.1",
+      "dependencies": [
+        "meta"
       ]
     },
     {
@@ -1599,26 +1600,9 @@
       ]
     },
     {
-      "name": "js",
-      "version": "0.6.7",
-      "dependencies": [
-        "meta"
-      ]
-    },
-    {
       "name": "fixnum",
       "version": "1.1.1",
       "dependencies": []
-    },
-    {
-      "name": "dio_web_adapter",
-      "version": "2.1.2",
-      "dependencies": [
-        "dio",
-        "http_parser",
-        "meta",
-        "web"
-      ]
     },
     {
       "name": "image_picker_windows",
@@ -1690,16 +1674,8 @@
       ]
     },
     {
-      "name": "petitparser",
-      "version": "7.0.2",
-      "dependencies": [
-        "collection",
-        "meta"
-      ]
-    },
-    {
-      "name": "qr",
-      "version": "3.0.2",
+      "name": "js",
+      "version": "0.6.7",
       "dependencies": [
         "meta"
       ]
@@ -1772,6 +1748,40 @@
       "version": "1.0.0",
       "dependencies": [
         "flutter"
+      ]
+    },
+    {
+      "name": "dio_web_adapter",
+      "version": "2.1.2",
+      "dependencies": [
+        "dio",
+        "http_parser",
+        "meta",
+        "web"
+      ]
+    },
+    {
+      "name": "petitparser",
+      "version": "7.0.2",
+      "dependencies": [
+        "collection",
+        "meta"
+      ]
+    },
+    {
+      "name": "qr",
+      "version": "3.0.2",
+      "dependencies": [
+        "meta"
+      ]
+    },
+    {
+      "name": "yaml",
+      "version": "3.1.3",
+      "dependencies": [
+        "collection",
+        "source_span",
+        "string_scanner"
       ]
     },
     {
@@ -1869,15 +1879,6 @@
       "version": "1.0.2",
       "dependencies": [
         "source_span"
-      ]
-    },
-    {
-      "name": "yaml",
-      "version": "3.1.3",
-      "dependencies": [
-        "collection",
-        "source_span",
-        "string_scanner"
       ]
     },
     {

@@ -69,7 +69,7 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
 
         }else{
           setState(() {
-            print("Scroll ${pageNumber}");
+            //print(("Scroll ${pageNumber}");
             _getvehicledetail();
           });
         }
@@ -83,7 +83,7 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
    /* sharedPreferences = await SharedPreferences.getInstance();
     if(sharedPreferences.getString("auth_token")!=null){
       token=sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print(("token ${token}");
 
     }
     if(sharedPreferences.getInt("VendorId")!=null){
@@ -109,7 +109,7 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -136,8 +136,8 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
     userType=userTypee!;
 
 
-    print(token);
-    print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    //print((token);
+    //print((""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
 
 
     if(token!="" || vendorid!=0 || branchid!=0 ||vendorName!="" || branchName!=""){
@@ -216,7 +216,7 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
   _vehicleMaster(){
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+     // opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,
@@ -242,9 +242,9 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
               }else{
                 isDataAvailable=true;
                 allVehicleDetaildatalist!.addAll(state.allVehicleDetailResponse.data!);
-               print("vendorName######"+allVehicleDetaildatalist!.first.vendorName.toString());
-                print("branchName######"+allVehicleDetaildatalist!.first.branchName.toString());
-                print("state.allVehicleDetaildatalist.data!.expirydate---"+allVehicleDetaildatalist!.first.vehicleExpireDate.toString());
+               //print(("vendorName######"+allVehicleDetaildatalist!.first.vendorName.toString());
+                //print(("branchName######"+allVehicleDetaildatalist!.first.branchName.toString());
+                //print(("state.allVehicleDetaildatalist.data!.expirydate---"+allVehicleDetaildatalist!.first.vehicleExpireDate.toString());
 
                 pageNumber++;
               }
@@ -267,7 +267,7 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
             });
             if(state.searchVehicleResponse.data!=null){
               searchData!.addAll(state.searchVehicleResponse.data!);
-                print("state.searchVehicleResponse.data!.expirydate---"+state.searchVehicleResponse.data!.first.vehicleExpireDate.toString());
+                //print(("state.searchVehicleResponse.data!.expirydate---"+state.searchVehicleResponse.data!.first.vehicleExpireDate.toString());
 
 
             }
@@ -294,10 +294,10 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
             {
               setState(() {
                 _isLoading = false;
-                print("Delete position----------------------"+deleteposition.toString());
+                //print(("Delete position----------------------"+deleteposition.toString());
                 allVehicleDetaildatalist!.removeAt(deleteposition);
               });
-              print("Delete position----------------------"+deleteposition.toString());
+              //print(("Delete position----------------------"+deleteposition.toString());
 
               if(searchData!.length.toString() =="0")
                 {
@@ -312,7 +312,7 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
             }
             else
             {
-              print("NOT Succedded ----");
+              //print(("NOT Succedded ----");
             }
 
           }else if (state is DeleteVehicleErrorState) {
@@ -441,7 +441,7 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
                                   ),
                                   GestureDetector(
                                     onTap: () async{
-                                     /* print(allVehicleDetaildatalist![index].vsrNo.toString());
+                                     /* //print((allVehicleDetaildatalist![index].vsrNo.toString());
                                       Navigator.push(context,
                                           MaterialPageRoute(builder: (_) =>
                                               BlocProvider(
@@ -762,7 +762,7 @@ class _VehicleMasterScreenState extends State<VehicleMasterScreen> {
                                     ),
                                     GestureDetector(
                                       onTap: () async{
-                                        print(allVehicleDetaildatalist![index].vendorSrNo.toString());
+                                        //print((allVehicleDetaildatalist![index].vendorSrNo.toString());
 
                                         /*  Navigator.push(context,
                                             MaterialPageRoute(builder: (_) =>

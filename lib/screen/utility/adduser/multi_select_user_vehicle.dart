@@ -39,9 +39,9 @@ class _MultiSelectUserVehicleState extends State<MultiSelectUserVehicle> {
   }
 
   void _submit() {
-    print(_selectedItems);
+    //print(_selectedItems);
     for(int i=0;i<_selectedItemslist.length;i++){
-      print("selected list : ${_selectedItemslist[i].vehicleRegNo}");
+      //print("selected list : ${_selectedItemslist[i].vehicleRegNo}");
     }
 
     Navigator.pop(context, {
@@ -135,7 +135,7 @@ class _MultiSelectUserVehicleState extends State<MultiSelectUserVehicle> {
     });
   }
   void _itemChangee(String itemValue, bool isSelected) {
-    print("Called-------"+isSelected.toString()+itemValue.toString());
+    //print("Called-------"+isSelected.toString()+itemValue.toString());
     setState(() {
       if (isSelected) {
 
@@ -144,14 +144,14 @@ class _MultiSelectUserVehicleState extends State<MultiSelectUserVehicle> {
           if(widget.vehicleList[i].vehicleRegNo==itemValue){
             _selectedItemslist.add(VehicleList(vehicleId: widget.vehicleList[i].vehicleId,vehicleRegNo: widget.vehicleList[i].vehicleRegNo));
           }
-        }        print("_selectedItems"+_selectedItems.length.toString());
+        }        //print("_selectedItems"+_selectedItems.length.toString());
         for(int i=0;i<_selectedItems.length;i++)
         {
           String aa=_selectedItems.elementAt(i);
-          print("aa"+aa.toString());
+          //print("aa"+aa.toString());
           if(aa=="ALL")
           {
-            print("Contains");
+            //print("Contains");
             _selectedItems.remove("ALL");
             _selectedItemslist.removeWhere((item) => item.vehicleRegNo == itemValue);
           }
@@ -161,10 +161,10 @@ class _MultiSelectUserVehicleState extends State<MultiSelectUserVehicle> {
        /* for(int i=0;i<_selectedItems.length;i++)
         {
           String aa=_selectedItems.elementAt(i);
-          print("aa"+aa.toString());
+          //print("aa"+aa.toString());
           if(aa=="ALL")
           {
-            print("Contains");
+            //print("Contains");
             _selectedItems.remove("ALL");
 
 
@@ -178,7 +178,7 @@ class _MultiSelectUserVehicleState extends State<MultiSelectUserVehicle> {
         });
 
 
-        print("_selectedItems"+_selectedItems.length.toString());
+        //print("_selectedItems"+_selectedItems.length.toString());
 
 
 
@@ -193,9 +193,9 @@ class _MultiSelectUserVehicleState extends State<MultiSelectUserVehicle> {
   }
 
   void _submit() {
-    print(_selectedItems);
+    //print(_selectedItems);
     for(int i=0;i<_selectedItemslist.length;i++){
-      print("selected list : ${_selectedItemslist[i].vehicleRegNo}");
+      //print("selected list : ${_selectedItemslist[i].vehicleRegNo}");
     }
 
     Navigator.pop(context, {

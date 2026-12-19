@@ -33,7 +33,7 @@ class SettingDialogBox{
                     ),
                    /* ElevatedButton(
                       onPressed: () {
-                        print("exist");
+                        //print("exist");
                          Navigator.of(context).pop();
 
                       },

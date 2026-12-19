@@ -1,3 +1,53 @@
+////allprojects {
+////    repositories {
+////        google()
+////        mavenCentral()
+////    }
+////}
+////
+////val newBuildDir: Directory =
+////    rootProject.layout.buildDirectory
+////        .dir("../../build")
+////        .get()
+////rootProject.layout.buildDirectory.value(newBuildDir)
+////
+////subprojects {
+////    val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
+////    project.layout.buildDirectory.value(newSubprojectBuildDir)
+////}
+////
+////subprojects {
+////    project.evaluationDependsOn(":app")
+////}
+////
+////tasks.register<Delete>("clean") {
+////    delete(rootProject.layout.buildDirectory)
+////}
+//allprojects {
+//    repositories {
+//        google()
+//        mavenCentral()
+//    }
+//}
+//
+//def newBuildDir = rootProject.layout.projectDirectory.dir("../build")
+//
+//rootProject.layout.buildDirectory.set(newBuildDir)
+//
+//subprojects {
+//    project.layout.buildDirectory.set(
+//        newBuildDir.dir(project.name)
+//    )
+//}
+//
+//subprojects {
+//    project.evaluationDependsOn(':app')
+//}
+//
+//tasks.register("clean", Delete) {
+//    delete rootProject.layout.buildDirectory
+//}
+
 allprojects {
     repositories {
         google()
@@ -5,15 +55,14 @@ allprojects {
     }
 }
 
-val newBuildDir: Directory =
-    rootProject.layout.buildDirectory
-        .dir("../../build")
-        .get()
-rootProject.layout.buildDirectory.value(newBuildDir)
+val newBuildDir = rootProject.layout.projectDirectory.dir("../build")
+
+rootProject.layout.buildDirectory.set(newBuildDir)
 
 subprojects {
-    val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
-    project.layout.buildDirectory.value(newSubprojectBuildDir)
+    project.layout.buildDirectory.set(
+        newBuildDir.dir(project.name)
+    )
 }
 
 subprojects {

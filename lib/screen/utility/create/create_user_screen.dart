@@ -71,7 +71,7 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
 
         }else{
           setState(() {
-            print("Scroll ${pageNumber}");
+            //print("Scroll ${pageNumber}");
             _getallusers();
           });
 
@@ -89,7 +89,7 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
    /* sharedPreferences = await SharedPreferences.getInstance();
     if(sharedPreferences.getString("auth_token")!=null){
       token=sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print("token ${token}");
     }
     if(sharedPreferences.getInt("VendorId")!=null){
       vendorid=sharedPreferences.getInt("VendorId")!;
@@ -114,7 +114,7 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -147,9 +147,9 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
 
 
 
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    //print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
 
 
     if(token!="" || vendorid!=0 || branchid!=0 ||vendorName!="" || branchName!=""){
@@ -214,7 +214,7 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
   _createuser(){
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,
@@ -282,10 +282,10 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
             {
               setState(() {
                 _isLoading = false;
-                print("Delete position----------------------"+deleteposition.toString());
+                //print("Delete position----------------------"+deleteposition.toString());
                 data!.removeAt(deleteposition);
               });
-              print("Delete position----------------------"+deleteposition.toString());
+              //print("Delete position----------------------"+deleteposition.toString());
                if(searchData!.length !=0)
                  {
                    searchData!.removeAt(deleteposition);
@@ -298,7 +298,7 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
             }
             else
             {
-              print("NOT Succedded ----");
+              //print("NOT Succedded ----");
             }
 
           }

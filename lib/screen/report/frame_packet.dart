@@ -275,9 +275,9 @@ class _FramePacketState extends State<FramePacket> {
         }
         else
         if(foo==2){
-          print("health packe...");
-          print("health packe...."+healthpacketfilterpagenumber.toString());
-          print("health packe....."+vwdvehicleno.toString());
+          //print("health packe...");
+          //print("health packe...."+healthpacketfilterpagenumber.toString());
+          //print("health packe....."+vwdvehicleno.toString());
           _mainBloc.add(FrameFilterhealthpacketEvent(
               token: token,
               vendorId: vendoreSr,
@@ -485,7 +485,7 @@ class _FramePacketState extends State<FramePacket> {
           ));
         }
         else{
-          print("..");
+          //print("..");
         }
         setState(() {
 
@@ -499,14 +499,14 @@ class _FramePacketState extends State<FramePacket> {
   getframedata() async {
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
     if (token != "" || vendorid != 0 || branchid != 0) {
-      print(token);
+      //print(token);
       //getallbranch();
       setState(() {});
     } else {
-      print("null");
+      //print("null");
     }
     if (token != "" || vendorid != 0 || branchid != 0 || searchText != "") {
       // getSearchData();
@@ -516,7 +516,7 @@ class _FramePacketState extends State<FramePacket> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
@@ -531,7 +531,7 @@ class _FramePacketState extends State<FramePacket> {
    /* sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -547,7 +547,7 @@ class _FramePacketState extends State<FramePacket> {
 
 
 
-    print("vendore name.."+vendorname);
+    //print("vendore name.."+vendorname);
     vendoritems.clear();
     vendoritems.add(vendorname);
     branchitems.clear();
@@ -556,16 +556,16 @@ class _FramePacketState extends State<FramePacket> {
     getBranchlist();
     getallbranch();
 
-    print("...."+vendorid.toString());
+    //print("...."+vendorid.toString());
   }
   Future<String> getBranchlist() async {
     try {
       setState(() {
         //  _isLoading = true;
       });
-      String url1 = "https://vtsgpsapi.m-techinnovations.com/api/Branch?VendorId=${vendorid}&PageNumber=${pageNumber}&PageSize=${pagesize}";
+      String url1 = "https://vtsgpsapiv2.m-techinnovations.com/api/Branch?VendorId=${vendorid}&PageNumber=${pageNumber}&PageSize=${pagesize}";
 
-      print(url1);
+      //print(url1);
      /* final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
@@ -590,7 +590,7 @@ class _FramePacketState extends State<FramePacket> {
 
 
 
-      print(responseBody);
+      //print(responseBody);
       var resBody = json.decode(responseBody);
       if(response.statusCode==404){
         setState(() {
@@ -609,17 +609,17 @@ class _FramePacketState extends State<FramePacket> {
           //  _isLoading = false;
         });
 
-        print("branchlist legth 1 ${branchlist.length}");
+        //print("branchlist legth 1 ${branchlist.length}");
 
         for (int i = 0; i <= branchlist.length; i++) {
-          print("branchlist legth ${resBody['data'][i]['branchName']}");
-          print("branchid legth ${resBody['data'][i]['srNo']}");
+          //print("branchlist legth ${resBody['data'][i]['branchName']}");
+          //print("branchid legth ${resBody['data'][i]['srNo']}");
           branchname.add(resBody['data'][i]['branchName']);
           branchId.add(resBody['data'][i]['srNo']);
-          print("branch list" + branchname.toString());
-          print("branch sr no*****"+branchId.toString());
+          //print("branch list" + branchname.toString());
+          //print("branch sr no*****"+branchId.toString());
         }
-        print("branch sr no----------"+branchId.length.toString());
+        //print("branch sr no----------"+branchId.length.toString());
 
 
       }
@@ -638,7 +638,7 @@ class _FramePacketState extends State<FramePacket> {
       String url1 = Constant.vehiclelistUrl + "" + vendorid.toString() + "/" +
           branchid.toString();
 
-      print(url1);
+      //print(url1);
      /* final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
@@ -661,7 +661,7 @@ class _FramePacketState extends State<FramePacket> {
       final responseBody = await response.transform(utf8.decoder).join();
 
 
-      print(responseBody);
+      //print(responseBody);
       var resBody = json.decode(responseBody);
       if(response.statusCode==404){
         setState(() {
@@ -680,15 +680,15 @@ class _FramePacketState extends State<FramePacket> {
           //  _isLoading = false;
         });
 
-        print("list legth 1 ${list.length}");
-        print("list legth ${resBody['data'][1]['imeino']}");
+        //print("list legth 1 ${list.length}");
+        //print("list legth ${resBody['data'][1]['imeino']}");
 
         for (int i = 0; i <= list.length; i++) {
-          print("list legth ${resBody['data'][i]['imeino']}");
-          print("list legth ${resBody['data'][i]['vehicleRegNo']}");
+          //print("list legth ${resBody['data'][i]['imeino']}");
+          //print("list legth ${resBody['data'][i]['vehicleRegNo']}");
           vehicleno.add(resBody['data'][i]['vehicleRegNo']);
           Imeino.add(resBody['data'][i]['imeino']);
-          print("vehicle no list" + vehicleno.toString());
+          //print("vehicle no list" + vehicleno.toString());
         }}
     }catch(error){
       setState(() {
@@ -705,8 +705,8 @@ class _FramePacketState extends State<FramePacket> {
 
     actualDate = formatterDate.format(now).toLowerCase();
     //actualTime = formatterTime.format(now);
-    print("actual date"+actualDate);
-    //  print ("actual time" +actualTime);
+    //print("actual date"+actualDate);
+    //  //print ("actual time" +actualTime);
   }
   getallbranch() {
     _mainBloc.add(FramePacketEvents(
@@ -837,7 +837,7 @@ class _FramePacketState extends State<FramePacket> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
@@ -861,7 +861,7 @@ class _FramePacketState extends State<FramePacket> {
 
 
   //  superUser = sharedPreferences.getString("superUser")!;
-    print("superUser----"+superUser.toString());
+    //print("superUser----"+superUser.toString());
    // vendorName = sharedPreferences.getString("VendorName")!;
    // branchnamee = sharedPreferences.getString("BranchName")!;
     vendoreSr=vendorid;
@@ -869,7 +869,7 @@ class _FramePacketState extends State<FramePacket> {
     vwdvehicleno="ALL";
     fromDateController=actualDate;
     toDateController=actualDate;
-    //print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    ////print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
 
     if (token != "" || vehicleRegNo != 0 || imeno != 0 || transDate != "") {}
     getCompanylist();
@@ -879,8 +879,8 @@ class _FramePacketState extends State<FramePacket> {
   Future<String> getCompanylist() async {
 
     // String url = Constant.getLiveTrackingCompanyUrl;
-    String url1  ="https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseTravelHistoryReport/FillVendor";
-    print(url1);
+    String url1  ="https://vtsgpsapiv2.m-techinnovations.com/api/VehicleWiseTravelHistoryReport/FillVendor";
+    //print(url1);
 
    /* final response = await http.get(
       Uri.parse(url),
@@ -902,27 +902,27 @@ class _FramePacketState extends State<FramePacket> {
     // Send the request and get the response
     final response = await request.close();
     final responseBody = await response.transform(utf8.decoder).join();
-    print("--------------"+responseBody.toString());
+    //print("--------------"+responseBody.toString());
 
     // vendorList=vendorResponseFromJson(response.body);
     if(superUser=="Y") {
       vendorList = vendorResponseFromJson(responseBody).data!;
-      print("vendorelist"+vendorList.first.vendorName.toString());
+      //print("vendorelist"+vendorList.first.vendorName.toString());
       isInsideOneCompany=false;
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print("vendorList.vendorid ---"+vendorid.toString());
+      //print("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
       isInsideOneCompany=true;
       //vendorename.addAll(vendorList.first.vendorName as Iterable);
       //vendoreId.addAll(vendorList.first.vendorId);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print("vendorList.length---"+vendorList.length.toString());
+      //print("vendorList.length---"+vendorList.first.vendorName.toString());
 
-      print("Else---");
+      //print("Else---");
     }
 
     return "Success";
@@ -935,7 +935,7 @@ class _FramePacketState extends State<FramePacket> {
     String url1 =
         Constant.getLiveTrackingBranchUrl + "" + vendoreSr.toString();
 
-    print(url1);
+    //print(url1);
  /*   final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -959,12 +959,12 @@ class _FramePacketState extends State<FramePacket> {
 
     var resBody = json.decode(responseBody);
 
-    print(responseBody);
+    //print(responseBody);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}");
+      //print("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -977,15 +977,15 @@ class _FramePacketState extends State<FramePacket> {
         _isLoading = false;
       });
       branchList = branchResponseFromJson(responseBody).data!;
-      print("branch list lenght"+branchList.length.toString());
+      //print("branch list lenght"+branchList.length.toString());
       if(superUser=="Y")
       {
-        print("ifffff");
+        //print("ifffff");
         isBranchListOneItem=false;
 
       }
       else{
-        print("ELSE_______________");
+        //print("ELSE_______________");
 
         isBranchListOneItem=true;
 
@@ -996,7 +996,7 @@ class _FramePacketState extends State<FramePacket> {
   _vehicleMaster() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,
@@ -1010,17 +1010,17 @@ class _FramePacketState extends State<FramePacket> {
           //   );
           // } else if (state is VehicleVSrNoLoadedState) {
           //   if (state.vehiclevsrnoresponse.data != null) {
-          //     print("overspeed vehicle filter data is Loaded state");
+          //     //print("overspeed vehicle filter data is Loaded state");
           //     osvfdata!.clear();
           //     osvfdata!.addAll(state.vehiclevsrnoresponse.data!);
 
           //     // overspeedfilter!.addAll(state.overspeedFilter.data!);
           //     osvfdata!.forEach((element) {
-          //       print("Overspeed vehicle filter element is Printed");
+          //       //print("Overspeed vehicle filter element is Printed");
           //     });
           //   }
           // } else if (state is VehicleVSrNoErorrState) {
-          //   print("Something went Wrong  data VehicleVSrNoErorrState");
+          //   //print("Something went Wrong  data VehicleVSrNoErorrState");
           //   Fluttertoast.showToast(
           //     msg: state.msg,
           //     toastLength: Toast.LENGTH_SHORT,
@@ -1028,7 +1028,7 @@ class _FramePacketState extends State<FramePacket> {
           //   );
           // }
           if (state is FramePacketOptiongridLoadingState) {
-            print("Frame grid option loading state");
+            //print("Frame grid option loading state");
             setState(() {
               _isLoading = true;
             });
@@ -1037,11 +1037,11 @@ class _FramePacketState extends State<FramePacket> {
               setState(() {
                 _isLoading = false;
               });
-              print("Frame grid option loaded");
+              //print("Frame grid option loaded");
               fpgdcdata!.clear();
               fpgdcdata!.addAll(state.vehiclevsrnoresponse.data!);
-              print("Frame grid filter driver code loaded total records = " +
-                  fpgdcdata!.length.toString());
+              //print("Frame grid filter driver code loaded total records = " +
+               //   fpgdcdata!.length.toString());
             }
             if(state.vehiclevsrnoresponse.succeeded==false){
               setState(() {
@@ -1057,15 +1057,15 @@ class _FramePacketState extends State<FramePacket> {
             setState(() {
               _isLoading = false;
             });
-            print("Frame Packet Option grid Erorr State");
+            //print("Frame Packet Option grid Erorr State");
           }
           // Frame packet driver code
           if (state is FramePacketDriverCodeLoadingState) {
             _isLoading=true;
-            print("Entering in frame packet Filter loading state");
+            //print("Entering in frame packet Filter loading state");
           } else if (state is FramePacketDriverCodeLoadedState) {
             if (state.dmfdriverCoderesponse.data != null) {
-              print("Frame packet Filter driver code loaded");
+              //print("Frame packet Filter driver code loaded");
               setState(() {
                 _isLoading=false;
                 osvfdata!.clear();
@@ -1084,14 +1084,14 @@ class _FramePacketState extends State<FramePacket> {
 
             }
           } else if (state is FramePacketDriverCodeErorrState) {
-            print("Frame packet Filter driver code error state");
+            //print("Frame packet Filter driver code error state");
           }
           //DATA packet filter
           if(state is FrameFilterdatapacketLoadingState ){
             setState(() {
               _isLoading = true;
             });
-            print("FrameFilterdatapacketLoadingState");
+            //print("FrameFilterdatapacketLoadingState");
           }
           else if(state is FrameFilterdatapacketLoadedState){
 
@@ -1150,9 +1150,9 @@ class _FramePacketState extends State<FramePacket> {
                 setState(() {
                   _isLoading=false;
                   int datapacketrecords=state.frameFilterresponse.totalRecords!;
-                  print("datapacketrecords"+datapacketrecords.toString());
+                  //print("datapacketrecords"+datapacketrecords.toString());
                   datapacketfilterdata!.addAll(state.frameFilterresponse.data!.first.datewiseFramepacketData!);
-                  print("datapacketfilterdata"+datapacketfilterdata!.length.toString());
+                  //print("datapacketfilterdata"+datapacketfilterdata!.length.toString());
                   foo=1;
                   datapacketfilterpagenumber++;
                 });
@@ -1168,12 +1168,16 @@ class _FramePacketState extends State<FramePacket> {
 
           }else
           if(state is FrameFilterdatapacketErorrState){
-            _isLoading=false;
+            setState((){
+              _isLoading=false;
+            });
+            List<String> result = state.msg.split("message");
+            Fluttertoast.showToast( msg: result.last);
           }
 
           //heathpacket filter
           if(state is FrameFilterhealthpacketLoadingState ){
-            print("FrameFilterdatapacketLoadingState");
+            //print("FrameFilterdatapacketLoadingState");
             _isLoading=true;
           }
           else if(state is FrameFilterhealthpacketLoadedState){
@@ -1232,9 +1236,9 @@ class _FramePacketState extends State<FramePacket> {
                   _isLoading=false;
 
                   int healthpacketrecords=state.frameFilterresponse.totalRecords!;
-                  print("healthpacketrecords"+healthpacketrecords.toString());
+                  //print("healthpacketrecords"+healthpacketrecords.toString());
                   healthpacketfilterdata!.addAll(state.frameFilterresponse.data!.first.datewiseFramepacketData!);
-                  print("healthpacketfilterdata"+healthpacketfilterdata!.length.toString());
+                  //print("healthpacketfilterdata"+healthpacketfilterdata!.length.toString());
                   foo=2;
                   healthpacketfilterpagenumber++;
                 });
@@ -1252,7 +1256,7 @@ class _FramePacketState extends State<FramePacket> {
           }
           //ota packet filter
           if(state is FrameFilterotapacketLoadingState ){
-            print("FrameFilterdatapacketLoadingState");
+            //print("FrameFilterdatapacketLoadingState");
             _isLoading=true;
           }
           else if(state is FrameFilterotapacketLoadedState){
@@ -1310,9 +1314,9 @@ class _FramePacketState extends State<FramePacket> {
                 setState(() {
                   _isLoading=false;
                   int otapacketrecords=state.frameFilterresponse.totalRecords!;
-                  print("otapacketrecords"+otapacketrecords.toString());
+                  //print("otapacketrecords"+otapacketrecords.toString());
                   otapacketfilterdata!.addAll(state.frameFilterresponse.data!.first.datewiseFramepacketData!);
-                  print("otapacketfilterdata"+otapacketfilterdata!.length.toString());
+                  //print("otapacketfilterdata"+otapacketfilterdata!.length.toString());
                   foo=3;
                   otapacketfilterpagenumber++;
                 });
@@ -1331,7 +1335,7 @@ class _FramePacketState extends State<FramePacket> {
           }
           //fram emr packet option
           if(state is FrameFilteremrpacketLoadingState ){
-            print("FrameFilterdatapacketLoadingState");
+            //print("FrameFilterdatapacketLoadingState");
             _isLoading=true;
           }
           else if(state is FrameFilteremrpacketLoadedState){
@@ -1393,9 +1397,9 @@ class _FramePacketState extends State<FramePacket> {
                   _isLoading=false;
 
                   int emrtottalrecords=state.frameFilterresponse.totalRecords!;
-                  print("emrtottalrecords"+emrtottalrecords.toString());
+                  //print("emrtottalrecords"+emrtottalrecords.toString());
                   emrpacketfilterdata!.addAll(state.frameFilterresponse.data!.first.datewiseFramepacketData!);
-                  print("emrpacketfilterdata"+emrpacketfilterdata!.length.toString());
+                  //print("emrpacketfilterdata"+emrpacketfilterdata!.length.toString());
                   foo=4;
                   emrpacketfilterpagenumber++;
                 });
@@ -1413,7 +1417,7 @@ class _FramePacketState extends State<FramePacket> {
           }
 
           if (state is FrameFilterLoadingState) {
-            print("Entering in frame packet Filter loading state");
+            //print("Entering in frame packet Filter loading state");
             setState(() {
               _isLoading = true;
             });
@@ -1428,7 +1432,7 @@ class _FramePacketState extends State<FramePacket> {
             }
 
             if (state.frameFilterresponse.data != null) {
-              print("Frame packet data loaded");
+              //print("Frame packet data loaded");
               if(applyclicked==true&&loginfilterexport==true){
                 setState(() {
                   _isLoading=false;
@@ -1488,13 +1492,13 @@ class _FramePacketState extends State<FramePacket> {
               });
             }
           } else if (state is FrameFilterErorrState) {
-            print("Frame packet Filter data error state");
+            //print("Frame packet Filter data error state");
             setState(() {
               _isLoading = false;
             });
           }
           if (state is FramePacketLoadingState) {
-            print("Entering in frame packet loading state");
+            //print("Entering in frame packet loading state");
             setState(() {
               _isLoading = true;
               // if (pagenumber > 1) {
@@ -1503,8 +1507,14 @@ class _FramePacketState extends State<FramePacket> {
               // }
             });
           } else if (state is FramePacketLoadedState) {
+            if (state.FramePacketResponse.succeeded == false) {
+              setState((){
+                _isLoading = false;
+              });
+              Fluttertoast.showToast(msg: "No records for given period");
+            }
             // if (state.FramePacketResponse.data != null) {
-            //   print("Frame packet data loaded");
+            //   //print("Frame packet data loaded");
             //   setState(() {
             //    // pageNumber++;
             //     _isLoading = false;
@@ -1513,14 +1523,14 @@ class _FramePacketState extends State<FramePacket> {
             //  framedata!.addAll(state.FramePacketResponse.data!);
             //   for(int i=0; i<state.FramePacketResponse.data!.length-1;i++)
             //   {
-            //     print("i=========="+i.toString());
+            //     //print("i=========="+i.toString());
             //     framedata!.add(state.FramePacketResponse.data!.elementAt(i));
             //
             //   }
             //
             //   if(excelButtonClick==true){
             //
-            //      print("IF####");
+            //      //print("IF####");
             //        shareDeviceData(
             //
             //           framedata!,
@@ -1535,17 +1545,17 @@ class _FramePacketState extends State<FramePacket> {
             //   }
             //   else
             //     {
-            //       print("ELSE########");
+            //       //print("ELSE########");
             //     }
             //
-            // }              print("dataexport"+dataexport.toString());
-            print("FramePacketLoadedState"+dataexport.toString());
+            // }              //print("dataexport"+dataexport.toString());
+            //print("FramePacketLoadedState"+dataexport.toString());
 
-            if (state.FramePacketResponse.data != null) {
+            else if (state.FramePacketResponse.data != null) {
 
-              print("dataexport"+dataexport.toString());
+              //print("dataexport"+dataexport.toString());
               if(dataexport==true){
-                print("dataexportcalled");
+                //print("dataexportcalled");
                 setState(() {
                   _isLoading=false;
                   framedata!.clear();
@@ -1591,13 +1601,13 @@ class _FramePacketState extends State<FramePacket> {
                   _isLoading = false;
                   // framedata!.clear();
 
-                  print("Data-------"+state.FramePacketResponse.data!.length.toString());
+                  //print("Data-------"+state.FramePacketResponse.data!.length.toString());
                   int length=state.FramePacketResponse.data!.length;
                   for(int i=0;i<length;i++)
                   {
-                    print("i----"+i.toString());
+                    //print("i----"+i.toString());
                     framedata!.add(state.FramePacketResponse.data!.elementAt(i));
-                    //  print("data entered..."+framedata!.length.toString());
+                    //  //print("data entered..."+framedata!.length.toString());
                   }
                   foo=6;
                   currentpagenumber++;
@@ -1609,7 +1619,7 @@ class _FramePacketState extends State<FramePacket> {
 
             }
           } else if (state is FramePacketErrorState) {
-            print("Frame packet data error state");
+            //print("Frame packet data error state");
             setState(() {
               _isLoading = false;
             });
@@ -1621,7 +1631,7 @@ class _FramePacketState extends State<FramePacket> {
           }
           //! Search FramePacket States-----------------------------
           if (state is SearchFramePacketLoadingState) {
-            print("Entering in frame packet loading state");
+            //print("Entering in frame packet loading state");
             setState(() {
               _isLoading = true;
             });
@@ -1681,7 +1691,7 @@ class _FramePacketState extends State<FramePacket> {
 
 
           } else if (state is SearchFramePacketErrorState) {
-            print("Frame packet data error state");
+            //print("Frame packet data error state");
             setState(() {
               _isLoading = false;
 
@@ -1689,7 +1699,7 @@ class _FramePacketState extends State<FramePacket> {
           }
           // filter search emr packet
           if (state is FrameFilterSearchemrLoadingState) {
-            print("Entering in frame packet loading state");
+            //print("Entering in frame packet loading state");
             setState(() {
               _isLoading = true;
             });
@@ -1746,7 +1756,7 @@ class _FramePacketState extends State<FramePacket> {
                 setState(() {
                   _isLoading = false;
                   int otafiltersearchdatarecords=state.searchFramePacket.totalRecords!;
-                  print("otafiltersearchdatarecords"+otafiltersearchdatarecords!.toString());
+                  //print("otafiltersearchdatarecords"+otafiltersearchdatarecords!.toString());
                   emrfiltersearchdata!.addAll(state.searchFramePacket.data!.first.datewiseFramepacketData!);
                   foo=12;
                   emrfiltersearchpagenumber++;
@@ -1760,7 +1770,7 @@ class _FramePacketState extends State<FramePacket> {
 
           }
           else if (state is FrameFilterSearchemrErrorState) {
-            print("Frame packet data error state");
+            //print("Frame packet data error state");
             setState(() {
               _isLoading = false;
 
@@ -1768,7 +1778,7 @@ class _FramePacketState extends State<FramePacket> {
           }
           // filter search ota packet
           if (state is FrameFilterSearchotaLoadingState) {
-            print("Entering in frame packet loading state");
+            //print("Entering in frame packet loading state");
             setState(() {
               _isLoading = true;
             });
@@ -1825,7 +1835,7 @@ class _FramePacketState extends State<FramePacket> {
                 setState(() {
                   _isLoading = false;
                   int otafiltersearchdatarecords=state.searchFramePacket.totalRecords!;
-                  print("otafiltersearchdatarecords"+otafiltersearchdatarecords!.toString());
+                  //print("otafiltersearchdatarecords"+otafiltersearchdatarecords!.toString());
                   otafiltersearchdata!.addAll(state.searchFramePacket.data!.first.datewiseFramepacketData!);
                   foo=8;
                   otafiltersearchpagenumber++;
@@ -1839,7 +1849,7 @@ class _FramePacketState extends State<FramePacket> {
 
           }
           else if (state is FrameFilterSearchotaErrorState) {
-            print("Frame packet data error state");
+            //print("Frame packet data error state");
             setState(() {
               _isLoading = false;
 
@@ -1847,7 +1857,7 @@ class _FramePacketState extends State<FramePacket> {
           }
           //Filter search health paclet
           if (state is FrameFilterSearchhealthLoadingState) {
-            print("Entering in frame packet loading state");
+            //print("Entering in frame packet loading state");
             setState(() {
               _isLoading = true;
             });
@@ -1904,9 +1914,9 @@ class _FramePacketState extends State<FramePacket> {
                 setState(() {
                   _isLoading = false;
                   int healthfiltersearchdatarecords=state.searchFramePacket.totalRecords!;
-                  print("healthfiltersearchdatarecords"+healthfiltersearchdatarecords.toString());
+                  //print("healthfiltersearchdatarecords"+healthfiltersearchdatarecords.toString());
                   healthfiltersearchdata!.addAll(state.searchFramePacket.data!.first.datewiseFramepacketData!);
-                  print("healthfiltersearchdata"+healthfiltersearchdata!.length.toString());
+                  //print("healthfiltersearchdata"+healthfiltersearchdata!.length.toString());
                   foo=9;
                   healthfiltersearchpagenumber++;
                 });
@@ -1918,7 +1928,7 @@ class _FramePacketState extends State<FramePacket> {
 
           }
           else if (state is FrameFilterSearchhealthErrorState) {
-            print("Frame packet data error state");
+            //print("Frame packet data error state");
             setState(() {
               _isLoading = false;
               filtersearchdata!.clear();
@@ -1926,13 +1936,13 @@ class _FramePacketState extends State<FramePacket> {
           }
           // Filter search login paclet
           if (state is FrameFilterSearchloginLoadingState) {
-            print("Entering in frame packet loading state");
+            //print("Entering in frame packet loading state");
             setState(() {
               _isLoading = true;
             });
           }
           else if (state is FrameFilterSearchloginLoadedState) {
-            print("Entering in frame packet loading state");
+            //print("Entering in frame packet loading state");
             if(state.searchFramePacket.data==null){
               setState(() {
                 _isLoading=false;
@@ -1988,9 +1998,9 @@ class _FramePacketState extends State<FramePacket> {
                 setState(() {
                   _isLoading = false;
                   int loginfiltersearchdatarecords=state.searchFramePacket.totalRecords!;
-                  print("loginfiltersearchdatarecords"+loginfiltersearchdatarecords.toString());
+                  //print("loginfiltersearchdatarecords"+loginfiltersearchdatarecords.toString());
                   loginfiltersearchdata!.addAll(state.searchFramePacket.data!.first.datewiseFramepacketData!);
-                  print("loginfiltersearchdata"+loginfiltersearchdata!.length.toString());
+                  //print("loginfiltersearchdata"+loginfiltersearchdata!.length.toString());
                   foo=10;
                   loginfiltersearchpagenumber++;
                 });
@@ -2002,7 +2012,7 @@ class _FramePacketState extends State<FramePacket> {
 
           }
           else if (state is FrameFilterSearchloginErrorState) {
-            print("Frame packet data error state");
+            //print("Frame packet data error state");
             setState(() {
               _isLoading = false;
               filtersearchdata!.clear();
@@ -2010,7 +2020,7 @@ class _FramePacketState extends State<FramePacket> {
           }
           // Filter search data paclet
           if (state is FrameFilterSearchLoadingState) {
-            print("Entering in frame packet loading state");
+            //print("Entering in frame packet loading state");
             setState(() {
               _isLoading = true;
             });
@@ -2071,7 +2081,7 @@ class _FramePacketState extends State<FramePacket> {
                   _isLoading = false;
 
                   filtersearchdata!.addAll(state.searchFramePacket.data!);
-                  print("filtersearchdata"+filtersearchdata!.length.toString());
+                  //print("filtersearchdata"+filtersearchdata!.length.toString());
                   foo=11;
                   datafiltersearchpagenumber++;
                 });
@@ -2082,7 +2092,7 @@ class _FramePacketState extends State<FramePacket> {
 
           }
           else if (state is FrameFilterSearchErrorState) {
-            print("Frame packet data error state");
+            //print("Frame packet data error state");
             setState(() {
               _isLoading = false;
             });
@@ -2187,16 +2197,16 @@ class _FramePacketState extends State<FramePacket> {
                                     otapacketfilterdata!.clear();
                                     emrpacketfilterdata!.clear();
                                     framefilterdata!.clear();
-                                    print("Applyy clicked");
-                                    print("vendoreSr"+vendoreSr.toString());
-                                    print("brancfSr"+brancfSr.toString());
-                                    print("arainonari"+arainonari.toString());
-                                    print("fromDateController"+fromDateController.toString());
-                                    print("fromTimeController"+fromTimeController.toString());
-                                    print("toDateController"+toDateController.toString());
-                                    print("toTimeController"+toTimeController.toString());
-                                    print("fpdcvehicleno"+vwdvehiclenolisttiletext.toString());
-                                    print("fpgovehicleno"+fpgovehicleno.toString());
+                                    //print("Applyy clicked");
+                                    //print("vendoreSr"+vendoreSr.toString());
+                                    //print("brancfSr"+brancfSr.toString());
+                                    //print("arainonari"+arainonari.toString());
+                                    //print("fromDateController"+fromDateController.toString());
+                                    //print("fromTimeController"+fromTimeController.toString());
+                                    //print("toDateController"+toDateController.toString());
+                                    //print("toTimeController"+toTimeController.toString());
+                                    //print("fpdcvehicleno"+vwdvehiclenolisttiletext.toString());
+                                    //print("fpgovehicleno"+fpgovehicleno.toString());
 
 
                                     searchController.text = "";
@@ -2352,8 +2362,8 @@ class _FramePacketState extends State<FramePacket> {
                                             .vendorName
                                             .toString();
                                         setState(() {});
-                                        print("VendorName---"+vendorName.toString());
-                                        print("selectedVendorid---"+vendoreSr.toString());
+                                        //print("VendorName---"+vendorName.toString());
+                                        //print("selectedVendorid---"+vendoreSr.toString());
                                         branchList.clear();
                                         osvfbranchlist="-Select-";
                                         vwdvehiclenolisttiletext="-Select-";
@@ -2447,7 +2457,7 @@ class _FramePacketState extends State<FramePacket> {
                                 icon:
                                 Icon(Icons.keyboard_arrow_down),
                                 onPressed: () {
-                                  print("osvfvendorelist name"+osvfvendorelist);
+                                  //print("osvfvendorelist name"+osvfvendorelist);
                                   if(osvfvendorelist=="-Select-"){
                                     Fluttertoast.showToast(msg: "Please select Vendore name",
                                         toastLength: Toast.LENGTH_SHORT,
@@ -2494,7 +2504,7 @@ class _FramePacketState extends State<FramePacket> {
                                 icon:
                                 Icon(Icons.keyboard_arrow_down),
                                 onPressed: () {
-                                  print("osvfvendorelist name"+osvfvendorelist);
+                                  //print("osvfvendorelist name"+osvfvendorelist);
                                   if(osvfvendorelist=="-Select-"){
                                     Fluttertoast.showToast(msg: "Please select Vendore name",
                                         toastLength: Toast.LENGTH_SHORT,
@@ -2539,7 +2549,7 @@ class _FramePacketState extends State<FramePacket> {
                                         FontWeight.w400),
                                   ),
                                   onTap: () {
-                                    // print(article.vehicleRegNo);
+                                    // //print(article.vehicleRegNo);
 
                                     setState(() {
                                       isbranchsf = false;
@@ -2549,11 +2559,11 @@ class _FramePacketState extends State<FramePacket> {
                                       brancfSr=
                                           branchList[index].branchId;
                                       // brancfSr = branchId[index].toString();
-                                      print(" brancfSr "+brancfSr.toString());
-                                      print("branchosvfvehnolisttiletext"+osvfbranchlist);
+                                      //print(" brancfSr "+brancfSr.toString());
+                                      //print("branchosvfvehnolisttiletext"+osvfbranchlist);
                                       osvfdata!.clear();
-                                      print("vendoreSr"+vendoreSr.toString());
-                                      print("brancfSr"+brancfSr.toString());
+                                      //print("vendoreSr"+vendoreSr.toString());
+                                      //print("brancfSr"+brancfSr.toString());
                                       vwdvehiclenolisttiletext="-Select-";
                                       isfilter
                                           ? _mainBloc.add(FramepacketDriverCodeEvent(
@@ -2687,7 +2697,7 @@ class _FramePacketState extends State<FramePacket> {
                                         FontWeight.w400),
                                   ),
                                   onTap: () {
-                                    print(article.imeiNo);
+                                    //print(article.imeiNo);
                                     isvwd = false;
                                     setState(() {
                                       vwdvehiclenolisttiletext =
@@ -2701,10 +2711,10 @@ class _FramePacketState extends State<FramePacket> {
                                           .toString();
                                       //osvfvendorelist="-Select";
                                       // osvfbranchlist="-Select";
-                                      print("This is vehicleregno - " +
-                                          vwdvehiclenolisttiletext);
-                                      print("This is imeino - " +
-                                          vwdvehicleno);
+                                      //print("This is vehicleregno - " +
+                                        //  vwdvehiclenolisttiletext);
+                                      //print("This is imeino - " +
+                                       //   vwdvehicleno);
 
                                     });
                                   },
@@ -2806,15 +2816,15 @@ class _FramePacketState extends State<FramePacket> {
                                         FontWeight.w400),
                                   ),
                                   onTap: () {
-                                    print(article.framePacketName);
+                                    //print(article.framePacketName);
                                     isfpgo = false;
                                     setState(() {
                                       fpgovehicleno = article
                                           .framePacketId
                                           .toString();
-                                      print(
-                                          "This is vehicleregno.... - " +
-                                              fpgovehicleno);
+                                      //print(
+                                       //   "This is vehicleregno.... - " +
+                                          //    fpgovehicleno);
                                       fpgolisttiletext = article
                                           .framePacketName
                                           .toString();
@@ -2871,7 +2881,7 @@ class _FramePacketState extends State<FramePacket> {
                                               DateTime(2100));
 
                                           if (pickedDate != null) {
-                                            print(pickedDate);
+                                            //print(pickedDate);
                                             selectedDate=pickedDate;
                                             String formattedDate =
                                             DateFormat('dd-MMM-yyyy',
@@ -2884,9 +2894,9 @@ class _FramePacketState extends State<FramePacket> {
                                                 formattedDate
                                                     .substring(3, 6)
                                                     .toLowerCase());
-                                            print(
-                                                "FormatDate is Set-----------");
-                                            print(formattedDate);
+                                            //print(
+                                                //"FormatDate is Set-----------");
+                                            //print(formattedDate);
                                             fromDateController =
                                                 formattedDate;
                                             setState(() {
@@ -3143,7 +3153,7 @@ class _FramePacketState extends State<FramePacket> {
                                               DateTime(2100));
 
                                           if (pickedDate != null) {
-                                            print(pickedDate);
+                                            //print(pickedDate);
                                             selectedToDate=pickedDate;
                                             String toDate = DateFormat(
                                                 'dd-MMM-yyyy',
@@ -3155,8 +3165,8 @@ class _FramePacketState extends State<FramePacket> {
                                                 toDate
                                                     .substring(3, 6)
                                                     .toLowerCase());
-                                            print(
-                                                "toDate is Set-----------");
+                                            //print(
+                                               // "toDate is Set-----------");
                                             toDateController = toDate;
                                             setState(() {
                                               todateInput.text =
@@ -3413,7 +3423,7 @@ class _FramePacketState extends State<FramePacket> {
                             GestureDetector(
                               onTap: () async {
                                 excelButtonClick=true;
-                                print("excelButtonClick"+excelButtonClick.toString());
+                                //print("excelButtonClick"+excelButtonClick.toString());
                                 //  final result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['pdf']);
                                 // FilePicker.platform.pickFiles(allowMultiple: false,allowedExtensions:FileType.custom(), );
                                 // final result = await FilePicker.platform
@@ -3423,7 +3433,7 @@ class _FramePacketState extends State<FramePacket> {
                                 // FilePicker.platform.pickFiles(allowMultiple: false,allowedExtensions:FileType.custom(), );
                                 try {
                                   if(fromDateController==toDateController){
-                                    print(" same date====");
+                                    //print(" same date====");
                                     datafiltersearchexport=true;
                                     loginfiltersearchexport=true;
                                     healthfiltersearchexport=true;
@@ -3646,7 +3656,7 @@ class _FramePacketState extends State<FramePacket> {
                                           pageSize: 50000));
                                     }
                                     else{
-                                      print("..");
+                                      //print("..");
                                     }
 
                                   }
@@ -3661,11 +3671,11 @@ class _FramePacketState extends State<FramePacket> {
                                   //     .map((file) => file.path)
                                   //     .cast<String>()
                                   //     .toList();
-                                  // print("File path------${files}");
+                                  // //print("File path------${files}");
                                   //    List<String>? files = [
                                   //   "/data/user/0/com.vts.gps/cache/file_picker/DTwisereport.pdf"
                                   // ];
-                                  // print("File path------${files}");excelButtonClick=true;
+                                  // //print("File path------${files}");excelButtonClick=true;
 
 
 
@@ -3733,7 +3743,7 @@ class _FramePacketState extends State<FramePacket> {
                                       toDateController);
                                   PdfApi.openFile(pdfFile);
                                 } else {
-                                  print("Request is not accepted");
+                                  //print("Request is not accepted");
                                   await Permission.storage.request();
                                 }
 
@@ -4605,7 +4615,7 @@ class _FramePacketState extends State<FramePacket> {
                                     var sr = index + 1;
                                     var article =
                                     healthfiltersearchdata![index];
-                                    // print("healthpacketfilterdata packet list*****************");
+                                    // //print("healthpacketfilterdata packet list*****************");
                                     return Card(
                                       margin: EdgeInsets.only(
                                           bottom: 15),
@@ -5257,7 +5267,7 @@ class _FramePacketState extends State<FramePacket> {
                                     var sr = index + 1;
                                     var article =
                                     emrpacketfilterdata![index];
-                                    print("emrpacketfilterdata packet list*****************");
+                                    //print("emrpacketfilterdata packet list*****************");
                                     return Card(
                                       margin: EdgeInsets.only(
                                           bottom: 15),
@@ -5908,7 +5918,7 @@ class _FramePacketState extends State<FramePacket> {
                                     var sr = index + 1;
                                     var article =
                                     otafiltersearchdata![index];
-                                    print("otapacketfilterdata packet list*****************");
+                                    //print("otapacketfilterdata packet list*****************");
                                     return Card(
                                       margin: EdgeInsets.only(
                                           bottom: 15),
@@ -7213,7 +7223,7 @@ class _FramePacketState extends State<FramePacket> {
                                     var sr = index + 1;
                                     var article =
                                     otapacketfilterdata![index];
-                                    print("otapacketfilterdata packet list*****************");
+                                    //print("otapacketfilterdata packet list*****************");
                                     return Card(
                                       margin: EdgeInsets.only(
                                           bottom: 15),
@@ -7864,7 +7874,7 @@ class _FramePacketState extends State<FramePacket> {
                                     var sr = index + 1;
                                     var article =
                                     emrpacketfilterdata![index];
-                                    print("emrpacketfilterdata packet list*****************");
+                                    //print("emrpacketfilterdata packet list*****************");
                                     return Card(
                                       margin: EdgeInsets.only(
                                           bottom: 15),
@@ -8515,7 +8525,7 @@ class _FramePacketState extends State<FramePacket> {
                                     var sr = index + 1;
                                     var article =
                                     healthpacketfilterdata![index];
-                                    print("healthpacketfilterdata packet list*****************");
+                                    //print("healthpacketfilterdata packet list*****************");
                                     return Card(
                                       margin: EdgeInsets.only(
                                           bottom: 15),
@@ -9169,7 +9179,7 @@ class _FramePacketState extends State<FramePacket> {
                                     var sr = index + 1;
                                     var article =
                                     datapacketfilterdata![index];
-                                    print("data packet list*****************");
+                                    //print("data packet list*****************");
                                     return Card(
                                       margin: EdgeInsets.only(
                                           bottom: 15),
@@ -11197,7 +11207,7 @@ class _FramePacketState extends State<FramePacket> {
                                   var article =
                                   searchdataList![
                                   index];
-                                  // print(
+                                  // //print(
                                   //     "Search dat list is ----> ${searchdataList!.elementAt(index).vendorID}");
                                   return Card(
                                     margin: EdgeInsets
@@ -11658,10 +11668,10 @@ class _FramePacketState extends State<FramePacket> {
     );
   }
   Validation(){
-    print("validation click"+selectedDate.toString());
+    //print("validation click"+selectedDate.toString());
 
     if (selectedDate.month!=selectedToDate.month) {
-      print("if block 2..");
+      //print("if block 2..");
       Fluttertoast.showToast(
         msg:
         "Please check Start & End date! Start date and end date Month Will be Same...!",
@@ -11669,7 +11679,7 @@ class _FramePacketState extends State<FramePacket> {
         timeInSecForIosWeb: 1,
       );
     } else if (fromDateController.compareTo(toDateController) == 1) {
-      print("if block 1..");
+      //print("if block 1..");
       Fluttertoast.showToast(
         msg:
         "Please check Start & End date! Start date should be less than to End date...!",
@@ -11697,10 +11707,10 @@ class _FramePacketState extends State<FramePacket> {
       );
     }
     else{
-      print("else api call..");
+      //print("else api call..");
       if(fpgovehicleno=="DATAPACKET"){
 
-        print("datapacketcalled");
+        //print("datapacketcalled");
         _mainBloc.add(FrameFilterdatapacketEvent(
             token: token,
             vendorId: vendoreSr,
@@ -11726,7 +11736,7 @@ class _FramePacketState extends State<FramePacket> {
         });
       }else
       if(fpgovehicleno=="HEALTHPACKET"){
-        print("healthcalled");
+        //print("healthcalled");
         _mainBloc.add(FrameFilterhealthpacketEvent(
             token: token,
             vendorId: vendoreSr,
@@ -11752,7 +11762,7 @@ class _FramePacketState extends State<FramePacket> {
         });
       }else
       if(fpgovehicleno=="EMRPACKET"){
-        print("emrpacketcalled");
+        //print("emrpacketcalled");
         _mainBloc.add(FrameFilteremrpacketEvent(
             token: token,
             vendorId: vendoreSr,
@@ -11779,7 +11789,7 @@ class _FramePacketState extends State<FramePacket> {
       }
       else
       if(fpgovehicleno=="OTAPACKET"){
-        print("otapacketcalled");
+        //print("otapacketcalled");
         _mainBloc.add( FrameFilterotapacketEvent(
             token: token,
             vendorId: vendoreSr,
@@ -11806,7 +11816,7 @@ class _FramePacketState extends State<FramePacket> {
 
       }
       else if(fpgovehicleno=="LOGINPACKET"){
-        print("loginpacketcalled");
+        //print("loginpacketcalled");
         _mainBloc.add(FrameFilterEvent(
             token: token,
             vendorId: vendoreSr,
@@ -11832,7 +11842,7 @@ class _FramePacketState extends State<FramePacket> {
         });
       }
       else{
-        print("not match");
+        //print("not match");
       }
     }
 
@@ -11864,8 +11874,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
         rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'Latitude', 'Longitude','FirmwareversionSoftware','firmwareversionHardware']);
         for (var item in loginfiltersearchdata) {
-          // print("This is filter lenght");
-          print("Search data" + loginfiltersearchdata.toString());
+          // //print("This is filter lenght");
+          //print("Search data" + loginfiltersearchdata.toString());
           rows.add([
             item.header,
             item.imei,
@@ -11884,8 +11894,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
         rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'Latitude', 'Longitude','MainPowerStatus', 'Distancetravel', 'Ignition', 'NetworkOperatorName', 'Address']);
         for (var item in filtersearchdata) {
-          // print("This is filter lenght");
-          print("Search data" + loginfiltersearchdata.toString());
+          // //print("This is filter lenght");
+          //print("Search data" + loginfiltersearchdata.toString());
           rows.add([
             item.header,
             item.imei,
@@ -11908,8 +11918,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
         rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'VendorID', 'BatteryPercentage','UpdatedOn','MemoryPercentage','FirmwareVersion']);
         for (var item in healthfiltersearchdata) {
-          // print("This is filter lenght");
-          print("Search data" + loginfiltersearchdata.toString());
+          // //print("This is filter lenght");
+          //print("Search data" + loginfiltersearchdata.toString());
           rows.add([
             item.header,
             item.imei,
@@ -11930,8 +11940,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
         rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'Latitude', 'Longitude','UpdatedOn','Date','Time','Speed','Distanec']);
         for (var item in emrfiltersearchdata) {
-          // print("This is filter lenght");
-          print("Search data" + loginfiltersearchdata.toString());
+          // //print("This is filter lenght");
+          //print("Search data" + loginfiltersearchdata.toString());
           rows.add([
             item.packetHeader,
             item.imeiNo,
@@ -11955,8 +11965,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
         rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'Mobile', 'TransID','UpdatedOn']);
         for (var item in otafiltersearchdata) {
-          // print("This is filter lenght");
-          print("Search data" + loginfiltersearchdata.toString());
+          // //print("This is filter lenght");
+          //print("Search data" + loginfiltersearchdata.toString());
           rows.add([
             item.header,
             item.imei,
@@ -11969,7 +11979,7 @@ class _FramePacketState extends State<FramePacket> {
           ]);
         }
       }else{
-        print("...");
+        //print("...");
       }
 
     }else
@@ -11983,8 +11993,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
         rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'Latitude', 'Longitude','FirmwareversionSoftware','firmwareversionHardware']);
         for (var item in filterdata) {
-          // print("This is filter lenght");
-          print("Search data" + loginfiltersearchdata.toString());
+          // //print("This is filter lenght");
+          //print("Search data" + loginfiltersearchdata.toString());
           rows.add([
             item.header,
             item.imei,
@@ -12003,8 +12013,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
         rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'Latitude', 'Longitude','MainPowerStatus', 'Distancetravel', 'Ignition', 'NetworkOperatorName', 'Address']);
         for (var item in datapacketfilterdata) {
-          // print("This is filter lenght");
-          print("Search data" + loginfiltersearchdata.toString());
+          // //print("This is filter lenght");
+          //print("Search data" + loginfiltersearchdata.toString());
           rows.add([
             item.header,
             item.imei,
@@ -12027,8 +12037,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
         rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'VendorID', 'BatteryPercentage','UpdatedOn','MemoryPercentage','FirmwareVersion']);
         for (var item in healthpacketfilterdata) {
-          // print("This is filter lenght");
-          print("Search data" + loginfiltersearchdata.toString());
+          // //print("This is filter lenght");
+          //print("Search data" + loginfiltersearchdata.toString());
           rows.add([
             item.header,
             item.imei,
@@ -12049,8 +12059,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
         rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'Latitude', 'Longitude','UpdatedOn','Date','Speed']);
         for (var item in emrpacketfilterdata) {
-          // print("This is filter lenght");
-          print("Search data" + loginfiltersearchdata.toString());
+          // //print("This is filter lenght");
+          //print("Search data" + loginfiltersearchdata.toString());
           rows.add([
             item.packetHeader,
             item.imeiNo,
@@ -12072,8 +12082,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
         rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'Mobile', 'TransID','UpdatedOn']);
         for (var item in otapacketfilterdata) {
-          // print("This is filter lenght");
-          print("Search data" + loginfiltersearchdata.toString());
+          // //print("This is filter lenght");
+          //print("Search data" + loginfiltersearchdata.toString());
           rows.add([
             item.header,
             item.imei,
@@ -12086,7 +12096,7 @@ class _FramePacketState extends State<FramePacket> {
           ]);
         }
       }else{
-        print("...");
+        //print("...");
       }
     }
     else
@@ -12097,8 +12107,8 @@ class _FramePacketState extends State<FramePacket> {
       ]);
       rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'Latitude', 'Longitude','Address']);
       for (var item in searchdata) {
-        // print("This is filter lenght");
-        print("Search data" + loginfiltersearchdata.toString());
+        // //print("This is filter lenght");
+        //print("Search data" + loginfiltersearchdata.toString());
         rows.add([
           item.header,
           item.imei,
@@ -12117,7 +12127,7 @@ class _FramePacketState extends State<FramePacket> {
       ]);
       rows.add(['Header', 'IMEINo', 'VehicleRegNo', 'Latitude', 'Longitude','Address']);
       for (var item in deviceData) {
-        print("This is filter lenght");
+        //print("This is filter lenght");
         rows.add([
           item.header,
           item.imei,
@@ -12157,8 +12167,8 @@ class _FramePacketState extends State<FramePacket> {
     // Add data rows
     /*if (applyclicked) {
       for (var item in filterdata) {
-        // print("This is filter lenght");
-        print("Filter data" + filterdata.toString());
+        // //print("This is filter lenght");
+        //print("Filter data" + filterdata.toString());
         rows.add([
           item.header,
           item.imei,
@@ -12169,8 +12179,8 @@ class _FramePacketState extends State<FramePacket> {
       }
     } else if (isSearch) {
       for (var item in searchdata) {
-        // print("This is filter lenght");
-        print("Search data" + searchdata.toString());
+        // //print("This is filter lenght");
+        //print("Search data" + searchdata.toString());
         rows.add([
           item.header,
           item.imei,
@@ -12181,7 +12191,7 @@ class _FramePacketState extends State<FramePacket> {
       }
     } else {
       for (var item in deviceData) {
-         print("This is filter lenght");
+         //print("This is filter lenght");
         rows.add([
           item.header,
           item.imei,
@@ -12191,7 +12201,8 @@ class _FramePacketState extends State<FramePacket> {
         ]);
       }
     }*/
-    return ListToCsvConverter().convert(rows);
+    //return ListToCsvConverter().convert(rows);
+    return csv.encode(rows);
   }
 
   Future<File> saveCsvFile(
@@ -12209,12 +12220,14 @@ class _FramePacketState extends State<FramePacket> {
     return file.writeAsString(csvFilterData);
   }
 
+  // void shareCsvFile(File csvFilterFile) {
+  //   Share.shareFiles([csvFilterFile.path],
+  //       text: 'Sharing device data CSV file');
+  // }
   void shareCsvFile(File csvFilterFile) {
-    SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(csvFilterFile.path)],
-        text: 'Sharing device data CSV file',
-      ),
+    Share.shareXFiles(
+      [XFile(csvFilterFile.path)],
+      text: 'Sharing device data CSV file',
     );
   }
 
@@ -12239,7 +12252,7 @@ class _FramePacketState extends State<FramePacket> {
         healthfiltersearchdata,loginfiltersearchdata,emrfiltersearchdata,filtersearchdata,
         issearch);
     File csvFile = await saveCsvFile(csvData, applyclicked, issearch);
-    print("This is csv Filter data " + csvData);
+    //print("This is csv Filter data " + csvData);
 
     shareCsvFile(csvFile);
   }
@@ -12259,7 +12272,7 @@ class _FramePacketState extends State<FramePacket> {
         });
         if(applyclicked && isSearch){
           if(Sframpacketoption=="LOGINPACKET"){
-            print("loginpacket"+Sframpacketoption.toString());
+            //print("loginpacket"+Sframpacketoption.toString());
             _mainBloc.add(FrameFilterSearchloginpacketEvent(
               token: token,
               vendorId: vendoreSr,
@@ -12277,7 +12290,7 @@ class _FramePacketState extends State<FramePacket> {
             ));
           }
           else if(Sframpacketoption=="HEALTHPACKET"){
-            print("healthpacket"+Sframpacketoption.toString());
+            //print("healthpacket"+Sframpacketoption.toString());
             _mainBloc.add(FrameFilterSearchhealthpacketEvent(
               token: token,
               vendorId: vendoreSr,
@@ -12296,7 +12309,7 @@ class _FramePacketState extends State<FramePacket> {
           }
           else
           if(Sframpacketoption=="OTAPACKET"){
-            print("otapacket"+Sframpacketoption.toString());
+            //print("otapacket"+Sframpacketoption.toString());
             _mainBloc.add(FrameFilterSearchotapacketEvent(
               token: token,
               vendorId: vendoreSr,
@@ -12314,7 +12327,7 @@ class _FramePacketState extends State<FramePacket> {
             ));
           }
           else if(Sframpacketoption=="DATAPACKET"){
-            print("datapacket"+Sframpacketoption.toString());
+            //print("datapacket"+Sframpacketoption.toString());
             _mainBloc.add(FrameFilterSearchEvent(
               token: token,
               vendorId: vendoreSr,
@@ -12333,7 +12346,7 @@ class _FramePacketState extends State<FramePacket> {
           }
           else
           if(Sframpacketoption=="EMRPACKET"){
-            print("otapacket"+Sframpacketoption.toString());
+            //print("otapacket"+Sframpacketoption.toString());
             _mainBloc.add(FrameFilterSearchemrpacketEvent(
               token: token,
               vendorId: vendoreSr,
@@ -12351,7 +12364,7 @@ class _FramePacketState extends State<FramePacket> {
             ));
           }
         }else if(isSearch){
-          print("search call..");
+          //print("search call..");
           _mainBloc.add(SearchFramePacktReportEvent(
             token: token,
             vendorId: vendorid,

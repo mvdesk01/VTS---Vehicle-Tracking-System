@@ -135,7 +135,7 @@ class _ChangeOldPasswordScreenState extends State<ChangeOldPasswordScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+   // print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -479,8 +479,7 @@ class _ChangeOldPasswordScreenState extends State<ChangeOldPasswordScreen> {
   _changePassword() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
-      color: Colors.white,
+     color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
         valueColor: AlwaysStoppedAnimation<Color>(Colors.grey),
@@ -815,7 +814,7 @@ class _ChangeOldPasswordScreenState extends State<ChangeOldPasswordScreen> {
 
 
 
-    final input = _newpasswordcontroller.text;
+  /*  final input = _newpasswordcontroller.text;
     final bytes = utf8.encode(input); // Convert string to bytes
 
     final password = sha256.convert(bytes); // Perform SHA-256 hashing
@@ -839,13 +838,13 @@ class _ChangeOldPasswordScreenState extends State<ChangeOldPasswordScreen> {
 
     encryptedoldPassword=password2.toString();
     print('SHA-256 Hash encryptedoldPassword : ${encryptedoldPassword.toString()}');
-
+*/
 
     setState(() {
       changeOldPasswordRequest.userId=userId;
-      changeOldPasswordRequest.newPassword=encryptedPassword;
-      changeOldPasswordRequest.confirmPassword=encryptedconfirmPassword;
-      changeOldPasswordRequest.oldPassword=encryptedoldPassword;
+      changeOldPasswordRequest.newPassword=_newpasswordcontroller.text;
+      changeOldPasswordRequest.confirmPassword=_confirmpasswordcontroller.text;
+      changeOldPasswordRequest.oldPassword=_oldmpasswordcontroller.text;
       changeOldPasswordRequest.vendorSrNo=vendorid;
       changeOldPasswordRequest.branchSrNo=branchSrNo;
       changeOldPasswordRequest.acUser=userName;

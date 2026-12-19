@@ -47,11 +47,11 @@ class _DistanceSummaryDetailsScreenState extends State<DistanceSummaryDetailsScr
 
   _vehicleStatus() {
 
-  print("fromTime---"+fromTime.toString());
-  print("todate---"+todate.toString());
-  print("toTime---"+toTime.toString());
-  print("fromdate---"+fromdate.toString());
-  print("imei---"+imei.toString());
+ // print("fromTime---"+fromTime.toString());
+//  print("todate---"+todate.toString());
+//  print("toTime---"+toTime.toString());
+//  print("fromdate---"+fromdate.toString());
+//  print("imei---"+imei.toString());
 
   }
 

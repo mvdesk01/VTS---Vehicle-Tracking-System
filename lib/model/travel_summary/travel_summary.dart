@@ -48,7 +48,7 @@ class travel_summary_response {
     if (json['data'] != null) {
       traveldata = <TravelData>[];
       json['data'].forEach((v) {
-        print(v);
+       // print(v);
         traveldata!.add(new TravelData.fromJson(v));
       });
     }

@@ -38,7 +38,7 @@ class Timewisetravelhistory {
     previousPage = json['previousPage'];
     if (json['data'] != null) {
       data = <Data>[];
-      print("data length"+data!.length.toString());
+      //print("data length"+data!.length.toString());
       json['data'].forEach((v) {
         data!.add(new Data.fromJson(v));
       });
@@ -106,11 +106,11 @@ class Data {
         datewiseTravelHistoryData!
             .add(new DatewiseTravelHistoryData.fromJson(v));
       });
-      print("IF***"+datewiseTravelHistoryData!.length.toString());
+      //print("IF***"+datewiseTravelHistoryData!.length.toString());
 
     }
     else{
-      print("ELSE***");
+      //print("ELSE***");
     }
   }
 
@@ -279,9 +279,9 @@ class DatewiseTravelHistoryData {
 //         this.datewiseTravelHistoryData});
 //
 //   Timewisetravelhistory.fromJson(Map<String, dynamic> json) {
-//     print("from json");
+//     //print("from json");
 //     fromDate = json['fromDate'];
-//     print("from fromDate"+fromDate.toString());
+//     //print("from fromDate"+fromDate.toString());
 //
 //     toDate = json['toDate'];
 //     if (json['groupByDateTotal'] != null) {
@@ -298,17 +298,17 @@ class DatewiseTravelHistoryData {
 //     }
 //     totalDistanceTravel = json['totalDistanceTravel'];
 //     if (json['datewiseTravelHistoryData'] != null) {
-//       print("IFFFFF");
+//       //print("IFFFFF");
 //       datewiseTravelHistoryData = <DatewiseTravelHistoryData>[];
 //       json['datewiseTravelHistoryData'].forEach((v) {
-//         print("IFFFFF222");
+//         //print("IFFFFF222");
 //
 //         datewiseTravelHistoryData!
 //             .add(new DatewiseTravelHistoryData.fromJson(v));
 //       });
 //     }
 //     else{
-//       print("ELSEEE");
+//       //print("ELSEEE");
 //     }
 //   }
 //

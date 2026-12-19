@@ -136,7 +136,7 @@ class _AddBranchMasterScreenState extends State<AddBranchMasterScreen> {
       }
     }else{
      /* randomNumber = random.nextInt(100); // from 0 upto 99 included
-      print('Random number ${randomNumber}');
+      //print(('Random number ${randomNumber}');
       if(randomNumber!=0){
         _branchsrnocontroller.text=randomNumber.toString();
       }*/
@@ -162,7 +162,7 @@ class _AddBranchMasterScreenState extends State<AddBranchMasterScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -194,7 +194,7 @@ class _AddBranchMasterScreenState extends State<AddBranchMasterScreen> {
 
 
 
-print("superUser----"+superUser.toString());
+//print(("superUser----"+superUser.toString());
     vendorName=vvendorName;
     selectedVendorid=vendorid;
    setState(() {
@@ -310,7 +310,7 @@ print("superUser----"+superUser.toString());
   _addbranchmaster() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -345,7 +345,7 @@ print("superUser----"+superUser.toString());
                     toastLength: Toast.LENGTH_SHORT,
                     timeInSecForIosWeb: 1,
                   );
-                 print("else Block-------------------");
+                 //print(("else Block-------------------");
                 }
             });
           } else if (state is AddBranchErrorState) {
@@ -390,7 +390,7 @@ print("superUser----"+superUser.toString());
           }else  if (state is SerialNumberLoadedState) {
             setState(() {
               _isLoading = false;
-              print(state.serialNumberResponse.value!);
+              //print((state.serialNumberResponse.value!);
               _branchsrnocontroller.text=state.serialNumberResponse.value!;
 
             });
@@ -712,8 +712,8 @@ print("superUser----"+superUser.toString());
                                     .vendorName
                                     .toString();
                                 setState(() {});
-                                print("VendorName---"+VendorName.toString());
-                                print("selectedVendorid---"+selectedVendorid.toString());
+                                //print(("VendorName---"+VendorName.toString());
+                                //print(("selectedVendorid---"+selectedVendorid.toString());
                                // branchList.clear();
                               //  vehicleSrNolist.clear();
                               //  BranchName="--Select--";
@@ -1078,7 +1078,7 @@ print("superUser----"+superUser.toString());
                           onChanged: (checkvalue) {
                             setState(() {
                               activeStatus = checkvalue!;
-                              print(checkvalue);
+                              //print((checkvalue);
                             });
                           }),
                       Text(
@@ -1229,36 +1229,33 @@ print("superUser----"+superUser.toString());
   Future<String> getCompanylist() async {
     setState(() {
       _isLoading = true;
-    });
+    }
+    );
     String url = Constant.getLiveTrackingCompanyUrl;
-
-    print(url);
+    //print((url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
         'Authorization': "Bearer ${token}",
       },
     );
-    print(response.body);
-
-
-
+    //print((response.body);
     // vendorList=vendorResponseFromJson(response.body);
     if(superUser=="Y") {
       vendorList = vendorResponseFromJson(response.body).data!;
       isInsideOneCompany=false;
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print(("vendorList.vendorid ---"+vendorid.toString());
+      //print(("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print(("vendorList.length---"+vendorList.length.toString());
+      //print(("vendorList.length---"+vendorList.first.vendorName.toString());
       isInsideOneCompany=true;
 
-      print("Else---");
+      //print(("Else---");
     }
     setState(() {
       _isLoading = false;
@@ -1269,7 +1266,7 @@ print("superUser----"+superUser.toString());
   _branchData(){
     if (widget.flag == 1) {
 
-      print("selectedVendorid"+selectedVendorid.toString());
+      //print(("selectedVendorid"+selectedVendorid.toString());
       _mainBloc.add(AddBranchEvents(
           addBranchRequest: AddBranchRequest(
             srNo :int.parse(_branchsrnocontroller.text),
@@ -1285,7 +1282,7 @@ print("superUser----"+superUser.toString());
           ),
           token: token));
     } else {
-      print("selectedVendorid----------------"+selectedVendorid.toString());
+      //print(("selectedVendorid----------------"+selectedVendorid.toString());
 
       _mainBloc.add(EditBranchEvents(
         editBranchRequest: EditBranchRequest(

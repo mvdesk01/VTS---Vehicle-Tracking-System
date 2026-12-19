@@ -72,23 +72,23 @@ class _AddNewVendorMasterScreenState extends State<AddNewVendorMasterScreen> {
     Future<String> authToken = sessionManager.getUserToken();
     authToken.then((data) {
       token = data.toString();
-      print("authToken " + data.toString());
+      //print(("authToken " + data.toString());
     }, onError: (e) {
-      print(e);
+      //print((e);
     });
 
     Future<String> username = sessionManager.getUserName();
     username.then((data) {
       userName = data.toString();
-      print("Username " + data.toString());
+      //print(("Username " + data.toString());
     }, onError: (e) {
-      print(e);
+      //print((e);
     });
   }
 
   getdata() async {
    /* randomNumber = random.nextInt(100); // from 0 upto 99 included
-    print('Random number ${randomNumber}');
+    //print(('Random number ${randomNumber}');
     if(randomNumber!=0){
       _vendorsrnocontroller.text=randomNumber.toString();
     }*/
@@ -100,7 +100,7 @@ class _AddNewVendorMasterScreenState extends State<AddNewVendorMasterScreen> {
 */
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print(("token--**********---- ${token}");
 
 
 
@@ -134,7 +134,7 @@ class _AddNewVendorMasterScreenState extends State<AddNewVendorMasterScreen> {
               acStatus: activeStatus ? 'Y' : 'N'),
           token: token));
     } else {
-      print("Token null");
+      //print(("Token null");
     }
   }
 
@@ -232,7 +232,7 @@ class _AddNewVendorMasterScreenState extends State<AddNewVendorMasterScreen> {
   _addvendormaster() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -276,7 +276,7 @@ class _AddNewVendorMasterScreenState extends State<AddNewVendorMasterScreen> {
           }else  if (state is SerialNumberLoadedState) {
             setState(() {
               _isLoading = false;
-              print(state.serialNumberResponse.value!);
+              //print((state.serialNumberResponse.value!);
               _vendorsrnocontroller.text=state.serialNumberResponse.value!;
             });
           }else  if (state is SerialNumberErrorState) {
@@ -815,7 +815,7 @@ class _AddNewVendorMasterScreenState extends State<AddNewVendorMasterScreen> {
                           onChanged: (checkvalue) {
                             setState(() {
                               activeStatus = checkvalue!;
-                              print(checkvalue);
+                              //print((checkvalue);
                             });
                           }),
                       Text(

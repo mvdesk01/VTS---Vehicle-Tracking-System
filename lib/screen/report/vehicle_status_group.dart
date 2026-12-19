@@ -288,21 +288,21 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
   getdataVS() async {
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
     if (token != "" || vendorid != 0 || branchid != 0) {
-      print(token);
+      //print(token);
       getallbranch();
       // getTravelSummaryFilter();
       setState(() {});
     } else {
-      print("null");
+      //print("null");
     }
   }
   getData() async {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
@@ -329,7 +329,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
   /*  sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      print("token ${token}");
+      //print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -352,7 +352,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
     fromDateController=actualDate;
     toDateController=actualDate;
 
-    print("vendore name.."+vendorname);
+    //print("vendore name.."+vendorname);
     vendoritems.clear();
     vendoritems.add(vendorname);
     branchitems.clear();
@@ -362,7 +362,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
     getBranchlist();
 
 
-    print("...."+vendorid.toString());
+    //print("...."+vendorid.toString());
   }
   Future<String> getVehiclelist() async {
     try {
@@ -372,7 +372,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
       String url1 = Constant.vehiclelistUrl + "" + vendorid.toString() + "/" +
           branchid.toString();
 
-      print(url1);
+      //print(url1);
   /*    final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
@@ -395,7 +395,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
       final responseBody = await response.transform(utf8.decoder).join();
 
 
-      print(responseBody);
+      //print(responseBody);
       var resBody = json.decode(responseBody);
       if(response.statusCode==404){
         setState(() {
@@ -414,15 +414,15 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
           //_isLoading = false;
         });
 
-        print("list legth 1 ${list.length}");
-        print("list legth ${resBody['data'][1]['imeino']}");
+        //print("list legth 1 ${list.length}");
+        //print("list legth ${resBody['data'][1]['imeino']}");
 
         for (int i = 0; i <= list.length; i++) {
-          print("list legth ${resBody['data'][i]['imeino']}");
-          print("list legth ${resBody['data'][i]['vehicleRegNo']}");
+          //print("list legth ${resBody['data'][i]['imeino']}");
+          //print("list legth ${resBody['data'][i]['vehicleRegNo']}");
           vehicleno.add(resBody['data'][i]['vehicleRegNo']);
           Imeino.add(resBody['data'][i]['imeino']);
-          print("vehicle no list" + vehicleno.toString());
+          //print("vehicle no list" + vehicleno.toString());
         }}
     }catch(error){
       setState(() {
@@ -436,9 +436,9 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
       setState(() {
         //  _isLoading = true;
       });
-      String url1 = "https://vtsgpsapi.m-techinnovations.com/api/Branch?VendorId=${vendorid}&PageNumber=${pageNumber}&PageSize=${pagesize}";
+      String url1 = "https://vtsgpsapiv2.m-techinnovations.com/api/Branch?VendorId=${vendorid}&PageNumber=${pageNumber}&PageSize=${pagesize}";
 
-      print(url1);
+      //print(url1);
      /* final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
@@ -462,7 +462,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
       final responseBody = await response.transform(utf8.decoder).join();
 
 
-      print(responseBody);
+      //print(responseBody);
       var resBody = json.decode(responseBody);
       if(response.statusCode==404){
         setState(() {
@@ -481,17 +481,17 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
           //  _isLoading = false;
         });
 
-        print("branchlist legth 1 ${branchlist.length}");
+        //print("branchlist legth 1 ${branchlist.length}");
 
         for (int i = 0; i <= branchlist.length; i++) {
-          print("branchlist legth ${resBody['data'][i]['branchName']}");
-          print("branchid legth ${resBody['data'][i]['srNo']}");
+          //print("branchlist legth ${resBody['data'][i]['branchName']}");
+          //print("branchid legth ${resBody['data'][i]['srNo']}");
           branchname.add(resBody['data'][i]['branchName']);
           branchId.add(resBody['data'][i]['srNo']);
-          print("branch list" + branchname.toString());
-          print("branch sr no*****"+branchId.toString());
+          //print("branch list" + branchname.toString());
+          //print("branch sr no*****"+branchId.toString());
         }
-        print("branch sr no----------"+branchId.length.toString());
+        //print("branch sr no----------"+branchId.length.toString());
 
 
       }
@@ -510,8 +510,8 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
 
     actualDate = formatterDate.format(now).toLowerCase();
     //actualTime = formatterTime.format(now);
-    print("actual date"+actualDate);
-    //  print ("actual time" +actualTime);
+    //print("actual date"+actualDate);
+    //  //print ("actual time" +actualTime);
   }
   getallbranch() {
     _mainBloc.add(VehicleStatusGroupEvent(
@@ -609,7 +609,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
 
     String? superUserr = await storage.read(key: 'superUser');
@@ -618,11 +618,11 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
     String? vendorNamee1 = await storage.read(key: 'VendorName');
     vendorName=vendorNamee1!;
 
-    print("superUser----"+superUser.toString());
+    //print("superUser----"+superUser.toString());
 
-    print("branchid ${branchid}   Vendor id   ${vendorid}");
+    //print("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    //print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    ////print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
 
     if (token != "" ||
         vehicleRegNo != 0 ||
@@ -637,8 +637,8 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
   Future<String> getCompanylist() async {
 
     // String url = Constant.getLiveTrackingCompanyUrl;
-    String url1  ="https://vtsgpsapi.m-techinnovations.com/api/VehicleWiseTravelHistoryReport/FillVendor";
-    print(url1);
+    String url1  ="https://vtsgpsapiv2.m-techinnovations.com/api/VehicleWiseTravelHistoryReport/FillVendor";
+    //print(url1);
 
   /*  final response = await http.get(
       Uri.parse(url),
@@ -664,27 +664,27 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
 
 
 
-    print("--------------"+responseBody.toString());
+    //print("--------------"+responseBody.toString());
 
     // vendorList=vendorResponseFromJson(response.body);
     if(superUser=="Y") {
       vendorList = vendorResponseFromJson(responseBody).data!;
-      print("vendorelist"+vendorList.first.vendorName.toString());
+      //print("vendorelist"+vendorList.first.vendorName.toString());
       isInsideOneCompany=false;
     }
     else{
-      print("vendorList.vendorid ---"+vendorid.toString());
-      print("vendorList.vendorName ---"+vendorName.toString());
+      //print("vendorList.vendorid ---"+vendorid.toString());
+      //print("vendorList.vendorName ---"+vendorName.toString());
 
       VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
       vendorList.add(v);
       isInsideOneCompany=true;
       //vendorename.addAll(vendorList.first.vendorName as Iterable);
       //vendoreId.addAll(vendorList.first.vendorId);
-      print("vendorList.length---"+vendorList.length.toString());
-      print("vendorList.length---"+vendorList.first.vendorName.toString());
+      //print("vendorList.length---"+vendorList.length.toString());
+      //print("vendorList.length---"+vendorList.first.vendorName.toString());
 
-      print("Else---");
+      //print("Else---");
     }
 
     return "Success";
@@ -697,7 +697,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
     String url1 =
         Constant.getLiveTrackingBranchUrl + "" + vendoreSr.toString();
 
-    print(url1);
+    //print(url1);
     /*final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -722,12 +722,12 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
 
     var resBody = json.decode(responseBody);
 
-    print(responseBody);
+    //print(responseBody);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-      print("Succeed value : ${resBody["succeeded"].toString()}");
+      //print("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -740,15 +740,15 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
         _isLoading = false;
       });
       branchList = branchResponseFromJson(responseBody).data!;
-      print("branch list lenght"+branchList.length.toString());
+      //print("branch list lenght"+branchList.length.toString());
       if(superUser=="Y")
       {
-        print("ifffff");
+        //print("ifffff");
         isBranchListOneItem=false;
 
       }
       else{
-        print("ELSE_______________");
+        //print("ELSE_______________");
 
         isBranchListOneItem=true;
 
@@ -759,7 +759,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
   _vehicleMaster() {
     return LoadingOverlay(
         isLoading: _isLoading,
-        opacity: 0.5,
+        //opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: MyColors.appDefaultColorCode,
@@ -773,17 +773,17 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
               //   );
               // } else if (state is VehicleVSrNoLoadedState) {
               //   if (state.vehiclevsrnoresponse.data != null) {
-              //     print("overspeed vehicle filter data is Loaded state");
+              //     //print("overspeed vehicle filter data is Loaded state");
               //     osvfdata!.clear();
               //     osvfdata!.addAll(state.vehiclevsrnoresponse.data!);
 
               //     // overspeedfilter!.addAll(state.overspeedFilter.data!);
               //     osvfdata!.forEach((element) {
-              //       print("Overspeed vehicle filter element is Printed");
+              //       //print("Overspeed vehicle filter element is Printed");
               //     });
               //   }
               // } else if (state is VehicleVSrNoErorrState) {
-              //   print("Something went Wrong  data VehicleVSrNoErorrState");
+              //   //print("Something went Wrong  data VehicleVSrNoErorrState");
               //   Fluttertoast.showToast(
               //     msg: state.msg,
               //     toastLength: Toast.LENGTH_SHORT,
@@ -797,7 +797,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                 );
               } else if (state is VehicleStatusGroupDriverCodeLoadedState) {
                 if (state.dmfdriverCoderesponse.data != null) {
-                  print("overspeed vehicle filter data is Loaded state");
+                  //print("overspeed vehicle filter data is Loaded state");
                   setState(() {
                     _isLoading=false;
                     osvfdata!.clear();
@@ -807,7 +807,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
 
                   // overspeedfilter!.addAll(state.overspeedFilter.data!);
                   osvfdata!.forEach((element) {
-                    // print("Overspeed vehicle filter element is Printed");
+                    // //print("Overspeed vehicle filter element is Printed");
                   });
                 }
                 if(state.dmfdriverCoderesponse.succeeded==false){
@@ -821,7 +821,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                   );
                 }
               } else if (state is VehicleStatusGroupDriverCodeErorrState) {
-                print("Something went Wrong  data VehicleVSrNoErorrState");
+                //print("Something went Wrong  data VehicleVSrNoErorrState");
                 Fluttertoast.showToast(
                   msg: state.msg,
                   toastLength: Toast.LENGTH_SHORT,
@@ -830,14 +830,14 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
               }
               // -------------------------------
               if (state is VehicleStatusGroupLoadingState) {
-                print("Vehicle Status Loading");
+                //print("Vehicle Status Loading");
                 setState(() {
                   _isLoading = true;
                 });
               } else if (state is VehicleStatusGroupLoadedState) {
                 if (state.VehicleStatusGroupResponse.data != null) {
                   //pageNumber++;
-                  print("Entering in Loaded state");
+                  //print("Entering in Loaded state");
                   if(dataexport==true){
                     _isLoading = false;
                     Edata!.clear();
@@ -881,7 +881,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                 }
 
               } else if (state is VehicleStatusGroupErrorState) {
-                print("Vehicle Status Error");
+                //print("Vehicle Status Error");
                 setState(() {
                   _isLoading = false;
                 });
@@ -891,13 +891,13 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                 setState(() {
                   _isLoading = true;
                 });
-                print("Vehicle Status Group filter Loading");
+                //print("Vehicle Status Group filter Loading");
               } else if (state is VehicleGroupFilterLoadedState) {
-                print("Entering in Vehicle Status Group filter Loaded state");
+                //print("Entering in Vehicle Status Group filter Loaded state");
                 // filterData!.clear();
                 // filterData!.addAll(state.vehiclegroupFilterresponse.data!);
                 if (state.vehiclegroupFilterresponse.data != null) {
-                  print("Entering in Loaded state");
+                  //print("Entering in Loaded state");
                   if(applyclicked==true&&filterexport==true){
                     _isLoading=true;
                     EfilterData!.clear();
@@ -943,7 +943,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                 setState(() {
                   _isLoading=false;
                 });
-                print("Vehicle Status Group filter Error");
+                //print("Vehicle Status Group filter Error");
               }
               if (state is SearchVehicleStatusGroupLoadingState) {
                 setState(() {
@@ -951,7 +951,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                 });
               } else if (state is SearchVehicleStatusGroupLoadedState) {
                 if (state.searchVehicleStatusGroupResponse.data != null) {
-                  print("Entering in Loaded state");
+                  //print("Entering in Loaded state");
                   if(isSearch==true&&searchexport==true){
                     _isLoading=false;
                     EsearchData!.clear();
@@ -1006,7 +1006,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                 });
               } else if (state is VehGroupFilterSearchLoadedState) {
                 if (state.searchvehicleGroupResponse.data != null) {
-                  print("Entering in filter search Loaded state");
+                  //print("Entering in filter search Loaded state");
                   if(applyclicked==true&&isSearch==true&&filtersearchexport==true){
                     _isLoading=false;
                     EfiltersearchData!.clear();
@@ -1276,8 +1276,8 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                                 .vendorName
                                                 .toString();
                                             setState(() {});
-                                            print("VendorName---"+vendorName.toString());
-                                            print("selectedVendorid---"+vendoreSr.toString());
+                                            //print("VendorName---"+vendorName.toString());
+                                            //print("selectedVendorid---"+vendoreSr.toString());
                                             branchList.clear();
                                             osvfbranchlist="-Select-";
                                             vwdvehiclenolisttiletext="-Select-";
@@ -1416,7 +1416,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                 icon:
                                 Icon(Icons.keyboard_arrow_down),
                                 onPressed: () {
-                                  print("osvfvendorelist name"+osvfvendorelist);
+                                  //print("osvfvendorelist name"+osvfvendorelist);
                                   if(osvfvendorelist=="-Select-"){
                                     Fluttertoast.showToast(msg: "Please select Vendore name",
                                         toastLength: Toast.LENGTH_SHORT,
@@ -1463,7 +1463,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                     icon:
                                     Icon(Icons.keyboard_arrow_down),
                                     onPressed: () {
-                                      print("osvfvendorelist name"+osvfvendorelist);
+                                      //print("osvfvendorelist name"+osvfvendorelist);
                                       if(osvfvendorelist=="-Select-"){
                                         Fluttertoast.showToast(msg: "Please select Vendore name",
                                             toastLength: Toast.LENGTH_SHORT,
@@ -1508,7 +1508,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                             FontWeight.w400),
                                       ),
                                       onTap: () {
-                                        // print(article.vehicleRegNo);
+                                        // //print(article.vehicleRegNo);
 
                                         setState(() {
                                           isbranchsf = false;
@@ -1518,11 +1518,11 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                           brancfSr=
                                               branchList[index].branchId;
                                           // brancfSr = branchId[index].toString();
-                                          print(" brancfSr "+brancfSr.toString());
-                                          print("branchosvfvehnolisttiletext"+osvfbranchlist);
+                                          //print(" brancfSr "+brancfSr.toString());
+                                          //print("branchosvfvehnolisttiletext"+osvfbranchlist);
                                           osvfdata!.clear();
-                                          print("vendoreSr"+vendoreSr.toString());
-                                          print("brancfSr"+brancfSr.toString());
+                                          //print("vendoreSr"+vendoreSr.toString());
+                                          //print("brancfSr"+brancfSr.toString());
                                           vwdvehiclenolisttiletext="-Select-";
                                           isfilter
                                               ? _mainBloc.add(VehicleStatusGroupDrivercode(
@@ -1659,7 +1659,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                             FontWeight.w400),
                                       ),
                                       onTap: () {
-                                        print(article.imeiNo);
+                                        //print(article.imeiNo);
                                         isvwd = false;
                                         setState(() {
                                           vwdvehiclenolisttiletext =
@@ -1673,10 +1673,10 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                               .toString();
                                           //osvfvendorelist="-Select";
                                           // osvfbranchlist="-Select";
-                                          print("This is vehicleregno - " +
-                                              vwdvehiclenolisttiletext);
-                                          print("This is imeino - " +
-                                              vwdvehicleno);
+                                          //print("This is vehicleregno - " +
+                                          //    vwdvehiclenolisttiletext);
+                                          //print("This is imeino - " +
+                                         //     vwdvehicleno);
 
                                         });
                                       },
@@ -1731,7 +1731,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                                   DateTime(2100));
 
                                               if (pickedDate != null) {
-                                                print(pickedDate);
+                                                //print(pickedDate);
                                                 selectedDate=pickedDate;
                                                 String formattedDate =
                                                 DateFormat('dd-MMM-yyyy',
@@ -1744,9 +1744,9 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                                     formattedDate
                                                         .substring(3, 6)
                                                         .toLowerCase());
-                                                print(
-                                                    "FormatDate is Set-----------");
-                                                print(formattedDate);
+                                                //print(
+                                                //    "FormatDate is Set-----------");
+                                                //print(formattedDate);
                                                 fromDateController =
                                                     formattedDate;
                                                 setState(() {
@@ -2003,7 +2003,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                                   DateTime(2100));
 
                                               if (pickedDate != null) {
-                                                print(pickedDate);
+                                                //print(pickedDate);
                                                 selectedToDate=pickedDate;
                                                 String toDate = DateFormat(
                                                     'dd-MMM-yyyy',
@@ -2015,8 +2015,8 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                                     toDate
                                                         .substring(3, 6)
                                                         .toLowerCase());
-                                                print(
-                                                    "toDate is Set-----------");
+                                                //print(
+                                                    //"toDate is Set-----------");
                                                 toDateController = toDate;
                                                 setState(() {
                                                   todateInput.text =
@@ -2281,7 +2281,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                         // FilePicker.platform.pickFiles(allowMultiple: false,allowedExtensions:FileType.custom(), );
                                         try {
                                           if(fromDateController==toDateController){
-                                            print(" same date====");
+                                            //print(" same date====");
                                             filtersearchexport=true;
                                             filterexport=true;
                                             searchexport=true;
@@ -2363,11 +2363,11 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                           //     .map((file) => file.path)
                                           //     .cast<String>()
                                           //     .toList();
-                                          // print("File path------${files}");
+                                          // //print("File path------${files}");
                                           //    List<String>? files = [
                                           //   "/data/user/0/com.vts.gps/cache/file_picker/DTwisereport.pdf"
                                           // ];
-                                          // print("File path------${files}");
+                                          // //print("File path------${files}");
 
 
                                         } catch (e) {
@@ -2435,7 +2435,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                                   actualDate);
                                   PdfApi.openFile(pdfFile);
                                 } else {
-                                  print("Request is not accepted");
+                                  //print("Request is not accepted");
                                   await Permission.storage.request();
                                 }
 
@@ -4213,10 +4213,10 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
                     ]))));
   }
   Validation(){
-    print("validation click"+selectedDate.toString());
+    //print("validation click"+selectedDate.toString());
 
     if (selectedDate.month!=selectedToDate.month) {
-      print("if block 2..");
+      //print("if block 2..");
       Fluttertoast.showToast(
         msg:
         "Please check Start & End date! Start date and end date Month Will be Same...!",
@@ -4224,7 +4224,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
         timeInSecForIosWeb: 1,
       );
     } else if (fromDateController.compareTo(toDateController) == 1) {
-      print("if block 1..");
+      //print("if block 1..");
       Fluttertoast.showToast(
         msg:
         "Please check Start & End date! Start date should be less than to End date...!",
@@ -4242,7 +4242,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
       );
     }
     else{
-      print("else api call..");
+      //print("else api call..");
       _mainBloc.add(vehicleGroupFilterEvent(
         token: token,
         vendorId: vendoreSr,
@@ -4297,8 +4297,8 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
     ]);
     if (applyclicked && issearch) {
       for (var item in filtersearchdata) {
-        // print("This is filter lenght");
-        print("Filter data" + filtersearchdata.toString());
+        // //print("This is filter lenght");
+        //print("Filter data" + filtersearchdata.toString());
         rows.add([
           item.srNo,
           item.imei,
@@ -4313,8 +4313,8 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
       // Add data rows
     if (applyclicked) {
       for (var item in filterdata) {
-        // print("This is filter lenght");
-        print("Filter data" + filterdata.toString());
+        // //print("This is filter lenght");
+        //print("Filter data" + filterdata.toString());
         rows.add([
           item.srNo,
           item.imei,
@@ -4327,8 +4327,8 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
       }
     } else if (issearch) {
       for (var item in searchdata) {
-        // print("This is filter lenght");
-        print("Search data" + searchdata.toString());
+        // //print("This is filter lenght");
+        //print("Search data" + searchdata.toString());
         rows.add([
           item.srNo,
           item.imei,
@@ -4341,8 +4341,8 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
       }
     } else {
       for (var item in data) {
-        // print("This is filter lenght");
-        print("Filter data" + filterdata.toString());
+        // //print("This is filter lenght");
+        //print("Filter data" + filterdata.toString());
         rows.add([
           item.srNo,
           item.imei,
@@ -4354,7 +4354,8 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
         ]);
       }
     }
-    return ListToCsvConverter().convert(rows);
+    return csv.encode(rows);
+    //return ListToCsvConverter().convert(rows);
   }
 
   Future<File> saveCsvFile(
@@ -4372,12 +4373,14 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
     return file.writeAsString(csvFilterData);
   }
 
+  // void shareCsvFile(File csvFilterFile) {
+  //   Share.shareFiles([csvFilterFile.path],
+  //       text: 'Sharing device data CSV file');
+  // }
   void shareCsvFile(File csvFilterFile) {
-    SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(csvFilterFile.path)],
-        text: 'Sharing device data CSV file',
-      ),
+    Share.shareXFiles(
+      [XFile(csvFilterFile.path)],
+      text: 'Sharing device data CSV file',
     );
   }
 
@@ -4391,7 +4394,7 @@ class _VehicleStatusGroupState extends State<VehicleStatusGroup> {
     String csvData =
     convertDataToCsv(data, filterdata, applyclicked, searchdata,filtersearchdata, issearch);
     File csvFile = await saveCsvFile(csvData, applyclicked, issearch);
-    print("This is csv Filter data " + csvData);
+    //print("This is csv Filter data " + csvData);
 
     shareCsvFile(csvFile);
   }

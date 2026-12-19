@@ -115,7 +115,7 @@ class CustomAppBar{
                       onChanged: (checkvalue) async {
                       //  setState(() {
                           activeStatus = checkvalue!;
-                          print("checkvalue---" +checkvalue.toString());
+                          //print("checkvalue---" +checkvalue.toString());
 
 
                           /*sharedPreferences = await SharedPreferences.getInstance();

@@ -7,7 +7,6 @@ import 'package:flutter_vts/bloc/main_event.dart';
 import 'package:flutter_vts/bloc/main_state.dart';
 import 'package:flutter_vts/model/dashbord/dashboard_response.dart';
 import 'package:flutter_vts/screen/alert_notitication_screen.dart';
-import 'package:flutter_vts/screen/change_password/change_password_screen.dart';
 import 'package:flutter_vts/screen/notification/notification_screen.dart';
 import 'package:flutter_vts/screen/vehicle_analytics_reports_status/vehicle_analytics_reports_status_screen.dart';
 import 'package:flutter_vts/screen/vehicle_history_status/help.dart';
@@ -110,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   getalertNotification(){
-    print("getalert notification called");
+  //  print("getalert notification called");
     mainBloc.add(AlertNotificationEventsForDashBoard(token: token,vendorId: vendorid,branchId:branchid,arai:"nonarai",username:userName,displayStatus:"Y",pagenumber: pageNumber,pagesize: 10));
   }
   getData()async{
@@ -118,7 +117,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+   // print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -228,7 +227,7 @@ class _HomeScreenState extends State<HomeScreen> {
       },
       child: LoadingOverlay(
         isLoading: _isLoading,
-        opacity: 0.5,
+        //opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: Color(0xFFCE4A6F),
@@ -299,14 +298,14 @@ class _HomeScreenState extends State<HomeScreen> {
               setState(() {
                 _isLoading = false;
               });
-              print(state.alertNotificationResponse.succeeded);
+             // print(state.alertNotificationResponse.succeeded);
               if (state.alertNotificationResponse.succeeded!) {
                 setState(() {
                   // =state.alertNotificationResponse.data!;
                   alertdata!.clear();
                   alertdata!.addAll(state.alertNotificationResponse.data!);
                   totalrecords=state.alertNotificationResponse.totalRecords!;
-                  print("total alerts.."+totalrecords.toString());
+               //   print("total alerts.."+totalrecords.toString());
                   if(state.alertNotificationResponse.data!.length!=0){
                   //  pageNumber++;
                   }
@@ -644,7 +643,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 legendItemBuilder: (String name, dynamic series, dynamic point, int index){
                                   return GestureDetector(
                                     onTap: (){
-                                      print("click");
+                                     // print("click");
                                         if(countList![index].tCount==0){
                                           // print(countList![index].status);
                                           Fluttertoast.showToast(
@@ -764,16 +763,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                   onPointTap: (value ){
                                     for(int i=0;i<countList!.length;i++)
                                       {
-                                        print("Chart click :${i} "+countList![i].tCount.toString());
-                                        print("Chart click :${i} "+countList![i].status.toString());
+                                     //   print("Chart click :${i} "+countList![i].tCount.toString());
+                                     //   print("Chart click :${i} "+countList![i].status.toString());
 
                                       }
-                                  print("Chart click :"+value.dataPoints!.first.toString());
-                                    print("Chart click :"+value.pointIndex.toString());
-                                    print("Chart click :"+value.seriesIndex.toString());
-                                    print("Chart click :"+value.viewportPointIndex.toString());
+                                 // print("Chart click :"+value.dataPoints!.first.toString());
+                                  //  print("Chart click :"+value.pointIndex.toString());
+                                 //   print("Chart click :"+value.seriesIndex.toString());
+                                 //   print("Chart click :"+value.viewportPointIndex.toString());
                                    int e= int.parse(value.viewportPointIndex.toString());
-                                    print("Clicked color----------------"+countList!.elementAt(e).status.toString());
+                                  //  print("Clicked color----------------"+countList!.elementAt(e).status.toString());
                                     String  clickedcolor=countList!.elementAt(e).status.toString();
                                     Navigator.push(
                                         context,

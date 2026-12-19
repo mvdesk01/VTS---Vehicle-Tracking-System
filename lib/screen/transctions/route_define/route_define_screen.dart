@@ -14,11 +14,11 @@ import 'package:geocoding/geocoding.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:loading_overlay/loading_overlay.dart';
-import 'package:google_maps_webservice/places.dart' as wp;
-import 'package:flutter_google_places/flutter_google_places.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:geocoding/geocoding.dart';
 import 'package:location/location.dart' as loc;
 import 'package:fluttertoast/fluttertoast.dart';
-
 import '../../../bloc/main_event.dart';
 import '../../../model/route_define/custom_textfield.dart';
 import '../../../model/route_define/route_define_post.dart';
@@ -51,10 +51,15 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
   var textselected;
   var time;
 
-  List<wp.Prediction> _startingpredictions = [];
-  List<wp.Prediction> _endpredictions = [];
-  List<wp.Prediction> _waypredictions = [];
-  List<wp.Prediction> _waypredictions2 = [];
+  // List<wp.Prediction> _startingpredictions = [];
+  // List<wp.Prediction> _endpredictions = [];
+  // List<wp.Prediction> _waypredictions = [];
+  // List<wp.Prediction> _waypredictions2 = [];
+  List<Prediction> _startingpredictions = [];
+  List<Prediction> _endpredictions = [];
+  List<Prediction> _waypredictions = [];
+  List<Prediction> _waypredictions2 = [];
+
   late MainBloc _mainBloc;
   final storage = FlutterSecureStorage();
   late String token = "";
@@ -81,7 +86,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
   List<TextEditingController> _controllersforicon = [];
 
   GoogleMapController? mapController; //contrller for Google map
-  PolylinePoints polylinePoints = PolylinePoints();
+  //PolylinePoints polylinePoints = PolylinePoints();
 
   Set<Marker> markers = Set(); //markers for google map
   Map<PolylineId, Polyline> polylines = {};
@@ -96,54 +101,94 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
   var address, startaddress, endaddress, waypoint;
 
   String startAddress="";
-  late String googleMapApiKey;
+   String googleMapApiKey='';
+  final Geocoding geocoding = Geocoding();
 
   List<String> listOfAddress=[];
+  // void _onSearchTextChanged(String value) async {
+  //   if (value.isNotEmpty) {
+  //     onseaerchtextn = true;
+  //     setState(() {});
+  //     final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
+  //     wp.PlacesAutocompleteResponse response =
+  //     await _placesApiClient.autocomplete(
+  //       value,
+  //       language: "en",
+  //       types: [],
+  //       components: [wp.Component(wp.Component.country, "IND")],
+  //     );
+  //     setState(() {
+  //       //print("response:"+response.status.toString());
+  //       _startingpredictions = response.predictions;
+  //
+  //     });
+  //   } else {
+  //     //print("not able to get the response:");
+  //
+  //     setState(() {
+  //       _startingpredictions = [];
+  //     });
+  //   }
+  // }
+
+  //! Add new feild----------------------->
   void _onSearchTextChanged(String value) async {
     if (value.isNotEmpty) {
       onseaerchtextn = true;
       setState(() {});
-      final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
-      wp.List<Prediction> response =
-      await _placesApiClient.autocomplete(
-        value,
-        language: "en",
-        types: [],
-        components: [wp.Component(wp.Component.country, "IND")],
-      );
-      setState(() {
-        print("response:"+response.status.toString());
-        _startingpredictions = response.predictions;
 
+      final predictions = await _fetchPlacePredictions(value);
+
+      if (!mounted) return;
+
+      if (_startcontroller.text != value) return;
+
+      setState(() {
+        _startingpredictions = predictions;
       });
     } else {
-      print("not able to get the response:");
-
       setState(() {
         _startingpredictions = [];
       });
     }
   }
-
-  //! Add new feild----------------------->
   void _addNewTextField() {}
 
 //! End point location --------------------------------.
+//   void _onEndpointChanged(String value) async {
+//     if (value.isNotEmpty) {
+//       // onendpointchanged = true;
+//       setState(() {});
+//       final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
+//
+//       wp.PlacesAutocompleteResponse response =
+//       await _placesApiClient.autocomplete(
+//         value,
+//         language: "en",
+//         types: [],
+//         components: [wp.Component(wp.Component.country, "IND")],
+//       );
+//       setState(() {
+//         _endpredictions = response.predictions;
+//       });
+//     } else {
+//       setState(() {
+//         _endpredictions = [];
+//       });
+//     }
+//   }
   void _onEndpointChanged(String value) async {
     if (value.isNotEmpty) {
-      // onendpointchanged = true;
       setState(() {});
-      final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
 
-      wp.List<Prediction> response =
-      await _placesApiClient.autocomplete(
-        value,
-        language: "en",
-        types: [],
-        components: [wp.Component(wp.Component.country, "IND")],
-      );
+      final predictions = await _fetchPlacePredictions(value);
+
+      if (!mounted) return;
+
+      if (_endcontroller.text != value) return;
+
       setState(() {
-        _endpredictions = response.predictions;
+        _endpredictions = predictions;
       });
     } else {
       setState(() {
@@ -153,46 +198,77 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
   }
 
 //! Mid Way point Addresss(1)------------------------------------>
+//   void _onwaypoin1(String value) async {
+//     if (value.isNotEmpty) {
+//       setState(() {});
+//       final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
+//
+//       wp.PlacesAutocompleteResponse response =
+//       await _placesApiClient.autocomplete(
+//         value,
+//         language: "en",
+//         types: [],
+//         components: [wp.Component(wp.Component.country, "IND")],
+//       );
+//       setState(() {
+//         _waypredictions = response.predictions;
+//       });
+//     } else {
+//       _waypredictions = [];
+//     }
+//   }
+
+  //! Mid Way Point Address(2)
   void _onwaypoin1(String value) async {
     if (value.isNotEmpty) {
       setState(() {});
-      final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
 
-      wp.List<Prediction> response =
-      await _placesApiClient.autocomplete(
-        value,
-        language: "en",
-        types: [],
-        components: [wp.Component(wp.Component.country, "IND")],
-      );
+      final predictions = await _fetchPlacePredictions(value);
+
+      if (!mounted) return;
+
       setState(() {
-        _waypredictions = response.predictions;
+        _waypredictions = predictions;
       });
     } else {
       _waypredictions = [];
     }
   }
-
-  //! Mid Way Point Address(2)
   void _onwaypoin2(String value) async {
     if (value.isNotEmpty) {
       setState(() {});
-      final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
 
-      wp.List<Prediction> response =
-      await _placesApiClient.autocomplete(
-        value,
-        language: "en",
-        types: [],
-        components: [wp.Component(wp.Component.country, "IND")],
-      );
+      final predictions = await _fetchPlacePredictions(value);
+
+      if (!mounted) return;
+
       setState(() {
-        _waypredictions2 = response.predictions;
+        _waypredictions2 = predictions;
       });
     } else {
       _waypredictions2 = [];
     }
   }
+
+  // void _onwaypoin2(String value) async {
+  //   if (value.isNotEmpty) {
+  //     setState(() {});
+  //     final _placesApiClient =  wp.GoogleMapsPlaces(apiKey:googleMapApiKey);
+  //
+  //     wp.PlacesAutocompleteResponse response =
+  //     await _placesApiClient.autocomplete(
+  //       value,
+  //       language: "en",
+  //       types: [],
+  //       components: [wp.Component(wp.Component.country, "IND")],
+  //     );
+  //     setState(() {
+  //       _waypredictions2 = response.predictions;
+  //     });
+  //   } else {
+  //     _waypredictions2 = [];
+  //   }
+  // }
 
   @override
   void initState() {
@@ -211,18 +287,18 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     setState(() {
       _allText = _controllers.map((controller) => controller.text).join('\$');
     });
-    print("All Text------------"+_allText.toString());
+    //print("All Text------------"+_allText.toString());
   }
   void _deleteText(String a) {
-    print("a---------"+a.toString());
+    //print("a---------"+a.toString());
     /* String finalS=a;
     if(a.contains("\$"))
       {
-        print("contains \$");
+        //print("contains \$");
         setState(()
         {
           finalS = finalS.replaceAll('\$', '').trim();
-          print("_finalsssssss-----------"+finalS.toString());
+          //print("_finalsssssss-----------"+finalS.toString());
 
         });
 
@@ -230,10 +306,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     if(a=="")
       {setState(() {
         _deleteTextallText=_allText;
-        print("_allText All Text------------"+_allText.toString()+a.toString());
+        //print("_allText All Text------------"+_allText.toString()+a.toString());
 
-        print("_delete All Text------------"+_deleteTextallText.toString()+a.toString()
-        );
+        //print("_delete All Text------------"+_deleteTextallText.toString()+a.toString()
+      //  );
       });
       }
     else{
@@ -241,10 +317,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
         _deleteTextallText = _allText.replaceAll(a, '').trim();
         _allText = _allText.replaceAll(a, '').trim();
 
-        print("_allText All Text------------"+_allText.toString()+a.toString());
+        //print("_allText All Text------------"+_allText.toString()+a.toString());
 
-        print("_delete All Text------------"+_deleteTextallText.toString()+a.toString());
-        //print('Street name: $streetName');
+        //print("_delete All Text------------"+_deleteTextallText.toString()+a.toString());
+        ////print('Street name: $streetName');
       });
     }
 
@@ -254,7 +330,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    print("token--**********---- ${token}");
+    //print("token--**********---- ${token}");
 
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
@@ -263,9 +339,11 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     String? branchidd = await storage.read(key: 'BranchId');
     branchid=int.parse(branchidd!);
 
+    // String? mapKey = await storage.read(key: 'GoogleMapApiKey');
+    // googleMapApiKey=mapKey!;
     String? mapKey = await storage.read(key: 'GoogleMapApiKey');
-    googleMapApiKey=mapKey!;
-    print("googleMapApiKey----"+googleMapApiKey.toString());
+    googleMapApiKey = mapKey ?? '';
+    //print("googleMapApiKey----"+googleMapApiKey.toString());
 
    /* sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
@@ -280,14 +358,69 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     if (sharedPreferences.getString("GoogleMapApiKey") != null) {
       googleMapApiKey = sharedPreferences.getString("GoogleMapApiKey")!;
     }*/
-    print("googleMapApiKey----"+googleMapApiKey.toString());
+    //print("googleMapApiKey----"+googleMapApiKey.toString());
     if (token != "") {
-      print(token);
+      //print(token);
 
       setState(() {});
     } else {
-      print("null");
+      //print("null");
     }
+  }
+
+  Future<List<Prediction>> _fetchPlacePredictions(
+      String value,
+      ) async {
+    try {
+      if (googleMapApiKey.isEmpty) {
+        googleMapApiKey =
+            await storage.read(key: 'GoogleMapApiKey') ?? '';
+      }
+
+      if (googleMapApiKey.isEmpty) {
+        return [];
+      }
+
+      final uri = Uri.https(
+        'maps.googleapis.com',
+        '/maps/api/place/autocomplete/json',
+        {
+          'input': value,
+          'key': googleMapApiKey,
+          'language': 'en',
+          'components': 'country:in',
+        },
+      );
+
+      final response = await http.get(uri).timeout(
+        const Duration(seconds: 15),
+      );
+
+      if (response.statusCode == 200) {
+        final data =
+        jsonDecode(response.body) as Map<String, dynamic>;
+
+        if (data['status'] == 'OK') {
+          final predictions = data['predictions'] as List;
+
+          return predictions
+              .map(
+                (item) => Prediction.fromJson(
+              item as Map<String, dynamic>,
+            ),
+          )
+              .toList();
+        }
+
+        debugPrint(
+          'Places autocomplete status: ${data['status']}',
+        );
+      }
+    } catch (e) {
+      debugPrint('Unable to fetch place predictions');
+    }
+
+    return [];
   }
 
   @override
@@ -304,7 +437,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     //! Bloc Listener is present here---------------->
     return LoadingOverlay(
       isLoading: _isloading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,
@@ -619,10 +752,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
                                   itemCount: _textFields.length,
                                   itemBuilder: (BuildContext context, int index) {
-                                    print("index---"+index.toString());
+                                    //print("index---"+index.toString());
                                     var personfield =
                                     _controllers[index].text.toString();
-                                    print("delete text-----"+personfield);
+                                    //print("delete text-----"+personfield);
                                     return
                                       Row(
                                         //crossAxisAlignment: CrossAxisAlignment,
@@ -637,14 +770,14 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                                           Expanded(
                                             child:  GestureDetector(
                                               onTap: (){
-                                                print("---------------"+index.toString());
+                                                //print("---------------"+index.toString());
 
                                                 //_controllers[index].dispose();
                                                 // _controllers[index].dispose() ;
                                                 //   _textFields[index].controller.dispose();
                                                 setState(() {
                                                   _textFields.removeAt(index);
-                                                  print("finallllll=========="+_controllers[index].text.toString());
+                                                  //print("finallllll=========="+_controllers[index].text.toString());
                                                   String  deletedField=_controllers[index].text.toString();//+"\$";
                                                   _deleteText(deletedField);
 
@@ -702,65 +835,6 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                                 ),
 
                               ),
-
-                              /*      GestureDetector(
-                  onTap: (){
-                    print("---------------");
-                    _controllers.clear();
-
-                  },
-
-                  child: Container(
-                                margin: const EdgeInsets.only(left:1 ,top: 1,right: 20),
-
-                                padding: EdgeInsets.only(
-                                    left: 5, right: 5, top: 5, bottom: 5),
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                      color: MyColors.textBoxBorderColorCode,
-                                      width: 2),
-                                  borderRadius:
-                                  BorderRadius.all(Radius.circular(10)),
-                                  //color: MyColors.appDefaultColorCode,
-                                ),
-                                child: Icon(
-                                  Icons.cancel,
-                                  color: MyColors.blackColorCode,
-
-                                ),
-                              ),
-                ),*/
-/*
-                              Column(
-                                children: [
-                                  GestureDetector(
-                                    onTap: (){
-                                      print("---------------");
-
-                                    },
-
-                                    child: Container(
-                                      margin: const EdgeInsets.only(left:1 ,top: 1,right: 20),
-
-                                      padding: EdgeInsets.only(
-                                          left: 5, right: 5, top: 5, bottom: 5),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: MyColors.textBoxBorderColorCode,
-                                            width: 2),
-                                        borderRadius:
-                                        BorderRadius.all(Radius.circular(10)),
-                                        color: MyColors.appDefaultColorCode,
-                                      ),
-                                      child: Icon(
-                                        Icons.send,
-                                        color: MyColors.blackColorCode,
-                                      ),
-                                    ),),
-                                ],
-                              ),*/
-
-
 
                             ],
                           ),
@@ -936,13 +1010,13 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                           //  _midaddress(_deleteTextallText.toString());
                             _midaddress();
 
-                            print("if======================");
+                            //print("if======================");
                           }
                           else{
                            //_midaddress(_deleteTextallText.toString());
                             _midaddress();
 
-                            print("else======================");
+                            //print("else======================");
 
                           }
                           setState(() {});
@@ -991,26 +1065,26 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
 
 
-                        print("_textFields.length----------"+_textFields.length.toString());
+                        //print("_textFields.length----------"+_textFields.length.toString());
 
-                        print("_textFields.first.toString()-----"+_textFields.first.controller.text.toString());
+                        //print("_textFields.first.toString()-----"+_textFields.first.controller.text.toString());
                         coordinatesList!.clear();
                         /*   setState(() {
                           _updateAllText();
-                            print("_updateAllText called 1");
+                            //print("_updateAllText called 1");
                         });*/
 
                         if(_deleteTextallText==""){
                          // _midaddress(_deleteTextallText.toString());
                           _midaddress();
 
-                          print("if======================");
+                          //print("if======================");
                         }
                         else{
                         //  _midaddress(_deleteTextallText.toString());
                           _midaddress();
 
-                          print("else======================");
+                          //print("else======================");
 
                         }
                         //  _midaddress(_allText.toString());
@@ -1021,88 +1095,12 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                           markers.clear();
 
 
-                          /* List<stepdirection.Waypoint> waypoints = coordinatesList!
-                              .map((point) => stepdirection.Waypoint(
-                            value: "${point['latitude']},${point['longitude']}",
-                          ))
-                              .toList();
-                          final googledirections = stepdirection.GoogleMapsDirections(
-
-                              ;
-                          final response = await googledirections.directionsWithLocation(
-                              stepdirection.Location(lat: fromlatitude!,
-                                  lng: fromlongitude!),
-                              stepdirection.Location(lat: tolatitude!,
-                                  lng: tolongitude!),
-                              travelMode: stepdirection.TravelMode.driving,
-                          waypoints: waypoints
-                          );
-
-                          if (response.isOkay) {
-                            final steps = response.routes.first.legs.expand((
-                                leg) => leg.steps);
-//double totalDistance = response.routes.first.legs.fold(0, (sum, leg) => sum! + (leg.distance.value as int).toInt()) / 1000;
-                            double totalDistance = response.routes.first.legs
-                                .fold<double>(
-                                0, (sum, leg) =>
-                            sum + (leg.distance.value ?? 0) / 1000);
-                            int totalTimeInSeconds = response.routes.first.legs
-                                .fold(0, (sum, leg) => sum +
-                                (leg.duration.value as int));
-
-                            setState(() {
-                              distance =
-                                  totalDistance ; // convert to kilometers
-                              time = totalTimeInSeconds ~/ 60;
-                              hour = time ~/ 60;
-                              min = time % 60;
-                              print("------distance:---------->" +
-                                  distance.toString()
-                              );
-                              print("------Time:---------->" +
-                                  hour.toString()+" : "+min.toString()+" : "+time.toString()
-                              );
-
-
-                            });
-                          }*/
-                          /*Navigator.push(context,
-                              MaterialPageRoute(builder: (_) {
-                            return VTSRouteDefineMap(
-                                routename: _routernamecontrollers.text,
-                                fromlatitude: fromlatitude!,
-                                fromlongitude: fromlongitude!,
-                                tolatitude: tolatitude!,
-                                tolongitude: tolongitude!,
-                                coordinatesList: coordinatesList!);
-                          }));*/
 
                           LatLng latLng = LatLng(fromlatitude!,
                               fromlongitude!);
                           /* mapController?.animateCamera(CameraUpdate.newCameraPosition(
                               CameraPosition(target: latLng, zoom: 14)));*/
                           latlonglist!.add(latLng);
-
-
-                          /*         markers.addLabelMarker(LabelMarker(
-                            label: "A",
-                            markerId: MarkerId("startingpoint.toString()"),
-                            position: latLng,
-                            backgroundColor: Colors.red,
-                            infoWindow: const InfoWindow(
-                              //popup info
-                              title: 'Starting Point ',
-                              snippet: 'Start Marker',
-                            ),
-                            icon:
-                            BitmapDescriptor.defaultMarker,
-                          )).then((value) {
-                            setState(() {});
-                          },
-                          );
-*/
-                        //  var add=getAddressFromLatLng(fromlatitude!, fromlongitude!);
-                        //  String startAdd=add as String;
 
                           markers.add(Marker(
                             //add first marker
@@ -1132,7 +1130,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
                           //   midpointlist1.clear();
                           midpointlist1=coordinatesList!;
-                          print("midpointlist1 length#####"+midpointlist1.length.toString());
+                          //print("midpointlist1 length#####"+midpointlist1.length.toString());
                           Map<String, double> destationpointcoordinates = {
                             "latitude": tolatitude!,
                             "longitude": tolongitude!
@@ -1142,42 +1140,22 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
                           });
                           int aa=coordinatesList!.length;
-                          print("aa"+aa.toString());
+                          //print("aa"+aa.toString());
                           String Str="BCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
                           latlonglist!.clear();
                           for (int i = 0; i < coordinatesList!.length; i++) {
                             latlonglist!.add(LatLng(
                                 coordinatesList![i]["latitude"]!, coordinatesList![i]["longitude"]!));
 
-                            print("latlonglist length"+latlonglist!.length.toString());
+                            //print("latlonglist length"+latlonglist!.length.toString());
 
                             String firstChar=Str.characters.elementAt(i);
-                            print ("firstChar = "+firstChar);
+                            //print ("firstChar = "+firstChar);
 
                             int j = i + 1;
-                            /* mapController?.animateCamera(CameraUpdate.newCameraPosition(
-        CameraPosition(target: LatLng(
-            coordinatesList![i]["latitude"]!, coordinatesList![i]["longitude"]!), zoom: 14)));*/
 
-                            /*        setState(() {
-                              markers.addLabelMarker(LabelMarker(
-                                label: firstChar,
-                                markerId: MarkerId(i.toString()),
-                                position: LatLng(
-                                    coordinatesList![i]["latitude"]!, coordinatesList![i]["longitude"]!),
-                                backgroundColor: Colors.red,
-                                infoWindow: const InfoWindow(
-                                  //   title: "MidPoint ${j}"
-                                ),
-                                icon:
-                                BitmapDescriptor.defaultMarker,
-                              )).then((value) {
-                                setState(() {});
-                              },
-                              );
-                            });*/
                             if(firstChar=="B"){
-                              print("B------------------");
+                              //print("B------------------");
                               markers.add(Marker(
                                   markerId:
                                   MarkerId("${i}.toString()"),
@@ -1198,7 +1176,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               ));
                             }
                             else if(firstChar=="C"){
-                              print("c------------------");
+                              //print("c------------------");
 
                               markers.add(Marker(
                                   markerId:
@@ -1218,7 +1196,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               ));
                             }
                             else if(firstChar=="D"){
-                              print("D------------------");
+                              //print("D------------------");
 
                               markers.add(Marker(
                                   markerId:
@@ -1238,7 +1216,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               ));
                             }
                             else if(firstChar=="E"){
-                              print("E------------------");
+                              //print("E------------------");
 
                               markers.add(Marker(
                                   markerId:
@@ -1258,7 +1236,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               ));
                             }
                             else if(firstChar=="F"){
-                              print("F------------------");
+                              //print("F------------------");
 
                               markers.add(Marker(
                                   markerId:
@@ -1638,44 +1616,9 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               ));
                             }
                             else{
-                              print("Else part");
+                              //print("Else part");
 
                             }
-
-                            /* markers.add(Marker(
-                                //add first marker
-                                  markerId:
-                                  MarkerId(i.toString()),
-                                  position: LatLng(
-                                      coordinatesList![i]["latitude"]!, coordinatesList![i]["longitude"]!),//position of marker
-                                  //  infoWindow: InfoWindow(title: "${i}"),
-                                  icon:// BitmapDescriptor.defaultMarker
-                                   await BitmapDescriptor.fromAssetImage(
-                                  const ImageConfiguration(
-                                      devicePixelRatio: 1.0, size: Size(20, 20)),
-
-                                  'assets/EndMarker.png'),
-                                  infoWindow:
-                                  InfoWindow(
-                                    title: "      Location      "
-                                    //snippet:"Address: "+addressToLatLong.toString()
-                                    ,)
-                              ));*/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
                           }
 
@@ -1683,7 +1626,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                           //   coordinatesList!);
                           setState(() {});
 
-                          print("coordinatesList length"+coordinatesList!.length.toString());
+                          //print("coordinatesList length"+coordinatesList!.length.toString());
                           setState(() {
 
                           });
@@ -1696,12 +1639,31 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               location: "${point['latitude']},${point['longitude']}"))
                               .toList();
 
-                          PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-                            googleMapApiKey,
-                            PointLatLng(fromlatitude!, fromlongitude!),
-                            PointLatLng(tolatitude!, tolongitude!),
-                            travelMode: TravelMode.driving,
-                            wayPoints: polylineWayPoints,
+                          // PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+                          //   googleMapApiKey,
+                          //   PointLatLng(fromlatitude!, fromlongitude!),
+                          //   PointLatLng(tolatitude!, tolongitude!),
+                          //   travelMode: TravelMode.driving,
+                          //   wayPoints: polylineWayPoints,
+                          // );
+                          final polylinePoints = PolylinePoints(
+                            apiKey: googleMapApiKey,
+                          );
+
+                          PolylineResult result =
+                          await polylinePoints.getRouteBetweenCoordinates(
+                            request: PolylineRequest(
+                              origin: PointLatLng(
+                                fromlatitude!,
+                                fromlongitude!,
+                              ),
+                              destination: PointLatLng(
+                                tolatitude!,
+                                tolongitude!,
+                              ),
+                              mode: TravelMode.driving,
+                              wayPoints: polylineWayPoints,
+                            ),
                           );
 
                           if (result.points.isNotEmpty) {
@@ -1709,10 +1671,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                               polylineCoordinates.add(LatLng(point.latitude, point.longitude));
                             });
                           } else if (result.errorMessage != null) {
-                            print("Error message: ${result.errorMessage}");
+                            //print("Error message: ${result.errorMessage}");
                           } else {
-                            print(polylineWayPoints.toList().toString());
-                            print("No route found");
+                            //print(polylineWayPoints.toList().toString());
+                            //print("No route found");
                           }
                           //polulineCoordinates is the List of longitute and latidtude.
                           double totalDistance = 0;
@@ -1731,13 +1693,13 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
                                 polylineCoordinates[i + 1].latitude,
                                 polylineCoordinates[i + 1].longitude);
                           }
-                          print(totalDistance);
+                          //print(totalDistance);
 
                           setState(() {
                             distance = totalDistance;
                             time = distance ~/ 80;
                           });
-                          print("Distance-------------------********"+distance.toString());
+                          //print("Distance-------------------********"+distance.toString());
                           addPolyLine(polylineCoordinates);
                           /*  getDirections();
 
@@ -1837,14 +1799,19 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
   }
   Future<String> getAddressFromLatLng(double latitude, double longitude) async {
     try {
-      print("getAddressFromLatLng called--------------------->");
+      //print("getAddressFromLatLng called--------------------->");
 
+      // List<Placemark> placemarks =
+      // await placemarkFromCoordinates(latitude, longitude);
       List<Placemark> placemarks =
-      await placemarkFromCoordinates(latitude, longitude);
+      await geocoding.placemarkFromCoordinates(
+        latitude,
+        longitude,
+      );
       Placemark place = placemarks[0];
       //${place.street}"+"-"+"${place.name}"+","+
       var address = "${place.locality}"+","+"${place.subAdministrativeArea}"+","+"${place.administrativeArea}"+","+"${place.postalCode}"+","+"${place.country}";
-      print("Address--------------------->"+address);
+      //print("Address--------------------->"+address);
       setState(() {});
 
       return address;
@@ -1855,7 +1822,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
   }
   doCalculationForMarker(double fromlatitude, double fromlongitude,double tolatitude,double tolongitude,List<Map<String, double>> midpointlist)
   {
-    print("fromlatitude:-------------"+fromlatitude.toString() + fromlongitude.toString());
+    //print("fromlatitude:-------------"+fromlatitude.toString() + fromlongitude.toString());
     // LatLng midpoint = LatLng(midlatitude!, midlongitude!);
     midpointlist1 = midpointlist;
 
@@ -1864,7 +1831,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     LatLng startingpoint = LatLng(fromlatitude!, fromlongitude!);
     LatLng destationpoint = LatLng(tolatitude!, tolongitude!);
 
-    print("Here is your starting point" + startingpoint.toString());
+    //print("Here is your starting point" + startingpoint.toString());
     // midpointlist.forEach((element) {
     //   midlatitude = element['latitude'];
     //   midlongitude = element['longitude'];
@@ -1879,25 +1846,25 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
       return midpointlist.any((element) => element.values.contains(tolatitude)) &&  midpointlist.any((element) => element.values.contains(tolongitude));
     }
     bool a= doesItContainValue(tolatitude,tolongitude);
-    print("aa======================="+a.toString());
+    //print("aa======================="+a.toString());
 
     if(a==true)
     {
-      print("midpointlist contains destationpointcoordinates");
+      //print("midpointlist contains destationpointcoordinates");
     }
     else {
       midpointlist.add(destationpointcoordinates);
     }
-    print("midpointlist length :"+midpointlist.length.toString());
+    //print("midpointlist length :"+midpointlist.length.toString());
     //! Markers are addeddd----------------
     int aa=midpointlist.length;
-    print("aa"+aa.toString());
+    //print("aa"+aa.toString());
     String Str="BCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
     for (int i = 0; i < midpointlist.length; i++) {
 
       String firstChar=Str.characters.elementAt(i);
-      print ("firstChar = "+firstChar);
+      //print ("firstChar = "+firstChar);
 
       int j = i + 1;
       /*  mapController?.animateCamera(CameraUpdate.newCameraPosition(
@@ -1923,21 +1890,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
       });
 
     }
-    /*   markers.add(Marker(
-      //add start location marker
-      markerId: MarkerId(startingpoint.toString()),
-      position: LatLng(fromlatitude!, fromlongitude!), //position of marker
-      infoWindow: const InfoWindow(
-        //popup info
-        title: 'Starting Point ',
-        snippet: 'Start Marker',
-      ),
-      icon:
-      BitmapDescriptor.defaultMarker, //Icon for Marker
-    ));
-*/
-    /* mapController?.animateCamera(CameraUpdate.newCameraPosition(
-      CameraPosition(target: LatLng(fromlatitude!, fromlongitude!), zoom: 14)));*/
+
     setState(() {
       markers.addLabelMarker(LabelMarker(
         label: "A",
@@ -1957,20 +1910,6 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
       );
     });
 
-
-    /* markers.add(Marker(
-      //add distination location marker
-      markerId: MarkerId(destationpoint.toString()),
-      position: LatLng(tolatitude!, tolongitude!), //position of marker
-      infoWindow: const InfoWindow(
-        //popup info
-        title: 'Destination Point ',
-        snippet: 'Destination Marker',
-      ),
-      icon: BitmapDescriptor.defaultMarker, //Icon for Marker
-
-    ));
-*/
     getDirections();
 
     setState(() {});
@@ -1978,19 +1917,38 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
 
   //! GetDirection for Polyline---------------------
   getDirections() async {
-    print("getDirection called"+midpointlist1.length.toString());
+    //print("getDirection called"+midpointlist1.length.toString());
     List<LatLng> polylineCoordinates = [];
     List<PolylineWayPoint> polylineWayPoints = midpointlist1
         .map((point) => PolylineWayPoint(
         location: "${point['latitude']},${point['longitude']}"))
         .toList();
 
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-      googleMapApiKey,
-      PointLatLng(fromlatitude!, fromlongitude!),
-      PointLatLng(tolatitude!, tolongitude!),
-      travelMode: TravelMode.driving,
-      wayPoints: polylineWayPoints,
+    // PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+    //   googleMapApiKey,
+    //   PointLatLng(fromlatitude!, fromlongitude!),
+    //   PointLatLng(tolatitude!, tolongitude!),
+    //   travelMode: TravelMode.driving,
+    //   wayPoints: polylineWayPoints,
+    // );
+    final polylinePoints = PolylinePoints(
+      apiKey: googleMapApiKey,
+    );
+
+    PolylineResult result =
+    await polylinePoints.getRouteBetweenCoordinates(
+      request: PolylineRequest(
+        origin: PointLatLng(
+          fromlatitude!,
+          fromlongitude!,
+        ),
+        destination: PointLatLng(
+          tolatitude!,
+          tolongitude!,
+        ),
+        mode: TravelMode.driving,
+        wayPoints: polylineWayPoints,
+      ),
     );
 
     if (result.points.isNotEmpty) {
@@ -1998,10 +1956,10 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
         polylineCoordinates.add(LatLng(point.latitude, point.longitude));
       });
     } else if (result.errorMessage != null) {
-      print("Error message: ${result.errorMessage}");
+      //print("Error message: ${result.errorMessage}");
     } else {
-      print(polylineWayPoints.toList().toString());
-      print("No route found");
+      //print(polylineWayPoints.toList().toString());
+      //print("No route found");
     }
     //polulineCoordinates is the List of longitute and latidtude.
     double totalDistance = 0;
@@ -2020,7 +1978,7 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
           polylineCoordinates[i + 1].latitude,
           polylineCoordinates[i + 1].longitude);
     }
-    print(totalDistance);
+    //print(totalDistance);
 
     setState(() {
       distance = totalDistance;
@@ -2046,82 +2004,154 @@ class _RouteDefineScreenState extends State<RouteDefineScreen> {
     //   setState(() {});
   }
 
-
-
-
 //! Starting Point Prediction---------------------
+//   void _onPredictionSelected(String address) async {
+//     try {
+//
+//       startAddress=address;
+//       //print("start Address:"+address);
+//       List<Location> locations = await locationFromAddress(address.toString());
+//       // locations.clear();
+//       Location location = locations[0];
+//       fromlatitude = 0.0;
+//       fromlongitude = 0.0;
+//       fromlatitude = location.latitude;
+//       fromlongitude = location.longitude;
+//       setState(() {});
+//       //print("Latitude: $fromlatitude, Longitude: $fromlongitude");
+//       //print("Route From Address----------------" + address.toString());
+//     } catch (e) {
+//       //print(e);
+//     }
+//   }
+
+  //! End Point Prediction ---------------------------
   void _onPredictionSelected(String address) async {
     try {
+      startAddress = address;
 
-      startAddress=address;
-      print("start Address:"+address);
-      List<Location> locations = await locationFromAddress(address.toString());
-      // locations.clear();
+      List<Location> locations =
+      await geocoding.locationFromAddress(
+        address.toString(),
+      );
+
       Location location = locations[0];
+
       fromlatitude = 0.0;
       fromlongitude = 0.0;
+
       fromlatitude = location.latitude;
       fromlongitude = location.longitude;
+
       setState(() {});
-      print("Latitude: $fromlatitude, Longitude: $fromlongitude");
-      print("Route From Address----------------" + address.toString());
     } catch (e) {
-      print(e);
+      //print(e);
     }
   }
 
-  //! End Point Prediction ---------------------------
+  // void _onPredictionendpoint(String address) async {
+  //   List<Location> tolocations = await locationFromAddress(address.toString() ??
+  //       "Dange Chowk Rd, Hinjawadi Village, Hinjawadi, Pimpri-Chinchwad, Maharashtra 411057, India");
+  //   // tolocations.clear();
+  //
+  //   Location tolocation = tolocations[0];
+  //
+  //   tolatitude = tolocation.latitude;
+  //   tolongitude = tolocation.longitude;
+  //   setState(() {});
+  //
+  //   //print("ToLatitude: $tolatitude, ToLongitude: $tolongitude");
+  // }
+
+  //! Mid way point address------------>
   void _onPredictionendpoint(String address) async {
-    List<Location> tolocations = await locationFromAddress(address.toString() ??
-        "Dange Chowk Rd, Hinjawadi Village, Hinjawadi, Pimpri-Chinchwad, Maharashtra 411057, India");
-    // tolocations.clear();
+    List<Location> tolocations =
+    await geocoding.locationFromAddress(
+      address.toString(),
+    );
 
     Location tolocation = tolocations[0];
 
     tolatitude = tolocation.latitude;
     tolongitude = tolocation.longitude;
+
     setState(() {});
-
-    print("ToLatitude: $tolatitude, ToLongitude: $tolongitude");
   }
-
-  //! Mid way point address------------>
+  // Future<void> _midaddress() async {
+  //   midpointlist1.clear();
+  //   coordinatesList!.clear();
+  //   listOfAddress.clear();
+  //   List<String> addressList=[];
+  //    listOfAddress=[];
+  //   try {
+  //     ////print("midaddress"+midaddress);
+  //
+  //     for(int i=0;i<_textFields.length;i++)
+  //       {
+  //         addressList.add(_textFields.elementAt(i).controller.text.toString());
+  //       }
+  //     listOfAddress.addAll(addressList);
+  //   //  List<String> addressList = midaddress.split('\$');
+  //     //print("addressList-------------------"+addressList.length.toString());
+  //     //print("listOfAddress-------------------"+listOfAddress.length.toString());
+  //
+  //     //print("addressList------------"+addressList.toString());
+  //     for (String address in addressList) {
+  //       List<Location> locations = await locationFromAddress(address);
+  //       Location location = locations.first;
+  //       double latitude = location.latitude;
+  //       double longitude = location.longitude;
+  //       Map<String, double> coordinates = {
+  //         "latitude": latitude,
+  //         "longitude": longitude
+  //       };
+  //
+  //       coordinatesList!.add(coordinates);
+  //       setState(() {});
+  //
+  //       //print("Here is your coordinates list" + coordinatesList.toString());
+  //     }
+  //   } catch (e) {
+  //     //print("Data not found");
+  //   }
+  // }
   Future<void> _midaddress() async {
     midpointlist1.clear();
     coordinatesList!.clear();
     listOfAddress.clear();
-    List<String> addressList=[];
-     listOfAddress=[];
+
+    List<String> addressList = [];
+    listOfAddress = [];
+
     try {
-      //print("midaddress"+midaddress);
+      for (int i = 0; i < _textFields.length; i++) {
+        addressList.add(
+          _textFields.elementAt(i).controller.text.toString(),
+        );
+      }
 
-      for(int i=0;i<_textFields.length;i++)
-        {
-          addressList.add(_textFields.elementAt(i).controller.text.toString());
-        }
       listOfAddress.addAll(addressList);
-    //  List<String> addressList = midaddress.split('\$');
-      print("addressList-------------------"+addressList.length.toString());
-      print("listOfAddress-------------------"+listOfAddress.length.toString());
 
-      print("addressList------------"+addressList.toString());
       for (String address in addressList) {
-        List<Location> locations = await locationFromAddress(address);
+        List<Location> locations =
+        await geocoding.locationFromAddress(address);
+
         Location location = locations.first;
+
         double latitude = location.latitude;
         double longitude = location.longitude;
+
         Map<String, double> coordinates = {
           "latitude": latitude,
-          "longitude": longitude
+          "longitude": longitude,
         };
 
         coordinatesList!.add(coordinates);
-        setState(() {});
 
-        print("Here is your coordinates list" + coordinatesList.toString());
+        setState(() {});
       }
     } catch (e) {
-      print("Data not found");
+      //print("Data not found");
     }
   }
 }
