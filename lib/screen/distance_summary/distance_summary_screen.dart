@@ -4,6 +4,7 @@ import 'package:flutter_vts/service/web_service.dart';
 import 'package:flutter_vts/util/MyColor.dart';
 import 'package:flutter_vts/util/custom_app_bar.dart';
 import 'package:flutter_vts/util/menu_drawer.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -84,8 +85,13 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
       isvalue = false;
     });
     setState(() {
-      todate = Jiffy(currentdate).format('d-MMMM-yyyy');
-      date = Jiffy(currentdate).format('d-MMMM-yyyy');
+      // todate = Jiffy(currentdate).format('d-MMMM-yyyy');
+      // date = Jiffy(currentdate).format('d-MMMM-yyyy');
+      todate = Jiffy.parseFromDateTime(currentdate)
+          .format(pattern: 'd-MMMM-yyyy');
+
+      date = Jiffy.parseFromDateTime(currentdate)
+          .format(pattern: 'd-MMMM-yyyy');
       /*fromTime = currentdate.hour.toString() +
           ":" +
           currentdate.minute.toString() +
@@ -221,7 +227,7 @@ class _DistanceSummaryScreenState extends State<DistanceSummaryScreen> {
   _vehicleStatus() {
     return  LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+     // opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),

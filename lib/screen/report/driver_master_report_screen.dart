@@ -222,10 +222,10 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
   getdataDM() async {
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    //print("token--**********---- ${token}");
+    print("token--**********---- ${token}");
 
     if (token != "" || vendorid != 0 || branchid != 0) {
-      //print(token);
+      print(token);
       getallbranch();
       // getfilter();
       // getTravelSummaryFilter();
@@ -235,13 +235,13 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
 
       });
     } else {
-      //print("null");
+      print("null");
     }
   }
   getData() async {
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    //print("token--**********---- ${token}");
+    print("token--**********---- ${token}");
     String? vendorIdd = await storage.read(key: 'VendorId');
     vendorid=int.parse(vendorIdd!);
     String? branchidd = await storage.read(key: 'BranchId');
@@ -261,7 +261,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
    /* sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      //print("token ${token}");
+      print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -401,12 +401,12 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
       //print("branch list lenght"+branchList.length.toString());
       if(superUser=="Y")
       {
-        //print("ifffff");
+        print("ifffff");
         isBranchListOneItem=false;
 
       }
       else{
-        //print("ELSE_______________");
+        print("ELSE_______________");
 
         isBranchListOneItem=true;
 
@@ -559,7 +559,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
   _vehicleMaster() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,
@@ -1355,7 +1355,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                                   icon:
                                   Icon(Icons.keyboard_arrow_down),
                                   onPressed: () {
-                                    //print("osvfvendorelist name"+osvfvendorelist);
+                                    print("osvfvendorelist name"+osvfvendorelist);
                                     if(osvfvendorelist=="-Select-"){
                                       Fluttertoast.showToast(msg: "Please select Vendore name",
                                           toastLength: Toast.LENGTH_SHORT,
@@ -1400,7 +1400,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                                           FontWeight.w400),
                                     ),
                                     onTap: () {
-                                      // //print(article.vehicleRegNo);
+                                      // print(article.vehicleRegNo);
 
                                       setState(() {
                                         isbranchsf = false;
@@ -1656,11 +1656,11 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                                     //     .map((file) => file.path)
                                     //     .cast<String>()
                                     //     .toList();
-                                    // //print("File path------${files}");
+                                    // print("File path------${files}");
                                     //    List<String>? files = [
                                     //   "/data/user/0/com.vts.gps/cache/file_picker/DTwisereport.pdf"
                                     // ];
-                                    // //print("File path------${files}");
+                                    // print("File path------${files}");
                                     /* shareDeviceData(
                                         data!,
                                         filterData!,
@@ -1734,9 +1734,9 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
                               PdfApi.openFile(pdfFile);
                               // _downloadCsvFile(
                               //     pdfdatalist, "drivermasterdata.csv");
-                              // //print("csv file downloaded");
+                              // print("csv file downloaded");
                             } else {
-                              //print("Request is not accepted");
+                              print("Request is not accepted");
                               await Permission.storage.request();
                             }
                           },
@@ -3101,8 +3101,8 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
       }
     } else {
       for (var item in data) {
-        // //print("This is filter lenght");
-        // //print("Filter data" + filterdata.toString());
+        // print("This is filter lenght");
+        // print("Filter data" + filterdata.toString());
         rows.add([
           item.srNo,
           item.driverCode,
@@ -3113,7 +3113,8 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
         ]);
       }
     }
-    return ListToCsvConverter().convert(rows);
+    //return ListToCsvConverter().convert(rows);
+    return csv.encode(rows);
   }
 
   Future<File> saveCsvFile(
@@ -3131,9 +3132,15 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
     return file.writeAsString(csvFilterData);
   }
 
+  // void shareCsvFile(File csvFilterFile) {
+  //   Share.shareFiles([csvFilterFile.path],
+  //       text: 'Sharing device data CSV file');
+  // }
   void shareCsvFile(File csvFilterFile) {
-    Share.shareFiles([csvFilterFile.path],
-        text: 'Sharing device data CSV file');
+    Share.shareXFiles(
+      [XFile(csvFilterFile.path)],
+      text: 'Sharing device data CSV file',
+    );
   }
 
   void shareDeviceData(
@@ -3146,14 +3153,14 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
     String csvData =
     convertDataToCsv(data, filterdata, applyclicked, searchdata,filtersearchdata, issearch);
     File csvFile = await saveCsvFile(csvData, applyclicked, issearch);
-    //print("This is csv Filter data " + csvData);
+    print("This is csv Filter data " + csvData);
 
     shareCsvFile(csvFile);
   }
 
   onSearchTextChanged(String text) async {
     if (text.isEmpty ) {
-      //print("if block----");
+      print("if block----");
       setState(() {
         isSearch = false;
       });
@@ -3164,7 +3171,7 @@ class _DriverMasterReportScreenState extends State<DriverMasterReportScreen> {
         searchData!.clear();
         searchdmrpagenumber=1;
         searchfildmpagenumber=1;
-        //print("searchdata"+searchData!.length.toString());
+        print("searchdata"+searchData!.length.toString());
         filsearchData!.clear();
         if (applyclicked == true && isSearch == true) {
           filtersearch == true;

@@ -403,7 +403,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
   _addbranchmaster() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -742,6 +742,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                       tileColor: MyColors.textFieldBackgroundColorCode,
                       leading: Text(VendorName ?? vendorName.toString()),
                       // enabled: false,
+
                     ),
                   )
                       :
@@ -991,7 +992,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                                 _mainBloc.add(AllBranchNamesEvents(token: token,vendorId:  selectedVendorid,branchId: selectedbranchid));
                               //  getvehiclelist();
 
-                                //print(("selectedbranchid---"+selectedbranchid.toString());
+                                print("selectedbranchid---"+selectedbranchid.toString());
                                 //  osvfdata!.clear();
                                 setState(() {});
 
@@ -1109,7 +1110,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
                             //print((data[i]['userId']);
                           }
                         }
-                        // //print(();
+                        // print();
                       });
                     },
                     value: usernamedropdown,
@@ -1460,7 +1461,7 @@ class _AddSubscriptionMasterScreenState extends State<AddSubscriptionMasterScree
 
       });
 
-      //print((resBody);
+      print(resBody);
 
       return "Success";
     }

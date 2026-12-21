@@ -452,7 +452,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
       },
       child: LoadingOverlay(
         isLoading: _isLoading,
-        opacity: 0.5,
+        //opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: MyColors.appDefaultColorCode,
@@ -1693,7 +1693,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
             ),
             token: token));
       } else {
-       // //print(("EditDevice"+)
+       // print("EditDevice"+)
 
         _mainBloc.add(EditDeviceEvents(
             adddeviceRequest: AddDeviceRequest(
@@ -2034,7 +2034,7 @@ class _AddDeviceMasterScreenState extends State<AddDeviceMasterScreen> {
         }
       });
 
-      //print((resBody);
+      print(resBody);
 
       return "Sucess";
     }else{

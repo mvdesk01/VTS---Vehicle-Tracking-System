@@ -16,6 +16,7 @@ import 'geofence_map.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
 
 class GettingRouteDetail extends StatefulWidget {
   GettingRouteDetail({Key? key}) : super(key: key);
@@ -45,6 +46,7 @@ List<Map<String, double>> coordinatesListForSteps2 = [];
 List<String> completeAddressList=[];
 
 class _GettingRouteDetailState extends State<GettingRouteDetail> {
+  final Geocoding geocoding = Geocoding();
   @override
   void initState() {
     super.initState();
@@ -69,20 +71,7 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
 
     String? branchidd = await storage.read(key: 'BranchId');
     branchId=int.parse(branchidd!);
-   /*
-    sharedPreferences = await SharedPreferences.getInstance();
-    if (sharedPreferences.getString("auth_token") != null) {
-      token = sharedPreferences.getString("auth_token")!;
-    }
-    if (sharedPreferences.getInt("BranchId") != null) {
-      branchId = sharedPreferences.getInt("BranchId")!;
-      //print("branchId :: "+branchId.toString());
-    }
-    if (sharedPreferences.getInt("VendorId") != null) {
-      vendorId = sharedPreferences.getInt("VendorId")!;
-      //print("VendorId :: "+vendorId.toString());
 
-    }*/
     if (token != "") {
       //print(token);
       getBranch();
@@ -95,8 +84,8 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
   }
 
   getBranch() {
-  _mainBloc.add(GettingRouteGGR(token: token, vendorid: vendorId, branchid: branchId));
-   // _mainBloc.add(GettingRouteGGR(token: token, vendorid: 1, branchid: 1));
+    _mainBloc.add(GettingRouteGGR(token: token, vendorid: vendorId, branchid: branchId));
+    // _mainBloc.add(GettingRouteGGR(token: token, vendorid: 1, branchid: 1));
 
   }
 
@@ -114,7 +103,7 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
       ),
       body: LoadingOverlay(
         isLoading: _isloading,
-        opacity: 0.5,
+        // opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: MyColors.appDefaultColorCode,
@@ -125,7 +114,7 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
               //! Route Detial by routename list------------
               if (state is GetRoutesDetailLoadingState) {
                 //print(
-               //     "Your route name enter in the circular progress indicator");
+                //     "Your route name enter in the circular progress indicator");
                 CircularProgressIndicator();
               } else if (state is GetRoutesDetailLoadedState) {
                 if (state.routenamelist != null) {
@@ -155,7 +144,7 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
                       _getRouteDetails(routefromaddress, routetoaddress);
 
                       //print("Bloc Listner route select-----------" +
-                       //   routefromaddress.toString());
+                      //   routefromaddress.toString());
                     });
                   }
                 }
@@ -178,7 +167,7 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
 
                 });
                 if (state.routenamelist != null) {
-                //  routename.clear();
+                  //  routename.clear();
                   routename;
                   //print(routename);
                 }
@@ -202,7 +191,7 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
                   child: Text(
                     "Routes",
                     style:
-                        TextStyle(fontSize: 20.0, fontWeight: FontWeight.w500),
+                    TextStyle(fontSize: 20.0, fontWeight: FontWeight.w500),
                   ),
                 ),
                 GestureDetector(
@@ -257,190 +246,227 @@ class _GettingRouteDetailState extends State<GettingRouteDetail> {
                 ),
                 forcontainer
                     ? Container(
-                        margin: const EdgeInsets.only(
-                            top: 2.0, right: 30.0, left: 30.0),
-                        height: 200.0,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                            border: Border.all(width: 1.0, color: Colors.grey),
-                            borderRadius: BorderRadius.circular(10.0)),
-                        child: ListView.builder(
-                          itemCount: routename.length,
-                          itemBuilder: (BuildContext context, int index) {
-                            var article = routename[index];
+                  margin: const EdgeInsets.only(
+                      top: 2.0, right: 30.0, left: 30.0),
+                  height: 200.0,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                      border: Border.all(width: 1.0, color: Colors.grey),
+                      borderRadius: BorderRadius.circular(10.0)),
+                  child: ListView.builder(
+                    itemCount: routename.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      var article = routename[index];
 
-                            return Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: GestureDetector(
-                                  onTap: () async {
-                                    routeselect = article.toString();
-                                    //print(routeselect);
+                      return Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: GestureDetector(
+                            onTap: () async {
+                              routeselect = article.toString();
+                              //print(routeselect);
 
-                                    forcontainer = false;
-                                    setState(() {});
-                                    _mainBloc.add(
-                                        RoutesDetailByRoutesNameEvents(
-                                            token: token,
-                                            vendorid: vendorId,
-                                            branchid: branchId,
-                                            routename: routeselect.toString()));
+                              forcontainer = false;
+                              setState(() {});
+                              _mainBloc.add(
+                                  RoutesDetailByRoutesNameEvents(
+                                      token: token,
+                                      vendorid: vendorId,
+                                      branchid: branchId,
+                                      routename: routeselect.toString()));
 
-                                    // if (midaddress != null) {
-                                    //   _midaddress(midaddress);
-                                    // }
+                              // if (midaddress != null) {
+                              //   _midaddress(midaddress);
+                              // }
 
-                                    // setState(() {});
-                                  },
-                                  child: Text(article.toString())),
-                            );
-                          },
-                        ),
-                      )
+                              // setState(() {});
+                            },
+                            child: Text(article.toString())),
+                      );
+                    },
+                  ),
+                )
                     : SizedBox(),
                 SizedBox(
                   height: 20.0,
                 ),
                 Center(
                     child: SizedBox(
-                  width: 130.0,
-                  child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: Color.fromARGB(255, 3, 7, 247)),
-                      onPressed: () async {
-                        _isloading = true;
-                        setState(() {});
-                        if (routeselect == null ||
-                            routeselect == "--select--") {
-                          _isloading = false;
-                          final snackBar = SnackBar(
-                            content: const Text("Select Route"),
-                          );
-
-                          ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                        } else {
-
-                          Future.delayed(
-                              Duration(
-                                seconds: 8,
-                              ), () {
-                            _isloading = false;
+                      width: 130.0,
+                      child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: Color.fromARGB(255, 3, 7, 247)),
+                          onPressed: () async {
+                            _isloading = true;
                             setState(() {});
-                            if(fromlatitude==null || fromlongitude==null ||
-                            tolatitude==null || tolongitude==null){
-                              Fluttertoast.showToast(
-                                toastLength: Toast.LENGTH_SHORT,
-                                timeInSecForIosWeb: 1,
-                                msg: "Route Details Not Found.... !",
+                            if (routeselect == null ||
+                                routeselect == "--select--") {
+                              _isloading = false;
+                              final snackBar = SnackBar(
+                                content: const Text("Select Route"),
                               );
-                            }else{
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (_) => BlocProvider(
-                                        create: (context) {
-                                          return MainBloc(
-                                              webService: WebService());
-                                        },
 
-                                        child:  VTSGeofenceMap(
-                                            fromlatitude: fromlatitude!,
-                                            fromlongitude: fromlongitude!,
-                                            tolatitude: tolatitude!,
-                                            tolongitude: tolongitude!,
-                                            coordinatesList: coordinatesList,
-                                            routefromaddress:routefromaddress,
-                                            routetoaddress:routetoaddress,
-                                            midaddress:midaddress,
-                                            routeName:routeselect
-                                          // coordinatesList: coordinatesList,
-                                          // midlatitude: midlat1,
-                                          // midlongatitude: midlat2,
-                                        ),
-                                      )));
+                              ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                            } else {
+
+                              Future.delayed(
+                                  Duration(
+                                    seconds: 8,
+                                  ), () {
+                                _isloading = false;
+                                setState(() {});
+                                if(fromlatitude==null || fromlongitude==null ||
+                                    tolatitude==null || tolongitude==null){
+                                  Fluttertoast.showToast(
+                                    toastLength: Toast.LENGTH_SHORT,
+                                    timeInSecForIosWeb: 1,
+                                    msg: "Route Details Not Found.... !",
+                                  );
+                                }else{
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (_) => BlocProvider(
+                                            create: (context) {
+                                              return MainBloc(
+                                                  webService: WebService());
+                                            },
+
+                                            child:  VTSGeofenceMap(
+                                                fromlatitude: fromlatitude!,
+                                                fromlongitude: fromlongitude!,
+                                                tolatitude: tolatitude!,
+                                                tolongitude: tolongitude!,
+                                                coordinatesList: coordinatesList,
+                                                routefromaddress:routefromaddress,
+                                                routetoaddress:routetoaddress,
+                                                midaddress:midaddress,
+                                                routeName:routeselect
+                                              // coordinatesList: coordinatesList,
+                                              // midlatitude: midlat1,
+                                              // midlongatitude: midlat2,
+                                            ),
+                                          )));
+                                }
+
+                              });
                             }
-
-                          });
-                        }
-                      },
-                      child: Text("Get Route")),
-                ))
+                          },
+                          child: Text("Get Route")),
+                    ))
               ],
             )),
       ),
     );
   }
 
+//   Future<void> _getRouteDetails(String routefromaddress, String routetoaddress) async {
+//     List<Location> locations = await locationFromAddress(routefromaddress.toString());
+//     // locations.clear();
+//     Location location = locations[0];
+//     fromlatitude = 0.0;
+//     fromlongitude = 0.0;
+//     fromlatitude = location.latitude;
+//     fromlongitude = location.longitude;
+//     setState(() {});
+//     //print("Latitude: $fromlatitude, Longitude: $fromlongitude");
+//     //print("Route From Address----------------" + routefromaddress.toString());
+// //!------------------------
+//     List<Location> tolocations = await locationFromAddress(routetoaddress
+//             .toString() ??
+//         "Dange Chowk Rd, Hinjawadi Village, Hinjawadi, Pimpri-Chinchwad, Maharashtra 411057, India");
+//     // tolocations.clear();
+//
+//     Location tolocation = tolocations[0];
+//
+//     tolatitude = tolocation.latitude;
+//     tolongitude = tolocation.longitude;
+//     setState(() {});
+//
+//
+//   }
+
   Future<void> _getRouteDetails(
-      String routefromaddress, String routetoaddress) async {
+      String routefromaddress,
+      String routetoaddress) async {
+
     List<Location> locations =
-        await locationFromAddress(routefromaddress.toString());
-    // locations.clear();
+    await geocoding.locationFromAddress(
+      routefromaddress.toString(),
+    );
+
     Location location = locations[0];
+
     fromlatitude = 0.0;
     fromlongitude = 0.0;
+
     fromlatitude = location.latitude;
     fromlongitude = location.longitude;
+
     setState(() {});
-    //print("Latitude: $fromlatitude, Longitude: $fromlongitude");
-    //print("Route From Address----------------" + routefromaddress.toString());
-//!------------------------
-    List<Location> tolocations = await locationFromAddress(routetoaddress
-            .toString() ??
-        "Dange Chowk Rd, Hinjawadi Village, Hinjawadi, Pimpri-Chinchwad, Maharashtra 411057, India");
-    // tolocations.clear();
+
+    List<Location> tolocations =
+    await geocoding.locationFromAddress(
+      routetoaddress.toString(),
+    );
 
     Location tolocation = tolocations[0];
 
     tolatitude = tolocation.latitude;
     tolongitude = tolocation.longitude;
-    setState(() {});
 
-    //print("ToLatitude: $tolatitude, ToLongitude: $tolongitude");
-    //!---------------------------
-   /* Map<String, double> toCoordinates = {
-      "latitude": tolatitude!,
-      "longitude": tolongitude!
-    };
-    coordinatesList.add(toCoordinates);
-    //print("Here is your coordinates list after adding toCoordinates" + coordinatesList.toString());
-*/
-    // Do something with the latitude and longitude values
+    setState(() {});
   }
 
 //! Mid address------------------
+//   Future<void> _midaddress(String midaddress) async {
+//     try {
+//       List<String> addressList = midaddress.split('\$');
+//       for (String address in addressList) {
+//         List<Location> locations = await  locationFromAddress(address);
+//         Location location = locations.first;
+//         double latitude = location.latitude;
+//         double longitude = location.longitude;
+//         Map<String, double> coordinates = {
+//           "latitude": latitude,
+//           "longitude": longitude
+//         };
+//
+//         coordinatesList.add(coordinates);
+//         setState(() {});
+//
+//         //print("Here is your coordinates list-----" + coordinatesList.toString());
+//
+//       }
+//     } catch (e) {
+//       //print("Data not found");
+//     }
+//
+//   }
   Future<void> _midaddress(String midaddress) async {
     try {
       List<String> addressList = midaddress.split('\$');
+
       for (String address in addressList) {
-        List<Location> locations = await locationFromAddress(address);
+
+        List<Location> locations =
+        await geocoding.locationFromAddress(address);
+
         Location location = locations.first;
+
         double latitude = location.latitude;
         double longitude = location.longitude;
+
         Map<String, double> coordinates = {
           "latitude": latitude,
           "longitude": longitude
         };
 
         coordinatesList.add(coordinates);
+
         setState(() {});
-
-        //print("Here is your coordinates list-----" + coordinatesList.toString());
-
       }
     } catch (e) {
       //print("Data not found");
     }
-
-    // List<Location> midlocations = await locationFromAddress(midaddress
-    //         .toString() ??
-    //     "Dange Chowk Rd, Hinjawadi Village, Hinjawadi, Pimpri-Chinchwad, Maharashtra 411057, India");
-
-    // Location midlocation = midlocations[0];
-
-    // midlat1 = midlocation.latitude;
-    // midlat2 = midlocation.longitude;
-    // setState(() {});
-
-    // //print("MidLatitude: $midlat1, MidLongitude: $midlat2");
   }
 }

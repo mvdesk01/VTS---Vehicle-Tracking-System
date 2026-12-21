@@ -11,9 +11,7 @@ import 'package:flutter_vts/bloc/main_bloc.dart';
 import 'package:flutter_vts/bloc/main_event.dart';
 import 'package:flutter_vts/bloc/main_state.dart';
 import 'package:flutter_vts/model/live/live_tracking_response.dart';
-import 'package:flutter_vts/model/vehicle_history/vehicle_history_filter_response.dart';
-import 'package:flutter_vts/screen/master/alert/alert_master_screen.dart';
-import 'package:flutter_session_manager/flutter_session_manager.dart';
+
 import 'dart:math' as math;
 import 'package:flutter_vts/screen/notification/notification_screen.dart';
 import 'package:flutter_vts/service/web_service.dart';
@@ -21,13 +19,11 @@ import 'package:flutter_vts/util/MyColor.dart';
 import 'package:solid_bottom_sheet/solid_bottom_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
-import 'package:loading_overlay/loading_overlay.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:google_maps_webservice/directions.dart' as stepdirection;
+// import 'package:google_maps_webservice/directions.dart' as stepdirection;
 
 import '../../model/live/nextlocation_imei.dart';
 import '../../model/live/start_location_response.dart';
@@ -41,18 +37,12 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 class LiveTrackingDetailsScreen extends StatefulWidget {
   int transactionId;
   String araiNonarai;
-  // double start_point_latitude;
-  // double start_point_longitude;
-  // double end_point_latitude;
-  // double end_point_longitude;
+
   LiveTrackingDetailsScreen({
     Key? key,
     required this.transactionId,
     required this.araiNonarai,
-    // required this.start_point_latitude,
-    // required this.start_point_longitude,
-    // required this.end_point_latitude,
-    // required this.end_point_longitude
+
   }) : super(key: key);
 
   @override
@@ -96,7 +86,10 @@ class _LiveTrackingDetailsScreenState extends State<LiveTrackingDetailsScreen>
   Map<PolylineId, Polyline> polylines = {};
   //Set<Polyline> _polylines = {};
 
-  PolylinePoints polylinePoints = PolylinePoints();
+ // PolylinePoints polylinePoints = PolylinePoints();
+  PolylinePoints polylinePoints = PolylinePoints(
+    apiKey: "AIzaSyBq-UKJ9jnohrxF_fG4dnhTgRDoSkuWxSM",
+  );
   Completer<GoogleMapController> googleMapController = Completer();
   List<StartLocationImei> startLocationResponseime = [];
   List<NextLocationImei> nextlocationresponseime = [];
@@ -1225,11 +1218,18 @@ checkMarkerInsideGeoPoi(LatLng tapPosition,String imei,String vehicleRegNo,Strin
         fromlatitude.toString( ) +
         "------->" +
         tolatitude.toString());*/
+    // PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+    //   "AIzaSyBq-UKJ9jnohrxF_fG4dnhTgRDoSkuWxSM",
+    //   PointLatLng(fromlatitude!, fromlongitude!),
+    //   PointLatLng(tolatitude!, tolongitude!),
+    //   travelMode: TravelMode.driving,     //walking
+    // );
     PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-      "AIzaSyBq-UKJ9jnohrxF_fG4dnhTgRDoSkuWxSM",
-      PointLatLng(fromlatitude!, fromlongitude!),
-      PointLatLng(tolatitude!, tolongitude!),
-      travelMode: TravelMode.driving,     //walking
+      request: PolylineRequest(
+        origin: PointLatLng(fromlatitude!, fromlongitude!),
+        destination: PointLatLng(tolatitude!, tolongitude!),
+        mode: TravelMode.driving,
+      ),
     );
 
     if (result.points.isNotEmpty) {

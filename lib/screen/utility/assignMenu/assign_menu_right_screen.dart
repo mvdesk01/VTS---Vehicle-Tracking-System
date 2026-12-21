@@ -149,7 +149,7 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
   _assignMenu(){
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -350,7 +350,7 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
                       setState(() {
                         this.usernamedropdown=onChangeVal;
                         userid1=int.parse(onChangeVal);
-                        //print("Selected Product : $userid1");
+                        print("Selected Product : $userid1");
                       });
 
                     },
@@ -393,16 +393,16 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
                     onChanged: (newVal) {
                       setState(() {
                         usernamedropdown = newVal.toString();
-                        //print(newVal.toString());
+                        print(newVal.toString());
                         for(int i=0;i<data.length;i++){
                           if(data[i]['userName']==newVal){
                             // userid=data[i]['userId'];
                             userid=data[i]['userId'];
 
-                            //print(data[i]['userId']);
+                            print(data[i]['userId']);
                           }
                         }
-                        // //print();
+                        // print();
                       });
                     },
                     value: usernamedropdown,
@@ -843,7 +843,7 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
       builder: (BuildContext context) {
 
         for(int i=0;i<selectedUserNamelist.length;i++){
-     //     //print("selectedvehicleSrNoDetailslist---"+selectedUserNamelist.elementAt(i)..toString());
+     //     print("selectedvehicleSrNoDetailslist---"+selectedUserNamelist.elementAt(i)..toString());
 
         }
         //print("selectedvehicleSrNoDetailslist length----"+selectedUserNamelist.length.toString());
@@ -851,7 +851,7 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
 
      /*   selectedUserNamelist.length==usernamelist.length-1?
         selectedUserNamelist.add("ALL")
-            ://print("Not ALL Option selected");*/
+            :print("Not ALL Option selected");*/
         return MultiSelectUsernames(items: usernamelist ,selectedusernamelist: selectedUserNamelist);
       },
     );
@@ -868,13 +868,13 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
             }
           }
         }
-        // //print("Username list : ${userNameResult["SelectedUserNameItemsList"]}");
+        // print("Username list : ${userNameResult["SelectedUserNameItemsList"]}");
       });
     }
     // if (userNameResult != null && userNameResult.containsKey('AlertTypeCodeList')) {
     //   setState(() {
     //     selectedalerttypelist=userNameResult["AlertTypeCodeList"];
-    //     //print("Alert Type ${selectedalerttypelist[0].alertIndication}");
+    //     print("Alert Type ${selectedalerttypelist[0].alertIndication}");
     //   });
     // }
 
@@ -906,23 +906,26 @@ class _AssignMenuRightScreenState extends State<AssignMenuRightScreen> {
         for(int i=0;i<assignMenudata.length;i++){
           for(int j=0;j<selectedAssignMenulist.length;j++){
             if(assignMenudata[i]['menuCaption']==selectedAssignMenulist[j]){
-              //print(assignMenudata[i]['menuId']);
+              print(assignMenudata[i]['menuId']);
               selectedmenuList!.add(MenuList(menuId:assignMenudata[i]['menuId']));
             }
           }
         }
-        // //print("Assign Menu list : ${assignMenuResult["SelectedAssignMenuItemsList"]}");
+        // print("Assign Menu list : ${assignMenuResult["SelectedAssignMenuItemsList"]}");
       });
     }
     // if (userNameResult != null && userNameResult.containsKey('AlertTypeCodeList')) {
     //   setState(() {
     //     selectedalerttypelist=userNameResult["AlertTypeCodeList"];
-    //     //print("Alert Type ${selectedalerttypelist[0].alertIndication}");
+    //     print("Alert Type ${selectedalerttypelist[0].alertIndication}");
     //   });
     // }
 
   }
 }
+
+
+
 
 class MultiSelectUsernames extends StatefulWidget {
   List<String> items;
@@ -966,15 +969,15 @@ class _MultiSelectUsernamesState extends State<MultiSelectUsernames> {
 
         _selectedItems.add(itemValue);
 
-        //print("_selectedItems"+_selectedItems.length.toString());
+        print("_selectedItems"+_selectedItems.length.toString());
 
         for(int i=0;i<_selectedItems.length;i++)
         {
           String aa=_selectedItems.elementAt(i);
-          //print("aa"+aa.toString());
+          print("aa"+aa.toString());
           if(aa=="ALL")
           {
-            //print("Contains");
+            print("Contains");
             _selectedItems.remove("ALL");
 
 
@@ -984,12 +987,12 @@ class _MultiSelectUsernamesState extends State<MultiSelectUsernames> {
       } else {
         _selectedItems.remove(itemValue);
 
-        //print("_selectedItems"+_selectedItems.length.toString());
+        print("_selectedItems"+_selectedItems.length.toString());
 
         for(int i=0;i<_selectedItems.length;i++)
         {
           String aa=_selectedItems.elementAt(i);
-          //print("aa"+aa.toString());
+          print("aa"+aa.toString());
           if(aa=="ALL")
           {
             //print("Contains");
@@ -1095,6 +1098,7 @@ class _MultiSelectUsernamesState extends State<MultiSelectUsernames> {
   }
 }
 
+
 class MultiSelectAssignMenu extends StatefulWidget {
   List<String> items;
   // List<VehicleList> vehicleList=[];
@@ -1135,18 +1139,18 @@ class _MultiSelectAssignMenuState extends State<MultiSelectAssignMenu> {
     });
   }
   void _itemChangee(String itemValue, bool isSelected) {
-    //print("Called-------"+isSelected.toString()+itemValue.toString());
+    print("Called-------"+isSelected.toString()+itemValue.toString());
     setState(() {
       if (isSelected) {
 
         _selectedItems.add(itemValue);
 
-        //print("_selectedItems"+_selectedItems.length.toString());
+        print("_selectedItems"+_selectedItems.length.toString());
 
         for(int i=0;i<_selectedItems.length;i++)
           {
             String aa=_selectedItems.elementAt(i);
-            //print("aa"+aa.toString());
+            print("aa"+aa.toString());
             if(aa=="ALL")
               {
                 //print("Contains");
@@ -1259,4 +1263,5 @@ class _MultiSelectAssignMenuState extends State<MultiSelectAssignMenu> {
     );
   }
 }
+
 

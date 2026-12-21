@@ -479,8 +479,7 @@ class _ChangeOldPasswordScreenState extends State<ChangeOldPasswordScreen> {
   _changePassword() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
-      color: Colors.white,
+     color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
         valueColor: AlwaysStoppedAnimation<Color>(Colors.grey),

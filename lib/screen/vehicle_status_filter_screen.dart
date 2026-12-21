@@ -218,7 +218,7 @@ class _VehicleStatusFilterScreenState extends State<VehicleStatusFilterScreen> {
         },
         child: LoadingOverlay(
           isLoading: _isLoading,
-          opacity: 0.5,
+          //opacity: 0.5,
           color: Colors.white,
           progressIndicator: CircularProgressIndicator(
             backgroundColor: MyColors.appDefaultColorCode,

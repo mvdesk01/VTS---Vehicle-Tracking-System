@@ -190,7 +190,7 @@ class _AlertMasterScreenState extends State<AlertMasterScreen> {
   _alertscreen(){
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,

@@ -107,15 +107,22 @@ class _NotificationScreenState extends State<NotificationScreen> {
       // _todatecontroller.text=currentdate.day.toString()+"/"+currentdate.month.toString()+"/"+currentdate.year.toString();
       // _fromTimecontroller.text=currentdate.hour.toString()+":"+currentdate.minute.toString()+":"+currentdate.second.toString();
       // _toTimecontroller.text=currentdate.hour.toString()+":"+currentdate.minute.toString()+":"+currentdate.second.toString();
-      todate = Jiffy(currentdate).format('d-MMMM-yyyy');
-      date=Jiffy(currentdate).format('d-MMMM-yyyy');
+      //todate = Jiffy(currentdate).format('d-MMMM-yyyy');
+     todate =  Jiffy.parseFromDateTime(currentdate)
+          .format(pattern: 'd-MMMM-yyyy');
+      //date=Jiffy(currentdate).format('d-MMMM-yyyy');
+     date = Jiffy.parseFromDateTime(currentdate)
+         .format(pattern: 'd-MMMM-yyyy');
+
       fromTime=currentdate.hour.toString()+":"+currentdate.minute.toString()+":"+currentdate.second.toString();
       toTime=currentdate.hour.toString()+":"+currentdate.minute.toString()+":"+currentdate.second.toString();
       // //print(("time ");
       // //print((DateFormat.jm().format(DateFormat("hh:mm:ss").parse(toTime)));
 
-      todate1 = Jiffy(currentdate).format('d/MM/yyyy');
-      date1=Jiffy(currentdate).format('d/MM/yyyy');
+      todate1 = Jiffy.parseFromDateTime(currentdate)
+          .format(pattern: 'd-MMMM-yyyy');
+      date1=Jiffy.parseFromDateTime(currentdate)
+          .format(pattern: 'd-MMMM-yyyy');
       fromTime1=currentdate.hour.toString()+":"+currentdate.minute.toString();/*+":"+
           currentdate.second.toString();*/
       toTime1=currentdate.hour.toString()+":"+currentdate.minute.toString();/*+":"+
@@ -124,14 +131,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
     });
     controller.addListener(() {
       if(controller.position.maxScrollExtent==controller.offset){
-        //print(("FilterPageNumber-"+FilterPageNumber.toString());
-        //print(("searchFilter--"+filtersearch.toString());
+        print("FilterPageNumber-"+FilterPageNumber.toString());
+        print("searchFilter--"+filtersearch.toString());
 
         if(FilterPageNumber==0){
                 if(isDateWiseSearch){
                   setState(() {
                     // searchDateWisePageNumber++;
-                    //print(("Scroll date ${searchDateWisePageNumber}");
+                    print("Scroll date ${searchDateWisePageNumber}");
                     // _getdatewisealertnotification();
                   });
           }
@@ -145,7 +152,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     if(isSearch){
                       searchscroll=true;
                       searchPageNumber++;
-                      //print(("Scroll ${searchPageNumber}");
+                      print("Scroll ${searchPageNumber}");
 
                       searchALertNotification();
                     }
@@ -155,7 +162,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       {
                         searchscroll=false;
 
-                        //print(("Search alert Scroll ${pageNumber}");
+                        print("Search alert Scroll ${pageNumber}");
 
                         getalertNotification();
                       }
@@ -163,7 +170,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           }
 
         }else{
-          //print(("filter scroll");
+          print("filter scroll");
           getAlertFilterNotifivation();
         }
 
@@ -180,11 +187,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
     actualDate = formatterDate.format(now);
     //actualTime = formatterTime.format(now);
-    //print(("actual date"+actualDate);
-    //  //print( ("actual time" +actualTime);
+    print("actual date"+actualDate);
+    //  print ("actual time" +actualTime);
   }
   getAlertFilterNotifivation(){
-    //print(("SearchFilter--"+searchFilter.toString());
+    print("SearchFilter--"+searchFilter.toString());
     if(searchFilter){
       _mainBloc.add(SearchFilteralertNotificationEvents(token:token,vendorId:selectedVendorid, branchId: selectedbranchid, araiNoarai: 'nonarai', username: userName,  displayStatus: 'n',vehiclesrNo: selectedvehicleSrNolist,alertCode: selectedalerttypeList, searchText: searchText,pageNumber:FilterSearch ,pageSize:10 ));
     }else{
@@ -193,7 +200,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
   }
 
   searchALertNotification(){
-    //print((searchPageNumber);
+    print(searchPageNumber);
     _mainBloc.add(SearchAlertNotificationEvents(token: token,vendorId: vendorid,branchId:branchid,arai:"nonarai",username: userName,displayStatus: "N",search: searchController.text,pageNumber: searchPageNumber,pageSize: 10));
   }
 
@@ -211,10 +218,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         selectedDate = picked;
         _fromdatecontroller.text=selectedDate.day.toString()+"/"+selectedDate.month.toString()+"/"+selectedDate.year.toString();
         // date=selectedDate.year.toString()+"-"+selectedDate.month.toString()+"-"+selectedDate.day.toString();
-        date = Jiffy(selectedDate).format('d-MMMM-yyyy');
+        date = Jiffy.parseFromDateTime(selectedDate)
+            .format(pattern: 'd-MMMM-yyyy');
         date1=_fromdatecontroller.text;
 
-        //print((date);
+        print(date);
       });
     }
   }
@@ -232,10 +240,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         selectedToDate = picked;
         _todatecontroller.text=selectedToDate.day.toString()+"/"+selectedToDate.month.toString()+"/"+selectedToDate.year.toString();
         // todate=selectedDate.year.toString()+"-"+selectedDate.month.toString()+"-"+selectedDate.day.toString();
-        todate = Jiffy(selectedToDate).format('d-MMMM-yyyy');
+        todate = Jiffy.parseFromDateTime(selectedToDate)
+            .format(pattern: 'd-MMMM-yyyy');
         todate1= _todatecontroller.text;
 
-        //print((todate);
+        print(todate);
       });
     }
   }
@@ -255,7 +264,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         fromTime=selectedTime.hour.toString()+":"+selectedTime.minute.toString();
         fromTime1=_fromTimecontroller.text;
 
-        //print((selectedTime);
+        print(selectedTime);
 
       });
     }
@@ -273,7 +282,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       setState(() {
         selectedToTime = timeOfDay;
         _toTimecontroller.text=selectedToTime.hour.toString()+":"+selectedToTime.minute.toString();
-        //print((selectedToTime);
+        print(selectedToTime);
         toTime=selectedToTime.hour.toString()+":"+selectedToTime.minute.toString();
         toTime1=_toTimecontroller.text;
 
@@ -299,7 +308,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    //print(("token--**********---- ${token}");
+    print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -326,14 +335,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
     userType=userTypee!;
 
 
-    //print((token);
+    print(token);
     if(token!=""){
       getalertNotification();
     }
   }
 
   getalertNotification(){
-    //print((getalertNotification);
+    print(getalertNotification);
     _mainBloc.add(AlertNotificationEvents(token: token,vendorId: vendorid,branchId:branchid,arai:"nonarai",username:userName,displayStatus:"Y",pagenumber: pageNumber,pagesize: total));
   }
   getalertNotificationforclear(){
@@ -383,7 +392,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           /*  Center(
                 child: GestureDetector(
                   onTap: (){
-                    //print(("click");
+                    print("click");
                     showDialog(
                         context: context,
                         builder: (BuildContext context) =>
@@ -425,7 +434,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     if (filteralertresult != null && filteralertresult.containsKey('FilterAlertDataList')) {
       setState(() {
         filterAlertdataList=filteralertresult["FilterAlertDataList"];
-        //print(("Filter Alert Notification list : ${filteralertresult["FilterAlertDataList"]}");
+        print("Filter Alert Notification list : ${filteralertresult["FilterAlertDataList"]}");
         if(filterAlertdataList!.length!=0){
           isFilterAlertSearch=true;
         }else{
@@ -436,7 +445,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
     if (filteralertresult != null && filteralertresult.containsKey('FilterAlert')) {
       setState(() {
-        //print((filteralertresult["FilterAlert"]);
+        print(filteralertresult["FilterAlert"]);
         selectedvehicleSrNolist.clear();
         selectedalerttypeList.clear();
         filterAlertdataList!.clear();
@@ -479,7 +488,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
   _notification() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+     // opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -495,12 +504,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
             setState(() {
               _isLoading = false;
             });
-            //print((state.alertNotificationResponse.succeeded);
+            print(state.alertNotificationResponse.succeeded);
             if (state.alertNotificationResponse.succeeded!) {
               setState(() {
                 // =state.alertNotificationResponse.data!;
                 data!.addAll(state.alertNotificationResponse.data!);
-                //print(("data length=="+state.alertNotificationResponse!.data!.length.toString());
+                print("data length=="+state.alertNotificationResponse!.data!.length.toString());
                 if(state.alertNotificationResponse.data!.length!=0){
                   pageNumber++;
                 }
@@ -716,9 +725,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
            //   filtersearchAlertdataList!.clear();
               filterAlertdataList!.clear();
               filtersearchAlertdataList!.addAll(state.filterAlertNotificationResponse.data!);
-              //print(("filtersearch___________"+filtersearch.toString());
-              //print(("isFilterAlertSearch----------"+isFilterAlertSearch.toString());
-              //print(("isSearcgh------"+isSearch.toString());
+              print("filtersearch___________"+filtersearch.toString());
+              print("isFilterAlertSearch----------"+isFilterAlertSearch.toString());
+              print("isSearcgh------"+isSearch.toString());
 
             }else{
               if(state.filterAlertNotificationResponse.message!=null){
@@ -772,12 +781,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         /*DateTime currentTime = DateTime.now();
 
                         String result1 = Jiffy(currentTime).format('d-MMMM-yyyy');
-                        //print((result1);
+                        print(result1);
 
                         String result2 = Jiffy(currentTime).format('MMM do yy');
-                        //print((result2);*/
+                        print(result2);*/
                         // searchController.clear();
-                        // //print(( isSearch.toString()+""+isDateWiseSearch.toString() );
+                        // print( isSearch.toString()+""+isDateWiseSearch.toString() );
                         _fromdatecontroller.text=date1;
                         _fromTimecontroller.text=fromTime1;
                         _todatecontroller.text=todate1;
@@ -860,7 +869,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                           });
                         }else{
                           setState(() {
-                            //print(("isFilterAlertSearch"+isFilterAlertSearch.toString());
+                            print("isFilterAlertSearch"+isFilterAlertSearch.toString());
                             searchData!.clear();
                             searchscroll=false;
                             //isFilterAlertSearch=false;
@@ -870,13 +879,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             isSearch=true;
                           });
                           if(isFilterAlertSearch){
-                            //print(("Filter search called");
+                            print("Filter search called");
                             filtersearch=true;
                             _mainBloc.add(SearchFilteralertNotificationEvents(token:token,vendorId:selectedVendorid, branchId: selectedbranchid, araiNoarai: 'nonarai', username: userName,  displayStatus: 'n',vehiclesrNo: selectedvehicleSrNolist,alertCode: selectedalerttypeList, searchText: searchController.text,pageNumber:1 ,pageSize:10 ));
 
                             // getAlertFilterNotifivation();
                           }else{
-                            //print((" search called");
+                            print(" search called");
 
                             searchALertNotification();
 
@@ -989,7 +998,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         shrinkWrap: true,
                         itemCount: filterAlertdataList!.length,
                         itemBuilder: (context, index) {
-                          //print(("filterAlertdataList!.length"+filterAlertdataList!.length.toString());
+                          print("filterAlertdataList!.length"+filterAlertdataList!.length.toString());
                           return GestureDetector(
                             onTap: (){
                               // _mainBloc.add(ClearAlertNotificationByIdEvents(token: token,vendorId: vendorid,branchId:branchid,araiNoarai:"nonarai",username:userName,alertNotificatioID:searchData![index].srNo!));
@@ -1820,7 +1829,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                 searchController.text="";
 
                               });
-                              // //print((date.toString()+","+todate+","+fromTime+""+toTime);
+                              // print(date.toString()+","+todate+","+fromTime+""+toTime);
                             },
                             shape: RoundedRectangleBorder(
                                 borderRadius:
@@ -1968,7 +1977,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
   }
 
   clearAllAlertNotification(){
-    //print((userName+""+vendorid.toString()+""+branchid.toString());
+    print(userName+""+vendorid.toString()+""+branchid.toString());
     _mainBloc.add(ClearAllAlertNotificationByIdEvents(token: token,vendorId: vendorid,branchId:branchid,araiNoarai:"nonarai",username:userName));
   }
 
@@ -1979,7 +1988,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       });
       return;
     } else {
-      //print(("issearch...");
+      print("issearch...");
       if (text.isNotEmpty) {
         setState(() {
           isSearch = true;
@@ -2029,7 +2038,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       });
     }else{
       setState(() {
-        //print(("isFilterAlertSearch"+isFilterAlertSearch.toString());
+        print("isFilterAlertSearch"+isFilterAlertSearch.toString());
         searchData!.clear();
         searchscroll=false;
         //isFilterAlertSearch=false;
@@ -2039,14 +2048,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
         isSearch=true;
       });
       if(isFilterAlertSearch){
-        //print(("Filter search called");
+        print("Filter search called");
         _mainBloc.add(SearchFilteralertNotificationEvents(token:token,vendorId:selectedVendorid, branchId: selectedbranchid, araiNoarai: 'nonarai', username: userName,  displayStatus: 'N',vehiclesrNo: selectedvehicleSrNolist,alertCode: selectedalerttypeList, searchText: searchController.text,pageNumber:FilterSearch ,pageSize:10 ));
         isSearch=false;
         filtersearch=true;
         isFilterAlertSearch=false;
         // getAlertFilterNotifivation();
       }else{
-        //print((" search called");
+        print(" search called");
 
         searchALertNotification();
 

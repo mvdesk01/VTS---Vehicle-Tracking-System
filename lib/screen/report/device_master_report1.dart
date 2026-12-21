@@ -319,7 +319,7 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
   /*  sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      //print("token ${token}");
+      print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -327,7 +327,7 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
     if (sharedPreferences.getInt("BranchId") != null) {
       branchid = sharedPreferences.getInt("BranchId")!;
     }
-    //print("vender id...."+vendorid.toString());
+    print("vender id...."+vendorid.toString());
 
     if(sharedPreferences.getString("VendorName")!=null){
       vendorname=sharedPreferences.getString("VendorName")!;
@@ -335,12 +335,12 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
     if (sharedPreferences.getString("UserType") != null) {
       userType1 = sharedPreferences.getString("UserType")!;
     }*/
-    //print("vendore name.."+vendorname);
+    print("vendore name.."+vendorname);
     vendoritems.clear();
     vendoritems.add(vendorname);
     branchitems.clear();
     branchitems.addAll(branchname);
-    //print("branchitems"+branchitems.length.toString());
+    print("branchitems"+branchitems.length.toString());
     //getallbranch();
     getBranchlist();
   }
@@ -726,7 +726,7 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
   _vehicleMaster() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      // opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,
@@ -929,15 +929,15 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
 
               }
               if(applyclicked==true&&isfilterexport==true){
-                //print("ifffff");
+                print("ifffff");
                 setState(() {
                   _isLoading = false;
-                  //print("if........");
+                  print("if........");
                   // filtersearchdata!.clear();
                   Edevicemasterdata!.clear();
                   filtertotalrecords = state.deviceMasterFilter.totalRecords!;
                   Edevicemasterdata!.addAll(state.deviceMasterFilter.data!);
-                  //print("filter data"+Edevicemasterdata!.length.toString());
+                  print("filter data"+Edevicemasterdata!.length.toString());
 
                   shareDeviceData(alldata!, Edevicemasterdata!,
                       applyclicked, searchallData!,filtersearchdata!, isSearch);
@@ -956,13 +956,13 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
               else{
 
                 setState(() {
-                  //print("filter page no" +dmfilterpageNumber.toString());
+                  print("filter page no" +dmfilterpageNumber.toString());
                   _isLoading = false;
                   // filtersearchdata!.clear();
                   // devicemasterdata!.clear();
                   filtertotalrecords = state.deviceMasterFilter.totalRecords!;
                   devicemasterdata!.addAll(state.deviceMasterFilter.data!);
-                  //print("filter data"+devicemasterdata!.length.toString());
+                  print("filter data"+devicemasterdata!.length.toString());
                   //filtedataLoaded=true;
                   foo=1;
                   dmfilterpageNumber++;
@@ -974,7 +974,7 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
 
             }
             if(state.deviceMasterFilter.message!=null ){
-              //print("else if block..");
+              print("else if block..");
               Fluttertoast.showToast(
                 msg: state.deviceMasterFilter.message.toString(),
                 toastLength: Toast.LENGTH_LONG,
@@ -992,14 +992,14 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
               });
             }
           } else if (state is DeviceMasterFilterErorrState) {
-            //print("Device master filter error");
+            print("Device master filter error");
             setState(() {
               _isLoading = false;
             });
           }
 
           else if (state is DeviceMasterReportLoadingState) {
-            //print("Device Master is enter in the loading state");
+            print("Device Master is enter in the loading state");
             setState(() {
               _isLoading = true;
             });
@@ -1008,15 +1008,15 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
 
             if (state.deviceData.data != null) {
 
-              //print("Device master data loaded");
+              print("Device master data loaded");
               if(isalldataexport==true){
                 setState(() {
                   _isLoading = false;
-                  //print("if........");
+                  print("if........");
                   // filtersearchdata!.clear();
                   Edata!.clear();
                   Edata!.addAll(state.deviceData.data!);
-                  //print("filter data"+devicemasterdata!.length.toString());
+                  print("filter data"+devicemasterdata!.length.toString());
 
                   shareDeviceData(Edata!, devicemasterdata!,
                       applyclicked, searchallData!,filtersearchdata!, isSearch);
@@ -1049,7 +1049,7 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
 
             if(state.deviceData.message!=null ){
               _isLoading=false;
-              //print("else if block..");
+              print("else if block..");
               Fluttertoast.showToast(
                 msg: state.deviceData.message.toString(),
                 toastLength: Toast.LENGTH_LONG,
@@ -1063,7 +1063,7 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
             }
           }
           else if (state is DeviceMasterReportErorrState) {
-            //print("Device master error");
+            print("Device master error");
             setState(() {
               _isLoading = false;
             });
@@ -1588,7 +1588,7 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
                                         FontWeight.w400),
                                   ),
                                   onTap: () {
-                                    // //print(article.vehicleRegNo);
+                                    // print(article.vehicleRegNo);
 
                                     setState(() {
                                       isbranchsf = false;
@@ -1729,7 +1729,7 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
                                         FontWeight.w400),
                                   ),
                                   onTap: () {
-                                    //print(article.deviceNo);
+                                    print(article.deviceNo);
                                     isdmdf = false;
                                     setState(() {
                                       dmdfdeviceno =
@@ -1854,7 +1854,7 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
                                         //    List<String>? files = [
                                         //   "/data/user/0/com.vts.gps/cache/file_picker/DTwisereport.pdf"
                                         // ];
-                                        // //print("File path------${files}");
+                                        // print("File path------${files}");
                                         await Share.shareFiles(files!);
                                         Navigator.of(context).popUntil(
                                             (route) => route.isCurrent);
@@ -1922,7 +1922,7 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
                             );
                             PdfApi.openFile(pdfFile);
                           } else {
-                            //print("Request is not accepted");
+                            print("Request is not accepted");
                             await Permission.storage.request();
                           }
 
@@ -2264,8 +2264,8 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
                                       .length,
                                   itemBuilder:
                                       (context, index) {
-                                    //print(
-                                      //  "Enter in the filter list");
+                                    print(
+                                        "Enter in the filter list");
                                     var article =
                                     devicemasterdata![
                                     index];
@@ -2973,8 +2973,8 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
       // Add data rows
     if (applyclicked) {
       for (var fitem in filterdata) {
-        // //print("This is filter lenght");
-        //  //print("Filter data" + filterdata.toString());
+        // print("This is filter lenght");
+        //  print("Filter data" + filterdata.toString());
         rows.add([
           fitem.srNo,
           fitem.deviceNo,
@@ -3008,7 +3008,8 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
         ]);
       }
     }
-    return ListToCsvConverter().convert(rows);
+    // return ListToCsvConverter().convert(rows);
+    return csv.encode(rows);
   }
 
   Future<File> saveCsvFile(
@@ -3026,9 +3027,15 @@ class _DeviceMasterReportScreenState extends State<DeviceMasterReportScreen> {
     return file.writeAsString(csvFilterData);
   }
 
+  // void shareCsvFile(File csvFilterFile) {
+  //   Share.shareFiles([csvFilterFile.path],
+  //       text: 'Sharing device data CSV file');
+  // }
   void shareCsvFile(File csvFilterFile) {
-    Share.shareFiles([csvFilterFile.path],
-        text: 'Sharing device data CSV file');
+    Share.shareXFiles(
+      [XFile(csvFilterFile.path)],
+      text: 'Sharing device data CSV file',
+    );
   }
 
   void shareDeviceData(

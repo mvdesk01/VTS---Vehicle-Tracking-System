@@ -27,7 +27,7 @@ class CustomAppBar{
         title=="DISTANCE SUMMARY" ?  IconButton(
             onPressed: (){
             },
-            icon: Icon(Icons.circle,size: 30,color:MyColors.blackColorCode ,)
+            icon: Icon(Icons.circle,size: 30,color:MyColors.blueColorCode ,)
         )
             : title=="ALERT/NOTIFICATIONS" ? Center(child: Container(child: Text("Clear All",style: TextStyle(fontSize: 18),),))/*IconButton(
             onPressed: (){
@@ -58,7 +58,7 @@ class CustomAppBar{
         ) :IconButton(
             onPressed: (){
             },
-            icon: Icon(Icons.circle,size: 30,color:MyColors.blackColorCode ,)
+            icon: Icon(Icons.circle,size: 30,color:MyColors.blueColorCode ,)
         ),
 
         if(flag==2)  PopupMenuButton(

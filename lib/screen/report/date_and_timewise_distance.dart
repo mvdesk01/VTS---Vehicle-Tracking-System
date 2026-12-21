@@ -13,9 +13,10 @@ import 'package:loading_overlay/loading_overlay.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../model/Timewisetravelhistory.dart';
-import '../../model/alert/all_alert_master_response.dart';
-import 'package:flutter_vts/model/report/search_overspeed_response.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'dart:io';
+import 'package:csv/csv.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:open_file/open_file.dart';
 import 'package:share_plus/share_plus.dart';
@@ -331,7 +332,7 @@ class _DateAndTimeWiseDistanceScreenState
     sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      //print"token ${token}");
+      print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -374,16 +375,16 @@ class _DateAndTimeWiseDistanceScreenState
     getBranchlist();
 
 
-    //print"...."+vendorid.toString());
+    print("...."+vendorid.toString());
   }
   Future<String> getBranchlist() async {
     try {
       setState(() {
         _isLoading = true;
       });
-      String url1 = "https://vtsapitesting.m-techinnovations.com:444/api/Branch?VendorId=${vendorid}&PageNumber=${pageNumber}&PageSize=${pagesize}";
+      String url1 = "https://vtsgpsapi.m-techinnovations.com/api/Branch?VendorId=${vendorid}&PageNumber=${pageNumber}&PageSize=${pagesize}";
 
-      //printurl1);
+      print(url1);
    /*   final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
@@ -406,7 +407,7 @@ class _DateAndTimeWiseDistanceScreenState
 
 
 
-      //printresponseBody);
+      print(responseBody);
       var resBody = json.decode(responseBody);
       if(response.statusCode==404){
         setState(() {
@@ -454,7 +455,7 @@ class _DateAndTimeWiseDistanceScreenState
       });
       String url = "https://vtsapitesting.m-techinnovations.com:444/api/TimeWiseTravelHistoryReport/FillVendor";
 
-      //print"venorelisturel " + url);
+      print("venorelisturel " + url);
       final response = await http.get(
         Uri.parse(url),
         headers: <String, String>{
@@ -748,12 +749,12 @@ class _DateAndTimeWiseDistanceScreenState
       userType = sharedPreferences.getString("searchText")!;
     }
     superUser = sharedPreferences.getString("superUser")!;
-    //print"superUser----"+superUser.toString());
+    print("superUser----"+superUser.toString());
     vendorName = sharedPreferences.getString("VendorName")!;
-    //print"branchid ${branchid}   Vendor id   ${vendorid}");
+    print("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    ////print""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
-    //print"" +
+    //print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    print("" +
         vehicleRegNo.toString() +
         " " +
         imeno.toString() +
@@ -897,7 +898,7 @@ class _DateAndTimeWiseDistanceScreenState
   _vehicleMaster() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,
@@ -958,14 +959,14 @@ class _DateAndTimeWiseDistanceScreenState
               });
             }else
             if(state.timewisetravelhistoryResponse.data!= null) {
-              //print"data Export---" + dataexport.toString());
+              print("data Export---" + dataexport.toString());
               if (dataexport == true) {
                 _isLoading = false;
                 hdata!.clear();
-                //print"historydata lenght" + hdata!.length.toString());
+                print("historydata lenght" + hdata!.length.toString());
                 hdata!.addAll(state.timewisetravelhistoryResponse.data!.first
                     .datewiseTravelHistoryData!);
-                //print"historydata lenght" + hdata!.length.toString());
+                print("historydata lenght" + hdata!.length.toString());
                 shareDeviceData(hdata!, filterData!,
                     applyclicked, searchData!, fsearchData!,isSearch);
                 Navigator.of(context)
@@ -981,19 +982,19 @@ class _DateAndTimeWiseDistanceScreenState
 
               }
               else {
-                //print"else****");
+                print("else****");
                 setState(() {
                   _isLoading = false;
                   historydata!.addAll(
                       state.timewisetravelhistoryResponse.data!.first
                           .datewiseTravelHistoryData!);
-                 /* //print"historydata.." +
+                  print("historydata.." +
                       state.timewisetravelhistoryResponse.data!.first
-                          .datewiseTravelHistoryData!.length.toString());*/
-                  //print"historydata" + historydata!.length.toString());
+                          .datewiseTravelHistoryData!.length.toString());
+                  print("historydata" + historydata!.length.toString());
                   datatotalpage =
                       state.timewisetravelhistoryResponse.totalPages.toString();
-                  //print"datatotalpage" + datatotalpage);
+                  print("datatotalpage" + datatotalpage);
                   datatotalrecords =
                   state.timewisetravelhistoryResponse.totalRecords!;
                   foo = 1;
@@ -1013,8 +1014,8 @@ class _DateAndTimeWiseDistanceScreenState
 
             }
 
-            //print"TimeWiseTravelhistoryLoadedState");
-            // //print" dataaaaaaaaaaa"+state.timewisetravelhistoryResponse.data!.first.datewiseTravelHistoryData!.length.toString());
+            print("TimeWiseTravelhistoryLoadedState");
+            // print(" dataaaaaaaaaaa"+state.timewisetravelhistoryResponse.data!.first.datewiseTravelHistoryData!.length.toString());
 
 
 
@@ -1072,7 +1073,7 @@ class _DateAndTimeWiseDistanceScreenState
               _isLoading = true;
             });
           } else if (state is DateAndTimeWiseFilterLoadedState) {
-            //print"Entering in Date And Time Wise Filter  loaded state");
+            print("Entering in Date And Time Wise Filter  loaded state");
 
             /* if(applyclicked==true&&filterexport==true){
               _isLoading=false;
@@ -1110,7 +1111,7 @@ class _DateAndTimeWiseDistanceScreenState
                   _isLoading = false;
                   filtertotalrecords = state.dateandtimewisefilterResponse.totalRecords!;
                   filterData!.addAll(state.dateandtimewisefilterResponse.data!);
-                  //print"filtertotalrecords"+filtertotalrecords.toString() );
+                  print("filtertotalrecords"+filtertotalrecords.toString() );
                   foo=3;
                   filterpageNumber++;
                 });
@@ -1203,12 +1204,12 @@ class _DateAndTimeWiseDistanceScreenState
             });
           }
           if (state is DateAndTimeWiseDFilterSearchLoadingState) {
-            //print"Entering in Date And Time Wise Filter search loading state");
+            print("Entering in Date And Time Wise Filter search loading state");
             setState(() {
               _isLoading = true;
             });
           } else if (state is DateAndTimeWiseDFilterSearchLoadedState) {
-            //print"Entering in Date And Time Wise filter search loaded state");
+            print("Entering in Date And Time Wise filter search loaded state");
 
             if(state.dateandtimewisetravelResponse.data==null){
               setState(() {
@@ -1221,17 +1222,17 @@ class _DateAndTimeWiseDistanceScreenState
 
             if (state.dateandtimewisetravelResponse.data != null) {
 
-              //print".....");
-              //print"applyclicked"+applyclicked.toString());
-              //print"isSearch"+isSearch.toString());
-              //print"filtersearchexport"+filtersearchexport.toString());
+              print(".....");
+              print("applyclicked"+applyclicked.toString());
+              print("isSearch"+isSearch.toString());
+              print("filtersearchexport"+filtersearchexport.toString());
               if(applyclicked==true&&isSearch==true&&filtersearchexport==true){
-                //print"if bloc called");
+                print("if bloc called");
                 setState(() {
                   _isLoading=false;
                   fsearchData!.clear();
                   fsearchData!.addAll(state.dateandtimewisetravelResponse.data!);
-                  //print"fsearchData"+fsearchData!.length.toString());
+                  print("fsearchData"+fsearchData!.length.toString());
                   shareDeviceData(historydata!, filterData!,
                       applyclicked, searchData!,fsearchData!, isSearch);
                   Navigator.of(context)
@@ -1699,7 +1700,7 @@ class _DateAndTimeWiseDistanceScreenState
                                               FontWeight.w400),
                                         ),
                                         onTap: () {
-                                          // //printarticle.vehicleRegNo);
+                                          // print(article.vehicleRegNo);
 
                                           setState(() {
                                             isbranchsf = false;
@@ -4318,7 +4319,8 @@ class _DateAndTimeWiseDistanceScreenState
           item.address,
         ]);
       }
-    } else {
+    }
+    else {
       for (var item in historydata) {
         // //print"This is filter lenght");
         rows.add([
@@ -4334,7 +4336,8 @@ class _DateAndTimeWiseDistanceScreenState
         ]);
       }
     }
-    return ListToCsvConverter().convert(rows);
+    //return ListToCsvConverter().convert(rows);
+    return csv.encode(rows);
   }
 
   Future<File> saveCsvFile(
@@ -4352,9 +4355,15 @@ class _DateAndTimeWiseDistanceScreenState
     return file.writeAsString(csvFilterData);
   }
 
+  // void shareCsvFile(File csvFilterFile) {
+  //   Share.shareFiles([csvFilterFile.path],
+  //       text: 'Sharing device data CSV file');
+  // }
   void shareCsvFile(File csvFilterFile) {
-    Share.shareFiles([csvFilterFile.path],
-        text: 'Sharing device data CSV file');
+    Share.shareXFiles(
+      [XFile(csvFilterFile.path)],
+      text: 'Sharing device data CSV file',
+    );
   }
 
   void shareDeviceData(
@@ -4704,34 +4713,6 @@ class PdfInvoiceApi {
                   : issearch
                   ? searchpdf.length
                   : pdflist.length),
-          // ),
-          // pw.SizedBox(height: 15),
-          // pw.Row(
-          //   mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-          //   children: [
-          //     pw.Text(
-          //       "Printed by : Techno",
-          //       textAlign: pw.TextAlign.left,
-          //       style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
-          //     ),
-          //     pw.Text(
-          //       "Page : 1/1",
-          //       textDirection: pw.TextDirection.ltr,
-          //       textAlign: pw.TextAlign.left,
-          //       style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
-          //     ),
-          //   ],
-          // ),
-          //  pw.SizedBox(height: 5),
-          // pw.Row(
-          //   children: [
-          //     pw.Text(
-          //       "Printed on : " + current_date.toString(),
-          //       textAlign: pw.TextAlign.left,
-          //       style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
-          //     )
-          //   ],
-          // )
         ];
       },
     ));

@@ -365,7 +365,7 @@ class _DateWiseTravelHistoryState extends State<DateWiseTravelHistory> {
     vwdvehicleno="ALL";
     fromDateController=actualDate;
     toDateController=actualDate;
-    //print("vendore name.."+vendorname);
+    print("vendore name.."+vendorname);
     vendoritems.clear();
     vendoritems.add(vendorname);
     branchitems.clear();
@@ -613,12 +613,12 @@ class _DateWiseTravelHistoryState extends State<DateWiseTravelHistory> {
       userType = sharedPreferences.getString("searchText")!;
     }
     superUser = sharedPreferences.getString("superUser")!;
-    //print("superUser----"+superUser.toString());
+    print("superUser----"+superUser.toString());
     vendorName = sharedPreferences.getString("VendorName")!;
-    //print("branchid ${branchid}   Vendor id   ${vendorid}");
+    print("branchid ${branchid}   Vendor id   ${vendorid}");
 
-    ////print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
-    //print("" +
+    //print(""+vendorid.toString()+" "+branchid.toString()+" "+userName+" "+vendorName+" "+branchName+" "+userType);
+    print("" +
         vehicleRegNo.toString() +
         " " +
         imeino.toString() +
@@ -714,7 +714,7 @@ class _DateWiseTravelHistoryState extends State<DateWiseTravelHistory> {
     String url =
         Constant.getLiveTrackingBranchUrl + "" + vendoreSr.toString();
 
-    //print(url);
+    print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -761,7 +761,7 @@ class _DateWiseTravelHistoryState extends State<DateWiseTravelHistory> {
   _vehicleMaster() {
     return LoadingOverlay(
         isLoading: _isLoading,
-        opacity: 0.5,
+        //opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: MyColors.appDefaultColorCode,
@@ -1612,7 +1612,7 @@ class _DateWiseTravelHistoryState extends State<DateWiseTravelHistory> {
                                             FontWeight.w400),
                                       ),
                                       onTap: () {
-                                        //print(article.imeiNo);
+                                        print(article.imeiNo);
                                         isvwd = false;
                                         setState(() {
                                           vwdvehiclenolisttiletext =
@@ -3645,7 +3645,8 @@ class _DateWiseTravelHistoryState extends State<DateWiseTravelHistory> {
         ]);
       }
     }
-    return ListToCsvConverter().convert(rows);
+    return csv.encode(rows);
+  //  return ListToCsvConverter().convert(rows);
   }
 
   Future<File> saveCsvFile(
@@ -3663,9 +3664,15 @@ class _DateWiseTravelHistoryState extends State<DateWiseTravelHistory> {
     return file.writeAsString(csvFilterData);
   }
 
+  // void shareCsvFile(File csvFilterFile) {
+  //   Share.shareFiles([csvFilterFile.path],
+  //       text: 'Sharing device data CSV file');
+  // }
   void shareCsvFile(File csvFilterFile) {
-    Share.shareFiles([csvFilterFile.path],
-        text: 'Sharing device data CSV file');
+    Share.shareXFiles(
+      [XFile(csvFilterFile.path)],
+      text: 'Sharing device data CSV file',
+    );
   }
 
   void shareDeviceData(

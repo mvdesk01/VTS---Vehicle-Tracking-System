@@ -106,8 +106,10 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
     String? vendorNamee = await storage.read(key: 'VendorName');
     vendorName=vendorNamee!;
 
+
     String? branchNamee = await storage.read(key: 'BranchName');
     branchName=branchNamee!;
+
 
     String? userTypee = await storage.read(key: 'UserType');
     userType=userTypee!;
@@ -121,6 +123,20 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
     selectedbranchid=branchid;
     VendorName=vendorName;
     BranchName=branchName;
+    print("branchid ${branchid}   Vendor id   ${vendorid}");
+
+    print("" +
+        vendorid.toString() +
+        " " +
+        branchid.toString() +
+        " " +
+        userName +
+        " " +
+        vendorName +
+        " " +
+        branchName +
+        " " +
+        userType);
 
     if (token != "" ||
         vendorid != 0 ||
@@ -164,9 +180,9 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
             }
 
         }
-      //print("lengthhhhhhhhhh22222----"+selectedvehicleSrNolist.length.toString());
+      print("lengthhhhhhhhhh22222----"+selectedvehicleSrNolist.length.toString());
 
-      //print(selectedvehicleSrNolist[0]);
+      print(selectedvehicleSrNolist[0]);
       if (isSearch) {
         //print(" search");
         _mainBloc.add(SearchLiveTrackingFilterEvents(
@@ -216,6 +232,9 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
         backgroundColor: Colors.white,
         body: _alertNotification()
 
+        // TabBarView(
+        //     physics: const NeverScrollableScrollPhysics(),
+        //     children: listScreens),
         );
   }
 
@@ -227,7 +246,7 @@ class _LiveTrackingFilterScreenState extends State<LiveTrackingFilterScreen> {
       },
       child: LoadingOverlay(
         isLoading: _isLoading,
-        opacity: 0.5,
+        //opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: MyColors.appDefaultColorCode,
@@ -920,7 +939,7 @@ else{
       setState(() {
         _isLoading = true;
       });
-    //  https://vtsapitesting.m-techinnovations.com:444/api/VTSLive/FillVehicleListIMEINo/14/130
+    //  https://vtsgpsapi.m-techinnovations.com/api/VTSLive/FillVehicleListIMEINo/14/130
      /* String url = Constant.alertFilterVehiclesrnoUrl +
           "" +
           selectedVendorid.toString() +

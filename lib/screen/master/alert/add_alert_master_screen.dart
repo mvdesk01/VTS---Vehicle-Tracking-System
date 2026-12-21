@@ -281,11 +281,11 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
         context: context,
         builder: (BuildContext context) {
           for(int i=0;i<selectedvehicleSrNoDetailslist.length;i++){
-            //print(("selectedvehicleSrNoDetailslist---"+selectedvehicleSrNoDetailslist.elementAt(i).vehicleRegNo.toString());
+            print("selectedvehicleSrNoDetailslist---"+selectedvehicleSrNoDetailslist.elementAt(i).vehicleRegNo.toString());
 
           }
-          //print(("selectedvehicleSrNoDetailslist length----"+selectedvehicleSrNoDetailslist.length.toString());
-          //print(("list length----"+list.length.toString());
+          print("selectedvehicleSrNoDetailslist length----"+selectedvehicleSrNoDetailslist.length.toString());
+          print("list length----"+list.length.toString());
 
           selectedvehicleSrNoDetailslist.length==list.length-1?
           selectedvehicleSrNoDetailslist.add( VehiclesDetail(vsrNo:1,vehicleRegNo:
@@ -469,7 +469,7 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
   _addalertmaster() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -1596,7 +1596,7 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
 //                     onChanged: (newVal) {
 //                       setState(() {
 //                         usernamedropdown = newVal.toString();
-//                         //print((newVal.toString());
+//                         print(newVal.toString());
 //                         for(int i=0;i<data.length;i++){
 //                           if(data[i]['userName']==newVal){
 //                             // userid=data[i]['userId'];
@@ -1834,6 +1834,7 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
       },
     );*/
 
+
     final url = Uri.parse(url1);
 
     // Open the request with the custom HttpClient
@@ -1851,10 +1852,10 @@ class _AddAlertMasterScreenState extends State<AddAlertMasterScreen> {
 
 
     //print((responseBody);
-    list.clear();
-    //  vehicleSrNolist.clear();
-    // vehicleSrNoDetailslist.clear();
-    // selectedvehicleSrNoDetailslist.clear();
+list.clear();
+  //  vehicleSrNolist.clear();
+   // vehicleSrNoDetailslist.clear();
+   // selectedvehicleSrNoDetailslist.clear();
     //print(("Response status----"+response.statusCode.toString());
 
     if(response.statusCode==200){

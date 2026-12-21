@@ -160,7 +160,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
   getData() async {
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    //print("token--**********---- ${token}");
+    print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -233,7 +233,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
       dashboard=false;
 
     }
-    //print("menu drawer dashboard-----------"+dashboard.toString());
+    print("menu drawer dashboard-----------"+dashboard.toString());
     String? liveTrackingg = await storage.read(key: 'LiveTracking');
 
     if(liveTrackingg=="true")
@@ -245,7 +245,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
       liveTracking=false;
 
     }
-    //print("menu drawer LiveTracling-----------"+liveTracking.toString());
+    print("menu drawer LiveTracling-----------"+liveTracking.toString());
     String? vehicleStatuss = await storage.read(key: 'VehicleStatus');
 
     if(vehicleStatuss=="true")
@@ -257,33 +257,33 @@ class _MenuDrawerState extends State<MenuDrawer> {
       vehicleStatus=false;
 
     }
-    //print("menu drawer vehicleStatus-----------"+vehicleStatus.toString());
+    print("menu drawer vehicleStatus-----------"+vehicleStatus.toString());
 
 /*    sharedPreferences = await SharedPreferences.getInstance() ;
 
     if(sharedPreferences.getString("Username")!=null){
       userName=sharedPreferences.getString("Username")!;
-      //print("getdata Called...");
+      print("getdata Called...");
 
-      //print("getdata Called...userName"+userName);
+      print("getdata Called...userName"+userName);
     }
     if(sharedPreferences.getString("superUser")!=null){
       superUser=sharedPreferences.getString("superUser")!;
-      //print("getdata Called...");
+      print("getdata Called...");
 
-      //print("getdata Called...superUser"+superUser);
+      print("getdata Called...superUser"+superUser);
     }
     if(sharedPreferences.getInt("UserID")!=null){
       userId=sharedPreferences.getInt("UserID")!;
 
-      //print("getdata Called...userId"+userId.toString());
+      print("getdata Called...userId"+userId.toString());
     }
 
     if (sharedPreferences.getBool("DashBoard") != null) {
       setState(() {
         dashboard = sharedPreferences.getBool("DashBoard")!;
       });
-      //print("dashboard-----------"+dashboard.toString());
+      print("dashboard-----------"+dashboard.toString());
 
     }
 
@@ -292,14 +292,14 @@ class _MenuDrawerState extends State<MenuDrawer> {
         liveTracking = sharedPreferences.getBool("LiveTracking")!;
       });
 
-      //print("LiveTracling-----------"+liveTracking.toString());
+      print("LiveTracling-----------"+liveTracking.toString());
     }
 
     if (sharedPreferences.getBool("VehicleStatus") != null) {
       setState(() {
         vehicleStatus = sharedPreferences.getBool("VehicleStatus")!;
       });
-      //print("vehicleStatus-----------"+vehicleStatus.toString());
+      print("vehicleStatus-----------"+vehicleStatus.toString());
 
     }*/
     setState(() {
@@ -402,7 +402,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
 
      // List<String>? menuList=sharedPreferences.getStringList("assignMenuList");
 
-     // //print("menuList---------------------------"+menuList!.length.toString());
+     // print("menuList---------------------------"+menuList!.length.toString());
 
 
 
@@ -755,7 +755,7 @@ class _MenuDrawerState extends State<MenuDrawer> {
               VTSLive?
               GestureDetector(
                 onTap: () {
-                  //print("click");
+                  print("click");
                   Navigator.of(context).pop();
                   Navigator.push(
                       context,

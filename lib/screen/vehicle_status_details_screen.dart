@@ -67,7 +67,9 @@ class _VehicleStatusDetailsScreenState
   late int branchid = 0, vendorid = 0;
   late Timer ?timer;
   Map<PolylineId, Polyline> polylines = {};
-  PolylinePoints polylinePoints = PolylinePoints();
+  PolylinePoints polylinePoints = PolylinePoints(
+    apiKey: "AIzaSyCzJ9rnQfwR2O7lfUnJt2UGwNicQP_eTUk",
+  );
   Completer<GoogleMapController> googleMapController = Completer();
   late bool isPlayClick=false;
   late LiveTrackingByIdResponse liveTrackingByIdResponse;
@@ -91,9 +93,9 @@ class _VehicleStatusDetailsScreenState
     // TODO: implement initState
     super.initState();
     _mainBloc = BlocProvider.of(context);
-    //print("-------------------${widget.vehicleHistoryByIdDetailResponse[0].lat}  , ${widget.vehicleHistoryByIdDetailResponse[0].lng}");
+    print("-------------------${widget.vehicleHistoryByIdDetailResponse[0].lat}  , ${widget.vehicleHistoryByIdDetailResponse[0].lng}");
 
-    //print("-------------------${widget.latitude}  , ${widget.longitude}");
+    print("-------------------${widget.latitude}  , ${widget.longitude}");
     getdata();
     setState(() {
       showLocation=LatLng(double.parse(widget.vehicleHistoryByIdDetailResponse[0].lat!),double.parse(widget.vehicleHistoryByIdDetailResponse[0].lng!)/*27.7089427, 85.3086209*/);
@@ -108,7 +110,7 @@ class _VehicleStatusDetailsScreenState
 
   @override
   void dispose() {
-    //print("cancel");
+    print("cancel");
     if(isPlayClick){
       timer?.cancel();
     }
@@ -119,7 +121,7 @@ class _VehicleStatusDetailsScreenState
    /* sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString("auth_token") != null) {
       token = sharedPreferences.getString("auth_token")!;
-      //print("token ${token}");
+      print("token ${token}");
     }
     if (sharedPreferences.getInt("VendorId") != null) {
       vendorid = sharedPreferences.getInt("VendorId")!;
@@ -143,7 +145,7 @@ class _VehicleStatusDetailsScreenState
 
     String? tokenn = await storage.read(key: 'auth_token');
     token=tokenn!;
-    //print("token--**********---- ${token}");
+    print("token--**********---- ${token}");
 
 
     String? vendorIdd = await storage.read(key: 'VendorId');
@@ -174,9 +176,9 @@ class _VehicleStatusDetailsScreenState
 
 
 
-    //print("branchid ${branchid}   Vendor id   ${vendorid}");
+    print("branchid ${branchid}   Vendor id   ${vendorid}");
 
-   
+
 
     if (token != "" ||
         vendorid != 0 ||
@@ -341,7 +343,7 @@ class _VehicleStatusDetailsScreenState
                     underline: SizedBox(),
                     icon: const Icon(Icons.keyboard_arrow_down),
                     items: speedList.map((String items) {
-                      // //print("------selected item ${items}");
+                      // print("------selected item ${items}");
                       // setState(() {
                       //   selectedSpeedPosition=items;
                       // });
@@ -366,7 +368,7 @@ class _VehicleStatusDetailsScreenState
                         for(int i=0;i<speedList.length;i++){
                           if(speedList[i]==newValue){
                             speeddropdownvalue=speedMakerList[i];
-                            //print("------Selected item ${speeddropdownvalue}");
+                            print("------Selected item ${speeddropdownvalue}");
 
 
                           }
@@ -1045,7 +1047,7 @@ class _VehicleStatusDetailsScreenState
       onWillPop: () async {
         setState(() {
           if(isPlayClick){
-            //print("Timer cancel");
+            print("Timer cancel");
             timer?.cancel();
           }
         });
@@ -1054,7 +1056,7 @@ class _VehicleStatusDetailsScreenState
       },
       child: LoadingOverlay(
         isLoading: _isLoading,
-        opacity: 0.5,
+        //opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: MyColors.appDefaultColorCode,
@@ -1188,7 +1190,7 @@ class _VehicleStatusDetailsScreenState
 
     // _marker.removeWhere((element) => element.markerId==MarkerId(LatLng(polylineCoordinates[0].latitude, polylineCoordinates[0].longitude).toString()));
 
-    //print("Selected Speed ----------${speeddropdownvalue}");
+    print("Selected Speed ----------${speeddropdownvalue}");
     timer = Timer.periodic(Duration(seconds: int.parse(speeddropdownvalue)), (Timer t) {
       if(makerMovePosition==0){
         _marker.add(Marker( //add second marker
@@ -1213,13 +1215,13 @@ class _VehicleStatusDetailsScreenState
             makerMovePosition++;
           });
 
-          //print("DAMINI 1--------------------");
+          print("DAMINI 1--------------------");
 
         }else{
           setState(() {
             makerMovePosition=0;
           });
-          //print("DAMINI 2--------------------");
+          print("DAMINI 2--------------------");
 
         }
       }
@@ -1303,22 +1305,53 @@ class _VehicleStatusDetailsScreenState
     markers[markerId] = marker;
   }
 
+  // void _getPolyline() async {
+  //   PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+  //     "AIzaSyCzJ9rnQfwR2O7lfUnJt2UGwNicQP_eTUk",
+  //     PointLatLng(double.parse(widget.vehicleHistoryByIdDetailResponse[0].lat!), double.parse(widget.vehicleHistoryByIdDetailResponse[0].lng!)),
+  //     PointLatLng(double.parse(widget.latitude), double.parse(widget.longitude)),
+  //     // PointLatLng(_originLatitude, _originLongitude),
+  //     // PointLatLng(_destLatitude, _destLongitude),
+  //     travelMode: TravelMode.driving,
+  //   );
+  //   if (result.points.isNotEmpty) {
+  //     result.points.forEach((PointLatLng point) {
+  //       // timer = Timer.periodic(Duration(seconds: 1), (Timer t) {
+  //       // });
+  //
+  //       //print("Polyline route ------------------------"+point.latitude.toString()+" ,"+point.longitude.toString());
+  //       polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+  //     });
+  //   } else {
+  //     //print(result.errorMessage);
+  //   }
+  //   _addPolyLine(polylineCoordinates);
+  // }
   void _getPolyline() async {
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-      "AIzaSyCzJ9rnQfwR2O7lfUnJt2UGwNicQP_eTUk",
-      PointLatLng(double.parse(widget.vehicleHistoryByIdDetailResponse[0].lat!), double.parse(widget.vehicleHistoryByIdDetailResponse[0].lng!)),
-      PointLatLng(double.parse(widget.latitude), double.parse(widget.longitude)),
-      // PointLatLng(_originLatitude, _originLongitude),
-      // PointLatLng(_destLatitude, _destLongitude),
-      travelMode: TravelMode.driving,
+    PolylineResult result =
+    await polylinePoints.getRouteBetweenCoordinates(
+      request: PolylineRequest(
+        origin: PointLatLng(
+          double.parse(
+            widget.vehicleHistoryByIdDetailResponse[0].lat!,
+          ),
+          double.parse(
+            widget.vehicleHistoryByIdDetailResponse[0].lng!,
+          ),
+        ),
+        destination: PointLatLng(
+          double.parse(widget.latitude),
+          double.parse(widget.longitude),
+        ),
+        mode: TravelMode.driving,
+      ),
     );
+
     if (result.points.isNotEmpty) {
       result.points.forEach((PointLatLng point) {
-        // timer = Timer.periodic(Duration(seconds: 1), (Timer t) {
-        // });
-
-        //print("Polyline route ------------------------"+point.latitude.toString()+" ,"+point.longitude.toString());
-        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+        polylineCoordinates.add(
+          LatLng(point.latitude, point.longitude),
+        );
       });
     } else {
       //print(result.errorMessage);

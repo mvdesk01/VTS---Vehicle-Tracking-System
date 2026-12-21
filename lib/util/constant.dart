@@ -12,7 +12,8 @@ class Constant {
       baseUrl + 'UpdateLogin_Audit_History/AddUpdateLogin_Audit_History_Login';
   static String checkAssignMenuRights =
       baseUrl + 'AssignMenuRights/GetAssignMenuRightsByUserId';
-  static String updatelogoutUrl = baseUrl + 'UpdateLogin_Audit_History/AddUpdateLogin_Audit_History_LogOut';
+  static String updatelogoutUrl =
+      baseUrl + 'UpdateLogin_Audit_History/AddUpdateLogin_Audit_History_LogOut';
   static String vehiclesrno=baseUrl+"VehicleMasterReports/FillVehicleVSrNo/";
   static String vehiclefiltersearch= baseUrl+"VehicleMasterReports/FilterSearchVehicleMaster?VendorId=";
   static String forgetPasswordOtpVerification = baseUrl + 'ForgetPassword/VerifyOTP/';
@@ -87,7 +88,8 @@ class Constant {
   static String getsearchUserUrl = baseUrl + 'Users/';
   static String addUserUrl = baseUrl + 'Users';
   static String editUserUrl = baseUrl + 'Users/';
-  static String alertNotificationUrl = baseUrl + 'AlertNotification/GetAllAlertNotification?VendorId=';
+  static String alertNotificationUrl =
+      baseUrl + 'AlertNotification/GetAllAlertNotification?VendorId=';
   static String searchAlertNotificationUrl =
       baseUrl + 'AlertNotification/Search?VendorId=';
   static String dateWiseSearchAlertNotificationUrl =
@@ -196,7 +198,7 @@ class Constant {
       baseUrl + 'FramePacketReport/GetFramepacketReport?VendorId=';
   static String FramePacketGridUrl = baseUrl +
       'FramePacketGridviewReport/GetFramePacketGridViewReport?VendorId=';
-  // https://vtsapitesting.m-techinnovations.com:444/api/FramePacketReport/GetFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12:30&ToDate=30-sep-2022&ToTime=18:30&IMEINO=867322033819244&FramePacketOption=datapacket&PageNumber=1&PageSize=10
+  // https://vtsgpsapi.m-techinnovations.com/api/FramePacketReport/GetFramepacketReport?VendorId=1&BranchId=1&ARAI_NONARAI=arai&FromDate=01-sep-2022&FromTime=12:30&ToDate=30-sep-2022&ToTime=18:30&IMEINO=867322033819244&FramePacketOption=datapacket&PageNumber=1&PageSize=10
   static String getFramePacketReportSearchUrl =
       baseUrl + 'FramePacketReport/GetFramepacketReport?VendorId=';
   static String getFramePacketReportFilter =
@@ -231,7 +233,7 @@ class Constant {
 
   static String datewisetravelfilter =
       baseUrl + 'DateWiseTravelHistoryReport/ApplyFilterDatewiseTravelHistory';
-  // https://vtsapitesting.m-techinnovations.com:444/api/DriverWiseVehicalAssignReports/FilterApplyDriverVehicleAssign?VendorId=1&BranchId=1&VSrNo=all&PageNumber=1&PageSize=10
+  // https://vtsgpsapi.m-techinnovations.com/api/DriverWiseVehicalAssignReports/FilterApplyDriverVehicleAssign?VendorId=1&BranchId=1&VSrNo=all&PageNumber=1&PageSize=10
   static String driverwisevehicleassignsearch =
       baseUrl + 'DriverWiseVehicalAssignReports/SearchDriverVehicleAssign';
    static String driverwisevafiltersearchurl =
@@ -316,7 +318,7 @@ class Constant {
    static String DeviceMasterFilterSearchUrl =
       baseUrl + 'DeviceMasterReports/FilterSearchApplyDeviceReport?VendorId=';
   
-   // https://vtsapitesting.m-techinnovations.com:444/api/DeviceMasterReports/FilterSearchApplyDeviceReport?VendorId=1&BranchId=1&DeviceNo=DC01422&SearchText=mo&PageNumber=1&PageSize=10
+   // https://vtsgpsapi.m-techinnovations.com/api/DeviceMasterReports/FilterSearchApplyDeviceReport?VendorId=1&BranchId=1&DeviceNo=DC01422&SearchText=mo&PageNumber=1&PageSize=10
 
   static String getdriverwisevehassignReportUrl = baseUrl +
       'DriverWiseVehicalAssignReports/GetDriverVehicleAssign?VendorId=';
@@ -356,7 +358,7 @@ class Constant {
   static String searchvehiclestatussummaryurl = baseUrl +
       'VehicleStatusSummaryReport/SearchVehicleStatusSummaryReport?VendorId=';
 
-  //  https://vtsapitesting.m-techinnovations.com:444/api/FramePacketGridviewReport/FillFramePacket?ARAI_NONARAI=arai
+  //  https://vtsgpsapi.m-techinnovations.com/api/FramePacketGridviewReport/FillFramePacket?ARAI_NONARAI=arai
   static String getPointOfInterstCreateUrl =
       baseUrl + 'PointOfInterestCreate/GetPointofInterestDetails';
 

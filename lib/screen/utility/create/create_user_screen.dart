@@ -214,7 +214,7 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
   _createuser(){
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: MyColors.appDefaultColorCode,

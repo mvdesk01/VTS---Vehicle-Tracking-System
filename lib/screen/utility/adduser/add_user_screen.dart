@@ -626,6 +626,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
       }
       else{
         isBranchListOneItem=true;
+
       }
     }
     getVehiclelist();
@@ -636,7 +637,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
   _adduser() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -1406,16 +1407,16 @@ class _AddUserScreenState extends State<AddUserScreen> {
                     onChanged: (newVal) {
                       setState(() {
                         userTypedropdown = newVal.toString();
-                        //print(newVal.toString());
+                        print(newVal.toString());
                         for (int i = 0; i < data.length; i++) {
                           if (data[i]['userType'] == newVal) {
                             // userid=data[i]['userId'];
                             userTypeid = data[i]['srNo'];
 
-                            //print(data[i]['srNo']);
+                            print(data[i]['srNo']);
                           }
                         }
-                        // //print();
+                        // print();
                       });
                     },
                     value: userTypedropdown,
@@ -2326,12 +2327,12 @@ class _AddUserScreenState extends State<AddUserScreen> {
                 //      onChanged: (newVal) {
                 //        setState(() {
                 //          driverNamedropdown = newVal.toString();
-                //          //print(newVal.toString());
+                //          print(newVal.toString());
                 //          for(int i=0;i<driverData.length;i++){
                 //            if(driverData[i]['driverName']==newVal){
                 //              driverid=driverData[i]['driverId'];
                 //
-                //              //print(driverData[i]['driverId']);
+                //              print(driverData[i]['driverId']);
                 //            }
                 //          }
                 //        });
@@ -2386,10 +2387,10 @@ class _AddUserScreenState extends State<AddUserScreen> {
                                 profileImageIUrl= file!.name;
                                 uploadFile=File(file!.path.toString());
                                 // profileDocumentEncoded = base64.encode(utf8.encode(file1.uri.toString()));
-                                // //print(profileDocumentEncoded);
+                                // print(profileDocumentEncoded);
 
                                 // var base64string = Base64String.encode( "somestring" );
-                                // //print("Base 64");
+                                // print("Base 64");
                                 convertImageBase64();
                               });
                             }
@@ -2467,13 +2468,14 @@ class _AddUserScreenState extends State<AddUserScreen> {
     //  _passwordcontroller.text = encryptedPassword;
     });
 
-    //print(
+    print(
         "_passwordcontroller text  "+_passwordcontroller.text);*/
 
 
 /*
 
 
+    final input = _passwordcontroller.text;
     final bytes = utf8.encode(input); // Convert string to bytes
 
     final password = sha256.convert(bytes); // Perform SHA-256 hashing

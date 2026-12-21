@@ -177,7 +177,7 @@ class _PointOfInterestScreenState extends State<PointOfInterestScreen> {
   _pointOfInterestCreate() {
     return LoadingOverlay(
         isLoading: _isLoading,
-        opacity: 0.5,
+        //opacity: 0.5,
         color: Colors.white,
         progressIndicator: CircularProgressIndicator(
           backgroundColor: MyColors.appDefaultColorCode,

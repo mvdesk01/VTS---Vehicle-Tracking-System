@@ -50,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
   late bool isVisiblePassword = false;
   List<MenuList> menuList = [];
   List<String> assignmenuList = [];
-  late StreamSubscription<ConnectivityResult> connectivitySubscription;
+  late StreamSubscription<List<ConnectivityResult>> connectivitySubscription;
   bool isConnected = false;
   late StreamSubscription subscription;
   bool isDeviceConnected = false;
@@ -58,9 +58,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   // late SessionManager sessionManager;
   SessionManager sessionManager = SessionManager();
-   WebService webService=new WebService();
+  WebService webService=new WebService();
 
- //static  late SharedPreferences sharedPreferences;
+  //static  late SharedPreferences sharedPreferences;
   static const String string = "techno@8521\$";
   int vendorId = 0,
       branchId = 0,
@@ -74,13 +74,12 @@ class _LoginScreenState extends State<LoginScreen> {
   late bool liveTracking = false;
 
   String superUser = "";
-   static   bool isActivityPaused=false;
+  static   bool isActivityPaused=false;
 
   String? _deviceId = "";
   final SecureStorageService _secureStorageService = SecureStorageService();
-  final storage = const FlutterSecureStorage();
+  final storage = FlutterSecureStorage();
   bool _isSignatureValid = false;
-
   final List<String> dataOptions = [
     '2G',
     '4G',
@@ -90,39 +89,56 @@ class _LoginScreenState extends State<LoginScreen> {
   String? selectedDataTag = '2G';
 
   @override
-void initState()  {
+  void initState()  {
 
     // _checkSignature();   // NEED UNCOMMENT
 
     //sessionManager.init();
-  //  webService.getClient();
-   // fetchData();
-  //  _makeSecureRequest();
+    //  webService.getClient();
+    // fetchData();
+    //  _makeSecureRequest();
     //askForPermmision();
     setdata();
     _mainBloc = BlocProvider.of(context);
     // getConnectivity();
 
-    subscription = Connectivity().onConnectivityChanged.listen((
-        ConnectivityResult result) async {
-      // Got a new connectivity status!
-      final connectivityResult = await (Connectivity().checkConnectivity());
-      if (connectivityResult != ConnectivityResult.mobile &&
-          connectivityResult != ConnectivityResult.wifi) {
-        // I am not connected to a mobile network.
-        Fluttertoast.showToast(msg: "No Internet Connection",
-            toastLength: Toast.LENGTH_SHORT,
-            timeInSecForIosWeb: 3);
-      }
-/*           else if (connectivityResult == ConnectivityResult.mobile && connectivityResult == ConnectivityResult.wifi)  {
-        // I am connected to a mobile network.
-        Fluttertoast.showToast(msg: "Internate Connected",
-            toastLength: Toast.LENGTH_SHORT,
-            timeInSecForIosWeb: 3);
-      }*/
+//     subscription = Connectivity().onConnectivityChanged.listen((
+//         ConnectivityResult result) async {
+//       // Got a new connectivity status!
+//       final connectivityResult = await (Connectivity().checkConnectivity());
+//       if (connectivityResult != ConnectivityResult.mobile &&
+//           connectivityResult != ConnectivityResult.wifi) {
+//         // I am not connected to a mobile network.
+//         Fluttertoast.showToast(msg: "No Internet Connection",
+//             toastLength: Toast.LENGTH_SHORT,
+//             timeInSecForIosWeb: 3);
+//       }
+// /*           else if (connectivityResult == ConnectivityResult.mobile && connectivityResult == ConnectivityResult.wifi)  {
+//         // I am connected to a mobile network.
+//         Fluttertoast.showToast(msg: "Internate Connected",
+//             toastLength: Toast.LENGTH_SHORT,
+//             timeInSecForIosWeb: 3);
+//       }*/
+//
+//
+//     });
+    subscription = Connectivity().onConnectivityChanged.listen(
+          (List<ConnectivityResult> result) async {
 
+        final connectivityResult =
+        await Connectivity().checkConnectivity();
 
-    });
+        if (!connectivityResult.contains(ConnectivityResult.mobile) &&
+            !connectivityResult.contains(ConnectivityResult.wifi)) {
+
+          Fluttertoast.showToast(
+            msg: "No Internet Connection",
+            toastLength: Toast.LENGTH_SHORT,
+            timeInSecForIosWeb: 3,
+          );
+        }
+      },
+    );
   }
 
   Future<void> _checkSignature() async {
@@ -167,7 +183,7 @@ void initState()  {
               TextButton(
                 child: Text("OK"),
                 onPressed: () {
-                    exit(0);
+                  exit(0);
                   // Optionally, you can close the app or take other actions here
                 },
               ),
@@ -183,15 +199,33 @@ void initState()  {
     super.dispose();
   }
 
+  // getConnectivity() {
+  //   ////print"getconnectivitycalled");
+  //   subscription = Connectivity().onConnectivityChanged.listen(
+  //         (ConnectivityResult result) async {
+  //       ////print"subscription");
+  //       final connectivityResult = await (Connectivity().checkConnectivity());
+  //       ////print"isDeviceConnected" + isDeviceConnected.toString());
+  //       if (!isDeviceConnected && isAlertSet == false) {
+  //         // showDialogBox();
+  //         setState(() => isAlertSet = true);
+  //       }
+  //     },
+  //   );
+  // }
   getConnectivity() {
-    ////print"getconnectivitycalled");
     subscription = Connectivity().onConnectivityChanged.listen(
-          (ConnectivityResult result) async {
-        ////print"subscription");
-        final connectivityResult = await (Connectivity().checkConnectivity());
-        ////print"isDeviceConnected" + isDeviceConnected.toString());
+          (List<ConnectivityResult> result) async {
+
+        final connectivityResult =
+        await Connectivity().checkConnectivity();
+
         if (!isDeviceConnected && isAlertSet == false) {
+
           // showDialogBox();
+
+          if (!mounted) return;
+
           setState(() => isAlertSet = true);
         }
       },
@@ -209,7 +243,6 @@ void initState()  {
     ////print
         "here is your ecrypyted data---------->" + encrypted.base64.toString());*/
 
-
     final input = passwordController.text;
     final bytes = utf8.encode(input); // Convert string to bytes
 
@@ -222,22 +255,15 @@ void initState()  {
       BCrypt.gensalt(),
     );
     ////print'passwordHashed: $passwordHashed');
-     //passwordHashed: $2a$10$1vN6WBDM19yFgac86MFyce8Q48NerVyzjhzspw6f44VSMJlXaqY3G
+    //passwordHashed: $2a$10$1vN6WBDM19yFgac86MFyce8Q48NerVyzjhzspw6f44VSMJlXaqY3G
     //$2a$10$6wTsJN8LtREeNsuOhjxR1emznDYXNrHMS9bxW5Mj2yDjw9rylNgeq
 
-  /*  String s='\$2a\$10\$6wTsJN8LtREeNsuOhjxR1emznDYXNrHMS9bx W5Mj2yDjw9rylNgeq';
+    /*  String s='\$2a\$10\$6wTsJN8LtREeNsuOhjxR1emznDYXNrHMS9bx W5Mj2yDjw9rylNgeq';
     String s1='\$2a\$10\$9PqkfV/syVPcl3i9R8P1B.ZB2sr6IaAPfeNxwRFRI566oH9hGyuFS';
     final bool checkPassword = BCrypt.checkpw(input, s1,);
     ////print'passwordHashed checkpw: $checkPassword');*/
-    // _mainBloc.add(LoginEvents(
-    //     username: usernameController.text, password: input));
-    _mainBloc.add(
-      LoginEvents(
-        username: usernameController.text,
-        password: input,
-        dataTag: selectedDataTag!,
-      ),
-    );
+    _mainBloc.add(LoginEvents(
+        username: usernameController.text, password: input, dataTag: selectedDataTag!));
   }
   Future<void> saveList(List<String> list) async {
     // Convert list to JSON string
@@ -300,85 +326,8 @@ void initState()  {
         token: token));
   }
 
-/*  setdata() async {
-    sharedPreferences = await SharedPreferences.getInstance();
-
-    if (sharedPreferences.getBool("DashBoard") != null) {
-      setState(() {
-        dashboard = sharedPreferences.getBool("DashBoard")!;
-      });
-      ////print"dashboard-----------"+dashboard.toString());
-
-    }
-
-    if (sharedPreferences.getBool("LiveTracking") != null) {
-      setState(() {
-        liveTracking = sharedPreferences.getBool("LiveTracking")!;
-      });
-
-      ////print"LiveTracling-----------"+liveTracking.toString());
-    }
-
-    if (sharedPreferences.getBool("VehicleStatus") != null) {
-      setState(() {
-        vehicleStatus = sharedPreferences.getBool("VehicleStatus")!;
-      });
-      ////print"vehicleStatus-----------"+vehicleStatus.toString());
-
-    }
-    if (sharedPreferences.getBool("RememberMe") != null) {
-      setState(() {
-        value = sharedPreferences.getBool("RememberMe")!;
-      });
-
-      if (value) {
-        if (sharedPreferences.getString("Password") != null) {
-          if (sharedPreferences.getString("Password") == "") {
-          } else {
-            passwordController.text = sharedPreferences.getString("Password")!;
-          }
-        }
-        if (sharedPreferences.getString("UsernameSave") != null) {
-          if (sharedPreferences.getString("UsernameSave") == "") {
-          } else {
-            usernameController.text =
-                sharedPreferences.getString("UsernameSave")!;
-          }
-        }
-
-
-      }
-    }
-  }*/
   setdata() async {
-    //........await _secureStorageService.write('secure_key', 'sensitive_value');
-    // bool? dashboard = await _secureStorageService.read('DashBoard');
-  /*  sharedPreferences = await SharedPreferences.getInstance();
 
-    if (sharedPreferences.getBool("DashBoard") != null) {
-      setState(() {
-        dashboard = sharedPreferences.getBool("DashBoard")!;
-      });
-
-
-      ////print"dashboard-----------" + dashboard.toString());
-    }
-
-    if (sharedPreferences.getBool("LiveTracking") != null) {
-      setState(() {
-        liveTracking = sharedPreferences.getBool("LiveTracking")!;
-      });
-
-      ////print"LiveTracling-----------" + liveTracking.toString());
-    }
-
-    if (sharedPreferences.getBool("VehicleStatus") != null) {
-      setState(() {
-        vehicleStatus = sharedPreferences.getBool("VehicleStatus")!;
-      });
-      ////print"vehicleStatus-----------" + vehicleStatus.toString());
-    }
-*/
 
     String? dashboardd = await storage.read(key: 'DashBoard');
 
@@ -440,22 +389,6 @@ void initState()  {
       String? password = await storage.read(key: 'Password');
       String? usernameSave = await storage.read(key: 'UsernameSave');
 
-
-      /* if (sharedPreferences.getString("Password") != null) {
-          if (sharedPreferences.getString("Password") == "") {
-          } else {
-            passwordController.text = sharedPreferences.getString("Password")!;
-          }
-        }
-        if (sharedPreferences.getString("UsernameSave") != null) {
-          if (sharedPreferences.getString("UsernameSave") == "") {
-          } else {
-            usernameController.text =
-            sharedPreferences.getString("UsernameSave")!;
-          }
-        }*/
-
-
       if (password != null) {
         if (password == "") {} else {
           passwordController.text = password;
@@ -467,35 +400,10 @@ void initState()  {
               usernameSave;
         }
 
-    }
-  }
-
-  }
- /* Future<void> _getDeviceId() async {
-    final DeviceInfoPlugin deviceInfoPlugin = DeviceInfoPlugin();
-    try {
-      if (Theme.of(context).platform == TargetPlatform.android) {
-        final AndroidDeviceInfo androidInfo = await deviceInfoPlugin.androidInfo;
-        setState(() {
-          _deviceId = androidInfo.androidId; // Android ID
-
-          ////print'_deviceId: android $_deviceId');
-
-        });
-        ////print'_deviceId: android $_deviceId');
-
-      } else if (Theme.of(context).platform == TargetPlatform.iOS) {
-        final IosDeviceInfo iosInfo = await deviceInfoPlugin.iosInfo;
-        setState(() {
-          _deviceId = iosInfo.identifierForVendor; // iOS ID
-        });
-        ////print'_deviceId: ios $_deviceId');
-
       }
-    } catch (e) {
-      ////print'Error getting device ID: $e');
     }
-  }*/
+
+  }
 
   loginbloc() async {
     if (usernameController.text.isEmpty) {
@@ -516,39 +424,41 @@ void initState()  {
         toastLength: Toast.LENGTH_SHORT,
         timeInSecForIosWeb: 1,
       );
-    }  else if (selectedDataTag == null) {
+    }
+    else if (selectedDataTag == null) {
       Fluttertoast.showToast(msg: "Please Select Data");
     }else {
-        firstdata();
+
+      firstdata();
+
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
-   return WillPopScope(
-      child:
+    return WillPopScope(
+        child:
         Scaffold(body: _loginscreen()),
-   /*onWillPop:(() async {
+        /*onWillPop:(() async {
      Navigator.pop(context);
      return true;
    }),*/
-       onWillPop: () async {
-     //    Navigator.pop(context, true);
-        SystemNavigator.pop();
-        // Navigator.pop(context, {"/login": true});
-         return true;
-       }
+        onWillPop: () async {
+          //    Navigator.pop(context, true);
+          SystemNavigator.pop();
+          // Navigator.pop(context, {"/login": true});
+          return true;
+        }
 
-   );
+    );
   }
 
   _loginscreen() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
-      progressIndicator: const CircularProgressIndicator(
+      progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
         valueColor: AlwaysStoppedAnimation<Color>(Colors.grey),
       ),
@@ -565,40 +475,90 @@ void initState()  {
                 _isLoading = false;
               });
               if (value) {
+
                 await storage.write(key: 'Password', value:passwordController.text);
                 await storage.write(key: 'UsernameSave', value: usernameController.text);
+
               } else {
                 await storage.write(key: 'Password', value:"");
+
                 await storage.write(key: 'UsernameSave', value:"");
+
+                //sharedPreferences.setString("Password", "");
+                //  sharedPreferences.setString("UsernameSave", "");
               }
 
+              //here
               if (state.loginResponse.data != null) {
+
+
                 if (state.loginResponse.data!.token != null) {
+                  /* sharedPreferences.setString(
+                      "auth_token", state.loginResponse.data!.token!);*/
+
                   await storage.write(key: 'auth_token', value:state.loginResponse.data!.token!);
+
                   token=state.loginResponse.data!.token!;
+                  // _updateLogin(state.loginResponse.data!.token!);
                 }
                 if (state.loginResponse.data!.userName != null) {
+                  /* sharedPreferences.setString(
+                      "Username", state.loginResponse.data!.userName!);*/
+
                   await storage.write(key: 'Username', value:state.loginResponse.data!.userName!);
+
+
                 }
                 if (state.loginResponse.data!.vendorSrNo != null) {
+                  /*sharedPreferences.setInt(
+                      "VendorId", state.loginResponse.data!.vendorSrNo!);*/
+
+
                   await storage.write(key: 'VendorId', value:state.loginResponse.data!.vendorSrNo!.toString());
+
                   vendorId=state.loginResponse.data!.vendorSrNo!;
                 }
+                /*sharedPreferences.setInt(
+                    "BranchId", state.loginResponse.data!.branchSrNo!);*/
+
                 await storage.write(key: 'BranchId', value:state.loginResponse.data!.branchSrNo!.toString());
+
+
                 branchId=state.loginResponse.data!.branchSrNo!;
+                /* sharedPreferences.setInt(
+                    "UserID", state.loginResponse.data!.userId!);*/
+
                 await storage.write(key: 'UserID', value:state.loginResponse.data!.userId!.toString());
 
+
+
                 userId= state.loginResponse.data!.userId!;
+                /* sharedPreferences.setString(
+                    "VendorName", state.loginResponse.data!.vendorName!);*/
 
                 await storage.write(key: 'VendorName', value:state.loginResponse.data!.vendorName!);
 
+                /* sharedPreferences.setString(
+                    "BranchName", state.loginResponse.data!.branchName!);*/
+
                 await storage.write(key: 'BranchName', value:state.loginResponse.data!.branchName!);
+
+                /* sharedPreferences.setString(
+                    "UserType", state.loginResponse.data!.userType!);*/
 
                 await storage.write(key: 'UserType', value:state.loginResponse.data!.userType!);
 
+                /*sharedPreferences.setString("LastLoginDateTime",
+                    state.loginResponse.data!.lastLoginTime!);*/
+
                 await storage.write(key: 'LastLoginDateTime', value:state.loginResponse.data!.lastLoginTime!);
 
+
+                /*    sharedPreferences.setString("superUser",
+                    state.loginResponse.data!.superUser!);
+*/
                 await storage.write(key: 'superUser', value:state.loginResponse.data!.superUser!);
+
 
                 superUser=state.loginResponse.data!.superUser!;
 
@@ -606,62 +566,66 @@ void initState()  {
                     state.loginResponse.data!.vendorSrNo != null &&
                     state.loginResponse.data!.branchSrNo != null &&
                     state.loginResponse.data!.userId != null) {
+                  /*   sharedPreferences.setString(
+                      "auth_token", state.loginResponse.data!.token!);*/
+
                   await storage.write(key: 'auth_token', value:state.loginResponse.data!.token!);
+
+                  /* sharedPreferences.setInt(
+                      "branchSrNo", state.loginResponse.data!.branchSrNo!);*/
                   await storage.write(key: 'branchSrNo', value:state.loginResponse.data!.branchSrNo!.toString());
 
                   getGoogleMapApiKey();
-            //      await storage.write(key: 'isActivityPaused', value:passwordController.text);
-                String? isActivityPausedValue = await storage.read(key: 'isActivityPaused');
-                 // ////print'isActivityPaused...'+isActivityPausedValue!);
+                  //      await storage.write(key: 'isActivityPaused', value:passwordController.text);
+                  String? isActivityPausedValue = await storage.read(key: 'isActivityPaused');
+                  // ////print'isActivityPaused...'+isActivityPausedValue!);
 
-                if(isActivityPausedValue==null)
+                  if(isActivityPausedValue==null)
                   {
                     ////print'isActivityPaused...is nnull');
 
                     isActivityPaused=false;
 
                   }
-                else if(isActivityPausedValue=="true")
+                  else if(isActivityPausedValue=="true")
                   {
                     ////print'isActivityPaused...is true');
 
                     isActivityPaused=true;
                   }
-                else{
-                  ////print'isActivityPaused...is else part');
+                  else{
+                    ////print'isActivityPaused...is else part');
 
-                }
+                  }
 
-
-
-            ////print'isActivityPaused...'+isActivityPaused.toString());
+                  ////print'isActivityPaused...'+isActivityPaused.toString());
 
                   if(isActivityPaused==false)
-                    {
-                      ////print'isActivityPaused...IFFFFFF');
+                  {
+                    ////print'isActivityPaused...IFFFFFF');
 
-                      updateLogout(
-                          "application",
-                          state.loginResponse.data!.vendorSrNo!,
-                          state.loginResponse.data!.branchSrNo!,
-                          userId,
-                          "123456789123456",
-                          token) .then((value) =>
-                         print("LOgin Page--------------HERE---------------${value.message}--------------"));
-                      // Implement your logout logic here
-                      // Example:
-                      // Navigator.of(Navigator.of(context).context).pushReplacementNamed('/login');
-                      ////print'Login Page _logoutUser called...');
-
-
-                      _updateLogin(
-                          state.loginResponse.data!.token!,
-                          state.loginResponse.data!.vendorSrNo!,
-                          state.loginResponse.data!.branchSrNo!,
-                          state.loginResponse.data!.userId!);
+                    updateLogout(
+                        "application",
+                        state.loginResponse.data!.vendorSrNo!,
+                        state.loginResponse.data!.branchSrNo!,
+                        userId,
+                        "123456789123456",
+                        token) .then((value) =>
+                        print("LOgin Page--------------HERE---------------${value.message}--------------"));
+                    // Implement your logout logic here
+                    // Example:
+                    // Navigator.of(Navigator.of(context).context).pushReplacementNamed('/login');
+                    ////print'Login Page _logoutUser called...');
 
 
-                    }
+                    _updateLogin(
+                        state.loginResponse.data!.token!,
+                        state.loginResponse.data!.vendorSrNo!,
+                        state.loginResponse.data!.branchSrNo!,
+                        state.loginResponse.data!.userId!);
+
+
+                  }
                   else{
                     ////print'isActivityPaused...ELSEEEE');
 
@@ -677,37 +641,21 @@ void initState()  {
                 // Navigator.pushReplacement(
                 //     context, MaterialPageRoute(builder: (_) => MainScreen()));
               } else {
-             /*   Fluttertoast.showToast(
+                /*   Fluttertoast.showToast(
                 msg: "Username or password is incorrect ",
                 toastLength: Toast.LENGTH_SHORT,
                 timeInSecForIosWeb: 1,
               );*/
               }
 
-              /*  sessionManager.setUserToken(state.loginResponse.data!.token);
-            sessionManager.setUserName(usernameController.text);
-            sessionManager.setBranchId(state.loginResponse.data!.branchSrNo!);
-            sessionManager.setVendorId(state.loginResponse.data!.vendorSrNo!);
-            sessionManager.setUserType(state.loginResponse.data!.userType!);
-            sessionManager.setVendorName(state.loginResponse.data!.vendorName!);
-            sessionManager.setBranchName(state.loginResponse.data!.branchName!);*/
 
-              // if(state.loginResponse.errors!=null){
-
-              /* }else{
-              Fluttertoast.showToast(
-                msg: "User does not exist",
-                toastLength: Toast.LENGTH_SHORT,
-                timeInSecForIosWeb: 1,
-              );
-            }*/
             }
             else if (state is LoginErrorState)
             {
               setState(() {
                 _isLoading = false;
               });
-             /* Fluttertoast.showToast(
+              /* Fluttertoast.showToast(
                 msg: "   Failed To Connect Server...!   ",
                 toastLength: Toast.LENGTH_SHORT,
                 timeInSecForIosWeb: 1,
@@ -722,22 +670,10 @@ void initState()  {
               setState(() {
                 _isLoading = false;
               });
-              ////print"UpdateLoginLoadedState-------------->"+state.loginResponse.message.toString());
-           //============================================================
-              //Your account is currently logged in on another device. Please log out from that device.
-             /* Navigator.pushReplacement(
-                  context, MaterialPageRoute(builder: (_) => MainScreen()));*/
-                    String message=state.loginResponse.message.toString();
+
+              String message=state.loginResponse.message.toString();
               if(message=="Please Logout another device.") {
-                  // Fluttertoast.showToast(
-                  //   msg: " Your account is currently logged in on another device. Please log out from that device...! ",
-                  //   toastLength: Toast.LENGTH_LONG,
-                  //   gravity: ToastGravity.CENTER,
-                  //   backgroundColor: Colors.red,
-                  //   textColor: Colors.white,
-                  //   fontSize: 16.0,
-                  // );
-              //    UpdateLoginLoadedState-------------->Login Audit record saved successfully.
+
 
                 Navigator.pushReplacement(
                     context, MaterialPageRoute(builder: (_) =>
@@ -748,9 +684,10 @@ void initState()  {
 
                 await storage.write(key: 'IsLoginScreenPaused', value: "false");
 
-                }
+              }
               else {
                 if (superUser == "Y") {
+
                   /* ////print"dashboard-----------"+dashboard.toString());
                         ////print"LiveTracling-----------"+liveTracking.toString());
                         ////print"vehicleStatus-----------"+vehicleStatus.toString());*/
@@ -778,6 +715,8 @@ void initState()  {
 
                 }
               }
+
+
             } else if (state is UpdateLoginErrorState) {
               setState(() {
                 _isLoading = false;
@@ -795,14 +734,14 @@ void initState()  {
               if(state.assignMenuRights.succeeded){
                 menuList.clear();
                 menuList.addAll(state.assignMenuRights.data.menuList);
-                  for(int i=0;i<menuList.length;i++)
-                    {
-                      assignmenuList.add(menuList[i].menuCaption.toString());
-                    }
-                 ////print"assignmenuList"+assignmenuList.first.toString());
+                for(int i=0;i<menuList.length;i++)
+                {
+                  assignmenuList.add(menuList[i].menuCaption.toString());
+                }
+                ////print"assignmenuList"+assignmenuList.first.toString());
                 ////print"assignmenuList"+assignmenuList.length.toString());
 
-             //   sharedPreferences.setStringList("assignMenuList", assignmenuList);
+                //   sharedPreferences.setStringList("assignMenuList", assignmenuList);
                 await saveList(assignmenuList);
                 ////print"menuList length----"+menuList.length.toString());
                 // Read the list
@@ -818,7 +757,7 @@ void initState()  {
                 );
               }
 
-            /*  ////print"dashboard-----------"+dashboard.toString());
+              /*  ////print"dashboard-----------"+dashboard.toString());
               ////print"LiveTracling-----------"+liveTracking.toString());
               ////print"vehicleStatus-----------"+vehicleStatus.toString());*/
               Navigator.pushReplacement(
@@ -846,6 +785,7 @@ void initState()  {
                 ////print"GoogleMapKeyLoadedState......................................"+state.keyResponse.value!.toString());
                 /*sharedPreferences.setString(
                     "GoogleMapApiKey", state.keyResponse.value!.toString());*/
+
               });
               await storage.write(key: 'GoogleMapApiKey', value: state.keyResponse.value!.toString());
 
@@ -862,12 +802,12 @@ void initState()  {
               Container(
                   height: MediaQuery.of(context).size.height,
                   width: double.infinity,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                       image: DecorationImage(
                           image: AssetImage("assets/login.png"),
                           fit: BoxFit.cover
-                          // fit: BoxFit.fill
-                          )),
+                        // fit: BoxFit.fill
+                      )),
                   child: _loginmainfield()),
               Padding(
                 padding: const EdgeInsets.only(bottom: 20.0),
@@ -892,19 +832,8 @@ void initState()  {
               )
             ]),
           )
-          /*Container(
-            height: MediaQuery.of(context).size.height,
-            width:double.infinity,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage("assets/login.png"),
-                fit: BoxFit.cover
-                // fit: BoxFit.fill
-              )
-            ),
-            child: _loginmainfield()
-        ),*/
-          ),
+
+      ),
     );
   }
 
@@ -1051,7 +980,6 @@ void initState()  {
                     obscureText: isVisiblePassword ? false : true,
                   ),
                 ),
-
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Padding(
@@ -1108,7 +1036,6 @@ void initState()  {
                   ),
                 ),
 
-
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4.0),
                   child: Row(
@@ -1121,7 +1048,7 @@ void initState()  {
                               value = checkvalue!;
                               ////print"Check Box Selection Value---->"+value.toString());
 
-                          //    sharedPreferences.setBool("RememberMe", value);
+                              //    sharedPreferences.setBool("RememberMe", value);
 
                             });
                             await storage.write(key: 'RememberMe', value: value.toString());
@@ -1143,14 +1070,14 @@ void initState()  {
                     child: MaterialButton(
                         onPressed: () async {
                           setdata();
-                        //  firstdata();
+                          //  firstdata();
                           loginbloc();
                           // _encrypt();
                           ////print"pressed1");
                           // _encrypt1();
 
 
-                        getConnectivity();
+                          getConnectivity();
                           //_getDeviceId();
 
                         },
@@ -1158,16 +1085,16 @@ void initState()  {
                         height: 50,
                         minWidth: MediaQuery.of(context).size.width,
                         materialTapTargetSize:
-                            MaterialTapTargetSize.shrinkWrap, // add this
+                        MaterialTapTargetSize.shrinkWrap, // add this
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                             side: BorderSide.none),
                         child: Container(
                             child: Text(
-                          "Login",
-                          style: TextStyle(
-                              color: MyColors.whiteColorCode, fontSize: 20),
-                        )))),
+                              "Login",
+                              style: TextStyle(
+                                  color: MyColors.whiteColorCode, fontSize: 20),
+                            )))),
                 GestureDetector(
                   onTap: () async {
                     /* Future<String> lan=SessionManager.getLanguageCode();
@@ -1177,7 +1104,7 @@ void initState()  {
                     },onError: (e) {
                       ////printe);
                     });*/
-                     Navigator.push(
+                    Navigator.push(
                         context,
                         MaterialPageRoute(
                             builder: (_) => BlocProvider(
@@ -1186,7 +1113,7 @@ void initState()  {
                                 },
                                 child: ForgetPasswordScreen()
                             )));
-                     await storage.write(key: 'IsLoginScreenPaused', value: "false");
+                    await storage.write(key: 'IsLoginScreenPaused', value: "false");
 
                     // _encrypt();
                   },
@@ -1205,179 +1132,11 @@ void initState()  {
             ),
           ),
         ),
-        /* Padding(
-          padding: const EdgeInsets.only(top: 50),
-          child: Text("@ Copy 2022 M-Tech Innovations Ltd Pune",style: TextStyle(color: MyColors.whiteColorCode,fontSize: 18),),
-        ),
-        Text("Vehicle Tracking System",style: TextStyle(color: MyColors.whiteColorCode,fontSize: 18),),
-*/
+
       ],
     );
   }
 
-/*  _loginfield() {
-    return Column(
-      children: [
-        Lottie.network(
-            'https://assets4.lottiefiles.com/packages/lf20_b8ddk0iq.json',
-            width: 56,
-            height: 57),
-        Padding(
-          padding: const EdgeInsets.only(top: 17.0, bottom: 26),
-          child: Image.asset(
-            "assets/vtsgps.png",
-            width: 147,
-            height: 44,
-          ),
-        ),
-        Container(
-          margin: EdgeInsets.only(left: 37, right: 37, bottom: 45),
-          child: Text(
-            "Login",
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 22, color: MyColors.textColorCode),
-          ),
-        ),
-        Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
-              child: Text("User Name", style: TextStyle(fontSize: 18)),
-            )),
-        TextField(
-          controller: usernameController,
-          enabled: true, // to trigger disabledBorder
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: Color(0xFFF2F2F2),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-              borderSide: BorderSide(width: 1, color: MyColors.buttonColorCode),
-            ),
-            disabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-              borderSide: BorderSide(width: 1, color: Colors.orange),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-              borderSide:
-                  BorderSide(width: 1, color: MyColors.textBoxBorderColorCode),
-            ),
-            border: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(4)),
-                borderSide: BorderSide(
-                  width: 1,
-                )),
-            errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(4)),
-                borderSide: BorderSide(width: 1, color: Colors.black)),
-            focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(4)),
-                borderSide:
-                    BorderSide(width: 2, color: MyColors.buttonColorCode)),
-// hintText: "HintText",
-            hintStyle:
-                TextStyle(fontSize: 16, color: MyColors.textBoxColorCode),
-            errorText: "",
-          ),
-          // onChanged: _authenticationFormBloc.onPasswordChanged,
-          obscureText: false,
-        ),
-        Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 10.0, bottom: 8),
-              child: Text(
-                "Password",
-                style: TextStyle(fontSize: 18),
-              ),
-            )),
-        TextField(
-          controller: passwordController,
-          enabled: true, // to trigger disabledBorder
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: Color(0xFFF2F2F2),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-              borderSide: BorderSide(width: 1, color: MyColors.buttonColorCode),
-            ),
-            disabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-              borderSide: BorderSide(width: 1, color: Colors.orange),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-              borderSide:
-                  BorderSide(width: 1, color: MyColors.textBoxBorderColorCode),
-            ),
-            border: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(4)),
-                borderSide: BorderSide(
-                  width: 1,
-                )),
-            errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(4)),
-                borderSide: BorderSide(width: 1, color: Colors.black)),
-            focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(4)),
-                borderSide:
-                    BorderSide(width: 2, color: MyColors.buttonColorCode)),
-            // hintText: "HintText",
-            hintStyle:
-                TextStyle(fontSize: 16, color: MyColors.textBoxColorCode),
-            errorText: "",
-          ),
-          // onChanged: _authenticationFormBloc.onPasswordChanged,
-          obscureText: true,
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 10.0),
-          child: Row(
-            children: [
-              Checkbox(
-                  value: value,
-                  onChanged: (checkvalue) {
-                    setState(() {
-                      value = checkvalue!;
-                    });
-                  }),
-              Text(
-                "Remember me",
-                style: TextStyle(fontSize: 18),
-              )
-            ],
-          ),
-        ),
-        ConstrainedBox(
-            constraints: new BoxConstraints(
-              maxHeight: 70.0,
-            ),
-            // ignore: deprecated_member_use
-            child: MaterialButton(
-                onPressed: () {
-                 loginbloc();
-
-                  ////print"pressed2");
-                 // firstdata();
-                },
-                color: MyColors.buttonColorCode,
-                height: 50,
-                minWidth: MediaQuery.of(context).size.width,
-                materialTapTargetSize:
-                    MaterialTapTargetSize.shrinkWrap, // add this
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    side: BorderSide.none),
-                child: Container(
-                    child: Text(
-                  "Login",
-                  style:
-                      TextStyle(color: MyColors.whiteColorCode, fontSize: 20),
-                )))),
-      ],
-    );
-  }*/
 
   Future<bool> _isIgnoringBatteryOptimizations() async {
     const platform = MethodChannel('com.example/permissions');
@@ -1391,7 +1150,7 @@ void initState()  {
   }
 
   void getGoogleMapApiKey() {
-   //get  Goggle map key hherer....
+    //get  Goggle map key hherer....
 
 
     _mainBloc.add(GoogleMapKeyEvent(
@@ -1400,56 +1159,7 @@ void initState()  {
 
     ));
 
-
-
   }
-/*  Future<String> getGoogleMapApiKey() async {
-    try {
-      setState(() {
-        //  _isLoading = true;
-      });
-      String url = "https://vtsapitesting.m-techinnovations.com:444/api/ApiKey/GetApi";
-
-      ////print"getGoogleMapApiKey... " + url);
-      final response = await http.get(
-        Uri.parse(url),
-        headers: <String, String>{
-
-          'Authorization': "Bearer ${token}",
-        },
-      );
-      ////print"vendore list response body"+response.body.toString());
-      var resBody = json.decode(response.body);
-
-
-      setState(() {
-       String  apiKey = resBody['value'];
-        //vendorelist = resBody['data'];
-        //  _isLoading = false;
-        ////print"apiKey--${apiKey}");
-      });
-
-
-
-   *//*   for (int i = 0; i <= vendorelist.length; i++) {
-        ////print"vendorelist legth ${resBody['data'][i]['vendorName']}");
-        ////print"vendoreid legth ${resBody['data'][i]['vendorId']}");
-        vendorename.add(resBody['data'][i]['vendorName']);
-        vendoreId.add(resBody['data'][i]['vendorId']);
-        ////print"vendorename list" + vendorename.toString());
-        ////print"vendore sr no*****"+vendoreId.toString());
-      }
-      ////print"vendoreId sr no----------"+vendoreId.length.toString());*//*
-
-
-    }catch(error){
-      setState(() {
-        // _isLoading=false;
-      });
-    }
-    return "Success";
-  }*/
-
 
 }
 

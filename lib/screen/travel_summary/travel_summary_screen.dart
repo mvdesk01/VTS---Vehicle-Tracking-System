@@ -269,7 +269,7 @@ class _TravelSummaryScreenState extends State<TravelSummaryScreen> {
   _vehicleStatus() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),

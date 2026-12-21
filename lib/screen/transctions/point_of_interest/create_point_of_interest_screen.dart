@@ -27,11 +27,14 @@ import '../../../model/point_of_interest/poi_post.dart';
 
 import '../../../model/point_of_interest/poi_type.dart';
 import '../../../model/report/vehicle_vsrno.dart';
+import '../../../model/route_define/custom_textfield.dart';
 import '../../../model/vehicle/all_vehicle_detail_response.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:google_maps_webservice/places.dart';
-import 'package:flutter_google_places/flutter_google_places.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:geocoding/geocoding.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart' as loc;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -109,7 +112,12 @@ class _CreatePointOfInterestScreenState
   bool poistatus=false;
   var status;
 
-  late String googleMapApiKey;
+  // late String googleMapApiKey;
+  String googleMapApiKey = '';
+
+  final Geocoding geocoding = Geocoding();
+
+  int _searchRequestId = 0;
 
   final HttpClient customClient = HttpClientManager().client;
   @override
@@ -135,8 +143,10 @@ class _CreatePointOfInterestScreenState
     vendorid=int.parse(vendorIdd!);
     String? branchidd = await storage.read(key: 'BranchId');
     branchid=int.parse(branchidd!);
+    // String? mapKey = await storage.read(key: 'GoogleMapApiKey');
+    // googleMapApiKey=mapKey!;
     String? mapKey = await storage.read(key: 'GoogleMapApiKey');
-    googleMapApiKey=mapKey!;
+    googleMapApiKey = mapKey ?? '';
     //print("googleMapApiKey----"+googleMapApiKey.toString());
     String? vendorNamee = await storage.read(key: 'VendorName');
     vendorName=vendorNamee!;
@@ -159,20 +169,20 @@ class _CreatePointOfInterestScreenState
     if (sharedPreferences.getString("GoogleMapApiKey") != null) {
       googleMapApiKey = sharedPreferences.getString("GoogleMapApiKey")!;
     }
-    //print("googleMapApiKey----"+googleMapApiKey.toString());
+    print("googleMapApiKey----"+googleMapApiKey.toString());
 
     branchName = sharedPreferences.getString("BranchName")!;
     userType = sharedPreferences.getString("UserType")!;
 
     vendorName = sharedPreferences.getString("VendorName")!;
     superUser = sharedPreferences.getString("superUser")!;*/
-    //print("superUser----"+superUser.toString());
+    print("superUser----"+superUser.toString());
     VendorName=vendorName;
     BranchName=branchName;
     selectedVendorid=vendorid;
     selectedbranchid=branchid;
     if (token != "") {
-      //print(token);
+      print(token);
     getallbranch();
       setState(() {});
       //getvehiclelist();
@@ -182,6 +192,42 @@ class _CreatePointOfInterestScreenState
     } else {
       //print("null");
     }
+  }
+
+  Future<Map<String, dynamic>> _fetchGooglePlaces(
+      String endpoint,
+      Map<String, String> parameters,
+      ) async {
+    if (googleMapApiKey.isEmpty) {
+      googleMapApiKey =
+          await storage.read(key: 'GoogleMapApiKey') ?? '';
+    }
+
+    if (googleMapApiKey.isEmpty) {
+      throw StateError('Google Maps API key unavailable');
+    }
+
+    final uri = Uri.https(
+      'maps.googleapis.com',
+      '/maps/api/place/$endpoint/json',
+      {
+        ...parameters,
+        'key': googleMapApiKey,
+      },
+    );
+
+    final response = await http.get(uri).timeout(
+      const Duration(seconds: 15),
+    );
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body)
+      as Map<String, dynamic>;
+    }
+
+    throw Exception(
+      'Google Places request failed: ${response.statusCode}',
+    );
   }
 
   getallbranch() {
@@ -229,21 +275,80 @@ class _CreatePointOfInterestScreenState
 
   List<Prediction> _predictions = [];
 
+  // void _onSearchTextChanged(String value) async {
+  //   if (value.isNotEmpty) {
+  //     onseaerchtextn = true;
+  //     setState(() {});
+  //     final _placesApiClient =
+  //     GoogleMapsPlaces(apiKey: googleMapApiKey);
+  //     PlacesAutocompleteResponse response = await _placesApiClient.autocomplete(
+  //       value,
+  //       language: "en",
+  //       types: [],
+  //       components: [Component(Component.country, "IND")],
+  //     );
+  //     setState(() {
+  //       _predictions = response.predictions;
+  //     });
+  //   } else {
+  //     setState(() {
+  //       _predictions = [];
+  //     });
+  //   }
+  // }
   void _onSearchTextChanged(String value) async {
+    final requestId = ++_searchRequestId;
+
     if (value.isNotEmpty) {
       onseaerchtextn = true;
       setState(() {});
-      final _placesApiClient =
-      GoogleMapsPlaces(apiKey: googleMapApiKey);
-      PlacesAutocompleteResponse response = await _placesApiClient.autocomplete(
-        value,
-        language: "en",
-        types: [],
-        components: [Component(Component.country, "IND")],
-      );
-      setState(() {
-        _predictions = response.predictions;
-      });
+
+      try {
+        final response = await _fetchGooglePlaces(
+          'autocomplete',
+          {
+            'input': value,
+            'language': 'en',
+            'components': 'country:in',
+          },
+        );
+
+        if (!mounted || requestId != _searchRequestId) {
+          return;
+        }
+
+        if (response['status'] == 'OK') {
+          final predictions = response['predictions'] as List;
+
+          setState(() {
+            _predictions = predictions
+                .map(
+                  (item) => Prediction.fromJson(
+                item as Map<String, dynamic>,
+              ),
+            )
+                .toList();
+          });
+        } else {
+          setState(() {
+            _predictions = [];
+          });
+
+          debugPrint(
+            'Places status: ${response['status']}',
+          );
+        }
+      } catch (e) {
+        if (!mounted || requestId != _searchRequestId) {
+          return;
+        }
+
+        setState(() {
+          _predictions = [];
+        });
+
+        debugPrint('Unable to fetch place predictions');
+      }
     } else {
       setState(() {
         _predictions = [];
@@ -251,7 +356,7 @@ class _CreatePointOfInterestScreenState
     }
   }
 
-  void _onPredictionSelected(Prediction prediction) async {
+/*  void _onPredictionSelected(Prediction prediction) async {
     if(tolerance==null)
     {
       setState(() {});
@@ -307,6 +412,114 @@ class _CreatePointOfInterestScreenState
       searchToggle = false;
       radiusSlider = true;
     });
+    }
+  }*/
+  void _onPredictionSelected(Prediction prediction) async {
+    if (tolerance == null) {
+      setState(() {});
+
+      Alert(
+        context: context,
+        desc: "Must Enter Tolerence..!!",
+        buttons: [
+          DialogButton(
+            child: Text(
+              "OK",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+              ),
+            ),
+            onPressed: () => Navigator.pop(context),
+            width: 120,
+          )
+        ],
+      ).show();
+    } else {
+      try {
+        if (prediction.placeId == null ||
+            prediction.placeId!.isEmpty) {
+          return;
+        }
+
+        ++_searchRequestId;
+
+        final details = await _fetchGooglePlaces(
+          'details',
+          {
+            'place_id': prediction.placeId!,
+            'fields': 'geometry',
+          },
+        );
+
+        if (!mounted) return;
+
+        if (details['status'] != 'OK') {
+          debugPrint(
+            'Place details status: ${details['status']}',
+          );
+          return;
+        }
+
+        final placeLocation =
+        details['result']['geometry']['location'];
+
+        final double selectedLatitude =
+        (placeLocation['lat'] as num).toDouble();
+
+        final double selectedLongitude =
+        (placeLocation['lng'] as num).toDouble();
+
+        LatLng latLng = LatLng(
+          selectedLatitude,
+          selectedLongitude,
+        );
+
+        mapController?.animateCamera(
+          CameraUpdate.newCameraPosition(
+            CameraPosition(
+              target: latLng,
+              zoom: 17,
+            ),
+          ),
+        );
+
+        markers.add(
+          Marker(
+            markerId: MarkerId("Selected Address"),
+            position: latLng,
+            icon: BitmapDescriptor.defaultMarker,
+          ),
+        );
+
+        latitude = selectedLatitude;
+        longitude = selectedLongitude;
+
+        setState(() {
+          _predictions = [];
+        });
+
+        _setCircle(latLng);
+
+        setState(() {
+          _circles.add(
+            Circle(
+              circleId: CircleId('poi'),
+              center: latLng,
+              fillColor: Colors.red.withOpacity(0.3),
+              radius: double.parse(tolerance),
+              strokeColor: Colors.red,
+              strokeWidth: 2,
+            ),
+          );
+
+          getDirections = false;
+          searchToggle = false;
+          radiusSlider = true;
+        });
+      } catch (e) {
+        debugPrint('Unable to retrieve place details');
+      }
     }
   }
 
@@ -1459,7 +1672,7 @@ class _CreatePointOfInterestScreenState
                               vehiclelisttext = vehicleSrNolist![index].vehicleRegNo;
                               vehicleselectbyid =
                                   vehicleSrNolist![index].vsrNo.toString();
-                              //print(vehicleselectbyid);
+                              print(vehicleselectbyid);
 
                               containerselected = false;
                               setState(() {});
@@ -1838,7 +2051,7 @@ class _CreatePointOfInterestScreenState
                       //     //from google_api_headers package
                       //   );
                       //   final response = plist.autocomplete(value);
-                      //   //print(response.);
+                      //   print(response.);
                       // },
                       // onTap: () async {
                       // var place = await PlacesAutocomplete.show(
@@ -1850,8 +2063,8 @@ class _CreatePointOfInterestScreenState
                       //     components: [Component(Component.country, 'ind')],
                       //     //google_map_webservice package
                       //     onError: (err) {
-                      //       //print("this is error=----------");
-                      //       //print(err.errorMessage);
+                      //       print("this is error=----------");
+                      //       print(err.errorMessage);
                       //     });
 
                       // if (place != null) {
@@ -1860,7 +2073,7 @@ class _CreatePointOfInterestScreenState
                       //     addresslocation = location
                       //         .replaceAll(",", "")
                       //         .replaceAll(" ", "");
-                      //     //print("Location of the map------------" +
+                      //     print("Location of the map------------" +
                       //         addresslocation.toString());
                       //   });
 
@@ -1889,7 +2102,7 @@ class _CreatePointOfInterestScreenState
                       //       CameraUpdate.newCameraPosition(CameraPosition(
                       //           target: newlatlang, zoom: 17)));
                       // } else {
-                      //   //print("Something went wrong on the textfield");
+                      //   print("Something went wrong on the textfield");
                       // }
                       // },
                       controller: _selectcontroller,
@@ -2143,7 +2356,7 @@ class _CreatePointOfInterestScreenState
       setState(() {
         _isLoading = false;
       });
-    /*  //print("Succeed value : ${resBody["succeeded"].toString()}");
+    /*  print("Succeed value : ${resBody["succeeded"].toString()}");
       if (resBody["succeeded"] == false) {*/
      /*   Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -2169,15 +2382,40 @@ class _CreatePointOfInterestScreenState
     return "Success";
   }
 
-  //! GetAddressfromLarling-------------------------------------------------
-  Future<String> getAddressFromLatLng(double latitude, double longitude) async {
+  // ! GetAddressfromLarling-------------------------------------------------
+  // Future<String> getAddressFromLatLng(double latitude, double longitude) async {
+  //   try {
+  //     List<Placemark> placemarks =
+  //         await placemarkFromCoordinates(latitude, longitude);
+  //     Placemark place = placemarks[0];
+  //     address = "${place.locality}${place.country}";
+  //     setState(() {});
+  //     return "${place.name}${place.locality}${place.postalCode}${place.country}";
+  //   } catch (e) {
+  //     return "Unable to get address for this location.";
+  //   }
+  // }
+  Future<String> getAddressFromLatLng(
+      double latitude,
+      double longitude,
+      ) async {
     try {
       List<Placemark> placemarks =
-          await placemarkFromCoordinates(latitude, longitude);
+      await geocoding.placemarkFromCoordinates(
+        latitude,
+        longitude,
+      );
+
       Placemark place = placemarks[0];
+
       address = "${place.locality}${place.country}";
+
       setState(() {});
-      return "${place.name}${place.locality}${place.postalCode}${place.country}";
+
+      return "${place.name}"
+          "${place.locality}"
+          "${place.postalCode}"
+          "${place.country}";
     } catch (e) {
       return "Unable to get address for this location.";
     }

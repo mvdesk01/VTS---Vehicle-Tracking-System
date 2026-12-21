@@ -10,7 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_vts/screen/transctions/vts_get_geofence/geofence_map.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:vector_math/vector_math.dart' as math;
-
+import 'package:geocoding/geocoding.dart';
 import '../../bloc/main_bloc.dart';
 import '../../model/vehicle/vehicle_fill_response.dart';
 import '../../model/vehicle_history/vts_history_speed_parameter.dart';
@@ -58,10 +58,11 @@ final Set<Marker> _marker = {};
 List<VTSHistorySpeedData> vtshistoryspeeddata = [];
 late Timer timer;
 late MainBloc _mainBloc;
-PolylinePoints polylinePoints = PolylinePoints();
+//PolylinePoints polylinePoints = PolylinePoints();
 double? latitude;
 double? long;
 late String token = "";
+final Geocoding geocoding = Geocoding();
 Map<PolylineId, Polyline> polylines = {}; //polylines to show direction
 List<Map<String, double>> midpointlist = [];
 int pagenumber = 1;
@@ -214,7 +215,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
     addr1.then((value) {
       addressToLatLong = value;
       setState(() {});
-      //print("addressToLatLong--------"+addressToLatLong.toString());
+      print("addressToLatLong--------"+addressToLatLong.toString());
 
     });*/
     int lengthoflist = widget.data!.length;
@@ -339,27 +340,53 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
     setState(() {
 
     });
-    /*  getLatLongforPolyline(double.parse(widget.data!.first.latitude!), double.parse(widget.data!.first.longitude!),
-        double.parse(widget.data!.last.latitude!), double.parse(widget.data!.last.longitude!));
-*/
-  }
-  Future<String> getAddressFromLatLng(double latitude, double longitude) async {
-    try {
-      //print("getAddressFromLatLng called--------------------->");
 
+  }
+  // Future<String> getAddressFromLatLng(double latitude, double longitude) async {
+  //   try {
+  //     //print("getAddressFromLatLng called--------------------->");
+  //
+  //     List<Placemark> placemarks = await placemarkFromCoordinates(latitude, longitude);
+  //
+  //     Placemark place = placemarks[0];
+  //     //${place.street}"+"-"+"${place.name}"+","+
+  //     var address = "${place.locality}"+","+"${place.subAdministrativeArea}"+","+"${place.administrativeArea}"+","+"${place.postalCode}"+","+"${place.country}";
+  //     //print("Address--------------------->"+address);
+  //     setState(() {});
+  //     return address;
+  //     //"${place.name}${place.locality}${place.postalCode}${place.country}";
+  //   } catch (e) {
+  //     return "Unable to get address for this location.";
+  //   }
+  // }
+  Future<String> getAddressFromLatLng(
+      double latitude, double longitude) async {
+    try {
       List<Placemark> placemarks =
-      await placemarkFromCoordinates(latitude, longitude);
+      await geocoding.placemarkFromCoordinates(
+        latitude,
+        longitude,
+      );
+
       Placemark place = placemarks[0];
-      //${place.street}"+"-"+"${place.name}"+","+
-      var address = "${place.locality}"+","+"${place.subAdministrativeArea}"+","+"${place.administrativeArea}"+","+"${place.postalCode}"+","+"${place.country}";
-      //print("Address--------------------->"+address);
+
+      var address = "${place.locality}" +
+          "," +
+          "${place.subAdministrativeArea}" +
+          "," +
+          "${place.administrativeArea}" +
+          "," +
+          "${place.postalCode}" +
+          "," +
+          "${place.country}";
+
       setState(() {});
       return address;
-      //"${place.name}${place.locality}${place.postalCode}${place.country}";
     } catch (e) {
       return "Unable to get address for this location.";
     }
   }
+
   getLatLongforPolyline(double? fromlatitude, double? fromlongitude, double? tolatitude,
       double? tolongitude) async {
     List<LatLng> polylineCoordinates = [];
@@ -372,13 +399,26 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
         .map((point) => PolylineWayPoint(
         location: "${point['latitude']},${point['longitude']}"))
         .toList();
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-      googleMapApiKey,
-      PointLatLng(fromlatitude!, fromlongitude!),
-      PointLatLng(tolatitude!, tolongitude!),
 
-      travelMode: TravelMode.driving,
-      // wayPoints: polylineWayPoints!,
+    // PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+    //   googleMapApiKey,
+    //   PointLatLng(fromlatitude!, fromlongitude!),
+    //   PointLatLng(tolatitude!, tolongitude!),
+    //
+    //   travelMode: TravelMode.driving,
+    //   // wayPoints: polylineWayPoints!,
+    // );
+    final polylinePoints = PolylinePoints(
+      apiKey: googleMapApiKey,
+    );
+
+    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+      request: PolylineRequest(
+        origin: PointLatLng(fromlatitude!, fromlongitude!),
+        destination: PointLatLng(tolatitude!, tolongitude!),
+        mode: TravelMode.driving,
+        // wayPoints: polylineWayPoints,
+      ),
     );
 
     if (result.points.isNotEmpty) {
@@ -521,34 +561,48 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
   getDirections(double? fromlatitude, double? fromlongitude, double? tolatitude,
       double? tolongitude) async {
     List<LatLng> polylineCoordinates = [];
-    //print("Here is your polylines lat and long------>" +
-      /*  fromlatitude.toString() +
-        "------->" +
-        tolatitude.toString());*/
-    //print("waypoint list length---"+waypointlist.length.toString());
+
     List<PolylineWayPoint> polylineWayPoints = waypointlist
-        .map((point) => PolylineWayPoint(
-        location: "${point['latitude']},${point['longitude']}"))
+        .map(
+          (point) => PolylineWayPoint(
+        location: "${point['latitude']},${point['longitude']}",
+      ),
+    )
         .toList();
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-      googleMapApiKey,
-      PointLatLng(fromlatitude!, fromlongitude!),
-      PointLatLng(tolatitude!, tolongitude!),
-      travelMode: TravelMode.driving,
-      wayPoints: polylineWayPoints,
+
+    final polylinePoints = PolylinePoints(
+      apiKey: googleMapApiKey,
+    );
+
+    PolylineResult result =
+    await polylinePoints.getRouteBetweenCoordinates(
+      request: PolylineRequest(
+        origin: PointLatLng(fromlatitude!, fromlongitude!),
+        destination: PointLatLng(tolatitude!, tolongitude!),
+        mode: TravelMode.driving,
+        wayPoints: polylineWayPoints,
+      ),
     );
 
     if (result.points.isNotEmpty) {
-      //   listLatLong.add(currentLocation);
       listLatLong.clear();
+
       result.points.forEach((PointLatLng point) {
-        LatLng latLng=new LatLng(point.latitude, point.longitude);
-        //print("points--------->"+point.latitude.toString()+" , "+point.longitude.toString());
+        LatLng latLng = LatLng(
+          point.latitude,
+          point.longitude,
+        );
+
         setState(() {
           listLatLong.add(latLng);
         });
-        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+
+        polylineCoordinates.add(
+          LatLng(point.latitude, point.longitude),
+        );
+
         addPolyLine(polylineCoordinates);
+
         setState(() {});
       });
     } else if (result.errorMessage != null) {
@@ -556,10 +610,12 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
     } else {
       //print("No route found");
     }
-    //polulineCoordinates is the List of longitute and latidtude.
+
     MoveMarkeralongWithPolyLine();
+
     //addPolyLine1(polylineCoordinates);
   }
+
   MoveMarkeralongWithPolyLine() {
     //print("MoveMarkeralongWithPolyLine called");
     setState(() async {
@@ -696,12 +752,12 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                 await Future.delayed(const Duration(milliseconds: 8000));  //500
               }
               else{
-                //print("Stop Clicked--------------");
+                print("Stop Clicked--------------");
               }
             }
             else
             {
-              //print("Pause Clicked-------------->>>"+i.toString());
+              print("Pause Clicked-------------->>>"+i.toString());
               // break;
             }
 
@@ -1113,7 +1169,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
                                     double.parse(widget.data!.last.latitude!), double.parse(widget.data!.last.longitude!));
 
 
-                                //print("startButtonClicked false ----------");
+                                print("startButtonClicked false ----------");
 
                               }
                               else{
@@ -1573,7 +1629,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
 
               else
               {
-                //print("Stop Clickeddd----------");
+                print("Stop Clickeddd----------");
               }
             }
           }
@@ -1586,7 +1642,7 @@ class _MapLiveTrackingDetailsScreenState extends State<MapLiveTrackingDetailsScr
   }
 
   double getBearing(LatLng begin, LatLng end) {
-    //print("bearing----");
+    print("bearing----");
     double lat = (begin.latitude - end.latitude).abs();
     double lng = (begin.longitude - end.longitude).abs();
     status=true;

@@ -26,16 +26,18 @@ import 'package:http/http.dart' as http;
 import 'package:snippet_coder_utils/FormHelper.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:flutter_google_places/flutter_google_places.dart';
-import 'package:google_maps_webservice/places.dart';
+// import 'package:flutter_google_places/flutter_google_places.dart';
+// import 'package:google_maps_webservice/places.dart';
 import 'dart:async';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:location/location.dart' as loc;
 import '../../../model/filter/Vendor_response.dart';
+import '../../../model/route_define/custom_textfield.dart';
 import '../../../model/vehicle/all_vehicle_detail_response.dart';
 import 'dart:math';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
 
 
 class CreateGeofenceScreen extends StatefulWidget {
@@ -94,7 +96,10 @@ class _CreateGeofenceScreenState extends State<CreateGeofenceScreen> {
   // List of items in our dropdown menu
   List items = ['Y', 'N'];
   late String userName = "";
- late String googleMapApiKey;
+ //late String googleMapApiKey;
+  String googleMapApiKey = '';
+
+  int _searchRequestId = 0;
   late String vendorName = "", branchName = "", userType = "";
   late int branchid = 1, vendorid = 1;
   String overlaytype="";
@@ -164,50 +169,176 @@ class _CreateGeofenceScreenState extends State<CreateGeofenceScreen> {
 
   List<Prediction> _predictions = [];
 
+  // void _onSearchTextChanged(String value) async {
+  //   if (value.isNotEmpty) {
+  //     onseaerchtextn = true;
+  //     setState(() {});
+  //     final _placesApiClient =
+  //     GoogleMapsPlaces(apiKey: googleMapApiKey);
+  //
+  //     PlacesAutocompleteResponse response = await _placesApiClient.autocomplete(
+  //       value,
+  //       language: "en",
+  //       types: [],
+  //       components: [Component(Component.country, "IND")],
+  //     );
+  //     setState(() {
+  //       _predictions = response.predictions;
+  //     });
+  //   } else {
+  //     setState(() {
+  //       _predictions = [];
+  //     });
+  //   }
+  // }
   void _onSearchTextChanged(String value) async {
+    final requestId = ++_searchRequestId;
+
     if (value.isNotEmpty) {
       onseaerchtextn = true;
       setState(() {});
-      final _placesApiClient =
-      GoogleMapsPlaces(apiKey: googleMapApiKey);
 
-      PlacesAutocompleteResponse response = await _placesApiClient.autocomplete(
-        value,
-        language: "en",
-        types: [],
-        components: [Component(Component.country, "IND")],
-      );
-      setState(() {
-        _predictions = response.predictions;
-      });
+      try {
+        final response = await _fetchGooglePlaces(
+          'autocomplete',
+          {
+            'input': value,
+            'language': 'en',
+            'components': 'country:in',
+          },
+        );
+
+        if (!mounted || requestId != _searchRequestId) {
+          return;
+        }
+
+        if (response['status'] == 'OK') {
+          final predictions = response['predictions'] as List;
+
+          setState(() {
+            _predictions = predictions
+                .map(
+                  (item) => Prediction.fromJson(
+                item as Map<String, dynamic>,
+              ),
+            )
+                .toList();
+          });
+        } else {
+          setState(() {
+            _predictions = [];
+          });
+
+          debugPrint(
+            'Places status: ${response['status']}',
+          );
+        }
+      } catch (e) {
+        if (!mounted || requestId != _searchRequestId) {
+          return;
+        }
+
+        setState(() {
+          _predictions = [];
+        });
+
+        debugPrint('Unable to fetch place predictions');
+      }
     } else {
       setState(() {
         _predictions = [];
       });
     }
   }
-
   void _onPredictionSelected(Prediction prediction) async {
-    final _placesApiClient =
-    GoogleMapsPlaces(apiKey: googleMapApiKey);
-    PlacesDetailsResponse details =
-        await _placesApiClient.getDetailsByPlaceId(prediction.placeId!);
+    try {
+      final placeId = prediction.placeId;
 
-    LatLng latLng = LatLng(details.result.geometry!.location.lat,
-        details.result.geometry!.location.lng);
-    _mapController?.animateCamera(CameraUpdate.newCameraPosition(
-        CameraPosition(target: latLng, zoom: 17)));
-    _markers.add(Marker(
-      markerId: MarkerId("Selected Address"),
-      position: latLng,
-      icon: BitmapDescriptor.defaultMarker,
-    ));
-    longlatitude = details.result.geometry!.location.lat;
-    longlongitude = details.result.geometry!.location.lng;
-    setState(() {
-      _predictions = [];
-    });
+      if (placeId == null || placeId.isEmpty) {
+        return;
+      }
+
+      ++_searchRequestId;
+
+      final details = await _fetchGooglePlaces(
+        'details',
+        {
+          'place_id': placeId,
+          'fields': 'geometry',
+        },
+      );
+
+      if (!mounted) return;
+
+      if (details['status'] != 'OK') {
+        debugPrint(
+          'Place details status: ${details['status']}',
+        );
+        return;
+      }
+
+      final placeLocation =
+      details['result']['geometry']['location'];
+
+      final double selectedLatitude =
+      (placeLocation['lat'] as num).toDouble();
+
+      final double selectedLongitude =
+      (placeLocation['lng'] as num).toDouble();
+
+      LatLng latLng = LatLng(
+        selectedLatitude,
+        selectedLongitude,
+      );
+
+      _mapController?.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(
+            target: latLng,
+            zoom: 17,
+          ),
+        ),
+      );
+
+      _markers.add(
+        Marker(
+          markerId: MarkerId("Selected Address"),
+          position: latLng,
+          icon: BitmapDescriptor.defaultMarker,
+        ),
+      );
+
+      longlatitude = selectedLatitude;
+      longlongitude = selectedLongitude;
+
+      setState(() {
+        _predictions = [];
+      });
+    } catch (e) {
+      debugPrint('Unable to retrieve place details');
+    }
   }
+  // void _onPredictionSelected(Prediction prediction) async {
+  //   final _placesApiClient =
+  //   GoogleMapsPlaces(apiKey: googleMapApiKey);
+  //   PlacesDetailsResponse details =
+  //       await _placesApiClient.getDetailsByPlaceId(prediction.placeId!);
+  //
+  //   LatLng latLng = LatLng(details.result.geometry!.location.lat,
+  //       details.result.geometry!.location.lng);
+  //   _mapController?.animateCamera(CameraUpdate.newCameraPosition(
+  //       CameraPosition(target: latLng, zoom: 17)));
+  //   _markers.add(Marker(
+  //     markerId: MarkerId("Selected Address"),
+  //     position: latLng,
+  //     icon: BitmapDescriptor.defaultMarker,
+  //   ));
+  //   longlatitude = details.result.geometry!.location.lat;
+  //   longlongitude = details.result.geometry!.location.lng;
+  //   setState(() {
+  //     _predictions = [];
+  //   });
+  // }
 
   //! handle the google permission----------------
   Future<bool> _handleLocationPermission() async {
@@ -267,8 +398,10 @@ class _CreateGeofenceScreenState extends State<CreateGeofenceScreen> {
     String? userNamee = await storage.read(key: 'Username');
     userName=userNamee!;
 
+    // String? mapKey = await storage.read(key: 'GoogleMapApiKey');
+    // googleMapApiKey=mapKey!;
     String? mapKey = await storage.read(key: 'GoogleMapApiKey');
-    googleMapApiKey=mapKey!;
+    googleMapApiKey = mapKey ?? '';
     //print("googleMapApiKey----"+googleMapApiKey.toString());
     String? vendorNamee = await storage.read(key: 'VendorName');
     vendorName=vendorNamee!;
@@ -300,7 +433,7 @@ class _CreateGeofenceScreenState extends State<CreateGeofenceScreen> {
     if (sharedPreferences.getString("GoogleMapApiKey") != null) {
       googleMapApiKey = sharedPreferences.getString("GoogleMapApiKey")!;
     }
-    //print("googleMapApiKey----"+googleMapApiKey.toString());
+    print("googleMapApiKey----"+googleMapApiKey.toString());
 
     vendorName = sharedPreferences.getString("VendorName")!;
     branchName = sharedPreferences.getString("BranchName")!;
@@ -323,6 +456,41 @@ class _CreateGeofenceScreenState extends State<CreateGeofenceScreen> {
       getBranchList(vendorid);
       getVehicleList(vendorid, branchid);
     }
+  }
+  Future<Map<String, dynamic>> _fetchGooglePlaces(
+      String endpoint,
+      Map<String, String> parameters,
+      ) async {
+    if (googleMapApiKey.isEmpty) {
+      googleMapApiKey =
+          await storage.read(key: 'GoogleMapApiKey') ?? '';
+    }
+
+    if (googleMapApiKey.isEmpty) {
+      throw StateError('Google Maps API key unavailable');
+    }
+
+    final uri = Uri.https(
+      'maps.googleapis.com',
+      '/maps/api/place/$endpoint/json',
+      {
+        ...parameters,
+        'key': googleMapApiKey,
+      },
+    );
+
+    final response = await http.get(uri).timeout(
+      const Duration(seconds: 15),
+    );
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body)
+      as Map<String, dynamic>;
+    }
+
+    throw Exception(
+      'Google Places request failed: ${response.statusCode}',
+    );
   }
 getVehicleList(vendorid,branchid)
 {
@@ -607,7 +775,7 @@ getVehicleList(vendorid,branchid)
   _addvehiclemaster() {
     return LoadingOverlay(
       isLoading: _isLoading,
-      opacity: 0.5,
+      //opacity: 0.5,
       color: Colors.white,
       progressIndicator: CircularProgressIndicator(
         backgroundColor: Color(0xFFCE4A6F),
@@ -1956,18 +2124,18 @@ getVehicleList(vendorid,branchid)
                                 //_onTap(tappedPoint);
                                 /*   if(tappedPoints.isNotEmpty){
                   if(tappedPoint==tappedPoints.first){
-                    //print("ifffffff");
+                    print("ifffffff");
                     _calculatePolygonProperties();
                   }
                   else{
-                    //print("inside elseeeeeeeeee");
+                    print("inside elseeeeeeeeee");
 
                     _addPoint(tappedPoint);
                       addMarker(tappedPoint);
                   }
                 }
                 else{
-                  //print(" elseeeeeeeeee");
+                  print(" elseeeeeeeeee");
 
                   _addPoint(tappedPoint);
                   addMarker(tappedPoint);
@@ -2299,14 +2467,14 @@ getVehicleList(vendorid,branchid)
     });
    /* String url = Constant.getLiveTrackingCompanyUrl;
 
-    //print(url);
+    print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
         'Authorization': "Bearer ${token}",
       },
     );
-    //print(response.body);*/
+    print(response.body);*/
 
 
     final url = Uri.parse(Constant.getLiveTrackingCompanyUrl);
@@ -2333,8 +2501,8 @@ getVehicleList(vendorid,branchid)
 
     }
     else{
-      //print("vendorList.vendorid ---"+vendorid.toString());
-      //print("vendorList.vendorName ---"+vendorName.toString());
+      print("vendorList.vendorid ---"+vendorid.toString());
+      print("vendorList.vendorName ---"+vendorName.toString());
 setState(() {
   VendorDatum v=new VendorDatum(vendorId: vendorid,vendorName: vendorName);
   vendorList.add(v);
@@ -2342,10 +2510,10 @@ setState(() {
 });
 
 
-      //print("vendorList.length---"+vendorList.length.toString());
-      //print("vendorList.length---"+vendorList.first.vendorName.toString());
+      print("vendorList.length---"+vendorList.length.toString());
+      print("vendorList.length---"+vendorList.first.vendorName.toString());
 
-      //print("Else---");
+      print("Else---");
     }
 
     setState(() {
@@ -2536,7 +2704,7 @@ setState(() {
       }
 
       if (tappedPoints.length >= 3 && tappedPoints.last == tappedPoints.first) {
-        //print("addpoint third  iffffffffff");
+        print("addpoint third  iffffffffff");
 
         // Complete the shape if the first point is tapped again
         _polylines.clear();
@@ -2920,7 +3088,7 @@ setState(() {
     setState(() {
       _isLoading = true;
     });
-    //print(Constant.geofenceCategoryUrl);
+    print(Constant.geofenceCategoryUrl);
 
     var response = await http.get(
       Uri.parse(Constant.geofenceCategoryUrl),
@@ -2935,7 +3103,7 @@ setState(() {
         categoryDataList = resBody;
         // }
       });
-      //print(resBody);
+      print(resBody);
       return "Success";
     } else {
       setState(() {
@@ -2951,7 +3119,7 @@ setState(() {
    /* String url =
         Constant.getLiveTrackingBranchUrl + "" + selectedvendoid.toString();
 
-    //print(url);
+    print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
@@ -2976,12 +3144,12 @@ setState(() {
     final responseBody = await response.transform(utf8.decoder).join();
 
 
-    //print(responseBody);
+    print(responseBody);
     if (response.statusCode == 404) {
       setState(() {
         _isLoading = false;
       });
-     // //print("Succeed value : ${responseBody["succeeded"].toString()}");
+     // print("Succeed value : ${responseBody["succeeded"].toString()}");
     /*  if (responseBody["succeeded"] == false) {
         Fluttertoast.showToast(
           toastLength: Toast.LENGTH_SHORT,
@@ -2996,12 +3164,12 @@ setState(() {
       branchList = branchResponseFromJson(responseBody).data!;
       if(superUser=="Y")
       {
-        //print("ifffff");
+        print("ifffff");
         isBranchListOneItem=false;
 
       }
       else{
-        //print("ELSE_______________");
+        print("ELSE_______________");
 
         isBranchListOneItem=true;
 
@@ -3021,14 +3189,14 @@ setState(() {
         "/" +
         branchid.toString();
 
-    //print(url);
+    print(url);
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{
         'Authorization': "Bearer ${token}",
       },
     );
-    //print(response.body);
+    print(response.body);
     var resBody = json.decode(response.body);
     vehicleSrNolist = vehicleFillSrNoResponseFromJson(response.body).data!;
     setState(() {
@@ -3058,7 +3226,7 @@ setState(() {
 
     if (vehicleresult != null && vehicleresult.containsKey('VehicleList')) {
       setState(() {
-        //print("vehicle list : ${vehicleresult["VehicleList"]}");
+        print("vehicle list : ${vehicleresult["VehicleList"]}");
       });
     }
     if (vehicleresult != null && vehicleresult.containsKey('VehicleListDemo')) {
