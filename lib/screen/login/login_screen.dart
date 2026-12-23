@@ -33,7 +33,8 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:crypto/crypto.dart';
 import 'dart:convert'; // For utf8
-import 'package:ssl_pinning_plugin/ssl_pinning_plugin.dart';
+// import 'package:ssl_pinning_plugin/ssl_pinning_plugin.dart';
+
 //import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 class LoginScreen extends StatefulWidget {

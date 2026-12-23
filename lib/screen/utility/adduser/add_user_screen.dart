@@ -90,7 +90,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
   PlatformFile? file;
   late bool _isUpload = false;
 
-  FilePickerResult? result;
+  late List<PlatformFile> result;
   static String character = r'^[A-Z]$';
 
   RegExp regexvehicle = new RegExp(vehicle);
@@ -2373,16 +2373,16 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
                         onTap: () async {
                           try{
-                            result = await FilePicker.platform.pickFiles(
+                            result = await FilePicker.pickFiles(
                                 type: FileType.any,
                                 allowMultiple: false
                             );
 
                             if (result != null) {
                               setState(() {
-                                filename=result!.files.first.name;
-                                file = result!.files.first;
-                                File file1 = File(result!.files.single.path!);
+                                filename=result!.first.name;
+                                file = result!.first;
+                                File file1 = File(result!.single.path!);
 
                                 profileImageIUrl= file!.name;
                                 uploadFile=File(file!.path.toString());
@@ -2503,7 +2503,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
   }
 
   convertImageBase64() async{
-    File imagefile = File(result!.files.single.path!); //convert Path to File
+    File imagefile = File(result!.single.path!); //convert Path to File
     Uint8List imagebytes = await imagefile.readAsBytes(); //convert to bytes
     String base64string = base64.encode(imagebytes); //convert bytes to base64 string
     //print("Base 64"+imagefile.path);
