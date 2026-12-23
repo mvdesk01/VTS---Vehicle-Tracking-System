@@ -9,12 +9,13 @@ import 'package:flutter_vts/screen/BatteryOptimization.dart';
 import 'package:flutter_vts/screen/onboarding/OnboardingScreen.dart';
 import 'package:flutter_vts/util/MyColor.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:safe_device/safe_device.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_vts/screen/login/login_screen.dart';
 import 'package:flutter_vts/service/web_service.dart';
 import 'package:flutter_vts/util/MyColor.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:root_tester/root_tester.dart';
+// import 'package:root_tester/root_tester.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:android_intent_plus/android_intent.dart';
@@ -445,7 +446,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     bool isRooted;
     try {
-      isRooted = await RootTester.isDeviceRooted;
+      isRooted = await SafeDevice.isJailBroken;
     } on PlatformException {
       isRooted = false;
     }

@@ -2439,28 +2439,39 @@ List<Data1> DriverNameCompleteList=[];
                     children: [
                       GestureDetector(
 
-                        onTap: ()async{
-                          FilePickerResult? result = await FilePicker.platform.pickFiles(
-                            type: FileType.custom,
-                            allowedExtensions: ['pdf', 'doc'],
-                          );
-                          if (result != null) {
-                            File file = File(result.files.single.path!);
-                            print(file.path);
-                            setState(() {
-                              _rcDocumentfileName=result.names[0]!;
-                              print(file.uri.toString());
-                              rcDocumentEncoded = base64.encode(utf8.encode(file.uri.toString()));
-                              print(rcDocumentEncoded);
+                        onTap: () async {
+                          try {
+                            List<PlatformFile> result = await FilePicker.pickFiles(
+                              type: FileType.custom,
+                              allowedExtensions: ['pdf', 'doc'],
+                              allowMultiple: false,
+                            );
 
-                              /*var decodeByte=base64.decode(rcDocumentEncoded);
-                              var decodeString=utf8.decode(decodeByte);
-                              print("document url : ${decodeString}");
-                              File file1 = File(decodeString);
-                              print(decodeString.split('/').last);*/
+                            if (result.isNotEmpty) {
+                              PlatformFile selectedFile = result.first;
 
-                            });
+                              // Read actual file content
+                              Uint8List fileBytes = await selectedFile.readAsBytes();
 
+                              // Convert file content to Base64
+                              String encodedFile = base64Encode(fileBytes);
+
+                              setState(() {
+                                _rcDocumentfileName = selectedFile.name;
+                                rcDocumentEncoded = encodedFile;
+                              });
+
+                              print("RC Document: ${selectedFile.name}");
+                              print("File size: ${fileBytes.length}");
+                              print("Base64: $rcDocumentEncoded");
+                            }
+                          } catch (e) {
+                            print("RC document selection error: $e");
+
+                            Fluttertoast.showToast(
+                              msg: "Unable to select RC document",
+                              toastLength: Toast.LENGTH_SHORT,
+                            );
                           }
                         },
                         child: Container(
@@ -2514,21 +2525,39 @@ List<Data1> DriverNameCompleteList=[];
                   child: Row(
                     children: [
                       GestureDetector(
-                        onTap: ()async{
-                          FilePickerResult? result = await FilePicker.platform.pickFiles(
-                            type: FileType.custom,
-                            allowedExtensions: ['pdf', 'doc'],
-                          );
-                          if (result != null) {
-                            File file = File(result.files.single.path!);
-                            print(file.path);
-                            setState(() {
-                              _insuranceDocumentfileName=result.names[0]!;
-                              print(file.uri.toString());
-                              insuranceDocumentEncoded = base64.encode(utf8.encode(file.uri.toString()));
-                              print(insuranceDocumentEncoded);
-                            });
+                        onTap: () async {
+                          try {
+                            List<PlatformFile> result = await FilePicker.pickFiles(
+                              type: FileType.custom,
+                              allowedExtensions: ['pdf', 'doc'],
+                              allowMultiple: false,
+                            );
 
+                            if (result.isNotEmpty) {
+                              PlatformFile selectedFile = result.first;
+
+                              // Read actual file content
+                              Uint8List fileBytes = await selectedFile.readAsBytes();
+
+                              // Convert file content to Base64
+                              String encodedFile = base64Encode(fileBytes);
+
+                              setState(() {
+                                _insuranceDocumentfileName = selectedFile.name;
+                                insuranceDocumentEncoded = encodedFile;
+                              });
+
+                              print("Insurance Document: ${selectedFile.name}");
+                              print("File size: ${fileBytes.length}");
+                              print("Base64: $insuranceDocumentEncoded");
+                            }
+                          } catch (e) {
+                            print("Insurance document selection error: $e");
+
+                            Fluttertoast.showToast(
+                              msg: "Unable to select Insurance document",
+                              toastLength: Toast.LENGTH_SHORT,
+                            );
                           }
                         },
                         child: Container(
@@ -2573,21 +2602,39 @@ List<Data1> DriverNameCompleteList=[];
                   child: Row(
                     children: [
                       GestureDetector(
-                        onTap: ()async{
-                          FilePickerResult? result = await FilePicker.platform.pickFiles(
-                            type: FileType.custom,
-                            allowedExtensions: ['pdf', 'doc'],
-                          );
-                          if (result != null) {
-                            File file = File(result.files.single.path!);
-                            print(file.path);
-                            setState(() {
-                              _pucDocumentfileName=result.names[0]!;
-                              print(file.uri.toString());
-                              pucDocumentEncoded = base64.encode(utf8.encode(file.uri.toString()));
-                              print(pucDocumentEncoded);
-                            });
+                        onTap: () async {
+                          try {
+                            List<PlatformFile> result = await FilePicker.pickFiles(
+                              type: FileType.custom,
+                              allowedExtensions: ['pdf', 'doc'],
+                              allowMultiple: false,
+                            );
 
+                            if (result.isNotEmpty) {
+                              PlatformFile selectedFile = result.first;
+
+                              // Read actual file content
+                              Uint8List fileBytes = await selectedFile.readAsBytes();
+
+                              // Convert file content to Base64
+                              String encodedFile = base64Encode(fileBytes);
+
+                              setState(() {
+                                _pucDocumentfileName = selectedFile.name;
+                                pucDocumentEncoded = encodedFile;
+                              });
+
+                              print("PUC Document: ${selectedFile.name}");
+                              print("File size: ${fileBytes.length}");
+                              print("Base64: $pucDocumentEncoded");
+                            }
+                          } catch (e) {
+                            print("PUC document selection error: $e");
+
+                            Fluttertoast.showToast(
+                              msg: "Unable to select PUC document",
+                              toastLength: Toast.LENGTH_SHORT,
+                            );
                           }
                         },
                         child: Container(
@@ -2631,21 +2678,39 @@ List<Data1> DriverNameCompleteList=[];
                   child: Row(
                     children: [
                       GestureDetector(
-                        onTap: ()async{
-                          FilePickerResult? result = await FilePicker.platform.pickFiles(
-                            type: FileType.custom,
-                            allowedExtensions: ['pdf', 'doc'],
-                          );
-                          if (result != null) {
-                            File file = File(result.files.single.path!);
-                            print(file.path);
-                            setState(() {
-                              _otherDocumentfileName=result.names[0]!;
-                              print(file.uri.toString());
-                              otherDocumentEncoded = base64.encode(utf8.encode(file.uri.toString()));
-                              print(otherDocumentEncoded);
-                            });
+                        onTap: () async {
+                          try {
+                            List<PlatformFile> result = await FilePicker.pickFiles(
+                              type: FileType.custom,
+                              allowedExtensions: ['pdf', 'doc'],
+                              allowMultiple: false,
+                            );
 
+                            if (result.isNotEmpty) {
+                              PlatformFile selectedFile = result.first;
+
+                              // Read actual file content
+                              Uint8List fileBytes = await selectedFile.readAsBytes();
+
+                              // Convert file content to Base64
+                              String encodedFile = base64Encode(fileBytes);
+
+                              setState(() {
+                                _otherDocumentfileName = selectedFile.name;
+                                otherDocumentEncoded = encodedFile;
+                              });
+
+                              print("Other Document: ${selectedFile.name}");
+                              print("File size: ${fileBytes.length}");
+                              print("Base64: $otherDocumentEncoded");
+                            }
+                          } catch (e) {
+                            print("Other document selection error: $e");
+
+                            Fluttertoast.showToast(
+                              msg: "Unable to select Other document",
+                              toastLength: Toast.LENGTH_SHORT,
+                            );
                           }
                         },
                         child: Container(
